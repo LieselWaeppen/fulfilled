@@ -5,7 +5,7 @@
 import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
 import { esc, pille } from '../util/html.js';
-import { heute } from '../util/date.js';
+import { heute, diffTage } from '../util/date.js';
 import { icon } from '../util/icons.js';
 
 let timerId = null;
@@ -17,6 +17,13 @@ function passende(state, sit) {
   const trifft = (s) => !sit || s.situationen?.includes(sit) || ((sit === 'heisshunger' || sit === 'hunger') && s.situationen?.includes('stress'));
   const liste = alle.filter(trifft);
   return (liste.length ? liste : alle).sort((a, b) => (b.favorit ? 1 : 0) - (a.favorit ? 1 : 0)).slice(0, 3);
+}
+
+function kommentarStufe(state) {
+  const tage = state.settings.startdatum ? diffTage(state.settings.startdatum, heute()) : 0;
+  let stufe = 0;
+  CONFIG.kommentarStufen.forEach((ab, i) => { if (tage >= ab) stufe = i; });
+  return stufe;
 }
 
 function hungerBand(h) {
@@ -34,15 +41,27 @@ export function render({ state, inhalte, ui }) {
     inhalt = `<h2>${t('now.titel')}</h2><div class="mute">${t('now.einleitung')}</div>` +
       S.situationen.map((s) => `<button class="opt" data-act="now:situation" data-id="${s.id}">${icon(s.symbol, { groesse: 24 })} <span>${esc(s.titel)}</span></button>`).join('') +
       `<button class="link" data-act="now:ohneSituation">${t('now.ohne_situation')}</button>`;
+  } else if (n.schritt === 'kommentar') {
+    const K = S.kommentar, st = K.stufen[Math.min(kommentarStufe(state), K.stufen.length - 1)];
+    const eigene = state.strategien.filter((s) => s.situationen?.includes('kommentar') || ['ventil', 'energie', 'beruhigen'].includes(s.typ)).slice(0, 3);
+    const ideen = !eigene.length ? inhalte.ideen.filter((i) => i.situationen.includes('kommentar')).slice(0, 3) : [];
+    inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="quote"><b>${esc(st.titel)}</b><br>${esc(st.text)}</div>
+      <h3 style="margin-top:14px">${t('now.kommentar_danach')}</h3><div class="mute">${esc(K.auffangen)}</div>
+      ${eigene.map((s) => `<div class="entry"><div class="grow"><b>${esc(s.titel)}</b><div class="mute">${t('typ.s.' + s.typ)}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></div></div>`).join('')}
+      ${ideen.map((i) => `<div class="entry"><div class="grow"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></div></div>`).join('')}
+      <button class="block" style="margin-top:12px" data-act="now:ende">${t('now.fertig')}</button>`;
   } else if (n.schritt === 'ausrutscher') {
     inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="quote">${esc(S.ausrutscher.satz)}</div>
       <label for="at">${esc(S.ausrutscher.frage)}</label><textarea id="at" data-input="now:ausrutscherText" placeholder="${t('home.notiz_platzhalter')}">${esc(n.ausrutscherText)}</textarea>
       <button class="block" style="margin-top:12px" data-act="now:ende">${t('now.fertig')}</button>`;
   } else if (n.schritt === 'erleben') {
     inhalt = `${sit ? `<div class="mute">${esc(sit.einstieg)}</div>` : ''}${kopf(1, t('now.erleben'))}
-      <label for="hunger">${t('now.hunger')}: <b id="hv">${n.hunger}</b> (${esc(S.hunger.skala[0])} … ${esc(S.hunger.skala[1])})</label>
+      ${n.hunger === null
+        ? `<label>${t('now.hunger')}</label><div class="quote" id="hh">${esc(S.hunger.nichtGespuert)}</div><button class="link" data-act="now:hungerWieder">${t('now.hunger_doch')}</button>`
+        : `<label for="hunger">${t('now.hunger')}: <b id="hv">${n.hunger}</b> (${esc(S.hunger.skala[0])} … ${esc(S.hunger.skala[1])})</label>
       <input id="hunger" type="range" min="1" max="10" value="${n.hunger}" data-input="now:hunger">
       <div class="quote" id="hh">${esc(S.hunger.hinweise[hungerBand(n.hunger)])}</div>
+      <button class="ghost" data-act="now:hungerNichts">${t('now.hunger_nichts')}</button>`}
       <label>${t('now.gefuehl')}</label><div>${S.gefuehle.map((g) => pille('now:gefuehl', { g }, esc(g), n.gefuehl === g)).join('')}</div>
       <label>${t('now.energie')}</label><div>${S.energie.map((g) => pille('now:energie', { g }, esc(g), n.energie === g)).join('')}</div>
       <button class="block" style="margin-top:12px" data-act="now:weiter" data-s="wichtig">${t('now.weiter')}</button>`;
@@ -78,9 +97,11 @@ export function render({ state, inhalte, ui }) {
 export const actions = {
   situation: ({ ui, setUi }, el) => {
     const id = el.dataset.id;
-    setUi({ now: { ...(ui.now || neu()), situation: id, schritt: id === 'ausrutscher' ? 'ausrutscher' : 'erleben' } });
+    setUi({ now: { ...(ui.now || neu()), situation: id, schritt: id === 'ausrutscher' ? 'ausrutscher' : id === 'kommentar' ? 'kommentar' : 'erleben' } });
   },
   ohneSituation: ({ ui, setUi }) => setUi({ now: { ...(ui.now || neu()), schritt: 'erleben' } }),
+  hungerNichts: ({ ui, setUi }) => setUi({ now: { ...ui.now, hunger: null } }),
+  hungerWieder: ({ ui, setUi }) => setUi({ now: { ...ui.now, hunger: 5 } }),
   gefuehl: ({ ui, setUi }, el) => setUi({ now: { ...ui.now, gefuehl: ui.now.gefuehl === el.dataset.g ? null : el.dataset.g } }),
   energie: ({ ui, setUi }, el) => setUi({ now: { ...ui.now, energie: ui.now.energie === el.dataset.g ? null : el.dataset.g } }),
   wichtig: ({ ui, setUi }, el) => setUi({ now: { ...ui.now, wichtig: ui.now.wichtig === el.dataset.g ? null : el.dataset.g } }),

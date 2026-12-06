@@ -1,13 +1,19 @@
-// Ansicht "Heute": Ring, Ampel, Tagesaufgabe, Lektion, Muster-Hinweis (SI-5), Willkommenshinweis (SI-1).
+// Ansicht "Heute": Ring, Ampel, Tagesaufgabe, Lektion, Mini-Challenge, Standortbestimmung,
+// Muster-Hinweis (SI-5), Willkommenshinweis (SI-1).
 
 import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
-import { esc, ring, ampelBalken, legende, sheet } from '../util/html.js';
+import { esc, ring, ampelBalken, legende } from '../util/html.js';
 import { verteilung } from '../rules/ampel.js';
-import { aufgabeHeute, erledige, macheRueckgaengig } from '../rules/programm.js';
+import { reihenfolge, aufgabeHeute, erledige, macheRueckgaengig } from '../rules/programm.js';
+import { lektionHeute as waehleLektion } from '../rules/lektion.js';
+import { ziehe, starte, schrittHeute, istFertig } from '../rules/challenge.js';
+import { faellig, auswertung } from '../rules/standort.js';
 import { musterHinweis } from '../rules/hinweise.js';
 import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
+
+const folgeVon = (state, inhalte) => reihenfolge(inhalte.aufgaben, { seed: state.settings.seed, modus: state.settings.reihenfolge });
 
 function hinweisKarte(state) {
   const h = musterHinweis({
@@ -23,21 +29,42 @@ function hinweisKarte(state) {
     <div class="mute" style="margin-top:6px">${t('hinweis.keine_diagnose')}</div></div>`;
 }
 
+function challengeKarte(state, inhalte, t0) {
+  const aktiv = state.fortschritt.challenges.aktiv;
+  const c = aktiv && inhalte.challenges.find((x) => x.id === aktiv.id);
+  if (!c) {
+    return `<div class="task"><span class="tick" role="img" aria-label="${t('home.challenge_titel')}"></span><div class="grow"><span class="tag">${t('home.challenge_titel')}</span>
+      <div class="mute">${t('home.challenge_text')}</div><button class="ghost" style="margin-top:8px" data-act="home:challengeZiehen">${t('home.challenge_ziehen')}</button></div></div>`;
+  }
+  const s = schrittHeute(aktiv, c, t0);
+  return `<div class="task"><button class="tick ${s.erledigt ? 'on' : ''}" data-act="home:challengeSchritt" aria-label="${t('home.challenge_schritt_markieren')}" aria-pressed="${s.erledigt}">${s.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
+    <div class="grow"><span class="tag">${t('home.challenge_titel')} · ${t('home.challenge_schritt', { n: s.index + 1, m: s.anzahl })}</span>
+    <h3>${esc(c.titel)}</h3><div>${esc(s.text)}</div>
+    <button class="link" data-act="home:challengeAbbrechen">${t('home.challenge_abbrechen')}</button></div></div>`;
+}
+
+function standortKarte(state, t0) {
+  if (!faellig(state, t0)) return '';
+  return `<div class="task"><span class="tick" role="img" aria-label="${t('standort.karte_titel')}"></span><div class="grow"><span class="tag">${t('standort.karte_titel')}</span>
+    <div class="mute">${t('standort.karte_text')}</div>
+    <div class="row wrap" style="margin-top:8px"><button class="ghost" data-act="home:standortStart">${t('standort.starten')}</button><button class="link" data-act="home:standortSpaeter">${t('standort.nicht_heute')}</button></div></div></div>`;
+}
+
 export function render({ state, inhalte }) {
   const t0 = heute();
   const liste = state.eintraege[t0] || [];
   const kcal = liste.reduce((s, e) => s + e.kcal, 0), rest = state.settings.budget - kcal;
-  const a = aufgabeHeute(state.fortschritt.programm, inhalte.aufgaben, t0);
-  // Eine Lektion pro Tag: Wurde heute schon eine gelesen, bleibt sie als erledigt stehen; die nächste kommt morgen.
-  const heuteGelesen = inhalte.lektionen.find((l) => state.fortschritt.lektionen[l.id] === t0);
-  const L = heuteGelesen || inhalte.lektionen.find((l) => !state.fortschritt.lektionen[l.id]) || inhalte.lektionen[0];
-  const lektionHeute = !!heuteGelesen;
+  const folge = folgeVon(state, inhalte);
+  const a = aufgabeHeute(state.fortschritt.programm, folge, t0);
+  // Eine Lektion pro Tag, zufällig, passend zur Woche; heute gelesene bleibt als erledigt stehen
+  const woche = a.aufgabe?.woche ?? 1;
+  const { lektion: L, gelesenHeute: lektionHeute } = waehleLektion(inhalte.lektionen, state.fortschritt.lektionen, t0, { seed: state.settings.seed, woche });
   const stunde = new Date().getHours();
   const gruss = stunde < 11 ? t('home.morgen') : stunde < 18 ? t('home.tag') : t('home.abend');
 
   const aufgabe = a.aufgabe
     ? `<div class="task"><button class="tick ${a.erledigt ? 'on' : ''}" data-act="home:aufgabe" aria-label="${t('home.erledigt_markieren')}" aria-pressed="${a.erledigt}">${a.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
-        <div class="grow"><span class="tag">${t('typ.' + a.aufgabe.typ)} · ${t('home.tag_nr', { n: a.aufgabe.tag })}</span>
+        <div class="grow"><span class="tag">${t('typ.' + a.aufgabe.typ)} · ${t('home.tag_nr', { n: a.aufgabe.position })}</span>
         <h3>${esc(a.aufgabe.text)}</h3>
         ${a.aufgabe.frage ? `<label for="notiz">${esc(a.aufgabe.frage)}</label><textarea id="notiz" data-input="home:notiz" placeholder="${t('home.notiz_platzhalter')}">${esc(state.notizen[t0] || '')}</textarea>` : ''}
         </div></div>`
@@ -54,15 +81,34 @@ export function render({ state, inhalte }) {
     <div class="task"><span class="tick ${lektionHeute ? 'on' : ''}" role="img" aria-label="${lektionHeute ? t('home.lektion_erledigt') : t('home.lektion_offen')}">${lektionHeute ? icon('haken', { groesse: 16 }) : ''}</span>
       <div class="grow"><span class="tag">${t('home.lektion')}</span><h3>${icon(L.symbol, { groesse: 20 })} ${esc(L.titel)}</h3>
       <button class="ghost" data-act="home:lektion" data-id="${esc(L.id)}">${state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start')}</button></div></div>
+    ${challengeKarte(state, inhalte, t0)}
+    ${standortKarte(state, t0)}
   </div>
   <button class="block ghost" data-act="main:nav" data-v="now">${t('home.gerade_jetzt')}</button>`;
 }
 
-export function renderModal({ state, ui }) {
-  if (ui.modal.typ === 'willkommen') {
+export function renderModal({ inhalte, ui }) {
+  const m = ui.modal;
+  if (m.typ === 'willkommen') {
     return `<div class="sheet"><div class="box" role="dialog" aria-modal="true"><h2>${t('willkommen.titel')}</h2>
       <p>${t('willkommen.text1')}</p><p>${t('willkommen.text2')}</p><p class="mute">${t('willkommen.text3')}</p>
       <button class="block" data-act="home:willkommenOk">${t('willkommen.ok')}</button></div></div>`;
+  }
+  const S = inhalte.standort;
+  if (m.typ === 'standort') {
+    const zeilen = S.aussagen.map((a) => `<div style="margin:14px 0"><div>${esc(a.text)}</div>
+      <div class="row wrap" style="margin-top:6px">${[1, 2, 3, 4, 5].map((w) => `<button class="pill ${m.antworten[a.id] === w ? 'on' : ''}" data-act="home:standortAntwort" data-a="${esc(a.id)}" data-w="${w}" aria-pressed="${m.antworten[a.id] === w}" aria-label="${esc(a.text)}: ${w}">${w}</button>`).join('')}</div></div>`).join('');
+    return `<div class="sheet" data-act="home:standortSchliessen"><div class="box" role="dialog" aria-modal="true"><div class="row sp"><h2 style="margin:0">${esc(S.titel)}</h2><button class="link" data-act="home:standortSchliessen" aria-label="${t('standort.schliessen')}">${icon('kreuz', { groesse: 20 })}</button></div>
+      <p class="mute">${esc(S.einleitung)}</p><div class="mute">1 = ${esc(S.skala.min)} · 5 = ${esc(S.skala.max)}</div>${zeilen}
+      <button class="block" data-act="home:standortSpeichern">${t('standort.speichern')}</button></div></div>`;
+  }
+  if (m.typ === 'standortErgebnis') {
+    const nenne = (l) => l.map((b) => esc(S.bereiche[b])).join(', ');
+    const e = m.ergebnis;
+    return `<div class="sheet" data-act="home:standortSchliessen"><div class="box" role="dialog" aria-modal="true"><h2>${t('standort.ergebnis_titel')}</h2>
+      ${e.beantwortet < 3 ? `<p>${t('standort.nichts')}</p>` : `<p>${t('standort.schwerpunkte')} <b>${nenne(e.schwerpunkte)}</b>.</p><p class="mute">${t('standort.staerken')} ${nenne(e.staerken)}.</p>`}
+      <p class="mute">${t('standort.hinweis')}</p>
+      <button class="block" data-act="home:standortSchliessen">${t('standort.schliessen')}</button></div></div>`;
   }
   return '';
 }
@@ -74,10 +120,10 @@ export const actions = {
   },
   aufgabe: ({ store, state, inhalte }) => {
     const t0 = heute();
-    const a = aufgabeHeute(state.fortschritt.programm, inhalte.aufgaben, t0);
+    const a = aufgabeHeute(state.fortschritt.programm, folgeVon(state, inhalte), t0);
     if (!a.aufgabe) return;
     store.update((s) => {
-      s.fortschritt.programm = a.erledigt ? macheRueckgaengig(s.fortschritt.programm, a.aufgabe.tag) : erledige(s.fortschritt.programm, a.aufgabe.tag, t0);
+      s.fortschritt.programm = a.erledigt ? macheRueckgaengig(s.fortschritt.programm, a.aufgabe.id) : erledige(s.fortschritt.programm, a.aufgabe.id, t0);
     });
   },
   hinweisOk: ({ store }) => store.update((s) => { s.hinweise.letzterHinweis = heute(); }),
@@ -86,6 +132,40 @@ export const actions = {
     store.update((s) => { s.settings.hinweisGelesen = true; }, { silent: true });
     setUi({ modal: null });
   },
+  challengeZiehen: ({ store, state, inhalte }) => {
+    const t0 = heute();
+    const c = ziehe(inhalte.challenges, state.fortschritt.challenges.abgeschlossen, t0, state.settings.seed);
+    store.update((s) => { s.fortschritt.challenges.aktiv = starte(c.id, t0); });
+  },
+  challengeSchritt: ({ store, state, inhalte, toast }) => {
+    const t0 = heute();
+    const aktiv = state.fortschritt.challenges.aktiv;
+    const c = aktiv && inhalte.challenges.find((x) => x.id === aktiv.id);
+    if (!c) return;
+    const s = schrittHeute(aktiv, c, t0);
+    if (s.fertig) return;
+    let fertig = false;
+    store.update((st) => {
+      const a = st.fortschritt.challenges.aktiv;
+      if (s.erledigt) delete a.done[s.index]; else a.done[s.index] = t0;
+      if (istFertig(a, c)) { st.fortschritt.challenges.abgeschlossen.push(c.id); st.fortschritt.challenges.aktiv = null; fertig = true; }
+    });
+    if (fertig) toast(t('home.challenge_fertig'));
+  },
+  challengeAbbrechen: ({ store }) => store.update((s) => { s.fortschritt.challenges.aktiv = null; }),
+  standortStart: ({ setUi }) => setUi({ modal: { von: 'home', typ: 'standort', antworten: {} } }),
+  standortSpaeter: ({ store }) => store.update((s) => { s.settings.standortVerschoben = heute(); }),
+  standortAntwort: ({ ui, setUi }, el) => {
+    const a = ui.modal.antworten, w = Number(el.dataset.w);
+    a[el.dataset.a] = a[el.dataset.a] === w ? null : w; // zweites Antippen nimmt die Antwort zurück (überspringen)
+    setUi({ modal: ui.modal });
+  },
+  standortSpeichern: ({ store, ui, inhalte, setUi }) => {
+    const antworten = { ...ui.modal.antworten };
+    store.update((s) => { s.standort.push({ datum: heute(), antworten }); s.settings.standortVerschoben = null; }, { silent: true });
+    setUi({ modal: { von: 'home', typ: 'standortErgebnis', ergebnis: auswertung(antworten, inhalte.standort.aussagen) } });
+  },
+  standortSchliessen: ({ setUi }) => setUi({ modal: null }),
 };
 
 export const inputs = {

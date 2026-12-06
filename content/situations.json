@@ -35,6 +35,12 @@
    "titel": "Unterwegs oder in Gesellschaft",
    "symbol": "leute",
    "einstieg": "Mit anderen gelten oft andere Regeln. Was ist dir heute wichtig?"
+  },
+  {
+   "id": "kommentar",
+   "titel": "Jemand hat etwas zu meinem Körper gesagt",
+   "symbol": "schild",
+   "einstieg": "Du musst niemandem etwas erklären. Wir schauen kurz, was jetzt hilft."
   }
  ],
  "hunger": {
@@ -46,7 +52,8 @@
    "niedrig": "Dein Körper meldet Hunger. Essen ist eine gute Wahl.",
    "mittel": "Du bist im mittleren Bereich. Du könntest kurz warten oder bewusst etwas essen.",
    "hoch": "Du bist eher satt. Vielleicht geht es gerade um etwas anderes als Hunger."
-  }
+  },
+  "nichtGespuert": "Das ist eine gültige Antwort. Schau auf Hinweise von außen: Wann hast du zuletzt gegessen? Wie war der Tag? Bist du müde oder angespannt?"
  },
  "gefuehle": [
   "ruhig",
@@ -110,12 +117,33 @@
   ]
  },
  "ausrutscher": {
-  "satz": "Eine Mahlzeit oder ein Abend entscheidet nicht über dich. Du darfst freundlich mit dir sein.",
+  "satz": "Eine Mahlzeit oder ein Abend entscheidet nichts. Weiter geht es mit der nächsten Handlung, die du schaffst.",
   "frage": "Was ist dir bei der nächsten Mahlzeit wichtig?"
  },
  "abschluss": [
-  "Danke, dass du hingeschaut hast.",
-  "Das war ein guter Moment, innezuhalten.",
-  "Du hast dir Zeit genommen. Das zählt."
- ]
+  "Erledigt. Das war ein brauchbarer Moment.",
+  "Genug hingeschaut für den Moment.",
+  "Das war's. Du hast dir Zeit genommen."
+ ],
+ "kommentar": {
+  "stufen": [
+   {
+    "titel": "Stufe 1: Ausstieg ohne Worte",
+    "text": "Du brauchst keinen Satz. Wähl einen Ausstieg: kurz rausgehen, Wasser holen, aufs Handy schauen oder das Thema wechseln."
+   },
+   {
+    "titel": "Stufe 2: ein Wort oder ein Laut",
+    "text": "Ein „Stopp“, ein Räuspern oder ein Blick reicht als Grenze. Gehen darfst du trotzdem jederzeit."
+   },
+   {
+    "titel": "Stufe 3: ein kurzer Satz",
+    "text": "Ein Satz, den du vorher geübt hast, zum Beispiel: „Das ist kein Thema.“ Du darfst ihn auswendig sagen."
+   },
+   {
+    "titel": "Stufe 4: ein freier Satz",
+    "text": "Ein eigener Satz in deinen Worten. Wenn er dir mal nicht gelingt, gilt Stufe 1."
+   }
+  ],
+  "auffangen": "Danach darf der Dampf raus. Such dir etwas aus deinen Strategien oder aus den Ideen."
+ }
 }

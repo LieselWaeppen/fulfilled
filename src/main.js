@@ -3,7 +3,7 @@
 // Elemente mit data-act="ansicht:aktion" lösen beim Klick actions[aktion] aus,
 // data-input="ansicht:aktion" bei Eingabe oder Änderung inputs[aktion].
 
-import { createStore, localStorageAdapter, persistenzAnfragen } from './store/store.js';
+import { createStore, localStorageAdapter, persistenzAnfragen, mitStartwerten } from './store/store.js';
 import { ladeInhalte } from './content.js';
 import { t } from './i18n/de.js';
 import { heute } from './util/date.js';
@@ -47,6 +47,7 @@ function toast(text) {
 
 export function zeichne() {
   const c = ctx();
+  const dialogOben = document.querySelector('.sheet .box')?.scrollTop ?? 0; // Position im Dialog behalten
   document.documentElement.dataset.mode = modus(c.state);
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
@@ -54,6 +55,8 @@ export function zeichne() {
     `<header><h1>${t('app.name')}</h1></header>${v.render(c)}${modal}`;
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
+  const box = document.querySelector('.sheet .box');
+  if (box && dialogOben) box.scrollTop = dialogOben;
   v.nachRender?.(c);
 }
 
@@ -95,6 +98,8 @@ async function start() {
     document.getElementById('app').innerHTML = `<div class="card"><h2>${t('fehler.inhalte')}</h2><p class="mute">${String(e.message)}</p></div>`;
     return;
   }
+  // Startwert für die Zufallsreihenfolge und Startdatum einmalig setzen
+  if (!store.get().settings.seed || !store.get().settings.startdatum) store.ersetze(mitStartwerten(store.get(), heute()));
   store.subscribe(zeichne);
   zeichne();
   persistenzAnfragen();

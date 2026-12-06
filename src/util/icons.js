@@ -31,6 +31,7 @@ export const PFADE = {
   links: '<path d="M14.5 6l-6 6 6 6"/>',
   rechts: '<path d="M9.5 6l6 6-6 6"/>',
   schloss: '<rect class="f" x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  schild: '<path class="f" d="M12 3l7 3v5c0 5-3 8.500-7 10-4-1.500-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
   hilfe: '<circle class="f" cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 1-1 1.700M12 17v.1"/>',
 };
 

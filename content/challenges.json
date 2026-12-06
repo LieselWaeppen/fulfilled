@@ -1,0 +1,75 @@
+{
+ "_hinweis": "Mini-Challenges: kurze Serien, ein Schritt pro Tag, jeder Schritt höchstens 2 Minuten. Reihenfolge zufällig.",
+ "challenges": [
+  {
+   "id": "c1",
+   "titel": "Wetterbericht vom Kritiker",
+   "kanal": "humor",
+   "schritte": [
+    "Lass deinen Kritiker heute als Wetteransager sprechen. Ein Satz, im Kopf oder auf Papier.",
+    "Gleiche Rolle, anderer Ton: Er meldet Sonne und schämt sich dafür.",
+    "Schreib die Warnung des Tages auf. Prüf am Abend, ob sie eingetroffen ist.",
+    "Gib dem Kritiker einen Urlaubstag. Wohin schickst du ihn?",
+    "Stell ihn jemandem vor, der ihn nicht kennt, in einem Satz."
+   ]
+  },
+  {
+   "id": "c2",
+   "titel": "Hände beschäftigen",
+   "kanal": "haende",
+   "schritte": [
+    "Zwei Minuten etwas mit den Händen, das keinen Zweck hat: falten, kneten, zeichnen.",
+    "Zwei Minuten stricken, nähen, sortieren oder zupfen. Ein Stück weit, nicht fertig.",
+    "Mach heute etwas Kleines fertig, das du nicht mehr anfassen musst.",
+    "Such eine Tätigkeit mit Rhythmus, die du ohne Hinschauen kannst. Zwei Minuten.",
+    "Welche der vier Sachen würdest du wieder tun? Leg sie als Strategie an."
+   ]
+  },
+  {
+   "id": "c3",
+   "titel": "Zwei Minuten Beweglichkeit",
+   "kanal": "koerper",
+   "schritte": [
+    "Schultern fünfmal rollen, den Nacken langsam nach links und rechts drehen.",
+    "Handgelenke und Finger lockern, zwei Minuten.",
+    "Im Sitzen die Füße kreisen, jede Seite fünfmal. Wenn etwas zwickt, lass es.",
+    "Steh auf, streck dich einmal ganz lang. Gähnen ist erlaubt.",
+    "Nimm die Bewegung, die sich am besten angefühlt hat, und mach sie noch einmal."
+   ]
+  },
+  {
+   "id": "c4",
+   "titel": "Notfallkarte üben",
+   "kanal": "keiner",
+   "schritte": [
+    "Lies die Notfallkarte unter „Gerade jetzt“ einmal durch.",
+    "Such dir einen Ausstieg ohne Worte aus und denk dir eine Situation, in der du ihn nutzt.",
+    "Wähle, womit du nachher Dampf ablässt, und leg es unter „Ich“ als Strategie an.",
+    "Geh den Ausstieg einmal körperlich durch: aufstehen, Wasser holen, zurück. Zwei Minuten.",
+    "Welcher Teil der Karte funktioniert für dich? Ein Stichwort."
+   ]
+  },
+  {
+   "id": "c5",
+   "titel": "Arzttermin vorbereiten",
+   "kanal": "keiner",
+   "schritte": [
+    "Schreib eine Frage auf, die du beim nächsten Termin klären willst.",
+    "Notier einen Wert oder ein Datum, das du kennst.",
+    "Entscheide, was du tust, wenn das Gewicht ohne Anlass Thema wird: bei deiner Frage bleiben oder nachfragen, was es mit deinem Anliegen zu tun hat.",
+    "Pack Zettel und Wert dahin, wo du sie beim Termin findest."
+   ]
+  },
+  {
+   "id": "c6",
+   "titel": "Den Preis zählen",
+   "kanal": "keiner",
+   "schritte": [
+    "Was bringt dir eine Gewohnheit, die dir auch schadet? Ein Stichwort.",
+    "Was kostet sie dich? Energie, Beweglichkeit, Ruhe, Zeit.",
+    "Was bräuchtest du, damit der Gewinn auch anders zu haben ist?",
+    "Wähle einen winzigen Schritt für diese Woche, der den Gewinn behält."
+   ]
+  }
+ ]
+}

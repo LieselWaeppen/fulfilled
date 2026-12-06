@@ -165,6 +165,93 @@
     "unterwegs"
    ],
    "dauer_min": 5
+  },
+  {
+   "id": "idee-17",
+   "titel": "Kritiker wörtlich aufschreiben",
+   "typ": "ventil",
+   "situationen": [
+    "stress",
+    "kommentar",
+    "abends"
+   ],
+   "dauer_min": 3
+  },
+  {
+   "id": "idee-18",
+   "titel": "Den Kritiker als Wetteransager sprechen lassen",
+   "typ": "ventil",
+   "situationen": [
+    "stress",
+    "kommentar",
+    "langeweile"
+   ],
+   "dauer_min": 2
+  },
+  {
+   "id": "idee-19",
+   "titel": "Hände unter warmes Wasser halten",
+   "typ": "beruhigen",
+   "situationen": [
+    "stress",
+    "kommentar",
+    "muede"
+   ],
+   "dauer_min": 2
+  },
+  {
+   "id": "idee-20",
+   "titel": "Schultern rollen",
+   "typ": "energie",
+   "situationen": [
+    "stress",
+    "muede",
+    "kommentar"
+   ],
+   "dauer_min": 1
+  },
+  {
+   "id": "idee-21",
+   "titel": "Kurz rausgehen und Luft holen",
+   "typ": "energie",
+   "situationen": [
+    "kommentar",
+    "stress",
+    "unterwegs"
+   ],
+   "dauer_min": 3
+  },
+  {
+   "id": "idee-22",
+   "titel": "Wasser holen",
+   "typ": "beruhigen",
+   "situationen": [
+    "kommentar",
+    "unterwegs",
+    "stress"
+   ],
+   "dauer_min": 2
+  },
+  {
+   "id": "idee-23",
+   "titel": "Dampf ablassen: Fäuste ausschütteln, Arme schlenkern",
+   "typ": "ventil",
+   "situationen": [
+    "kommentar",
+    "stress"
+   ],
+   "dauer_min": 1
+  },
+  {
+   "id": "idee-24",
+   "titel": "Zwei Minuten Wolle oder Stoff in die Hände nehmen",
+   "typ": "ersatzhandlung",
+   "situationen": [
+    "abends",
+    "stress",
+    "kommentar"
+   ],
+   "dauer_min": 2
   }
  ]
 }

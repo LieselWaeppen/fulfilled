@@ -6,7 +6,7 @@
 
 import { CONFIG } from '../config.js';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 export const APP_ID = 'fulfilled';
 
 export function defaultState() {
@@ -18,14 +18,20 @@ export function defaultState() {
       zeigeGewicht: true,        // SI-7: Gewicht ausblendbar
       modus: 'auto',             // 'auto' | 'hell' | 'dunkel'
       hinweisGelesen: false,     // SI-1: Hinweis beim ersten Start
+      reihenfolge: 'zufall',     // 'zufall' (Aufgaben pro Woche gemischt) oder 'fest'
+      seed: 0,                   // Startwert für die Zufallsreihenfolge (wird beim ersten Start gesetzt)
+      startdatum: null,          // erster Nutzungstag
+      standortVerschoben: null,  // Datum, an dem die Standortbestimmung auf morgen verschoben wurde
     },
     eintraege: {},               // { 'JJJJ-MM-TT': [ { id, mahlzeit, name, portion, kcal, gramm, kcal100, art, warum } ] }
     gewichte: {},                // { 'JJJJ-MM-TT': kg }
     notizen: {},                 // { 'JJJJ-MM-TT': text }
     fortschritt: {
       lektionen: {},             // { lektionId: Datum }
-      programm: { erledigt: {} } // { erledigt: { '<tag>': Datum } }
+      programm: { erledigt: {} }, // { erledigt: { '<aufgabeId>': Datum } }
+      challenges: { aktiv: null, abgeschlossen: [] }, // aktiv: { id, start, done: { '<index>': Datum } }
     },
+    standort: [],                // Antworten der Standortbestimmung: [ { datum, antworten: { id: 1..5|null } } ]
     strategien: [],              // siehe docs/09, ST-1
     begleitung: [],              // gemerkte "Gerade jetzt"-Momente (optional)
     hinweise: { letzterHinweis: null },
@@ -39,16 +45,25 @@ export function migrate(daten) {
   const v = daten.schemaVersion;
   if (typeof v !== 'number') throw new ImportFehler('keine_version');
   if (v > SCHEMA_VERSION) throw new ImportFehler('zu_neu');
-  // Künftige Schritte: if (v < 2) { ...; } usw.
   const basis = defaultState();
+  // v1 -> v2: Fortschritt der Aufgaben nach Id statt nach Tagnummer ("3" -> "p1-003")
+  const erledigt = {};
+  for (const [k, d] of Object.entries(daten.fortschritt?.programm?.erledigt || {})) {
+    erledigt[/^\d+$/.test(k) ? `p1-${String(k).padStart(3, '0')}` : k] = d;
+  }
   return {
     ...basis,
     ...daten,
     settings: { ...basis.settings, ...(daten.settings || {}) },
     fortschritt: {
       lektionen: { ...(daten.fortschritt?.lektionen || {}) },
-      programm: { erledigt: { ...(daten.fortschritt?.programm?.erledigt || {}) } },
+      programm: { erledigt },
+      challenges: {
+        aktiv: daten.fortschritt?.challenges?.aktiv ?? null,
+        abgeschlossen: [...(daten.fortschritt?.challenges?.abgeschlossen || [])],
+      },
     },
+    standort: Array.isArray(daten.standort) ? daten.standort : [],
     hinweise: { ...basis.hinweise, ...(daten.hinweise || {}) },
     schemaVersion: SCHEMA_VERSION,
   };
@@ -59,6 +74,14 @@ export class ImportFehler extends Error {
     super(code);
     this.code = code;
   }
+}
+
+/** Setzt Startwert der Zufallsreihenfolge und Startdatum, falls sie fehlen (erster Start, Import, nach dem Löschen). */
+export function mitStartwerten(state, heute, zufall = Math.random) {
+  const kopie = structuredClone(state);
+  kopie.settings.seed = kopie.settings.seed || Math.floor(zufall() * 2 ** 31) + 1;
+  kopie.settings.startdatum = kopie.settings.startdatum || heute;
+  return kopie;
 }
 
 /** Export als JSON-Text (QS-3). */

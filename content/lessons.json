@@ -2,18 +2,20 @@
  "lektionen": [
   {
    "id": "l1",
-   "titel": "Warum strenge Regeln oft nicht tragen",
+   "titel": "Strenge Regeln tragen selten",
    "symbol": "schloss",
+   "wochen": [
+    1
+   ],
    "karten": [
-    "Viele Menschen erleben: Je strenger ein Verbot, desto größer wird die Lust darauf. Das ist keine Charakterschwäche, sondern ein bekanntes Muster.",
-    "Kurzfristige Strenge hält meist nur, solange die Kraft reicht. Kleine Gewohnheiten, die sich wiederholen lassen, tragen länger.",
-    "Hier zählen wir, um hinzuschauen, nicht um zu bewerten."
+    "Wer sich Essen streng verbietet, erlebt oft das Gegenteil: Der Gedanke daran wird lauter. Das ist ein bekanntes Muster und kein Charakterfehler.",
+    "Kleine Schritte, die du wiederholen kannst, tragen länger als große Vorsätze. Zählt, was am Dienstag um halb acht abends machbar ist, nicht, was sich am Sonntag gut anhört."
    ],
    "frage": "Was trägt auf Dauer eher?",
    "optionen": [
     "Strenge Verbote",
-    "Kleine, wiederholbare Gewohnheiten",
-    "Möglichst schnelle Ergebnisse"
+    "Kleine Schritte, die sich wiederholen lassen",
+    "Möglichst große Vorsätze"
    ],
    "richtig": 1,
    "erklaerung": "Kleine Schritte lassen sich wiederholen, und Wiederholung formt Gewohnheiten.",
@@ -23,51 +25,59 @@
    "id": "l2",
    "titel": "Die Ampel verstehen",
    "symbol": "ampel",
-   "karten": [
-    "Lebensmittel unterscheiden sich in ihrer Energiedichte: wie viel Energie steckt pro Gramm drin? Wasser- und ballaststoffreiche Lebensmittel füllen den Teller mit wenig Energie.",
-    "Grün steht für niedrige, Gelb für mittlere, Rot für hohe Energiedichte. Formen helfen zusätzlich: Kreis, Raute, Dreieck.",
-    "Eine einjährige Studie (Ello-Martin und Kollegen, 2007) zeigte, dass sich die Energiedichte der Ernährung durch mehr Obst und Gemüse senken lässt, bei größeren Mengen auf dem Teller.",
-    "Keine Farbe ist tabu. Die Ampel zeigt nur, wovon du bei gleicher Energie mehr essen könntest."
+   "wochen": [
+    1,
+    2
    ],
-   "frage": "Was bedeutet Rot in der Ampel?",
+   "karten": [
+    "Lebensmittel unterscheiden sich in ihrer Energiedichte: wie viel Energie steckt pro Gramm drin? Leicht, solide und dicht beschreiben das, nicht gut oder schlecht.",
+    "Eine einjährige Studie (Ello-Martin und Kollegen, 2007) zeigte, dass sich die Energiedichte der Ernährung durch mehr Obst und Gemüse senken lässt, bei größeren Mengen auf dem Teller. Keine Farbe ist tabu."
+   ],
+   "frage": "Was bedeutet „dicht“ in der Ampel?",
    "optionen": [
     "Tabu",
     "Viel Energie auf wenig Raum",
-    "Ungesund"
+    "Schlecht"
    ],
    "richtig": 1,
-   "erklaerung": "Rot heißt: energiedicht. Bewusst gewählt ist das in Ordnung.",
+   "erklaerung": "Dicht heißt: viel Energie auf wenig Raum. Bewusst gewählt ist das in Ordnung.",
    "quellen": [
     "E1"
    ]
   },
   {
    "id": "l3",
-   "titel": "Hunger oder Appetit?",
+   "titel": "Hunger erkennen, wenn man ihn kaum spürt",
    "symbol": "teller",
-   "karten": [
-    "Körperlicher Hunger baut sich langsam auf und ist mit vielem zufrieden. Appetit kommt oft plötzlich und hat ein Ziel, zum Beispiel Schokolade.",
-    "Eine einfache Skala hilft: 1 steht für sehr hungrig, 10 für sehr satt. Du fragst dich nur, wo du gerade stehst, ohne Ziel und ohne Urteil.",
-    "Wenn du beim Eintragen notierst, warum du isst, erkennst du nach einiger Zeit Muster."
+   "wochen": [
+    1,
+    2
    ],
-   "frage": "Appetit erkennst du oft daran, dass er …",
+   "karten": [
+    "Nicht jeder spürt Hunger deutlich. Das ist häufig, und du musst es nicht erzwingen.",
+    "Du kannst Hinweise von außen nutzen: Wie lange ist die letzte Mahlzeit her? Wie war der Tag? Bist du müde oder angespannt? Daraus lässt sich oft mehr ablesen als aus dem Bauchgefühl.",
+    "In „Gerade jetzt“ kannst du antworten: „spüre ich gerade nicht“. Das ist eine gültige Antwort."
+   ],
+   "frage": "Wenn du Hunger kaum spürst, hilft …",
    "optionen": [
-    "langsam kommt und mit allem zufrieden ist",
-    "plötzlich kommt und ein bestimmtes Ziel hat",
-    "nur nachts auftritt"
+    "so lange raten, bis es passt",
+    "ein Blick auf Hinweise von außen, etwa wann du zuletzt gegessen hast",
+    "gar nichts mehr zu beachten"
    ],
    "richtig": 1,
-   "erklaerung": "Appetit ist oft plötzlich und gezielt, Hunger wächst langsam und ist offen.",
+   "erklaerung": "Hinweise von außen ersetzen das Bauchgefühl, wenn es leise ist.",
    "quellen": []
   },
   {
    "id": "l4",
    "titel": "Gedanken sind keine Fakten",
    "symbol": "wolke",
+   "wochen": [
+    2
+   ],
    "karten": [
-    "In der kognitiven Verhaltenstherapie lernst du, Gedanken zu beobachten, statt ihnen automatisch zu folgen. „Heute ist eh alles egal“ ist ein Gedanke, kein Urteil über deinen Tag.",
-    "Typische Denkfallen sind Alles-oder-nichts, Schwarzmalen und „Ich muss“.",
-    "Frage dich: Was würde ich einer Freundin in derselben Lage sagen?"
+    "„Heute ist eh alles egal“ ist ein Gedanke, kein Urteil über deinen Tag. Du kannst ihn bemerken, ohne ihm zu folgen.",
+    "Typische Denkfallen: alles oder nichts, Schwarzmalen, „ich muss“. Fällt dir eine auf, reicht es, sie beim Namen zu nennen."
    ],
    "frage": "„Heute ist alles verloren“ ist …",
    "optionen": [
@@ -81,52 +91,58 @@
   },
   {
    "id": "l5",
-   "titel": "Freundlich mit dir sein",
+   "titel": "Fürsorge durch Tun",
    "symbol": "herz",
+   "wochen": [
+    1,
+    2
+   ],
    "karten": [
-    "Wer sich nach einem Rückschlag freundlich behandelt, bleibt oft eher dran als jemand, der sich hart kritisiert.",
-    "In einem Experiment legten stark restriktiv Essende nach einem „Ausrutscher“ weniger nach, wenn zuvor Selbstmitgefühl angeregt worden war (Adams und Leary, 2007). Das war eine Laborstudie, kein Beweis für den Alltag.",
-    "Freundlichkeit heißt nicht, Ziele aufzugeben. Du verfolgst sie mit Wärme statt mit Druck."
+    "Wenn Sätze an dich selbst nicht funktionieren, ist das kein Mangel. Fürsorge geht auch ohne Worte: warme Hände, eine Decke, ein Tee, eine Runde ums Haus, etwas aus Wolle in den Händen.",
+    "Probier, was dein Körper annimmt, und lass den Rest. Die Strategie-Liste unter „Ich“ ist genau dafür da."
    ],
-   "frage": "Freundlich mit sich zu sein bedeutet …",
+   "frage": "Fürsorge ohne Worte heißt …",
    "optionen": [
-    "alles durchgehen lassen",
-    "nach Rückschlägen warm mit sich umgehen",
-    "keine Ziele haben"
+    "tun statt sagen, was der Körper annimmt",
+    "nur noch positive Sätze",
+    "alles aushalten"
    ],
-   "richtig": 1,
-   "erklaerung": "Wärme hält dich im Spiel, Härte lässt dich eher aufgeben.",
-   "quellen": [
-    "E5"
-   ]
+   "richtig": 0,
+   "erklaerung": "Was der Körper annimmt, zählt. Worte sind kein Pflichtteil.",
+   "quellen": []
   },
   {
    "id": "l6",
-   "titel": "Achtsam essen",
-   "symbol": "blatt",
+   "titel": "Impulse sind Wellen",
+   "symbol": "wind",
+   "wochen": [
+    2
+   ],
    "karten": [
-    "Wer nebenbei isst, merkt oft später nicht, wie viel es war. Das Sättigungssignal braucht Zeit, um anzukommen.",
-    "Probiere: Besteck zwischendurch ablegen, ein paar Atemzüge nehmen, auf Geruch, Textur und Geschmack achten.",
-    "Schon ein achtsamer Bissen pro Mahlzeit verändert, wie bewusst du isst."
+    "Ein starker Impuls zu essen kommt, steigt und geht oft nach einigen Minuten wieder. Das heißt nicht, dass du ihn nicht erfüllen darfst.",
+    "Wenn du magst, beschäftige in der Zeit die Hände oder bewege dich, und schau danach, wie es ist. Entscheiden darfst du immer noch."
    ],
-   "frage": "Langsam essen hilft, weil …",
+   "frage": "Ein Impuls …",
    "optionen": [
-    "der Körper Zeit braucht, um Sättigung zu melden",
-    "es weniger Spaß macht",
-    "Kalorien dabei verschwinden"
+    "bleibt unverändert, bis du nachgibst",
+    "kommt und geht oft von selbst",
+    "ist ein Befehl"
    ],
-   "richtig": 0,
-   "erklaerung": "Sättigung meldet sich nicht sofort. Langsamer essen gibt ihr Raum.",
+   "richtig": 1,
+   "erklaerung": "Impulse haben Wellenform. Die Pause gibt dir die Wahl zurück.",
    "quellen": []
   },
   {
    "id": "l7",
    "titel": "Auslöser erkennen",
    "symbol": "lupe",
+   "wochen": [
+    2,
+    3
+   ],
    "karten": [
     "Essen hat oft Auslöser: Uhrzeit, Ort, Gefühl, Menschen. Wenn du sie kennst, kannst du eine Alternative vorbereiten.",
-    "Wenn-dann-Pläne helfen dabei: „Wenn ich abends auf dem Sofa Lust auf Snacks habe, dann koche ich Tee und hole mein Strickzeug.“ In einer großen Übersichtsarbeit verbesserten solche Pläne die Zielerreichung deutlich (Gollwitzer und Sheeran, 2006).",
-    "Du verbietest nichts. Du schaffst nur eine kleine Pause zwischen Impuls und Handlung."
+    "Wenn-dann-Pläne helfen: „Wenn ich abends auf dem Sofa Lust auf Snacks habe, dann koche ich Tee und hole mein Strickzeug.“ In einer großen Übersichtsarbeit verbesserten solche Pläne die Zielerreichung deutlich (Gollwitzer und Sheeran, 2006)."
    ],
    "frage": "Ein Wenn-dann-Plan …",
    "optionen": [
@@ -142,50 +158,58 @@
   },
   {
    "id": "l8",
-   "titel": "Gewicht und Selbstwert",
-   "symbol": "spiegel",
-   "karten": [
-    "Dein Wert hängt nicht an der Waage. Das Gewicht schwankt von Tag zu Tag, etwa durch Wasser, Salz und Verdauung.",
-    "Schau auf den Verlauf über Wochen statt auf einzelne Tage. Eine Zahl beschreibt nicht, wer du bist.",
-    "Du darfst die Gewichtsanzeige jederzeit ausblenden."
+   "titel": "Kommentare zu Körper und Gewicht",
+   "symbol": "schild",
+   "wochen": [
+    3
    ],
-   "frage": "Einzelne Tageswerte beim Gewicht sind …",
+   "karten": [
+    "Kommentare zu deinem Körper sind Übergriffe, auch wenn sie freundlich gemeint sind. Du schuldest niemandem eine Antwort, eine Erklärung oder ein Gespräch darüber.",
+    "Wenn du im Moment keine Worte hast, ist das normal. Ein Ausstieg ohne Worte (gehen, Wasser holen, aufs Handy schauen) ist eine vollständige Antwort. Danach darf Dampf raus: Bewegung, Hände, den Kritiker aufschreiben, Humor.",
+    "Die Notfallkarte unter „Gerade jetzt“ hilft in dem Moment. Sie wächst mit der Zeit: später kommen ein Wort, ein Satz und irgendwann ein freier Satz dazu."
+   ],
+   "frage": "Bei einem Kommentar zu deinem Gewicht …",
    "optionen": [
-    "immer genau",
-    "nur ein kleiner Ausschnitt",
-    "das Wichtigste"
+    "muss ich erklären, warum",
+    "darf ich gehen, ohne etwas zu sagen",
+    "muss ich zustimmen"
    ],
    "richtig": 1,
-   "erklaerung": "Schwankungen sind normal. Der Verlauf sagt mehr als ein einzelner Tag.",
+   "erklaerung": "Ein Ausstieg ohne Worte ist eine vollständige Antwort.",
    "quellen": []
   },
   {
    "id": "l9",
-   "titel": "Wenn Gefühle essen wollen",
+   "titel": "Der Kritiker braucht ein Ventil",
    "symbol": "regen",
-   "karten": [
-    "Essen beruhigt kurzfristig. Das ist menschlich. Schwierig wird es, wenn es die einzige Strategie ist.",
-    "Sammle eigene Alternativen in deiner Strategie-Liste: ein Spaziergang, Tee, Handarbeit, ein Anruf, Musik. Probiere sie aus, ohne dir etwas zu verbieten.",
-    "Wenn du trotzdem isst: bewusst, ohne Schuld, und dann weiter."
+   "wochen": [
+    2
    ],
-   "frage": "Was hilft bei emotionalem Essen?",
+   "karten": [
+    "Wenn Ärger kein Ventil hat, richtet er sich oft gegen dich selbst. Das ist der kürzeste Weg.",
+    "Gib ihm einen anderen Weg: aufschreiben, was er sagt, wörtlich. Ihm einen Namen und eine Rolle geben. Antworten oder ihn wegschicken. Eine Figur, die nicht du bist, lässt sich leichter ertragen.",
+    "Humor hilft, solange er nicht gegen dich geht. Geht eine Pointe auf deine Kosten, ist sie keine mehr."
+   ],
+   "frage": "Ein Ventil für den Kritiker …",
    "optionen": [
-    "Schuldgefühle",
-    "Mehrere Möglichkeiten zum Beruhigen kennen",
-    "Nie wieder Süßes"
+    "richtet ihn gegen dich",
+    "gibt ihm einen Weg, der nicht du bist",
+    "schaltet ihn dauerhaft ab"
    ],
    "richtig": 1,
-   "erklaerung": "Je mehr Werkzeuge du hast, desto weniger musst du allein auf Essen setzen.",
+   "erklaerung": "Ärger braucht einen Ausgang. Der soll nicht du sein.",
    "quellen": []
   },
   {
    "id": "l10",
    "titel": "Schlaf, Stress und Appetit",
    "symbol": "mond",
+   "wochen": [
+    3
+   ],
    "karten": [
     "In einer kleinen Studie mit jungen Männern war nach kurzen Nächten der Hunger größer, besonders der Appetit auf energiedichte Speisen (Spiegel und Kollegen, 2004).",
-    "Das heißt nicht, dass du dich nicht im Griff hast. Müdigkeit verschiebt, wonach dein Körper verlangt.",
-    "Etwas mehr Schlaf oder ein ruhigerer Abend kann deshalb mehr bewirken als Disziplin."
+    "Das heißt nicht, dass du dich nicht im Griff hast. Müdigkeit verschiebt, wonach dein Körper verlangt. Etwas mehr Schlaf oder ein ruhigerer Abend kann deshalb mehr bewirken als jeder Vorsatz."
    ],
    "frage": "Nach kurzem Schlaf ist der Appetit auf energiedichte Speisen oft …",
    "optionen": [
@@ -203,16 +227,18 @@
    "id": "l11",
    "titel": "Gewohnheiten klein beginnen",
    "symbol": "spross",
+   "wochen": [
+    1
+   ],
    "karten": [
-    "Eine Gewohnheit wächst am besten, wenn sie fast zu leicht ist: ein Glas Wasser zum Frühstück, ein Apfel am Nachmittag.",
-    "Hänge sie an etwas an, das du ohnehin tust, zum Beispiel Kaffee kochen.",
+    "Eine Gewohnheit wächst am besten, wenn sie fast zu leicht ist: ein Glas Wasser zum Frühstück, die Schultern rollen beim Kaffee kochen. Häng sie an etwas, das du ohnehin tust.",
     "In einer Studie mit 96 Freiwilligen schadete ein verpasster Tag der Gewohnheitsbildung kaum (Lally und Kollegen, 2010). Wiederholung zählt mehr als Perfektion."
    ],
    "frage": "Was schadet einer entstehenden Gewohnheit am wenigsten?",
    "optionen": [
-    "Ein verpasster Tag",
-    "Jeden Tag etwas anderes",
-    "Gar nicht anfangen"
+    "ein verpasster Tag",
+    "jeden Tag etwas anderes",
+    "gar nicht anfangen"
    ],
    "richtig": 0,
    "erklaerung": "Ein einzelner verpasster Tag wirft dich nicht zurück.",
@@ -224,10 +250,12 @@
    "id": "l12",
    "titel": "Rückschläge gehören dazu",
    "symbol": "berg",
+   "wochen": [
+    4
+   ],
    "karten": [
     "Niemand verändert Verhalten gleichmäßig. Pausen und Ausrutscher sind eingeplant.",
-    "Entscheidend ist, wie du danach weitermachst: mit der nächsten Mahlzeit wie geplant statt mit „jetzt ist es auch egal“.",
-    "Frage nicht „Warum ist es nicht gelungen?“, sondern „Was hat mir das gezeigt?“"
+    "Entscheidend ist, wie du danach weitermachst: mit der nächsten Handlung, die du schaffst, statt mit „jetzt ist es auch egal“. Frag nicht „Warum ist es nicht gelungen?“, sondern „Was hat mir das gezeigt?“"
    ],
    "frage": "Ein Ausrutscher ist …",
    "optionen": [
@@ -237,6 +265,69 @@
    ],
    "richtig": 1,
    "erklaerung": "Neugier statt Urteil bringt dich weiter.",
+   "quellen": []
+  },
+  {
+   "id": "l13",
+   "titel": "Bewegung bei Schmerzen",
+   "symbol": "person",
+   "wochen": [
+    3
+   ],
+   "karten": [
+    "Bewegung muss nicht anstrengend sein, um zu zählen. Schultern rollen, ein paar Schritte, die Hände öffnen und schließen: Das ist Bewegung.",
+    "Bei Schmerzen gilt: klein anfangen, nichts erzwingen, und Ärztin, Arzt oder eine Physiotherapie draufschauen lassen. Die App gibt keine medizinischen Anweisungen."
+   ],
+   "frage": "Bei Schmerzen …",
+   "optionen": [
+    "durchbeißen",
+    "klein anfangen und fachlich abklären lassen",
+    "alles lassen"
+   ],
+   "richtig": 1,
+   "erklaerung": "Klein anfangen und abklären lassen schützt dich.",
+   "quellen": []
+  },
+  {
+   "id": "l14",
+   "titel": "Arzttermine vorbereiten",
+   "symbol": "buch",
+   "wochen": [
+    3
+   ],
+   "karten": [
+    "Ein Termin läuft besser mit einem Zettel: zwei, drei Fragen und ein, zwei Werte, die du kennst. So bestimmst du mit, worum es geht.",
+    "Wird das Gewicht Thema, ohne dass du es wolltest: Du darfst fragen, was das mit deinem Anliegen zu tun hat, oder bei deiner Frage bleiben."
+   ],
+   "frage": "Ein Zettel für den Termin …",
+   "optionen": [
+    "ist unnötig",
+    "gibt dir mehr Einfluss auf das Gespräch",
+    "ersetzt das Gespräch"
+   ],
+   "richtig": 1,
+   "erklaerung": "Mit Zettel steuerst du das Gespräch mit.",
+   "quellen": []
+  },
+  {
+   "id": "l15",
+   "titel": "Der Preis der Veränderung",
+   "symbol": "waage",
+   "wochen": [
+    4
+   ],
+   "karten": [
+    "Jede Gewohnheit bringt dir etwas, sonst gäbe es sie nicht. Das gilt auch für Muster, die dir schaden. Veränderung kostet deshalb immer etwas, auch wenn das Ziel gut ist.",
+    "Es ist normal, dass ein Teil von dir bremst. Schau, was er schützt, und frag, ob es dafür einen anderen Weg gibt."
+   ],
+   "frage": "Dass ein Teil von dir bremst, ist …",
+   "optionen": [
+    "ein Zeichen von Schwäche",
+    "normal und enthält eine Information",
+    "ein Grund aufzugeben"
+   ],
+   "richtig": 1,
+   "erklaerung": "Das Bremsen schützt etwas. Das darfst du ernst nehmen.",
    "quellen": []
   }
  ]

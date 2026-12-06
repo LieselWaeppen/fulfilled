@@ -4,12 +4,12 @@ import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
 import { esc, sheet, pille } from '../util/html.js';
 import { pruefeBudget } from '../rules/budget.js';
-import { exportiere, importiere, ImportFehler } from '../store/store.js';
-import { heute, kurzesDatum } from '../util/date.js';
+import { exportiere, importiere, ImportFehler, mitStartwerten } from '../store/store.js';
+import { heute, kurzesDatum, addTage } from '../util/date.js';
 import { icon } from '../util/icons.js';
 
-const TYPEN = ['glueck', 'fokus', 'beruhigen', 'energie', 'ersatzhandlung', 'wichtig', 'satz'];
-const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', 'unterwegs'];
+const TYPEN = ['glueck', 'fokus', 'beruhigen', 'energie', 'ersatzhandlung', 'ventil', 'wichtig', 'satz'];
+const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', 'unterwegs', 'kommentar'];
 
 function gewichtKarte(state) {
   const ws = Object.entries(state.gewichte).sort();
@@ -52,10 +52,15 @@ export function render({ state, inhalte }) {
   ${strategieKarte(state, inhalte)}
   <div class="card"><h2>${t('me.hilfe')}</h2><p style="margin:6px 0">${t('me.hilfe_text')}</p><p style="margin:6px 0"><b>${esc(hi.name)}</b><br>${esc(hi.telefon)} · ${esc(hi.zeiten)}<br><span class="mute">${esc(hi.kosten)}</span></p>
     <div class="mute">${t('me.hilfe_quelle')} <a href="${esc(hi.quelle)}" target="_blank" rel="noopener">${t('me.hilfe_seite')}</a>, ${t('me.geprueft')} ${esc(hi.geprueft)}.</div></div>
+  <div class="card"><h2>${t('me.reihenfolge')}</h2><div class="mute">${t('me.reihenfolge_text')}</div>
+    <div style="margin-top:8px">${['zufall', 'fest'].map((m) => pille('me:reihenfolge', { m }, t('me.reihenfolge.' + m), state.settings.reihenfolge === m)).join('')}</div>
+    <div class="row wrap" style="margin-top:8px"><button class="ghost" data-act="me:neuMischen">${t('me.neu_mischen')}</button></div></div>
   <div class="card"><h2>${t('me.darstellung')}</h2><div>${['auto', 'hell', 'dunkel'].map((m) => pille('me:modus', { m }, t('modus.' + m), state.settings.modus === m)).join('')}</div></div>
   <div class="card"><h2>${t('me.daten')}</h2><div class="mute">${t('me.daten_text')}</div>
     <div class="row wrap" style="margin-top:10px"><button class="ghost" data-act="me:export">${t('me.export')}</button><label class="pill" style="margin:0">${t('me.import')}<input type="file" accept="application/json,.json" data-input="me:import" data-on="change" style="display:none"></label></div>
     <div style="margin-top:12px"><button class="danger" data-act="me:loeschen">${t('me.alles_loeschen')}</button></div></div>
+  <div class="card"><h2>${t('me.test')}</h2><div class="mute">${t('me.test_text')}</div>
+    <div class="row wrap" style="margin-top:8px"><button class="ghost" data-act="me:testNaechste">${t('me.test_naechste')}</button></div></div>
   <p class="mute" style="padding:0 6px">${t('me.kein_rat')}</p>`;
 }
 
@@ -95,6 +100,20 @@ export const actions = {
     if (p.warnung && !confirm(t('budget.warnung', { schwelle: CONFIG.budget.warnschwelle }))) return;
     store.update((s) => { s.settings.budget = v; });
     toast(t('me.gespeichert'));
+  },
+  reihenfolge: ({ store }, el) => store.update((s) => { s.settings.reihenfolge = el.dataset.m; }),
+  neuMischen: ({ store, toast }) => { store.update((s) => { s.settings.seed = Math.floor(Math.random() * 2 ** 31) + 1; }); toast(t('me.gemischt')); },
+  // Zum Testen: heutige Erledigungen auf gestern setzen, damit sofort die nächste Aufgabe, Lektion und Challenge-Stufe kommt
+  testNaechste: ({ store, toast }) => {
+    const t0 = heute(), gestern = addTage(t0, -1);
+    store.update((s) => {
+      for (const [k, d] of Object.entries(s.fortschritt.programm.erledigt)) if (d === t0) s.fortschritt.programm.erledigt[k] = gestern;
+      for (const [k, d] of Object.entries(s.fortschritt.lektionen)) if (d === t0) s.fortschritt.lektionen[k] = gestern;
+      const a = s.fortschritt.challenges.aktiv;
+      if (a) for (const [k, d] of Object.entries(a.done)) if (d === t0) a.done[k] = gestern;
+      s.settings.standortVerschoben = null;
+    });
+    toast(t('me.test_weiter'));
   },
   modus: ({ store }, el) => store.update((s) => { s.settings.modus = el.dataset.m; }),
   strategieNeu: ({ setUi }) => setUi({ modal: { von: 'me', neu: true, s: { id: 's-' + Date.now().toString(36), titel: '', typ: 'glueck', situationen: [], dauer_min: null, notiz: '', herkunft: 'eigen', favorit: false, nutzungen: [] } } }),
@@ -140,6 +159,7 @@ export const actions = {
     if (!confirm(t('me.loeschen_1'))) return;
     if (!confirm(t('me.loeschen_2'))) return;
     store.zuruecksetzen();
+    store.ersetze(mitStartwerten(store.get(), heute()));
     toast(t('me.geloescht'));
   },
 };
@@ -153,7 +173,7 @@ export const inputs = {
       try {
         const neu = importiere(text);
         if (!confirm(t('me.import_frage'))) return;
-        store.ersetze(neu);
+        store.ersetze(mitStartwerten(neu, heute()));
         toast(t('me.importiert'));
       } catch (e) {
         toast(e instanceof ImportFehler ? t('import.fehler.' + e.code) : t('import.fehler.unbekannt'));

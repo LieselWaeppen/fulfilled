@@ -22,6 +22,13 @@ export const CONFIG = {
     wochenFuerGewicht: 2,
     tageZwischenHinweisen: 7,
   },
+  standort: {              // Standortbestimmung (Formular)
+    nachErledigten: 7,      // erste: nach der ersten Woche
+    ersteNachTagen: 7,
+    zweiteNachTagen: 30,    // zweite: ab Tag 30 seit Start
+    danachAlleTage: 84,     // danach alle 12 Wochen
+  },
+  kommentarStufen: [0, 28, 120, 300], // ab wie vielen Tagen seit Start welche Stufe der Notfallkarte gilt (Vorschlag)
   pauseSekunden: 600,       // 10-Minuten-Pause (SB-4)
   hilfe: {                  // SI-6
     name: 'Beratungstelefon zu Essstörungen (BIÖG, früher BZgA)',

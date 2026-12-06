@@ -16,13 +16,21 @@ const DE = {
   'home.programm_ende': 'Du hast alle vorhandenen Aufgaben durch. Neue Aufgaben folgen.',
   'home.lektion': 'Lektion · 2 Min', 'home.nochmal': 'Nochmal lesen', 'home.start': 'Starten',
   'home.lektion_erledigt': 'Lektion heute gelesen', 'home.lektion_offen': 'Lektion noch nicht gelesen',
+  'home.challenge_titel': 'Mini-Challenge', 'home.challenge_text': 'Eine kurze Serie, ein Schritt pro Tag, jeder höchstens zwei Minuten. Die Challenge wird zufällig gezogen.',
+  'home.challenge_ziehen': 'Eine Challenge ziehen', 'home.challenge_schritt': 'Schritt {n} von {m}', 'home.challenge_abbrechen': 'Abbrechen',
+  'home.challenge_schritt_markieren': 'Schritt als erledigt markieren', 'home.challenge_fertig': 'Challenge geschafft',
+  'standort.karte_titel': 'Standortbestimmung', 'standort.karte_text': 'Zehn Aussagen, zwei Minuten, nichts wird bewertet.',
+  'standort.starten': 'Starten', 'standort.nicht_heute': 'Heute nicht', 'standort.speichern': 'Speichern', 'standort.schliessen': 'Schließen',
+  'standort.ergebnis_titel': 'Danke', 'standort.nichts': 'Zu wenige Antworten, um etwas abzuleiten. Das ist in Ordnung.',
+  'standort.schwerpunkte': 'Schwerpunkte der nächsten Wochen:', 'standort.staerken': 'Hier bist du schon weit:',
+  'standort.hinweis': 'Das ist keine Bewertung und keine Diagnose. Beim nächsten Mal siehst du, was sich bewegt hat.',
   'home.gerade_jetzt': 'Gerade jetzt: Ich brauche einen Moment',
 
   'typ.wahrnehmen': 'Wahrnehmen', 'typ.ausprobieren': 'Ausprobieren', 'typ.nachdenken': 'Nachdenken',
   'typ.selbstmitgefuehl': 'Freundlich sein', 'typ.wichtig': 'Wichtig', 'typ.genuss': 'Genuss', 'typ.rueckblick': 'Rückblick',
   'typ.s.glueck': 'Macht mich glücklich', 'typ.s.fokus': 'Darauf kann ich mich fokussieren', 'typ.s.beruhigen': 'Beruhigt mich',
-  'typ.s.energie': 'Gibt mir Energie', 'typ.s.ersatzhandlung': 'Statt Essen', 'typ.s.wichtig': 'Ist mir wichtig', 'typ.s.satz': 'Ein Satz an mich',
-  'sit.abends': 'Abends', 'sit.muede': 'Müde', 'sit.stress': 'Stress', 'sit.langeweile': 'Langeweile', 'sit.heisshunger': 'Heißhunger', 'sit.unterwegs': 'Unterwegs',
+  'typ.s.energie': 'Gibt mir Energie', 'typ.s.ersatzhandlung': 'Statt Essen', 'typ.s.ventil': 'Dampf ablassen', 'typ.s.wichtig': 'Ist mir wichtig', 'typ.s.satz': 'Ein Satz an mich',
+  'sit.abends': 'Abends', 'sit.muede': 'Müde', 'sit.stress': 'Stress', 'sit.langeweile': 'Langeweile', 'sit.heisshunger': 'Heißhunger', 'sit.unterwegs': 'Unterwegs', 'sit.kommentar': 'Kommentar zum Körper',
 
   'hinweis.titel': 'Ein ehrlicher Hinweis',
   'hinweis.grund.energie': 'Du hast an mehreren Tagen hintereinander sehr wenig Energie eingetragen',
@@ -44,7 +52,7 @@ const DE = {
   'diary.eingetragen': 'Eingetragen',
   'mahlzeit.fr': 'Frühstück', 'mahlzeit.mi': 'Mittagessen', 'mahlzeit.ab': 'Abendessen', 'mahlzeit.sn': 'Snacks',
   'warum.hunger': 'Hunger', 'warum.appetit': 'Appetit', 'warum.stress': 'Stress', 'warum.langeweile': 'Langeweile',
-  'warum.gesellschaft': 'Gesellschaft', 'warum.belohnung': 'Belohnung', 'warum.gewohnheit': 'Gewohnheit',
+  'warum.gesellschaft': 'Gesellschaft', 'warum.belohnung': 'Trost', 'warum.gewohnheit': 'Gewohnheit',
   'ampel.hinweis.g': 'Leicht: viel Volumen für wenig Energie.',
   'ampel.hinweis.y': 'Solide: eine gute Basis, bewusst portioniert.',
   'ampel.hinweis.r': 'Dicht: viel Energie auf wenig Raum. Bewusst gewählt ist das in Ordnung.',
@@ -69,6 +77,7 @@ const DE = {
   'now.timer_vorbei': 'Pause beenden', 'now.timer_vorbei_toast': 'Die Pause ist vorbei.',
   'now.essen_eintragen': 'Essen eintragen',
   'now.nochmal_text': 'Der Impuls ist noch da. Das ist in Ordnung. Du darfst neu wählen, auch Essen.', 'now.nochmal': 'Neu wählen',
+  'now.kommentar_danach': 'Danach auffangen', 'now.hunger_nichts': 'Spüre ich gerade nicht', 'now.hunger_doch': 'Doch, ich schätze es ein',
   'now.merken': 'Für mich merken', 'now.schliessen': 'Schließen', 'now.gemerkt': 'Gemerkt', 'now.fertig': 'Fertig',
 
   'me.gewicht': 'Gewicht', 'me.gewicht_aus': 'Die Gewichtsanzeige ist ausgeblendet.', 'me.gewicht_einblenden': 'Einblenden',
@@ -87,6 +96,10 @@ const DE = {
   'me.daten': 'Deine Daten', 'me.daten_text': 'Alles bleibt auf diesem Gerät. Exportiere regelmäßig eine Sicherung.',
   'me.export': 'Exportieren', 'me.import': 'Importieren', 'me.alles_loeschen': 'Alle Daten löschen',
   'me.kein_rat': 'Fulfilled ist ein Lern- und Begleitwerkzeug, kein medizinischer Rat.',
+  'me.reihenfolge': 'Reihenfolge der Aufgaben', 'me.reihenfolge_text': 'Zufall: Innerhalb jeder Woche kommen die Aufgaben gemischt. Fest: immer in der vorgesehenen Reihenfolge.',
+  'me.reihenfolge.zufall': 'Zufall', 'me.reihenfolge.fest': 'Fest', 'me.neu_mischen': 'Neu mischen', 'me.gemischt': 'Neu gemischt',
+  'me.test': 'Zum Testen', 'me.test_text': 'Setzt die heutigen Erledigungen auf gestern, damit sofort die nächste Aufgabe, Lektion und Challenge-Stufe kommt.',
+  'me.test_naechste': 'Nächste Aufgabe', 'me.test_weiter': 'Weiter zur nächsten',
   'me.s_titel': 'Titel', 'me.s_typ': 'Art', 'me.s_dauer': 'Dauer in Minuten (optional)', 'me.s_situationen': 'Wann passt das?',
   'me.s_notiz': 'Notiz', 'me.s_favorit': 'Favorit', 'me.loeschen': 'Löschen',
   'me.budget_ungueltig': 'Bitte einen Wert zwischen {min} und {max} eingeben.', 'me.gespeichert': 'Gespeichert',
@@ -110,3 +123,4 @@ export function t(key, vars = {}) {
 }
 
 export const SCHLUESSEL = Object.keys(DE);
+export const TEXTE = DE;
