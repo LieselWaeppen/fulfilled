@@ -1,13 +1,13 @@
 /* Fulfilled · grüne Gestaltung (D-09), dunkler Modus, Ampel nie nur über Farbe (QS-5). */
 :root{
-  --bg:#f3f7f1; --card:#fff; --ink:#22302a; --mute:#5d6b63; --line:#e3e9e4; --tint:#e6f8e2; --track:#e6eee4;
-  --brand:#3bbb45; --brand-d:#1f7a25; --on-brand:#0b2a1a; --hero:#3bbb45; --on-hero:#0b2a1a;
+  --bg:#f3f7f1; --card:#fff; --ink:#22302a; --mute:#5d6b63; --line:#e3e9e4; --tint:#e0fbe6; --track:#e4efe6;
+  --brand:#34c759; --brand-d:#167e30; --on-brand:#0b2a1a; --hero:#34c759; --on-hero:#0b2a1a;
   --g:#3fa85c; --y:#f2b632; --r:#e0583f; --warn-bg:#fff6e3; --warn-line:#e0a43a;
   --rad:16px;
 }
 [data-mode=dark]{
-  --bg:#141a18; --card:#1e2624; --ink:#e8eeea; --mute:#a3b3aa; --line:#2c3733; --tint:#223a28; --track:#2b3a30;
-  --brand:#4fd45a; --brand-d:#8fe698; --on-brand:#0b2a1a; --hero:#1f3a2a; --on-hero:#e8eeea;
+  --bg:#141a18; --card:#1e2624; --ink:#e8eeea; --mute:#a3b3aa; --line:#2c3733; --tint:#1f3a2a; --track:#2b3a30;
+  --brand:#30d158; --brand-d:#6fe28f; --on-brand:#0b2a1a; --hero:#1f3a2a; --on-hero:#e8eeea;
   --warn-bg:#3a3020; --warn-line:#c99a3a;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
