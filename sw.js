@@ -1,7 +1,7 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v3';
+const CACHE = 'fulfilled-v4';
 const DATEIEN = [
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  './', 'index.html', 'favicon.ico', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
   'src/i18n/de.js', 'src/util/date.js', 'src/util/html.js', 'src/util/icons.js',
   'src/rules/ampel.js', 'src/rules/budget.js', 'src/rules/hinweise.js', 'src/rules/programm.js',
