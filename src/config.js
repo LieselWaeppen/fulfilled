@@ -49,13 +49,14 @@ export const CONFIG = {
     abdeckungZiel: 0.9,     // Ziel: 90 % jedes Nährstoffs, mit möglichst wenig Kalorien
     maxPortionenProLebensmittelUndTag: 3,
     maxNatriumPro100g: 500, // keine Salzbomben (mg Natrium pro 100 g)
-    maxProKategorieUndTag: { fleisch: 1, fisch: 1, ei: 1, milch: 2, nuesse: 1, getreide: 3, huelsen: 2, obst: 3, gemuese: 6 },
+    maxProKategorieUndTag: { fleisch: 1, fisch: 1, ei: 1, milch: 2, nuesse: 1, getreide: 5, huelsen: 2, obst: 3, gemuese: 6 },
     ausgeschlosseneKategorien: ['suesses', 'fette', 'getraenke', 'fertig'],
     // Zutaten, Gewürze und Dinge, die man nicht in Portionen isst, sowie Innereien (nur selten)
     ausgeschlosseneIds: ['roggenmehl', 'vollkornmehl', 'weizenmehl', 'weizenkeime', 'weizenkleie', 'haferkleie', 'zitrone', 'limette', 'meerrettich', 'ingwer', 'knoblauch',
       'schnittlauch', 'basilikum', 'dill', 'minze', 'petersilie', 'rhabarber', 'kokosnuss', 'natto', 'miso', 'rinderleber', 'haehnchenleber',
       'gruenkohl', 'gruenkohl_gekocht', 'hummer', 'krabben', 'kaninchen', 'ente', 'wild', 'aal', 'sardellen'],
-    auffuellen: { maxPortionenProLebensmittelUndTag: 4, maxProKategorieUndTag: { fleisch: 2, fisch: 1, ei: 2, milch: 3, nuesse: 2, getreide: 5, huelsen: 3, obst: 4, gemuese: 8 } },
+    auffuellen: { maxPortionenProLebensmittelUndTag: 4, maxProKategorieUndTag: { fleisch: 2, fisch: 1, ei: 2, milch: 3, nuesse: 2, getreide: 8, huelsen: 3, obst: 4, gemuese: 8 } },
+    brot: { ids: ['vollkornbrot', 'roggenbrot', 'pumpernickel'], scheibenProTag: 2, mindestensProTag: 2 }, // Abendbrot (Wunsch der Nutzerin, 2026-12-06): jeden Tag Brot, solange das Budget es hergibt
     seltene: { rinderleber: 1, haehnchenleber: 1 }, // höchstens so viele Portionen pro Woche
   },
   pauseSekunden: 600,       // 10-Minuten-Pause (SB-4)

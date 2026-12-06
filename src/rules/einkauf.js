@@ -48,11 +48,11 @@ const TABELLE = {
   joghurt_natur: P(500, 'Becher'), joghurt_fettarm: P(500, 'Becher'), joghurt_griechisch: P(500, 'Becher'), quark_mager: P(500, 'Becher'), huettenkaese: P(200, 'Becher'), ricotta: P(250, 'Becher'),
   mozzarella: P(125, 'Kugel'), feta: P(200), parmesan: P(100), camembert: P(125), brie: P(125), ziegenkaese: P(150), gorgonzola: P(150), gouda: P(200), emmentaler: P(200), edamer: P(200), cheddar: P(200), schmelzkaese: P(200),
   frischkaese: P(200, 'Becher'), butter: P(250), sahne: P(200, 'Becher'), schmand: P(200, 'Becher'),
-  // Fleisch und Fisch
-  haehnchenbrust: P(500), pute: P(500), rinderhack: P(500), schweinehack: P(500), schweinefilet: P(500), rinderbraten: P(500), rindersteak: P(250), rinderfilet: P(250), schweinekotelett: P(500), lamm: P(500), kalb: P(500),
+  // Fleisch und Fisch: frisch von der Theke oder aus SB-Packungen, auf 100 g genau (Annahme); Aufschnitt und Konserven in Packungen
+  haehnchenbrust: L(100), pute: L(100), rinderhack: L(100), schweinehack: L(100), schweinefilet: L(100), rinderbraten: L(100), rindersteak: L(100), rinderfilet: L(100), schweinekotelett: L(100), lamm: L(100), kalb: L(100),
   schinken: P(100), salami: P(100), putenaufschnitt: P(100), mortadella: P(100), lyoner: P(100), corned_beef: P(200, 'Dose'), bratwurst: P(300), wiener: P(250), haehnchenfluegel: P(1000), speck: P(100), leberwurst: P(200),
-  lachs: P(250), thunfisch: P(150, 'Dose'), sardinen: P(120, 'Dose'), forelle: S(300), kabeljau: P(250), seelachs: P(250), scholle: P(250), zander: P(250), heilbutt: P(250), barsch: P(250), makrele: S(300),
-  thunfisch_frisch: P(250), hering: P(200, 'Glas'), hering_frisch: S(150), garnelen: P(250), fischstaebchen: P(450), miesmuscheln: P(500), tintenfisch: P(500), raeucherlachs: P(100), karpfen: P(500),
+  lachs: L(100), thunfisch: P(150, 'Dose'), sardinen: P(120, 'Dose'), forelle: S(300), kabeljau: L(100), seelachs: L(100), scholle: L(100), zander: L(100), heilbutt: L(100), barsch: L(100), makrele: S(300),
+  thunfisch_frisch: L(100), hering: P(200, 'Glas'), hering_frisch: S(150), garnelen: L(250), fischstaebchen: P(450), miesmuscheln: L(250), tintenfisch: L(100), raeucherlachs: P(100), karpfen: L(100),
   // Nüsse und Samen
   mandeln: P(200), walnuesse: P(200), haselnuesse: P(200), cashew: P(200), erdnuesse: P(200), pistazien: P(150), macadamia: P(150), pekan: P(150), paranuesse: P(200), nuesse_gemischt: P(200),
   sonnenblumenkerne: P(250), leinsamen: P(250), chiasamen: P(250), kuerbiskerne: P(200), sesam: P(200), hanfsamen: P(200), pinienkerne: P(100), maronen: P(200),
@@ -91,4 +91,21 @@ export function handelsmenge(f, gramm) {
   const groesse = ml && r.g >= 1000 ? `${r.g / 1000} l` : r.g >= 1000 ? grammText(r.g) : `${r.g} ${ml ? 'ml' : 'g'}`;
   const einheit = n === 1 ? r.name : mehrzahl[r.name] ?? r.name;
   return { text: `${n} × ${r.name} à ${groesse}`.replace(`${n} × ${r.name}`, `${n} ${einheit}`), anzahl: n, gekauftGramm: n * r.g / r.trocken };
+}
+
+const FRISCHES_BROT = new Set(['vollkornbrot', 'roggenbrot', 'weissbrot', 'broetchen', 'baguette', 'croissant', 'fladenbrot', 'bagel', 'tortilla', 'brezel']);
+
+/** Hält die Ware lange (Trockenware, Nüsse, Brot-Alternativen ohne Frische), sodass ein Rest in der Packung aufgehoben werden kann? */
+export function haltbar(f) {
+  if (f.kategorie === 'nuesse') return true;
+  if (f.kategorie === 'getreide') return !FRISCHES_BROT.has(f.id);
+  const r = TABELLE[f.id];
+  return !!r && r.typ === 'packung' && r.trocken < 1;
+}
+
+/** Anteil der gekauften Menge, der nicht zur Planung passt (zu viel oder zu wenig), 0 bis 1. */
+export function restAnteil(f, gramm) {
+  if (!(gramm > 0)) return 0;
+  const h = handelsmenge(f, gramm);
+  return Math.abs(h.gekauftGramm - gramm) / h.gekauftGramm;
 }

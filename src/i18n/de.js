@@ -26,7 +26,7 @@ const DE = {
   'standort.hinweis': 'Das ist keine Bewertung und keine Diagnose. Beim nächsten Mal siehst du, was sich bewegt hat.',
   'home.plan': 'Wocheneinkauf planen',
   'plan.titel': 'Wocheneinkauf', 'plan.zurueck': 'Zurück',
-  'plan.text': 'Plant eine Woche mit möglichst vielen Nährstoffen bei möglichst wenig Kalorien und füllt dann mit sättigenden Lebensmitteln bis zu deinem Tagesbudget ({kcal} kcal) auf.',
+  'plan.text': 'Plant eine Woche mit möglichst vielen Nährstoffen bei möglichst wenig Kalorien und füllt dann mit sättigenden Lebensmitteln bis zu deinem Tagesbudget ({kcal} kcal) auf. Die Mengen sind auf ganze Packungen abgestimmt, damit bei frischer Ware möglichst nichts übrig bleibt.',
   'plan.form': 'Ernährungsform', 'plan.form.alles': 'Alles', 'plan.form.vegetarisch': 'Vegetarisch', 'plan.form.vegan': 'Vegan',
   'plan.ausschliessen': 'Lebensmittel ausschließen', 'plan.suche_platzhalter': 'Name eingeben …', 'plan.ausgeschlossen': 'Ausgeschlossen (antippen zum Zulassen):',
   'plan.planen': 'Woche planen', 'plan.neu': 'Neu planen', 'plan.fertig': 'Woche geplant',
