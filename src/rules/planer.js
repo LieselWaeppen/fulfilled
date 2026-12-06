@@ -7,16 +7,18 @@
 import { CONFIG } from '../config.js';
 import { NAEHR_IDS, naehrMenge, nullen } from './naehrstoffe.js';
 import { mulberry32 } from './zufall.js';
+import { inSaison } from './saison.js';
 
 export const FORMEN = ['alles', 'vegetarisch', 'vegan'];
 const KATEGORIEN_NICHT_VEGETARISCH = ['fleisch', 'fisch'];
 const KATEGORIEN_NICHT_VEGAN = ['fleisch', 'fisch', 'ei', 'milch'];
 
-export function zulaessig(f, { form = 'alles', ausgeschlossen = [] } = {}) {
+export function zulaessig(f, { form = 'alles', ausgeschlossen = [], monat } = {}) {
   const c = CONFIG.planer;
   if (!f.naehrstoffe || f.art === 'getraenk') return false;
   if (c.ausgeschlosseneKategorien.includes(f.kategorie) || c.ausgeschlosseneIds.includes(f.id) || ausgeschlossen.includes(f.id)) return false;
   if ((f.naehrstoffe.natrium ?? 0) > c.maxNatriumPro100g) return false;
+  if (!inSaison(f.id, monat)) return false; // frische Ware außerhalb der Saison in Deutschland (rules/saison.js)
   if (form === 'vegetarisch' && KATEGORIEN_NICHT_VEGETARISCH.includes(f.kategorie)) return false;
   if (form === 'vegan' && KATEGORIEN_NICHT_VEGAN.includes(f.kategorie)) return false;
   return true;
@@ -26,12 +28,12 @@ const portion = (f) => f.portionen[0];
 const kcalP = (f) => (f.kcal100 * portion(f).menge) / 100;
 
 /**
- * @param {{lebensmittel: object[], form?: string, ausgeschlossen?: string[], tage?: number, seed?: number, kcalMax?: number}} opt
+ * @param {{lebensmittel: object[], form?: string, ausgeschlossen?: string[], tage?: number, seed?: number, kcalMax?: number, monat?: number}} opt
  * @returns {{tage: Array<{posten: Array<{id:string, portionen:number, gramm:number, kcal:number}>, kcal:number, abdeckung:Record<string,number>}>, einkauf: Array<{id:string, gramm:number, portionen:number}>, schnitt: {kcal:number, abdeckung:Record<string,number>}}}
  */
-export function plane({ lebensmittel, form = 'alles', ausgeschlossen = [], tage = CONFIG.planer.tage, seed = 1, kcalMax = Infinity, kcalZiel = 0 }) {
+export function plane({ lebensmittel, form = 'alles', ausgeschlossen = [], tage = CONFIG.planer.tage, seed = 1, kcalMax = Infinity, kcalZiel = 0, monat }) {
   const c = CONFIG.planer, ziele = CONFIG.naehrstoffziele;
-  const kandidaten = lebensmittel.filter((f) => zulaessig(f, { form, ausgeschlossen }));
+  const kandidaten = lebensmittel.filter((f) => zulaessig(f, { form, ausgeschlossen, monat }));
   const r = mulberry32(seed);
   const rauschen = new Map(kandidaten.map((f) => [f.id, 0.9 + r() * 0.2])); // kleine Streuung, damit Neu-Planen etwas anderes ergibt
   const woche = new Map(); // id -> Portionen in der Woche

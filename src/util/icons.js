@@ -27,6 +27,8 @@ export const PFADE = {
   stern: '<path class="f" d="M12 3l2.400 5.600L20 11l-5.600 2.400L12 19l-2.400-5.600L4 11l5.600-2.400z"/>',
   haken: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  pfeil_hoch: '<path d="M6 15l6-6 6 6"/>',
+  pfeil_runter: '<path d="M6 9l6 6 6-6"/>',
   kreuz: '<path d="M6 6l12 12M18 6L6 18"/>',
   links: '<path d="M14.5 6l-6 6 6 6"/>',
   rechts: '<path d="M9.5 6l6 6-6 6"/>',

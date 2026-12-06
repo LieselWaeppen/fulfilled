@@ -54,7 +54,7 @@ export const CONFIG = {
     // Zutaten, Gewürze und Dinge, die man nicht in Portionen isst, sowie Innereien (nur selten)
     ausgeschlosseneIds: ['roggenmehl', 'vollkornmehl', 'weizenmehl', 'weizenkeime', 'weizenkleie', 'haferkleie', 'zitrone', 'limette', 'meerrettich', 'ingwer', 'knoblauch',
       'schnittlauch', 'basilikum', 'dill', 'minze', 'petersilie', 'rhabarber', 'kokosnuss', 'natto', 'miso', 'rinderleber', 'haehnchenleber',
-      'hummer', 'krabben', 'kaninchen', 'ente', 'wild', 'aal', 'sardellen'],
+      'gruenkohl', 'gruenkohl_gekocht', 'hummer', 'krabben', 'kaninchen', 'ente', 'wild', 'aal', 'sardellen'],
     auffuellen: { maxPortionenProLebensmittelUndTag: 4, maxProKategorieUndTag: { fleisch: 2, fisch: 1, ei: 2, milch: 3, nuesse: 2, getreide: 5, huelsen: 3, obst: 4, gemuese: 8 } },
     seltene: { rinderleber: 1, haehnchenleber: 1 }, // höchstens so viele Portionen pro Woche
   },

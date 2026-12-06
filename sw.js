@@ -1,11 +1,11 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v8';
+const CACHE = 'fulfilled-v10';
 const DATEIEN = [
   './', 'index.html', 'favicon.ico', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
   'src/i18n/de.js', 'src/util/date.js', 'src/util/html.js', 'src/util/icons.js',
   'src/rules/ampel.js', 'src/rules/budget.js', 'src/rules/hinweise.js', 'src/rules/programm.js',
-  'src/rules/zufall.js', 'src/rules/eintrag.js', 'src/rules/gewichtsindex.js', 'src/rules/naehrstoffe.js', 'src/rules/hunger.js', 'src/rules/planer.js', 'src/rules/lektion.js', 'src/rules/challenge.js', 'src/rules/standort.js',
+  'src/rules/zufall.js', 'src/rules/eintrag.js', 'src/rules/gewichtsindex.js', 'src/rules/naehrstoffe.js', 'src/rules/hunger.js', 'src/rules/planer.js', 'src/rules/einkauf.js', 'src/rules/saison.js', 'src/rules/offsuche.js', 'src/rules/lektion.js', 'src/rules/challenge.js', 'src/rules/standort.js',
   'src/store/store.js',
   'src/views/home.js', 'src/views/diary.js', 'src/views/now.js', 'src/views/learn.js', 'src/views/me.js', 'src/views/plan.js',
   'content/lessons.json', 'content/situations.json', 'content/strategies-start.json', 'content/challenges.json', 'content/standort.json', 'content/tasks/phase-1.json',
@@ -17,7 +17,7 @@ self.addEventListener('activate', (e) => e.waitUntil(
 // Erst Netz, sonst Zwischenspeicher. cache: 'no-cache' fragt den Server jedes Mal, ob die Datei neuer ist,
 // damit Änderungen sofort ankommen (GitHub Pages erlaubt sonst bis zu 10 Minuten Browser-Zwischenspeicher).
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return; // fremde Adressen (Open Food Facts) nie zwischenspeichern
   e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => {
     const kopie = r.clone();
     caches.open(CACHE).then((c) => c.put(e.request, kopie));

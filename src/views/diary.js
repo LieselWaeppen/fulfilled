@@ -5,6 +5,7 @@ import { esc, ampelZeichen, ampelBalken, legende, sheet, pille } from '../util/h
 import { ampel, verteilung } from '../rules/ampel.js';
 import { addTage, heute, langesDatum } from '../util/date.js';
 import { icon } from '../util/icons.js';
+import { offUrl, trefferAusAntwort, quelleKurz } from '../rules/offsuche.js';
 import { aendere, mengenText, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
 
 const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
@@ -41,13 +42,22 @@ export function render({ state, ui }) {
   <div style="margin-top:8px">${ampelBalken(verteilung(liste))}</div>${legende()}</div>${meals}`;
 }
 
-function alleLebensmittel(state, inhalte) {
-  return [...state.eigeneLebensmittel, ...inhalte.lebensmittel];
+function alleLebensmittel(state, inhalte, online = []) {
+  return [...state.eigeneLebensmittel, ...inhalte.lebensmittel, ...online.filter((o) => !state.eigeneLebensmittel.some((e) => e.id === o.id))];
+}
+
+/** Quellenzeile unter dem Lebensmittel: woher die Werte stammen. */
+function quellenZeile(f) {
+  const q = f.quelle;
+  if (q?.typ === 'off') return `${t('quelle.off')} <a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${t('quelle.produkt')}</a>`;
+  if (q?.typ === 'usda') return t('quelle.usda');
+  if (f.eigen) return t('quelle.eigen');
+  return t('quelle.schaetzung');
 }
 
 function foodZeile(f) {
   const p = f.portionen[0];
-  return `<button class="food" data-act="diary:waehle" data-id="${esc(f.id)}">${ampelZeichen(ampel(f.kcal100, f.art))}<span class="grow"><b>${esc(f.name)}</b><div class="mute">${esc(p.label)}</div></span><span>${Math.round((f.kcal100 * p.menge) / 100)} kcal</span></button>`;
+  return `<button class="food" data-act="diary:waehle" data-id="${esc(f.id)}">${ampelZeichen(ampel(f.kcal100, f.art))}<span class="grow"><b>${esc(f.name)}</b><div class="mute">${esc(p.label)} · <span class="tag" style="margin:0">${esc(quelleKurz(f))}</span></div></span><span>${Math.round((f.kcal100 * p.menge) / 100)} kcal</span></button>`;
 }
 
 function editModal({ state, inhalte, ui }) {
@@ -77,7 +87,7 @@ export function renderModal({ state, inhalte, ui }) {
     const f = m.pick, p = f.portionen[m.portionIdx || 0], mul = m.mul || 1;
     const kcal = Math.round((f.kcal100 * p.menge * mul) / 100), farbe = ampel(f.kcal100, f.art);
     body = `<div class="card" style="box-shadow:none;border:1px solid var(--line)"><div class="row">${ampelZeichen(farbe)}<div class="grow"><b>${esc(f.name)}</b></div></div>
-      <div class="mute" style="margin-top:6px">${t('ampel.hinweis.' + farbe)}</div>${f.hinweis ? `<div class="mute" style="margin-top:6px">${esc(f.hinweis)}</div>` : ''}
+      <div class="mute" style="margin-top:6px">${t('ampel.hinweis.' + farbe)}</div>${f.hinweis ? `<div class="mute" style="margin-top:6px">${esc(f.hinweis)}</div>` : ''}<div class="mute" style="margin-top:6px">${quellenZeile(f)}</div>
       <div style="margin-top:6px">${naehrstoffZeile(f, p.menge * mul)}</div></div>
       ${f.portionen.length > 1 ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((q, i) => pille('diary:portion', { i }, esc(q.label), (m.portionIdx || 0) === i)).join('')}</div>` : `<div class="mute">${esc(p.label)}</div>`}
       <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, String(x).replace('.', ',') + '×', mul === x)).join('')}</div>
@@ -94,14 +104,22 @@ export function renderModal({ state, inhalte, ui }) {
       <button class="link block" data-act="diary:zurueckZurListe">${t('diary.zurueck')}</button>`;
   } else {
     const q = normal((m.q || '').trim());
+    const o = m.online || { status: 'leer', treffer: [] };
     const alle = alleLebensmittel(state, inhalte);
     // ohne Suche: häufige und eigene Lebensmittel; mit Suche: alle, Treffer am Namensanfang zuerst
     const liste = (q ? alle.filter((f) => passt(f, q)) : alle.filter((f) => f.haeufig || f.eigen))
       .sort((a, b) => (q ? Number(normal(b.name).startsWith(q)) - Number(normal(a.name).startsWith(q)) : 0) || a.name.localeCompare(b.name, 'de'));
+    const ids = new Set(alle.map((f) => f.id));
+    const online = o.q === (m.q || '').trim() ? o.treffer.filter((f) => !ids.has(f.id)) : []; // nur Treffer zur aktuellen Eingabe
+    const offStatus = { laedt: t('off.laedt'), fehler: t('off.fehler'), offline: t('off.offline'), leer: '' }[o.status] || '';
     body = `<label for="suche" class="mute">${t('diary.suchen')}</label><input id="suche" data-input="diary:suche" value="${esc(m.q || '')}" autocomplete="off">
       <div class="mute">${q ? t('diary.treffer', { n: liste.length }) : t('diary.such_hinweis', { n: alle.length })}</div>
-      <div style="margin:8px 0"><button class="link" data-act="diary:eigenes">${t('diary.eigenes')}</button></div>
-      ${liste.map(foodZeile).join('') || `<div class="mute">${t('diary.nichts_gefunden')}</div>`}${legende()}`;
+      <div class="row wrap" style="margin:8px 0"><button class="link" data-act="diary:eigenes">${t('diary.eigenes')}</button>
+        <button class="ghost" data-act="diary:online" ${q && o.status !== 'laedt' ? '' : 'disabled'}>${t('off.knopf')}</button></div>
+      <div class="mute" style="margin-bottom:6px">${t('off.datenschutz')}</div>
+      ${offStatus ? `<div class="mute" role="status">${offStatus}</div>` : ''}
+      ${liste.map(foodZeile).join('') || (online.length ? '' : `<div class="mute">${t('diary.nichts_gefunden')}</div>`)}
+      ${online.length ? `<h3 style="margin-top:12px">${t('off.titel', { n: online.length })}</h3>${online.map(foodZeile).join('')}<div class="mute" style="margin-top:6px">${t('off.quelle')}</div>` : ''}${legende()}`;
   }
   return sheet(titel, body, 'diary:schliessen');
 }
@@ -114,8 +132,21 @@ export const actions = {
   neu: ({ setUi }, el) => setUi({ modal: { von: 'diary', typ: 'add', mahlzeit: el.dataset.m, q: '', pick: null } }),
   schliessen: ({ setUi }) => setUi({ modal: null }),
   waehle: ({ state, inhalte, ui, setUi }, el) => {
-    const f = alleLebensmittel(state, inhalte).find((x) => x.id === el.dataset.id);
+    const f = alleLebensmittel(state, inhalte, ui.modal.online?.treffer).find((x) => x.id === el.dataset.id);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, warum: null } });
+  },
+  online: async ({ ui, setUi }) => {
+    const q = (ui.modal.q || '').trim();
+    if (!q) return;
+    if (navigator.onLine === false) { setUi({ modal: { ...ui.modal, online: { status: 'offline', q, treffer: [] } } }); return; }
+    setUi({ modal: { ...ui.modal, online: { status: 'laedt', q, treffer: [] } } });
+    let neu;
+    try {
+      const r = await fetch(offUrl(q), { signal: AbortSignal.timeout(12000) });
+      if (!r.ok) throw new Error('http ' + r.status);
+      neu = { status: 'fertig', q, treffer: trefferAusAntwort(await r.json()) };
+    } catch { neu = { status: 'fehler', q, treffer: [] }; }
+    if (ui.modal && ui.modal.typ === 'add' && !ui.modal.pick) setUi({ modal: { ...ui.modal, online: neu } });
   },
   portion: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, portionIdx: +el.dataset.i } }),
   mul: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mul: +el.dataset.m } }),
@@ -143,7 +174,11 @@ export const actions = {
       mahlzeit: m.mahlzeit, foodId: f.id, name: f.name, portion: (mul !== 1 ? mul + '× ' : '') + p.label,
       gramm, kcal: Math.round((f.kcal100 * gramm) / 100), kcal100: f.kcal100, art: f.art, warum: m.warum || null,
     };
-    store.update((s) => { (s.eintraege[ui.tag] = s.eintraege[ui.tag] || []).push(eintrag); }, { silent: true });
+    store.update((s) => {
+      (s.eintraege[ui.tag] = s.eintraege[ui.tag] || []).push(eintrag);
+      // Aus Open Food Facts gewählt: lokal merken, damit es künftig auch offline in der Suche steht
+      if (f.quelle?.typ === 'off' && !s.eigeneLebensmittel.some((x) => x.id === f.id)) s.eigeneLebensmittel.unshift({ ...f, eigen: true });
+    }, { silent: true });
     setUi({ modal: null });
     toast(t('diary.eingetragen'));
   },
