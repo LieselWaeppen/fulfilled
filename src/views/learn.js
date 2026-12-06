@@ -3,13 +3,14 @@
 import { t } from '../i18n/de.js';
 import { esc, sheet } from '../util/html.js';
 import { heute } from '../util/date.js';
+import { icon } from '../util/icons.js';
 
 export function render({ state, inhalte }) {
   const fertig = inhalte.lektionen.filter((l) => state.fortschritt.lektionen[l.id]).length;
-  return `<div class="card"><h2>💡 ${t('learn.titel')}</h2><div class="mute">${t('learn.einleitung')} ${t('learn.stand', { n: fertig, m: inhalte.lektionen.length })}</div>
+  return `<div class="card"><h2>${icon('gluehbirne', { groesse: 22 })} ${t('learn.titel')}</h2><div class="mute">${t('learn.einleitung')} ${t('learn.stand', { n: fertig, m: inhalte.lektionen.length })}</div>
     <div class="prog" style="margin-top:10px"><i style="width:${(fertig / inhalte.lektionen.length) * 100}%"></i></div></div>` +
-    inhalte.lektionen.map((l) => `<div class="card"><div class="row"><div style="font-size:30px" aria-hidden="true">${l.symbol}</div>
-      <div class="grow"><h3>${esc(l.titel)}</h3><div class="mute">${state.fortschritt.lektionen[l.id] ? t('learn.gelesen') : t('learn.dauer')}</div></div>
+    inhalte.lektionen.map((l) => `<div class="card"><div class="row">${icon(l.symbol, { groesse: 30 })}
+      <div class="grow"><h3>${esc(l.titel)}</h3><div class="mute">${state.fortschritt.lektionen[l.id] ? icon('haken', { groesse: 14 }) + ' ' + t('learn.gelesen') : t('learn.dauer')}</div></div>
       <button class="ghost" data-act="learn:oeffne" data-id="${esc(l.id)}">${state.fortschritt.lektionen[l.id] ? t('learn.wiederholen') : t('learn.start')}</button></div></div>`).join('');
 }
 
@@ -24,7 +25,7 @@ export function renderModal({ inhalte, ui }) {
       `<button class="opt ${m.antwort == null ? '' : i === l.richtig ? 'ok' : i === m.antwort ? 'bad' : ''}" data-act="learn:antwort" data-i="${i}" ${m.antwort != null ? 'disabled' : ''}>${esc(o)}</button>`).join('') +
       (m.antwort != null ? `<div class="quote">${esc(l.erklaerung)}</div><button class="block" data-act="learn:fertig">${t('learn.fertig')}</button>` : '');
   }
-  return sheet(`${l.symbol} ${esc(l.titel)}`, `<div style="margin-top:12px">${body}</div>`, 'learn:schliessen');
+  return sheet(`${icon(l.symbol, { groesse: 22 })} ${esc(l.titel)}`, `<div style="margin-top:12px">${body}</div>`, 'learn:schliessen');
 }
 
 export const actions = {

@@ -12,9 +12,10 @@ import * as diary from './views/diary.js';
 import * as now from './views/now.js';
 import * as learn from './views/learn.js';
 import * as me from './views/me.js';
+import { icon } from './util/icons.js';
 
 const ansichten = { home, diary, now, learn, me };
-const NAV = [['home', '🏠', 'nav.heute'], ['diary', '📒', 'nav.tagebuch'], ['now', '＋', 'nav.jetzt'], ['learn', '💡', 'nav.lernen'], ['me', '👤', 'nav.ich']];
+const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
 
 const ui = { ansicht: 'home', tag: heute(), modal: null, now: null };
 let store, inhalte, toastTimer;
@@ -52,7 +53,7 @@ export function zeichne() {
   document.getElementById('app').innerHTML =
     `<header><h1>${t('app.name')}</h1></header>${v.render(c)}${modal}`;
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
-    `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''} ${k === 'now' ? 'jetzt' : ''}" aria-label="${t(lb)}"><span aria-hidden="true">${ic}</span>${t(lb)}</button>`).join('');
+    `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   v.nachRender?.(c);
 }
 

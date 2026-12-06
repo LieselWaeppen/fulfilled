@@ -1,6 +1,7 @@
 // Kleine Helfer für HTML-Zeichenketten. Nutzereingaben immer mit esc() ausgeben.
 
 import { AMPEL } from '../rules/ampel.js';
+import { icon } from './icons.js';
 
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -24,7 +25,7 @@ export function ring(kcal, ziel) {
 }
 
 export const sheet = (titel, inhalt, schliessen) =>
-  `<div class="sheet" data-act="${schliessen}"><div class="box" role="dialog" aria-modal="true"><div class="row sp"><h2 style="margin:0">${titel}</h2><button class="link" data-act="${schliessen}" aria-label="Schließen">✕</button></div>${inhalt}</div></div>`;
+  `<div class="sheet" data-act="${schliessen}"><div class="box" role="dialog" aria-modal="true"><div class="row sp"><h2 style="margin:0">${titel}</h2><button class="link" data-act="${schliessen}" aria-label="Schließen">${icon('kreuz', { groesse: 20 })}</button></div>${inhalt}</div></div>`;
 
 export const pille = (act, daten, text, an) =>
   `<button class="pill ${an ? 'on' : ''}" data-act="${act}" ${Object.entries(daten).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')} aria-pressed="${!!an}">${text}</button>`;

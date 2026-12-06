@@ -7,6 +7,7 @@ import { verteilung } from '../rules/ampel.js';
 import { aufgabeHeute, erledige, macheRueckgaengig } from '../rules/programm.js';
 import { musterHinweis } from '../rules/hinweise.js';
 import { heute } from '../util/date.js';
+import { icon } from '../util/icons.js';
 
 function hinweisKarte(state) {
   const h = musterHinweis({
@@ -35,7 +36,7 @@ export function render({ state, inhalte }) {
   const gruss = stunde < 11 ? t('home.morgen') : stunde < 18 ? t('home.tag') : t('home.abend');
 
   const aufgabe = a.aufgabe
-    ? `<div class="task"><button class="tick ${a.erledigt ? 'on' : ''}" data-act="home:aufgabe" aria-label="${t('home.erledigt_markieren')}" aria-pressed="${a.erledigt}">${a.erledigt ? '✓' : ''}</button>
+    ? `<div class="task"><button class="tick ${a.erledigt ? 'on' : ''}" data-act="home:aufgabe" aria-label="${t('home.erledigt_markieren')}" aria-pressed="${a.erledigt}">${a.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
         <div class="grow"><span class="tag">${t('typ.' + a.aufgabe.typ)} · ${t('home.tag_nr', { n: a.aufgabe.tag })}</span>
         <h3>${esc(a.aufgabe.text)}</h3>
         ${a.aufgabe.frage ? `<label for="notiz">${esc(a.aufgabe.frage)}</label><textarea id="notiz" data-input="home:notiz" placeholder="${t('home.notiz_platzhalter')}">${esc(state.notizen[t0] || '')}</textarea>` : ''}
@@ -50,8 +51,8 @@ export function render({ state, inhalte }) {
 
   <div class="card"><h2>${t('home.tageskarten')}</h2>
     ${aufgabe}
-    <div class="task"><span class="tick ${lektionHeute ? 'on' : ''}" role="img" aria-label="${lektionHeute ? t('home.lektion_erledigt') : t('home.lektion_offen')}">${lektionHeute ? '✓' : ''}</span>
-      <div class="grow"><span class="tag">${t('home.lektion')}</span><h3>${L.symbol} ${esc(L.titel)}</h3>
+    <div class="task"><span class="tick ${lektionHeute ? 'on' : ''}" role="img" aria-label="${lektionHeute ? t('home.lektion_erledigt') : t('home.lektion_offen')}">${lektionHeute ? icon('haken', { groesse: 16 }) : ''}</span>
+      <div class="grow"><span class="tag">${t('home.lektion')}</span><h3>${icon(L.symbol, { groesse: 20 })} ${esc(L.titel)}</h3>
       <button class="ghost" data-act="home:lektion" data-id="${esc(L.id)}">${state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start')}</button></div></div>
   </div>
   <button class="block ghost" data-act="main:nav" data-v="now">${t('home.gerade_jetzt')}</button>`;

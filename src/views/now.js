@@ -6,6 +6,7 @@ import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
 import { esc, pille } from '../util/html.js';
 import { heute } from '../util/date.js';
+import { icon } from '../util/icons.js';
 
 let timerId = null;
 
@@ -31,7 +32,7 @@ export function render({ state, inhalte, ui }) {
 
   if (n.schritt === 'start') {
     inhalt = `<h2>${t('now.titel')}</h2><div class="mute">${t('now.einleitung')}</div>` +
-      S.situationen.map((s) => `<button class="opt" data-act="now:situation" data-id="${s.id}">${s.symbol} ${esc(s.titel)}</button>`).join('') +
+      S.situationen.map((s) => `<button class="opt" data-act="now:situation" data-id="${s.id}">${icon(s.symbol, { groesse: 24 })} <span>${esc(s.titel)}</span></button>`).join('') +
       `<button class="link" data-act="now:ohneSituation">${t('now.ohne_situation')}</button>`;
   } else if (n.schritt === 'ausrutscher') {
     inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="quote">${esc(S.ausrutscher.satz)}</div>

@@ -4,6 +4,7 @@ import { t } from '../i18n/de.js';
 import { esc, ampelZeichen, ampelBalken, legende, sheet, pille } from '../util/html.js';
 import { ampel, verteilung } from '../rules/ampel.js';
 import { addTage, heute, langesDatum } from '../util/date.js';
+import { icon } from '../util/icons.js';
 
 const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
 const WARUM = ['hunger', 'appetit', 'stress', 'langeweile', 'gesellschaft', 'belohnung', 'gewohnheit'];
@@ -17,10 +18,10 @@ export function render({ state, ui }) {
     const es = liste.filter((e) => e.mahlzeit === m);
     const summe = es.reduce((s, e) => s + e.kcal, 0);
     return `<div class="card"><div class="row sp"><h2 style="margin:0">${t('mahlzeit.' + m)}</h2><span class="mute">${summe} kcal</span></div>
-      ${es.map((e) => `<div class="entry">${ampelZeichen(ampel(e.kcal100, e.art))}<div class="grow"><b>${esc(e.name)}</b><div class="mute">${esc(e.portion)}${e.warum ? ' · ' + t('warum.' + e.warum) : ''}</div></div><span>${e.kcal}</span><button class="link" data-act="diary:loeschen" data-id="${esc(e.id)}" aria-label="${t('diary.loeschen')}">✕</button></div>`).join('')}
+      ${es.map((e) => `<div class="entry">${ampelZeichen(ampel(e.kcal100, e.art))}<div class="grow"><b>${esc(e.name)}</b><div class="mute">${esc(e.portion)}${e.warum ? ' · ' + t('warum.' + e.warum) : ''}</div></div><span>${e.kcal}</span><button class="link" data-act="diary:loeschen" data-id="${esc(e.id)}" aria-label="${t('diary.loeschen')}">${icon('kreuz', { groesse: 18 })}</button></div>`).join('')}
       <button class="ghost block" style="margin-top:8px" data-act="diary:neu" data-m="${m}">${t('diary.hinzufuegen')}</button></div>`;
   }).join('');
-  return `<div class="row sp" style="margin:6px 0"><button class="ghost" data-act="diary:tag" data-n="-1" aria-label="${t('diary.zurueck')}">‹</button><b>${istHeute ? t('diary.heute') : esc(langesDatum(ui.tag))}</b><button class="ghost" data-act="diary:tag" data-n="1" ${istHeute ? 'disabled' : ''} aria-label="${t('diary.vor')}">›</button></div>
+  return `<div class="row sp" style="margin:6px 0"><button class="ghost" data-act="diary:tag" data-n="-1" aria-label="${t('diary.zurueck')}">${icon('links', { groesse: 20 })}</button><b>${istHeute ? t('diary.heute') : esc(langesDatum(ui.tag))}</b><button class="ghost" data-act="diary:tag" data-n="1" ${istHeute ? 'disabled' : ''} aria-label="${t('diary.vor')}">${icon('rechts', { groesse: 20 })}</button></div>
   <div class="card"><div class="row sp"><b>${kcal} / ${state.settings.budget} kcal</b><span class="mute">${Math.max(0, state.settings.budget - kcal)} ${t('home.uebrig')}</span></div>
   <div style="margin-top:8px">${ampelBalken(verteilung(liste))}</div>${legende()}</div>${meals}`;
 }

@@ -32,9 +32,8 @@ input[type=range]{padding:0}textarea{min-height:70px;resize:vertical}
 label{font-size:13px;color:var(--mute);display:block;margin:10px 0 4px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;max-width:104px;background:none;color:var(--mute);border-radius:0;padding:8px 0 7px;font-size:11px;font-weight:600}
-nav button span{display:block;font-size:21px;line-height:1.1}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button.on{color:var(--brand-d)}
-nav button.jetzt span{background:var(--brand);color:var(--on-brand);border-radius:50%;width:34px;height:34px;line-height:34px;margin:0 auto 1px;font-size:18px}
 .dot{display:inline-block;width:13px;height:13px;flex:none;vertical-align:-2px;margin-right:6px}
 .dot.g{background:var(--g);border-radius:50%}
 .dot.y{background:var(--y);border-radius:3px;transform:rotate(45deg) scale(.82)}
@@ -67,3 +66,13 @@ span.tick{cursor:default}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#22302a;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:90%}
 .timer{font-size:44px;font-weight:700;text-align:center;margin:14px 0;font-variant-numeric:tabular-nums}
 .step{font-size:12px;color:var(--mute);margin-bottom:4px}
+
+/* Icons (Stil B · Duoton): Linie plus leichte Füllung auf geschlossenen Formen */
+.ic{flex:none;vertical-align:-5px;color:var(--brand-d)}
+.ic .f{fill:currentColor;fill-opacity:.18}
+button .ic,nav button .ic{color:inherit}
+nav button{color:var(--mute)}nav button.on{color:var(--brand-d)}
+h2 .ic,h3 .ic{margin-right:4px}
+.tick .ic{color:inherit}.tick.on .ic{color:var(--on-brand)}
+button.link .ic{color:var(--mute)}
+.opt{display:flex;align-items:center;gap:12px}

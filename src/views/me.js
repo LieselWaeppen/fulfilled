@@ -6,6 +6,7 @@ import { esc, sheet, pille } from '../util/html.js';
 import { pruefeBudget } from '../rules/budget.js';
 import { exportiere, importiere, ImportFehler } from '../store/store.js';
 import { heute, kurzesDatum } from '../util/date.js';
+import { icon } from '../util/icons.js';
 
 const TYPEN = ['glueck', 'fokus', 'beruhigen', 'energie', 'ersatzhandlung', 'wichtig', 'satz'];
 const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', 'unterwegs'];
@@ -13,7 +14,7 @@ const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', '
 function gewichtKarte(state) {
   const ws = Object.entries(state.gewichte).sort();
   if (!state.settings.zeigeGewicht) {
-    return `<div class="card"><h2>⚖️ ${t('me.gewicht')}</h2><div class="mute">${t('me.gewicht_aus')}</div><button class="ghost" style="margin-top:8px" data-act="me:gewichtAn">${t('me.gewicht_einblenden')}</button></div>`;
+    return `<div class="card"><h2>${icon('waage', { groesse: 22 })} ${t('me.gewicht')}</h2><div class="mute">${t('me.gewicht_aus')}</div><button class="ghost" style="margin-top:8px" data-act="me:gewichtAn">${t('me.gewicht_einblenden')}</button></div>`;
   }
   const letztes = ws.length ? ws.at(-1)[1] : null, start = ws.length ? ws[0][1] : null;
   const diff = letztes === null ? null : letztes - start;
@@ -23,7 +24,7 @@ function gewichtKarte(state) {
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('me.verlauf')}" style="margin-top:10px"><polyline fill="none" style="stroke:var(--brand)" stroke-width="2.5" points="${pts.map((p) => p.join(',')).join(' ')}"/>${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" style="fill:var(--brand)"/>`).join('')}</svg>`;
   })() : '';
   const fmt = (x) => String(x).replace('.', ',');
-  return `<div class="card"><div class="row sp"><h2 style="margin:0">⚖️ ${t('me.gewicht')}</h2><button class="link" data-act="me:gewichtAus">${t('me.gewicht_ausblenden')}</button></div>
+  return `<div class="card"><div class="row sp"><h2 style="margin:0">${icon('waage', { groesse: 22 })} ${t('me.gewicht')}</h2><button class="link" data-act="me:gewichtAus">${t('me.gewicht_ausblenden')}</button></div>
     <div class="row" style="margin-top:8px"><input id="w" type="number" step="0.1" inputmode="decimal" placeholder="${t('me.kg_heute')}" aria-label="${t('me.kg_heute')}"><button data-act="me:gewichtSpeichern">${t('me.speichern')}</button></div>
     ${letztes !== null ? `<div class="row sp" style="margin-top:12px;text-align:center"><div><b>${fmt(start)} kg</b><div class="mute">${t('me.start')}</div></div><div><b>${fmt(letztes)} kg</b><div class="mute">${t('me.aktuell')}</div></div><div><b>${state.settings.zielgewicht ? fmt(state.settings.zielgewicht) + ' kg' : '–'}</b><div class="mute">${t('me.ziel')}</div></div><div><b>${(diff > 0 ? '+' : '') + fmt(Math.round(diff * 10) / 10)} kg</b><div class="mute">${t('me.differenz')}</div></div></div>` : `<div class="mute" style="margin-top:8px">${t('me.gewicht_leer')}</div>`}
     ${grafik}${ws.slice(-5).reverse().map(([d, v]) => `<div class="entry"><span class="grow mute">${kurzesDatum(d)}</span><b>${fmt(v)} kg</b></div>`).join('')}</div>`;
@@ -35,9 +36,9 @@ function strategieKarte(state, inhalte) {
   const gruppen = TYPEN.map((ty) => {
     const l = state.strategien.filter((s) => s.typ === ty);
     if (!l.length) return '';
-    return `<h3 style="margin-top:12px">${t('typ.s.' + ty)}</h3>` + l.map((s) => `<div class="entry"><div class="grow"><b>${s.favorit ? '★ ' : ''}${esc(s.titel)}</b><div class="mute">${s.dauer_min ? s.dauer_min + ' min' : ''}${s.situationen?.length ? ' · ' + s.situationen.map((x) => t('sit.' + x)).join(', ') : ''}</div></div><button class="link" data-act="me:strategieBearbeiten" data-id="${esc(s.id)}">${t('me.bearbeiten')}</button></div>`).join('');
+    return `<h3 style="margin-top:12px">${t('typ.s.' + ty)}</h3>` + l.map((s) => `<div class="entry"><div class="grow"><b>${s.favorit ? icon('stern', { groesse: 14 }) + ' ' : ''}${esc(s.titel)}</b><div class="mute">${s.dauer_min ? s.dauer_min + ' min' : ''}${s.situationen?.length ? ' · ' + s.situationen.map((x) => t('sit.' + x)).join(', ') : ''}</div></div><button class="link" data-act="me:strategieBearbeiten" data-id="${esc(s.id)}">${t('me.bearbeiten')}</button></div>`).join('');
   }).join('');
-  return `<div class="card"><h2>🌿 ${t('me.strategien')}</h2><div class="mute">${t('me.strategien_text')}</div>${gruppen || `<div class="mute" style="margin-top:8px">${t('me.strategien_leer')}</div>`}
+  return `<div class="card"><h2>${icon('blatt', { groesse: 22 })} ${t('me.strategien')}</h2><div class="mute">${t('me.strategien_text')}</div>${gruppen || `<div class="mute" style="margin-top:8px">${t('me.strategien_leer')}</div>`}
     <button class="ghost block" style="margin-top:10px" data-act="me:strategieNeu">${t('me.strategie_neu')}</button>
     ${ideen.length ? `<h3 style="margin-top:14px">${t('me.ideen')}</h3><div>${ideen.map((i) => pille('me:ideeNehmen', { id: i.id }, '+ ' + esc(i.titel), false)).join('')}</div>` : ''}</div>`;
 }

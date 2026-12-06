@@ -3,7 +3,7 @@ const CACHE = 'fulfilled-v2';
 const DATEIEN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
-  'src/i18n/de.js', 'src/util/date.js', 'src/util/html.js',
+  'src/i18n/de.js', 'src/util/date.js', 'src/util/html.js', 'src/util/icons.js',
   'src/rules/ampel.js', 'src/rules/budget.js', 'src/rules/hinweise.js', 'src/rules/programm.js',
   'src/store/store.js',
   'src/views/home.js', 'src/views/diary.js', 'src/views/now.js', 'src/views/learn.js', 'src/views/me.js',

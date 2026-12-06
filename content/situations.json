@@ -3,37 +3,37 @@
   {
    "id": "abends",
    "titel": "Abends auf dem Sofa",
-   "symbol": "🛋️",
+   "symbol": "sofa",
    "einstieg": "Der Abend ist eine häufige Zeit für Snacks. Schauen wir kurz hin."
   },
   {
    "id": "muede",
    "titel": "Ich bin erschöpft",
-   "symbol": "😴",
+   "symbol": "batterie",
    "einstieg": "Wenn du müde bist, meldet der Körper manchmal Hunger, obwohl er eher Ruhe braucht."
   },
   {
    "id": "hunger",
    "titel": "Hunger als Signal",
-   "symbol": "🍽️",
+   "symbol": "teller",
    "einstieg": "Hunger ist eine Information. Wie stark ist er gerade?"
   },
   {
    "id": "heisshunger",
    "titel": "Heißhunger oder Stress",
-   "symbol": "🌪️",
+   "symbol": "wind",
    "einstieg": "Ein starker Impuls kommt und geht oft wie eine Welle."
   },
   {
    "id": "ausrutscher",
    "titel": "Es ist etwas passiert",
-   "symbol": "🌱",
+   "symbol": "spross",
    "einstieg": "Es ist in Ordnung. Wir schauen freundlich darauf."
   },
   {
    "id": "unterwegs",
    "titel": "Unterwegs oder in Gesellschaft",
-   "symbol": "🧑‍🤝‍🧑",
+   "symbol": "leute",
    "einstieg": "Mit anderen gelten oft andere Regeln. Was ist dir heute wichtig?"
   }
  ],
