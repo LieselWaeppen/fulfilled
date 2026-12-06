@@ -1,13 +1,13 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v7';
+const CACHE = 'fulfilled-v8';
 const DATEIEN = [
   './', 'index.html', 'favicon.ico', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
   'src/i18n/de.js', 'src/util/date.js', 'src/util/html.js', 'src/util/icons.js',
   'src/rules/ampel.js', 'src/rules/budget.js', 'src/rules/hinweise.js', 'src/rules/programm.js',
-  'src/rules/zufall.js', 'src/rules/eintrag.js', 'src/rules/gewichtsindex.js', 'src/rules/lektion.js', 'src/rules/challenge.js', 'src/rules/standort.js',
+  'src/rules/zufall.js', 'src/rules/eintrag.js', 'src/rules/gewichtsindex.js', 'src/rules/naehrstoffe.js', 'src/rules/hunger.js', 'src/rules/planer.js', 'src/rules/lektion.js', 'src/rules/challenge.js', 'src/rules/standort.js',
   'src/store/store.js',
-  'src/views/home.js', 'src/views/diary.js', 'src/views/now.js', 'src/views/learn.js', 'src/views/me.js',
+  'src/views/home.js', 'src/views/diary.js', 'src/views/now.js', 'src/views/learn.js', 'src/views/me.js', 'src/views/plan.js',
   'content/lessons.json', 'content/situations.json', 'content/strategies-start.json', 'content/challenges.json', 'content/standort.json', 'content/tasks/phase-1.json',
   'data/foods.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];

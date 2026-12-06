@@ -87,7 +87,8 @@ export function render({ state, inhalte }) {
     ${challengeKarte(state, inhalte)}
     ${standortKarte(state, t0)}
   </div>
-  <button class="block ghost" data-act="main:nav" data-v="now">${t('home.gerade_jetzt')}</button>`;
+  <button class="block ghost" data-act="main:nav" data-v="now">${t('home.gerade_jetzt')}</button>
+  <button class="block ghost btn-icon" style="margin-top:10px" data-act="main:nav" data-v="plan">${icon('korb', { groesse: 18 })} ${t('home.plan')}</button>`;
 }
 
 export function renderModal({ inhalte, ui }) {

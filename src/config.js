@@ -31,6 +31,33 @@ export const CONFIG = {
     danachAlleTage: 84,     // danach alle 12 Wochen
   },
   kommentarStufen: [0, 28, 120, 300], // ab wie vielen Tagen seit Start welche Stufe der Notfallkarte gilt (Vorschlag)
+  // Tagesziele für die Nährstoffdeckung (Annahme, NICHT gegen die DGE-Tabelle geprüft; hier änderbar).
+  // Orientiert an üblichen Referenzwerten für Erwachsene, jeweils der höhere Wert von Frauen und Männern.
+  naehrstoffziele: {
+    ballaststoffe: { label: 'Ballaststoffe', einheit: 'g', ziel: 30 },
+    eiweiss: { label: 'Eiweiß', einheit: 'g', ziel: 60 },
+    kalzium: { label: 'Kalzium', einheit: 'mg', ziel: 1000 },
+    eisen: { label: 'Eisen', einheit: 'mg', ziel: 15 },
+    magnesium: { label: 'Magnesium', einheit: 'mg', ziel: 350 },
+    kalium: { label: 'Kalium', einheit: 'mg', ziel: 4000 },
+    zink: { label: 'Zink', einheit: 'mg', ziel: 11 },
+    vitamin_c: { label: 'Vitamin C', einheit: 'mg', ziel: 110 },
+    folat: { label: 'Folat', einheit: 'µg', ziel: 300 },
+  },
+  planer: {                 // Wocheneinkauf-Planer
+    tage: 7,
+    abdeckungZiel: 0.9,     // Ziel: 90 % jedes Nährstoffs, mit möglichst wenig Kalorien
+    maxPortionenProLebensmittelUndTag: 3,
+    maxNatriumPro100g: 500, // keine Salzbomben (mg Natrium pro 100 g)
+    maxProKategorieUndTag: { fleisch: 1, fisch: 1, ei: 1, milch: 2, nuesse: 1, getreide: 3, huelsen: 2, obst: 3, gemuese: 6 },
+    ausgeschlosseneKategorien: ['suesses', 'fette', 'getraenke', 'fertig'],
+    // Zutaten, Gewürze und Dinge, die man nicht in Portionen isst, sowie Innereien (nur selten)
+    ausgeschlosseneIds: ['roggenmehl', 'vollkornmehl', 'weizenmehl', 'weizenkeime', 'weizenkleie', 'haferkleie', 'zitrone', 'limette', 'meerrettich', 'ingwer', 'knoblauch',
+      'schnittlauch', 'basilikum', 'dill', 'minze', 'petersilie', 'rhabarber', 'kokosnuss', 'natto', 'miso', 'rinderleber', 'haehnchenleber',
+      'hummer', 'krabben', 'kaninchen', 'ente', 'wild', 'aal', 'sardellen'],
+    auffuellen: { maxPortionenProLebensmittelUndTag: 4, maxProKategorieUndTag: { fleisch: 2, fisch: 1, ei: 2, milch: 3, nuesse: 2, getreide: 5, huelsen: 3, obst: 4, gemuese: 8 } },
+    seltene: { rinderleber: 1, haehnchenleber: 1 }, // höchstens so viele Portionen pro Woche
+  },
   pauseSekunden: 600,       // 10-Minuten-Pause (SB-4)
   hilfe: {                  // SI-6
     name: 'Beratungstelefon zu Essstörungen (BIÖG, früher BZgA)',

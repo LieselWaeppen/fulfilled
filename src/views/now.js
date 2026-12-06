@@ -6,6 +6,8 @@ import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
 import { esc, pille } from '../util/html.js';
 import { heute, diffTage } from '../util/date.js';
+import { stufe1, stufe2, stufe3 } from '../rules/hunger.js';
+import { tagesSumme, luecken, foodsNachId } from '../rules/naehrstoffe.js';
 import { icon } from '../util/icons.js';
 
 let timerId = null;
@@ -79,6 +81,13 @@ export function render({ state, inhalte, ui }) {
       ${ideen.map((i) => `<button class="opt" data-act="now:wahl" data-w="idee" data-id="${esc(i.id)}"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></button>`).join('')}
       <button class="opt" data-act="now:wahl" data-w="pause"><b>${esc(S.optionen.pause.titel)}</b><div class="mute">${esc(S.optionen.pause.text)}</div></button>
       <button class="opt" data-act="now:wahl" data-w="anderes"><b>${esc(S.optionen.anderes.titel)}</b><div class="mute">${esc(S.optionen.anderes.text)}</div></button>`;
+  } else if (n.schritt === 'essen') {
+    const foods = inhalte.lebensmittel, stufe = n.stufe || 1;
+    const liste = stufe === 1 ? stufe1(foods, luecken(tagesSumme(state.eintraege[heute()] || [], foodsNachId(foods)))) : stufe === 2 ? stufe2(foods) : stufe3(foods);
+    inhalt = `${kopf(0, t('hunger.stufe' + stufe))}<div class="mute">${t('hunger.stufe' + stufe + '_text')}</div>
+      ${liste.map((x) => `<div class="entry"><div class="grow"><b>${esc(x.name)}</b><div class="mute">${esc(x.portion)} · ${x.kcal} kcal${x.grund ? ' · ' + t('hunger.grund', { n: x.grund.join(', ') }) : ''}</div></div><button class="ghost" data-act="now:essenWaehlen" data-id="${esc(x.id)}">${t('hunger.eintragen')}</button></div>`).join('')}
+      <div class="mute" style="margin-top:8px">${t('hunger.hinweis')}</div>
+      <div class="row wrap" style="margin-top:12px">${stufe < 3 ? `<button class="grow" data-act="now:stufeWeiter">${t('hunger.noch')}</button>` : `<div class="mute grow">${t('hunger.ende')}</div>`}<button class="ghost" data-act="now:essenFertig">${t('hunger.reicht')}</button></div>`;
   } else if (n.schritt === 'timer') {
     inhalt = `${kopf(0, t('now.timer_titel'))}<div class="timer" id="timer" role="timer">10:00</div>
       <div class="mute" style="text-align:center">${t('now.timer_text')}</div>
@@ -115,8 +124,17 @@ export const actions = {
       n.strategieId = store.get().strategien.at(-1).id;
     }
     if (w === 'pause') { n.timerEnde = Date.now() + CONFIG.pauseSekunden * 1000; n.schritt = 'timer'; }
+    else if (w === 'essen') { n.schritt = 'essen'; n.stufe = 1; }
     else n.schritt = 'danach';
     setUi({ now: n });
+  },
+  stufeWeiter: ({ ui, setUi }) => setUi({ now: { ...ui.now, stufe: Math.min(3, (ui.now.stufe || 1) + 1) } }),
+  essenFertig: ({ ui, setUi }) => setUi({ now: { ...ui.now, schritt: 'danach' } }),
+  essenWaehlen: ({ state, inhalte, setUi, ui }, el) => {
+    const f = [...state.eigeneLebensmittel, ...inhalte.lebensmittel].find((x) => x.id === el.dataset.id);
+    if (!f) return;
+    const h = new Date().getHours();
+    setUi({ ansicht: 'diary', now: null, tag: heute(), modal: { von: 'diary', typ: 'add', mahlzeit: h < 10 ? 'fr' : h < 15 ? 'mi' : h < 20 ? 'ab' : 'sn', q: '', pick: f, portionIdx: 0, mul: 1, warum: 'hunger' } });
   },
   timerFertig: ({ ui, setUi }) => { stoppe(); setUi({ now: { ...ui.now, schritt: 'danach' } }); },
   essenEintragen: ({ setUi }) => { stoppe(); setUi({ ansicht: 'diary', now: null, tag: heute(), modal: { von: 'diary', typ: 'add', mahlzeit: 'sn', q: '', pick: null } }); },

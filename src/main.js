@@ -12,9 +12,10 @@ import * as diary from './views/diary.js';
 import * as now from './views/now.js';
 import * as learn from './views/learn.js';
 import * as me from './views/me.js';
+import * as plan from './views/plan.js';
 import { icon } from './util/icons.js';
 
-const ansichten = { home, diary, now, learn, me };
+const ansichten = { home, diary, now, learn, me, plan };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
 
 const ui = { ansicht: 'home', tag: heute(), modal: null, now: null };

@@ -21,6 +21,7 @@
      "menge": 90
     }
    ],
+   "kategorie": "obst",
    "haeufig": true,
    "kcal100": 52,
    "naehrstoffe": {
@@ -55,6 +56,7 @@
      "menge": 120
     }
    ],
+   "kategorie": "obst",
    "haeufig": true,
    "kcal100": 89,
    "naehrstoffe": {
@@ -89,6 +91,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "obst",
    "haeufig": true,
    "kcal100": 47,
    "naehrstoffe": {
@@ -123,6 +126,7 @@
      "menge": 80
     }
    ],
+   "kategorie": "obst",
    "kcal100": 53,
    "naehrstoffe": {
     "eiweiss": 0.8,
@@ -156,6 +160,7 @@
      "menge": 170
     }
    ],
+   "kategorie": "obst",
    "kcal100": 57,
    "naehrstoffe": {
     "eiweiss": 0.4,
@@ -189,6 +194,8 @@
      "menge": 100
     }
    ],
+   "kategorie": "obst",
+   "genuss": 5,
    "haeufig": true,
    "kcal100": 69,
    "naehrstoffe": {
@@ -227,6 +234,8 @@
      "menge": 80
     }
    ],
+   "kategorie": "obst",
+   "genuss": 5,
    "kcal100": 32,
    "naehrstoffe": {
     "eiweiss": 0.7,
@@ -260,6 +269,8 @@
      "menge": 60
     }
    ],
+   "kategorie": "obst",
+   "genuss": 5,
    "kcal100": 52,
    "naehrstoffe": {
     "eiweiss": 1.2,
@@ -293,6 +304,8 @@
      "menge": 70
     }
    ],
+   "kategorie": "obst",
+   "genuss": 5,
    "synonyme": [
     "blaubeeren"
    ],
@@ -329,6 +342,8 @@
      "menge": 80
     }
    ],
+   "kategorie": "obst",
+   "genuss": 5,
    "kcal100": 63,
    "naehrstoffe": {
     "eiweiss": 1.1,
@@ -362,6 +377,8 @@
      "menge": 150
     }
    ],
+   "kategorie": "obst",
+   "genuss": 4,
    "kcal100": 39,
    "naehrstoffe": {
     "eiweiss": 0.9,
@@ -395,6 +412,7 @@
      "menge": 65
     }
    ],
+   "kategorie": "obst",
    "synonyme": [
     "zwetschge"
    ],
@@ -435,6 +453,8 @@
      "menge": 150
     }
    ],
+   "kategorie": "obst",
+   "genuss": 4,
    "kcal100": 50,
    "naehrstoffe": {
     "eiweiss": 0.5,
@@ -468,6 +488,8 @@
      "menge": 160
     }
    ],
+   "kategorie": "obst",
+   "genuss": 5,
    "kcal100": 60,
    "naehrstoffe": {
     "eiweiss": 0.8,
@@ -501,6 +523,8 @@
      "menge": 75
     }
    ],
+   "kategorie": "obst",
+   "genuss": 3,
    "kcal100": 61,
    "naehrstoffe": {
     "eiweiss": 1.1,
@@ -534,6 +558,8 @@
      "menge": 250
     }
    ],
+   "kategorie": "obst",
+   "genuss": 4,
    "kcal100": 30,
    "naehrstoffe": {
     "eiweiss": 0.6,
@@ -567,6 +593,8 @@
      "menge": 200
     }
    ],
+   "kategorie": "obst",
+   "genuss": 4,
    "kcal100": 36,
    "naehrstoffe": {
     "eiweiss": 0.5,
@@ -600,6 +628,7 @@
      "menge": 60
     }
    ],
+   "kategorie": "obst",
    "kcal100": 29,
    "naehrstoffe": {
     "eiweiss": 1.1,
@@ -633,6 +662,7 @@
      "menge": 35
     }
    ],
+   "kategorie": "obst",
    "kcal100": 48,
    "naehrstoffe": {
     "eiweiss": 1.4,
@@ -666,6 +696,7 @@
      "menge": 50
     }
    ],
+   "kategorie": "obst",
    "kcal100": 74,
    "naehrstoffe": {
     "eiweiss": 0.8,
@@ -699,6 +730,8 @@
      "menge": 24
     }
    ],
+   "kategorie": "obst",
+   "genuss": 5,
    "kcal100": 277,
    "naehrstoffe": {
     "eiweiss": 1.8,
@@ -732,6 +765,8 @@
      "menge": 30
     }
    ],
+   "kategorie": "obst",
+   "genuss": 3,
    "kcal100": 299,
    "naehrstoffe": {
     "eiweiss": 3.3,
@@ -765,6 +800,8 @@
      "menge": 100
     }
    ],
+   "kategorie": "obst",
+   "genuss": 4,
    "haeufig": true,
    "kcal100": 160,
    "naehrstoffe": {
@@ -799,6 +836,7 @@
      "menge": 80
     }
    ],
+   "kategorie": "gemuese",
    "synonyme": [
     "möhre",
     "mohrrübe"
@@ -837,6 +875,8 @@
      "menge": 200
     }
    ],
+   "kategorie": "gemuese",
+   "genuss": 2,
    "haeufig": true,
    "kcal100": 15,
    "naehrstoffe": {
@@ -871,6 +911,8 @@
      "menge": 120
     }
    ],
+   "kategorie": "gemuese",
+   "genuss": 3,
    "haeufig": true,
    "kcal100": 18,
    "naehrstoffe": {
@@ -905,6 +947,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "haeufig": true,
    "kcal100": 26,
    "naehrstoffe": {
@@ -939,6 +982,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 20,
    "naehrstoffe": {
     "eiweiss": 0.9,
@@ -972,6 +1016,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 34,
    "naehrstoffe": {
     "eiweiss": 2.8,
@@ -1005,6 +1050,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "gemuese",
    "haeufig": true,
    "kcal100": 35,
    "naehrstoffe": {
@@ -1039,6 +1085,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 25,
    "naehrstoffe": {
     "eiweiss": 1.9,
@@ -1076,6 +1123,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 23,
    "naehrstoffe": {
     "eiweiss": 2.9,
@@ -1109,6 +1157,7 @@
      "menge": 60
     }
    ],
+   "kategorie": "gemuese",
    "haeufig": true,
    "kcal100": 13,
    "naehrstoffe": {
@@ -1143,6 +1192,7 @@
      "menge": 70
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 14,
    "naehrstoffe": {
     "eiweiss": 0.9,
@@ -1176,6 +1226,7 @@
      "menge": 20
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 25,
    "naehrstoffe": {
     "eiweiss": 2.6,
@@ -1209,6 +1260,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 17,
    "naehrstoffe": {
     "eiweiss": 1.2,
@@ -1242,6 +1294,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 25,
    "naehrstoffe": {
     "eiweiss": 1,
@@ -1275,6 +1328,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "synonyme": [
     "pilze"
    ],
@@ -1311,6 +1365,7 @@
      "menge": 80
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 40,
    "naehrstoffe": {
     "eiweiss": 1.1,
@@ -1344,6 +1399,7 @@
      "menge": 4
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 149,
    "naehrstoffe": {
     "eiweiss": 6.4,
@@ -1377,6 +1433,7 @@
      "menge": 90
     }
    ],
+   "kategorie": "gemuese",
    "synonyme": [
     "porree"
    ],
@@ -1417,6 +1474,7 @@
      "menge": 80
     }
    ],
+   "kategorie": "gemuese",
    "haeufig": true,
    "kcal100": 86,
    "naehrstoffe": {
@@ -1451,6 +1509,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 90,
    "naehrstoffe": {
     "eiweiss": 2,
@@ -1484,6 +1543,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "synonyme": [
     "fritten"
    ],
@@ -1522,6 +1582,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 158,
    "naehrstoffe": {
     "eiweiss": 2.8,
@@ -1555,6 +1616,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 67,
    "naehrstoffe": {
     "eiweiss": 2.3,
@@ -1588,6 +1650,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 84,
    "naehrstoffe": {
     "eiweiss": 5.4,
@@ -1621,6 +1684,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 35,
    "naehrstoffe": {
     "eiweiss": 1.9,
@@ -1654,6 +1718,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 25,
    "naehrstoffe": {
     "eiweiss": 1.3,
@@ -1687,6 +1752,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 31,
    "naehrstoffe": {
     "eiweiss": 1.4,
@@ -1720,6 +1786,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 35,
    "naehrstoffe": {
     "eiweiss": 2.9,
@@ -1753,6 +1820,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 43,
    "naehrstoffe": {
     "eiweiss": 3.4,
@@ -1786,6 +1854,7 @@
      "menge": 80
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 43,
    "naehrstoffe": {
     "eiweiss": 1.6,
@@ -1819,6 +1888,7 @@
      "menge": 40
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 14,
    "naehrstoffe": {
     "eiweiss": 0.7,
@@ -1852,6 +1922,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 31,
    "naehrstoffe": {
     "eiweiss": 1.2,
@@ -1885,6 +1956,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 26,
    "naehrstoffe": {
     "eiweiss": 1,
@@ -1918,6 +1990,8 @@
      "menge": 200
     }
    ],
+   "kategorie": "gemuese",
+   "genuss": 4,
    "kcal100": 20,
    "naehrstoffe": {
     "eiweiss": 2.2,
@@ -1951,6 +2025,7 @@
      "menge": 50
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 16,
    "naehrstoffe": {
     "eiweiss": 0.7,
@@ -1984,6 +2059,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 27,
    "naehrstoffe": {
     "eiweiss": 1.7,
@@ -2017,6 +2093,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "gemuese",
    "kcal100": 19,
    "naehrstoffe": {
     "eiweiss": 0.9,
@@ -2050,6 +2127,8 @@
      "menge": 30
     }
    ],
+   "kategorie": "gemuese",
+   "genuss": 3,
    "kcal100": 116,
    "naehrstoffe": {
     "eiweiss": 0.8,
@@ -2087,6 +2166,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "getreide",
    "haeufig": true,
    "kcal100": 379,
    "naehrstoffe": {
@@ -2121,6 +2201,7 @@
      "menge": 45
     }
    ],
+   "kategorie": "getreide",
    "haeufig": true,
    "kcal100": 252,
    "naehrstoffe": {
@@ -2155,6 +2236,7 @@
      "menge": 45
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 259,
    "naehrstoffe": {
     "eiweiss": 8.5,
@@ -2188,6 +2270,7 @@
      "menge": 30
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 266,
    "naehrstoffe": {
     "eiweiss": 8.9,
@@ -2221,6 +2304,7 @@
      "menge": 60
     }
    ],
+   "kategorie": "getreide",
    "synonyme": [
     "semmel",
     "schrippe"
@@ -2259,6 +2343,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 334,
    "naehrstoffe": {
     "eiweiss": 9.6,
@@ -2292,6 +2377,7 @@
      "menge": 9
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 392,
    "naehrstoffe": {
     "eiweiss": 7.1,
@@ -2325,6 +2411,7 @@
      "menge": 30
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 384,
    "naehrstoffe": {
     "eiweiss": 10,
@@ -2358,6 +2445,7 @@
      "menge": 60
     }
    ],
+   "kategorie": "getreide",
    "haeufig": true,
    "kcal100": 406,
    "naehrstoffe": {
@@ -2392,6 +2480,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "getreide",
    "synonyme": [
     "reis"
    ],
@@ -2429,6 +2518,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 123,
    "naehrstoffe": {
     "eiweiss": 2.7,
@@ -2462,6 +2552,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "getreide",
    "synonyme": [
     "spaghetti",
     "pasta"
@@ -2500,6 +2591,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 149,
    "naehrstoffe": {
     "eiweiss": 6,
@@ -2533,6 +2625,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 112,
    "naehrstoffe": {
     "eiweiss": 3.8,
@@ -2566,6 +2659,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 83,
    "naehrstoffe": {
     "eiweiss": 3.1,
@@ -2599,6 +2693,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 120,
    "naehrstoffe": {
     "eiweiss": 4.4,
@@ -2632,6 +2727,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 119,
    "naehrstoffe": {
     "eiweiss": 3.5,
@@ -2665,6 +2761,7 @@
      "menge": 50
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 489,
    "naehrstoffe": {
     "eiweiss": 13.7,
@@ -2698,6 +2795,7 @@
      "menge": 30
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 384,
    "naehrstoffe": {
     "eiweiss": 5.9,
@@ -2731,6 +2829,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "getreide",
    "kcal100": 364,
    "naehrstoffe": {
     "eiweiss": 10.3,
@@ -2764,6 +2863,7 @@
      "menge": 55
     }
    ],
+   "kategorie": "ei",
    "haeufig": true,
    "kcal100": 155,
    "naehrstoffe": {
@@ -2798,6 +2898,7 @@
      "menge": 120
     }
    ],
+   "kategorie": "ei",
    "kcal100": 149,
    "naehrstoffe": {
     "eiweiss": 10,
@@ -2831,6 +2932,7 @@
      "menge": 46
     }
    ],
+   "kategorie": "ei",
    "kcal100": 196,
    "naehrstoffe": {
     "eiweiss": 13.6,
@@ -2864,6 +2966,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fleisch",
    "synonyme": [
     "hühnchen",
     "huhn"
@@ -2902,6 +3005,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fleisch",
    "synonyme": [
     "truthahn"
    ],
@@ -2938,6 +3042,7 @@
      "menge": 120
     }
    ],
+   "kategorie": "fleisch",
    "synonyme": [
     "hackfleisch"
    ],
@@ -2974,6 +3079,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fleisch",
    "kcal100": 217,
    "naehrstoffe": {
     "eiweiss": 27.3,
@@ -3007,6 +3113,7 @@
      "menge": 120
     }
    ],
+   "kategorie": "fleisch",
    "synonyme": [
     "schnitzel"
    ],
@@ -3043,6 +3150,7 @@
      "menge": 20
     }
    ],
+   "kategorie": "fleisch",
    "kcal100": 164,
    "naehrstoffe": {
     "eiweiss": 16.6,
@@ -3076,6 +3184,7 @@
      "menge": 20
     }
    ],
+   "kategorie": "fleisch",
    "haeufig": true,
    "kcal100": 425,
    "naehrstoffe": {
@@ -3110,6 +3219,7 @@
      "menge": 80
     }
    ],
+   "kategorie": "fleisch",
    "kcal100": 325,
    "naehrstoffe": {
     "eiweiss": 18.5,
@@ -3143,6 +3253,7 @@
      "menge": 15
     }
    ],
+   "kategorie": "fleisch",
    "kcal100": 305,
    "naehrstoffe": {
     "eiweiss": 12.4,
@@ -3176,6 +3287,7 @@
      "menge": 8
     }
    ],
+   "kategorie": "fleisch",
    "kcal100": 548,
    "naehrstoffe": {
     "eiweiss": 35.7,
@@ -3209,6 +3321,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fisch",
    "haeufig": true,
    "kcal100": 206,
    "naehrstoffe": {
@@ -3243,6 +3356,7 @@
      "menge": 120
     }
    ],
+   "kategorie": "fisch",
    "kcal100": 86,
    "naehrstoffe": {
     "eiweiss": 19.4,
@@ -3276,6 +3390,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fisch",
    "kcal100": 168,
    "naehrstoffe": {
     "eiweiss": 23.8,
@@ -3309,6 +3424,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fisch",
    "kcal100": 105,
    "naehrstoffe": {
     "eiweiss": 22.8,
@@ -3342,6 +3458,7 @@
      "menge": 50
     }
    ],
+   "kategorie": "fisch",
    "kcal100": 262,
    "naehrstoffe": {
     "eiweiss": 14.2,
@@ -3375,6 +3492,8 @@
      "menge": 100
     }
    ],
+   "kategorie": "fisch",
+   "genuss": 4,
    "kcal100": 119,
    "naehrstoffe": {
     "eiweiss": 22.8,
@@ -3408,6 +3527,7 @@
      "menge": 90
     }
    ],
+   "kategorie": "fisch",
    "kcal100": 277,
    "naehrstoffe": {
     "eiweiss": 11,
@@ -3441,6 +3561,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "huelsen",
    "haeufig": true,
    "kcal100": 116,
    "naehrstoffe": {
@@ -3475,6 +3596,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "huelsen",
    "haeufig": true,
    "kcal100": 164,
    "naehrstoffe": {
@@ -3509,6 +3631,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "huelsen",
    "kcal100": 127,
    "naehrstoffe": {
     "eiweiss": 8.7,
@@ -3542,6 +3665,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "huelsen",
    "kcal100": 139,
    "naehrstoffe": {
     "eiweiss": 9.7,
@@ -3575,6 +3699,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "huelsen",
    "haeufig": true,
    "kcal100": 144,
    "naehrstoffe": {
@@ -3609,6 +3734,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "huelsen",
    "kcal100": 192,
    "naehrstoffe": {
     "eiweiss": 20.3,
@@ -3642,6 +3768,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "huelsen",
    "kcal100": 121,
    "naehrstoffe": {
     "eiweiss": 11.9,
@@ -3675,6 +3802,8 @@
      "menge": 30
     }
    ],
+   "kategorie": "huelsen",
+   "genuss": 3,
    "haeufig": true,
    "kcal100": 237,
    "naehrstoffe": {
@@ -3709,6 +3838,8 @@
      "menge": 30
     }
    ],
+   "kategorie": "nuesse",
+   "genuss": 3,
    "kcal100": 579,
    "naehrstoffe": {
     "eiweiss": 21.2,
@@ -3742,6 +3873,8 @@
      "menge": 30
     }
    ],
+   "kategorie": "nuesse",
+   "genuss": 3,
    "kcal100": 654,
    "naehrstoffe": {
     "eiweiss": 15.2,
@@ -3775,6 +3908,8 @@
      "menge": 30
     }
    ],
+   "kategorie": "nuesse",
+   "genuss": 3,
    "kcal100": 628,
    "naehrstoffe": {
     "eiweiss": 15,
@@ -3808,6 +3943,7 @@
      "menge": 30
     }
    ],
+   "kategorie": "nuesse",
    "kcal100": 553,
    "naehrstoffe": {
     "eiweiss": 18.2,
@@ -3841,6 +3977,7 @@
      "menge": 30
     }
    ],
+   "kategorie": "nuesse",
    "kcal100": 567,
    "naehrstoffe": {
     "eiweiss": 25.8,
@@ -3874,6 +4011,8 @@
      "menge": 30
     }
    ],
+   "kategorie": "nuesse",
+   "genuss": 4,
    "kcal100": 560,
    "naehrstoffe": {
     "eiweiss": 20.2,
@@ -3907,6 +4046,7 @@
      "menge": 16
     }
    ],
+   "kategorie": "nuesse",
    "kcal100": 598,
    "naehrstoffe": {
     "eiweiss": 22.2,
@@ -3940,6 +4080,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "nuesse",
    "kcal100": 584,
    "naehrstoffe": {
     "eiweiss": 20.8,
@@ -3973,6 +4114,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "nuesse",
    "kcal100": 534,
    "naehrstoffe": {
     "eiweiss": 18.3,
@@ -4006,6 +4148,7 @@
      "menge": 12
     }
    ],
+   "kategorie": "nuesse",
    "kcal100": 486,
    "naehrstoffe": {
     "eiweiss": 16.5,
@@ -4039,6 +4182,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "nuesse",
    "kcal100": 559,
    "naehrstoffe": {
     "eiweiss": 30.2,
@@ -4072,6 +4216,7 @@
      "menge": 9
     }
    ],
+   "kategorie": "nuesse",
    "kcal100": 573,
    "naehrstoffe": {
     "eiweiss": 17.7,
@@ -4105,6 +4250,7 @@
      "menge": 30
     }
    ],
+   "kategorie": "nuesse",
    "haeufig": true,
    "kcal100": 600,
    "naehrstoffe": null,
@@ -4122,6 +4268,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "milch",
    "kcal100": 61,
    "naehrstoffe": {
     "eiweiss": 3.2,
@@ -4155,6 +4302,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "milch",
    "synonyme": [
     "milch 1,5"
    ],
@@ -4192,6 +4340,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "milch",
    "kcal100": 35,
    "naehrstoffe": {
     "eiweiss": 3.4,
@@ -4225,6 +4374,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "milch",
    "kcal100": 54,
    "naehrstoffe": {
     "eiweiss": 3.3,
@@ -4258,6 +4408,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "milch",
    "kcal100": 61,
    "naehrstoffe": {
     "eiweiss": 3.5,
@@ -4291,6 +4442,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "milch",
    "haeufig": true,
    "kcal100": 63,
    "naehrstoffe": {
@@ -4325,6 +4477,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "milch",
    "synonyme": [
     "quark"
    ],
@@ -4363,6 +4516,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "milch",
    "synonyme": [
     "körniger frischkäse"
    ],
@@ -4400,6 +4554,7 @@
      "menge": 40
     }
    ],
+   "kategorie": "milch",
    "haeufig": true,
    "kcal100": 356,
    "naehrstoffe": {
@@ -4434,6 +4589,7 @@
      "menge": 40
     }
    ],
+   "kategorie": "milch",
    "kcal100": 393,
    "naehrstoffe": {
     "eiweiss": 27,
@@ -4467,6 +4623,8 @@
      "menge": 125
     }
    ],
+   "kategorie": "milch",
+   "genuss": 3,
    "kcal100": 299,
    "naehrstoffe": {
     "eiweiss": 22.2,
@@ -4500,6 +4658,8 @@
      "menge": 50
     }
    ],
+   "kategorie": "milch",
+   "genuss": 3,
    "kcal100": 265,
    "naehrstoffe": {
     "eiweiss": 14.2,
@@ -4533,6 +4693,8 @@
      "menge": 8
     }
    ],
+   "kategorie": "milch",
+   "genuss": 4,
    "kcal100": 392,
    "naehrstoffe": {
     "eiweiss": 35.8,
@@ -4566,6 +4728,8 @@
      "menge": 30
     }
    ],
+   "kategorie": "milch",
+   "genuss": 4,
    "kcal100": 300,
    "naehrstoffe": {
     "eiweiss": 19.8,
@@ -4599,6 +4763,7 @@
      "menge": 15
     }
    ],
+   "kategorie": "milch",
    "kcal100": 350,
    "naehrstoffe": {
     "eiweiss": 6.2,
@@ -4636,6 +4801,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "milch",
    "haeufig": true,
    "kcal100": 717,
    "naehrstoffe": {
@@ -4670,6 +4836,7 @@
      "menge": 15
     }
    ],
+   "kategorie": "milch",
    "kcal100": 340,
    "naehrstoffe": {
     "eiweiss": 2.8,
@@ -4703,6 +4870,7 @@
      "menge": 15
     }
    ],
+   "kategorie": "milch",
    "kcal100": 198,
    "naehrstoffe": {
     "eiweiss": 2.4,
@@ -4740,6 +4908,8 @@
      "menge": 100
     }
    ],
+   "kategorie": "milch",
+   "genuss": 4,
    "haeufig": true,
    "kcal100": 207,
    "naehrstoffe": {
@@ -4774,6 +4944,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "fette",
    "haeufig": true,
    "kcal100": 884,
    "naehrstoffe": {
@@ -4808,6 +4979,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "fette",
    "kcal100": 884,
    "naehrstoffe": {
     "eiweiss": 0,
@@ -4841,6 +5013,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "fette",
    "kcal100": 884,
    "naehrstoffe": {
     "eiweiss": 0,
@@ -4874,6 +5047,7 @@
      "menge": 10
     }
    ],
+   "kategorie": "fette",
    "kcal100": 892,
    "naehrstoffe": {
     "eiweiss": 0,
@@ -4907,6 +5081,7 @@
      "menge": 15
     }
    ],
+   "kategorie": "fette",
    "kcal100": 680,
    "naehrstoffe": {
     "eiweiss": 1,
@@ -4940,6 +5115,7 @@
      "menge": 17
     }
    ],
+   "kategorie": "fette",
    "kcal100": 101,
    "naehrstoffe": {
     "eiweiss": 1,
@@ -4973,6 +5149,7 @@
      "menge": 5
     }
    ],
+   "kategorie": "fette",
    "kcal100": 60,
    "naehrstoffe": {
     "eiweiss": 3.7,
@@ -5006,6 +5183,7 @@
      "menge": 16
     }
    ],
+   "kategorie": "fette",
    "kcal100": 53,
    "naehrstoffe": {
     "eiweiss": 8.1,
@@ -5039,6 +5217,7 @@
      "menge": 120
     }
    ],
+   "kategorie": "fette",
    "kcal100": 50,
    "naehrstoffe": {
     "eiweiss": 1.4,
@@ -5076,6 +5255,7 @@
      "menge": 5
     }
    ],
+   "kategorie": "suesses",
    "synonyme": [
     "schokolade"
    ],
@@ -5117,6 +5297,8 @@
      "menge": 5
     }
    ],
+   "kategorie": "suesses",
+   "genuss": 4,
    "kcal100": 480,
    "naehrstoffe": {
     "eiweiss": 4.2,
@@ -5150,6 +5332,7 @@
      "menge": 30
     }
    ],
+   "kategorie": "suesses",
    "haeufig": true,
    "kcal100": 396,
    "naehrstoffe": {
@@ -5184,6 +5367,7 @@
      "menge": 20
     }
    ],
+   "kategorie": "suesses",
    "synonyme": [
     "plätzchen"
    ],
@@ -5221,6 +5405,7 @@
      "menge": 30
     }
    ],
+   "kategorie": "suesses",
    "haeufig": true,
    "kcal100": 532,
    "naehrstoffe": {
@@ -5255,6 +5440,7 @@
      "menge": 20
     }
    ],
+   "kategorie": "suesses",
    "kcal100": 387,
    "naehrstoffe": {
     "eiweiss": 12.9,
@@ -5288,6 +5474,8 @@
      "menge": 7
     }
    ],
+   "kategorie": "suesses",
+   "genuss": 3,
    "kcal100": 304,
    "naehrstoffe": {
     "eiweiss": 0.3,
@@ -5321,6 +5509,7 @@
      "menge": 4
     }
    ],
+   "kategorie": "suesses",
    "kcal100": 387,
    "naehrstoffe": {
     "eiweiss": 0,
@@ -5354,6 +5543,7 @@
      "menge": 15
     }
    ],
+   "kategorie": "suesses",
    "synonyme": [
     "konfitüre"
    ],
@@ -5391,6 +5581,7 @@
      "menge": 25
     }
    ],
+   "kategorie": "suesses",
    "kcal100": 471,
    "naehrstoffe": {
     "eiweiss": 10.1,
@@ -5424,6 +5615,7 @@
      "menge": 250
     }
    ],
+   "kategorie": "getraenke",
    "synonyme": [
     "leitungswasser",
     "mineralwasser"
@@ -5462,6 +5654,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "getraenke",
    "haeufig": true,
    "kcal100": 1,
    "naehrstoffe": {
@@ -5496,6 +5689,7 @@
      "menge": 250
     }
    ],
+   "kategorie": "getraenke",
    "haeufig": true,
    "kcal100": 1,
    "naehrstoffe": {
@@ -5534,6 +5728,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "getraenke",
    "haeufig": true,
    "kcal100": 42,
    "naehrstoffe": {
@@ -5568,6 +5763,7 @@
      "menge": 330
     }
    ],
+   "kategorie": "getraenke",
    "kcal100": 2,
    "naehrstoffe": {
     "eiweiss": 0.1,
@@ -5601,6 +5797,7 @@
      "menge": 250
     }
    ],
+   "kategorie": "getraenke",
    "kcal100": 41,
    "naehrstoffe": {
     "eiweiss": 0.1,
@@ -5634,6 +5831,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "getraenke",
    "haeufig": true,
    "kcal100": 46,
    "naehrstoffe": {
@@ -5668,6 +5866,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "getraenke",
    "kcal100": 45,
    "naehrstoffe": {
     "eiweiss": 0.7,
@@ -5705,6 +5904,8 @@
      "menge": 330
     }
    ],
+   "kategorie": "getraenke",
+   "genuss": 3,
    "haeufig": true,
    "kcal100": 43,
    "naehrstoffe": {
@@ -5739,6 +5940,8 @@
      "menge": 150
     }
    ],
+   "kategorie": "getraenke",
+   "genuss": 3,
    "kcal100": 85,
    "naehrstoffe": {
     "eiweiss": 0.1,
@@ -5772,6 +5975,8 @@
      "menge": 150
     }
    ],
+   "kategorie": "getraenke",
+   "genuss": 3,
    "haeufig": true,
    "kcal100": 82,
    "naehrstoffe": {
@@ -5806,6 +6011,7 @@
      "menge": 250
     }
    ],
+   "kategorie": "fertig",
    "haeufig": true,
    "kcal100": 100,
    "naehrstoffe": null,
@@ -5823,6 +6029,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 130,
    "naehrstoffe": null,
    "quelle": {
@@ -5839,6 +6046,7 @@
      "menge": 300
     }
    ],
+   "kategorie": "fertig",
    "haeufig": true,
    "kcal100": 35,
    "naehrstoffe": null,
@@ -5856,6 +6064,7 @@
      "menge": 300
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 80,
    "naehrstoffe": null,
    "quelle": {
@@ -5872,6 +6081,7 @@
      "menge": 350
     }
    ],
+   "kategorie": "fertig",
    "haeufig": true,
    "kcal100": 140,
    "naehrstoffe": null,
@@ -5889,6 +6099,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fertig",
    "haeufig": true,
    "kcal100": 266,
    "naehrstoffe": null,
@@ -5906,6 +6117,7 @@
      "menge": 300
     }
    ],
+   "kategorie": "fertig",
    "haeufig": true,
    "kcal100": 215,
    "naehrstoffe": null,
@@ -5923,6 +6135,8 @@
      "menge": 150
     }
    ],
+   "kategorie": "fertig",
+   "genuss": 4,
    "haeufig": true,
    "kcal100": 45,
    "naehrstoffe": null,
@@ -5940,6 +6154,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 45,
    "naehrstoffe": null,
    "quelle": {
@@ -5956,6 +6171,7 @@
      "menge": 200
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 160,
    "naehrstoffe": null,
    "quelle": {
@@ -5972,6 +6188,7 @@
      "menge": 120
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 130,
    "naehrstoffe": null,
    "quelle": {
@@ -5988,6 +6205,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 130,
    "naehrstoffe": null,
    "quelle": {
@@ -6004,6 +6222,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fertig",
    "synonyme": [
     "wiener schnitzel"
    ],
@@ -6023,6 +6242,7 @@
      "menge": 250
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 230,
    "naehrstoffe": null,
    "quelle": {
@@ -6039,6 +6259,7 @@
      "menge": 80
     }
    ],
+   "kategorie": "fertig",
    "synonyme": [
     "fleischkäse"
    ],
@@ -6058,6 +6279,7 @@
      "menge": 15
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 380,
    "naehrstoffe": null,
    "quelle": {
@@ -6074,6 +6296,7 @@
      "menge": 150
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 190,
    "naehrstoffe": null,
    "quelle": {
@@ -6090,6 +6313,7 @@
      "menge": 70
     }
    ],
+   "kategorie": "fertig",
    "synonyme": [
     "kuchen"
    ],
@@ -6109,6 +6333,7 @@
      "menge": 100
     }
    ],
+   "kategorie": "fertig",
    "synonyme": [
     "eierkuchen",
     "crêpe"
@@ -6129,7 +6354,5902 @@
      "menge": 10
     }
    ],
+   "kategorie": "fertig",
    "kcal100": 540,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "grapefruit",
+   "name": "Grapefruit",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 230
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 30,
+   "naehrstoffe": {
+    "eiweiss": 0.6,
+    "fett": 0.1,
+    "kohlenhydrate": 7.5,
+    "zucker": null,
+    "ballaststoffe": 1.1,
+    "kalzium": 15,
+    "eisen": 0.1,
+    "magnesium": 8,
+    "kalium": 127,
+    "natrium": 0,
+    "zink": 0.1,
+    "vitamin_c": 37,
+    "folat": 9
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174675,
+    "beschreibung": "Grapefruit, raw, pink and red, Florida"
+   }
+  },
+  {
+   "id": "nektarine",
+   "name": "Nektarine",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 140
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 44,
+   "naehrstoffe": {
+    "eiweiss": 1.1,
+    "fett": 0.3,
+    "kohlenhydrate": 10.6,
+    "zucker": 7.9,
+    "ballaststoffe": 1.7,
+    "kalzium": 6,
+    "eisen": 0.3,
+    "magnesium": 9,
+    "kalium": 201,
+    "natrium": 0,
+    "zink": 0.2,
+    "vitamin_c": 5.4,
+    "folat": 5
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169914,
+    "beschreibung": "Nectarines, raw"
+   }
+  },
+  {
+   "id": "kaki",
+   "name": "Kaki",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 170
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 70,
+   "naehrstoffe": {
+    "eiweiss": 0.6,
+    "fett": 0.2,
+    "kohlenhydrate": 18.6,
+    "zucker": 12.5,
+    "ballaststoffe": 3.6,
+    "kalzium": 8,
+    "eisen": 0.2,
+    "magnesium": 9,
+    "kalium": 161,
+    "natrium": 1,
+    "zink": 0.1,
+    "vitamin_c": 7.5,
+    "folat": 8
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169941,
+    "beschreibung": "Persimmons, japanese, raw"
+   }
+  },
+  {
+   "id": "papaya",
+   "name": "Papaya",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 43,
+   "naehrstoffe": {
+    "eiweiss": 0.5,
+    "fett": 0.3,
+    "kohlenhydrate": 10.8,
+    "zucker": 7.8,
+    "ballaststoffe": 1.7,
+    "kalzium": 20,
+    "eisen": 0.3,
+    "magnesium": 21,
+    "kalium": 182,
+    "natrium": 8,
+    "zink": 0.1,
+    "vitamin_c": 60.9,
+    "folat": 37
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169926,
+    "beschreibung": "Papayas, raw"
+   }
+  },
+  {
+   "id": "passionsfrucht",
+   "name": "Passionsfrucht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 18
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 97,
+   "naehrstoffe": {
+    "eiweiss": 2.2,
+    "fett": 0.7,
+    "kohlenhydrate": 23.4,
+    "zucker": 11.2,
+    "ballaststoffe": 10.4,
+    "kalzium": 12,
+    "eisen": 1.6,
+    "magnesium": 29,
+    "kalium": 348,
+    "natrium": 28,
+    "zink": 0.1,
+    "vitamin_c": 30,
+    "folat": 14
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169108,
+    "beschreibung": "Passion-fruit, (granadilla), purple, raw"
+   }
+  },
+  {
+   "id": "granatapfel",
+   "name": "Granatapfel",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "½ Stück",
+     "menge": 140
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 83,
+   "naehrstoffe": {
+    "eiweiss": 1.7,
+    "fett": 1.2,
+    "kohlenhydrate": 18.7,
+    "zucker": 13.7,
+    "ballaststoffe": 4,
+    "kalzium": 10,
+    "eisen": 0.3,
+    "magnesium": 12,
+    "kalium": 236,
+    "natrium": 3,
+    "zink": 0.4,
+    "vitamin_c": 10.2,
+    "folat": 38
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169134,
+    "beschreibung": "Pomegranates, raw"
+   }
+  },
+  {
+   "id": "rhabarber",
+   "name": "Rhabarber",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stange",
+     "menge": 50
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 21,
+   "naehrstoffe": {
+    "eiweiss": 0.9,
+    "fett": 0.2,
+    "kohlenhydrate": 4.5,
+    "zucker": 1.1,
+    "ballaststoffe": 1.8,
+    "kalzium": 86,
+    "eisen": 0.2,
+    "magnesium": 12,
+    "kalium": 288,
+    "natrium": 4,
+    "zink": 0.1,
+    "vitamin_c": 8,
+    "folat": 7
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 167758,
+    "beschreibung": "Rhubarb, raw"
+   }
+  },
+  {
+   "id": "johannisbeeren",
+   "name": "Johannisbeeren",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 50
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 63,
+   "naehrstoffe": {
+    "eiweiss": 1.4,
+    "fett": 0.4,
+    "kohlenhydrate": 15.4,
+    "zucker": null,
+    "ballaststoffe": null,
+    "kalzium": 55,
+    "eisen": 1.5,
+    "magnesium": 24,
+    "kalium": 322,
+    "natrium": 2,
+    "zink": 0.3,
+    "vitamin_c": 181,
+    "folat": null
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173963,
+    "beschreibung": "Currants, european black, raw"
+   }
+  },
+  {
+   "id": "brombeeren",
+   "name": "Brombeeren",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 70
+    }
+   ],
+   "kategorie": "obst",
+   "genuss": 4,
+   "kcal100": 43,
+   "naehrstoffe": {
+    "eiweiss": 1.4,
+    "fett": 0.5,
+    "kohlenhydrate": 9.6,
+    "zucker": 4.9,
+    "ballaststoffe": 5.3,
+    "kalzium": 29,
+    "eisen": 0.6,
+    "magnesium": 20,
+    "kalium": 162,
+    "natrium": 1,
+    "zink": 0.5,
+    "vitamin_c": 21,
+    "folat": 25
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173946,
+    "beschreibung": "Blackberries, raw"
+   }
+  },
+  {
+   "id": "stachelbeeren",
+   "name": "Stachelbeeren",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 60
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 44,
+   "naehrstoffe": {
+    "eiweiss": 0.9,
+    "fett": 0.6,
+    "kohlenhydrate": 10.2,
+    "zucker": null,
+    "ballaststoffe": 4.3,
+    "kalzium": 25,
+    "eisen": 0.3,
+    "magnesium": 10,
+    "kalium": 198,
+    "natrium": 1,
+    "zink": 0.1,
+    "vitamin_c": 27.7,
+    "folat": 6
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173030,
+    "beschreibung": "Gooseberries, raw"
+   }
+  },
+  {
+   "id": "cranberries",
+   "name": "Cranberries",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 50
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 46,
+   "naehrstoffe": {
+    "eiweiss": 0.5,
+    "fett": 0.1,
+    "kohlenhydrate": 12,
+    "zucker": 4.3,
+    "ballaststoffe": 3.6,
+    "kalzium": 8,
+    "eisen": 0.2,
+    "magnesium": 6,
+    "kalium": 80,
+    "natrium": 2,
+    "zink": 0.1,
+    "vitamin_c": 14,
+    "folat": 1
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171722,
+    "beschreibung": "Cranberries, raw"
+   }
+  },
+  {
+   "id": "trockenaprikosen",
+   "name": "Aprikosen, getrocknet",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "3 Stück",
+     "menge": 30
+    }
+   ],
+   "kategorie": "obst",
+   "genuss": 3,
+   "kcal100": 241,
+   "naehrstoffe": {
+    "eiweiss": 3.4,
+    "fett": 0.5,
+    "kohlenhydrate": 62.6,
+    "zucker": 53.4,
+    "ballaststoffe": 7.3,
+    "kalzium": 55,
+    "eisen": 2.7,
+    "magnesium": 32,
+    "kalium": 1162,
+    "natrium": 10,
+    "zink": 0.4,
+    "vitamin_c": 1,
+    "folat": 10
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173941,
+    "beschreibung": "Apricots, dried, sulfured, uncooked"
+   }
+  },
+  {
+   "id": "trockenpflaumen",
+   "name": "Backpflaumen, getrocknet",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "3 Stück",
+     "menge": 30
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 240,
+   "naehrstoffe": {
+    "eiweiss": 2.2,
+    "fett": 0.4,
+    "kohlenhydrate": 63.9,
+    "zucker": 38.1,
+    "ballaststoffe": 7.1,
+    "kalzium": 43,
+    "eisen": 0.9,
+    "magnesium": 41,
+    "kalium": 732,
+    "natrium": 2,
+    "zink": 0.4,
+    "vitamin_c": 0.6,
+    "folat": 4
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168162,
+    "beschreibung": "Plums, dried (prunes), uncooked"
+   }
+  },
+  {
+   "id": "trockenfeigen",
+   "name": "Feigen, getrocknet",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Stück",
+     "menge": 40
+    }
+   ],
+   "kategorie": "obst",
+   "genuss": 4,
+   "kcal100": 249,
+   "naehrstoffe": {
+    "eiweiss": 3.3,
+    "fett": 0.9,
+    "kohlenhydrate": 63.9,
+    "zucker": 47.9,
+    "ballaststoffe": 9.8,
+    "kalzium": 162,
+    "eisen": 2,
+    "magnesium": 68,
+    "kalium": 680,
+    "natrium": 10,
+    "zink": 0.6,
+    "vitamin_c": 1.2,
+    "folat": 9
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174665,
+    "beschreibung": "Figs, dried, uncooked"
+   }
+  },
+  {
+   "id": "kokosnuss",
+   "name": "Kokosnuss, frisch",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 30
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 354,
+   "naehrstoffe": {
+    "eiweiss": 3.3,
+    "fett": 33.5,
+    "kohlenhydrate": 15.2,
+    "zucker": 6.2,
+    "ballaststoffe": 9,
+    "kalzium": 14,
+    "eisen": 2.4,
+    "magnesium": 32,
+    "kalium": 356,
+    "natrium": 20,
+    "zink": 1.1,
+    "vitamin_c": 3.3,
+    "folat": 26
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170169,
+    "beschreibung": "Nuts, coconut meat, raw"
+   }
+  },
+  {
+   "id": "litschi",
+   "name": "Litschi",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "5 Stück",
+     "menge": 50
+    }
+   ],
+   "kategorie": "obst",
+   "genuss": 4,
+   "kcal100": 66,
+   "naehrstoffe": {
+    "eiweiss": 0.8,
+    "fett": 0.4,
+    "kohlenhydrate": 16.5,
+    "zucker": 15.2,
+    "ballaststoffe": 1.3,
+    "kalzium": 5,
+    "eisen": 0.3,
+    "magnesium": 10,
+    "kalium": 171,
+    "natrium": 1,
+    "zink": 0.1,
+    "vitamin_c": 71.5,
+    "folat": 14
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169086,
+    "beschreibung": "Litchis, raw"
+   }
+  },
+  {
+   "id": "clementine",
+   "name": "Clementine",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 75
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 47,
+   "naehrstoffe": {
+    "eiweiss": 0.9,
+    "fett": 0.2,
+    "kohlenhydrate": 12,
+    "zucker": 9.2,
+    "ballaststoffe": 1.7,
+    "kalzium": 30,
+    "eisen": 0.1,
+    "magnesium": 10,
+    "kalium": 177,
+    "natrium": 1,
+    "zink": 0.1,
+    "vitamin_c": 48.8,
+    "folat": 24
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168195,
+    "beschreibung": "Clementines, raw"
+   }
+  },
+  {
+   "id": "pomelo",
+   "name": "Pomelo",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "½ Stück",
+     "menge": 300
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 38,
+   "naehrstoffe": {
+    "eiweiss": 0.8,
+    "fett": 0,
+    "kohlenhydrate": 9.6,
+    "zucker": null,
+    "ballaststoffe": 1,
+    "kalzium": 4,
+    "eisen": 0.1,
+    "magnesium": 6,
+    "kalium": 216,
+    "natrium": 1,
+    "zink": 0.1,
+    "vitamin_c": 61,
+    "folat": null
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 167754,
+    "beschreibung": "Pummelo, raw"
+   }
+  },
+  {
+   "id": "apfelmus",
+   "name": "Apfelmus, ungesüßt",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 125
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 42,
+   "naehrstoffe": {
+    "eiweiss": 0.2,
+    "fett": 0.1,
+    "kohlenhydrate": 11.3,
+    "zucker": 9.4,
+    "ballaststoffe": 1.1,
+    "kalzium": 4,
+    "eisen": 0.2,
+    "magnesium": 3,
+    "kalium": 74,
+    "natrium": 2,
+    "zink": 0,
+    "vitamin_c": 1,
+    "folat": 3
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171695,
+    "beschreibung": "Applesauce, canned, unsweetened, without added ascorbic acid (Includes foods for USDA's Food Distribution Program)"
+   }
+  },
+  {
+   "id": "guave",
+   "name": "Guave",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 55
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 68,
+   "naehrstoffe": {
+    "eiweiss": 2.6,
+    "fett": 1,
+    "kohlenhydrate": 14.3,
+    "zucker": 8.9,
+    "ballaststoffe": 5.4,
+    "kalzium": 18,
+    "eisen": 0.3,
+    "magnesium": 22,
+    "kalium": 417,
+    "natrium": 2,
+    "zink": 0.2,
+    "vitamin_c": 228.3,
+    "folat": 49
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173044,
+    "beschreibung": "Guavas, common, raw"
+   }
+  },
+  {
+   "id": "limette",
+   "name": "Limette",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 65
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 30,
+   "naehrstoffe": {
+    "eiweiss": 0.7,
+    "fett": 0.2,
+    "kohlenhydrate": 10.5,
+    "zucker": 1.7,
+    "ballaststoffe": 2.8,
+    "kalzium": 33,
+    "eisen": 0.6,
+    "magnesium": 6,
+    "kalium": 102,
+    "natrium": 2,
+    "zink": 0.1,
+    "vitamin_c": 29.1,
+    "folat": 8
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168155,
+    "beschreibung": "Limes, raw"
+   }
+  },
+  {
+   "id": "cantaloupe",
+   "name": "Cantaloupe-Melone",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Scheibe",
+     "menge": 200
+    }
+   ],
+   "kategorie": "obst",
+   "kcal100": 34,
+   "naehrstoffe": {
+    "eiweiss": 0.8,
+    "fett": 0.2,
+    "kohlenhydrate": 8.2,
+    "zucker": 7.9,
+    "ballaststoffe": 0.9,
+    "kalzium": 9,
+    "eisen": 0.2,
+    "magnesium": 12,
+    "kalium": 267,
+    "natrium": 16,
+    "zink": 0.2,
+    "vitamin_c": 36.7,
+    "folat": 21
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169092,
+    "beschreibung": "Melons, cantaloupe, raw"
+   }
+  },
+  {
+   "id": "chicoree",
+   "name": "Chicorée",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 80
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 17,
+   "naehrstoffe": {
+    "eiweiss": 0.9,
+    "fett": 0.1,
+    "kohlenhydrate": 4,
+    "zucker": null,
+    "ballaststoffe": 3.1,
+    "kalzium": 19,
+    "eisen": 0.2,
+    "magnesium": 10,
+    "kalium": 211,
+    "natrium": 2,
+    "zink": 0.2,
+    "vitamin_c": 2.8,
+    "folat": 37
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170404,
+    "beschreibung": "Chicory, witloof, raw"
+   }
+  },
+  {
+   "id": "endivie",
+   "name": "Endiviensalat",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Schüssel",
+     "menge": 50
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 17,
+   "naehrstoffe": {
+    "eiweiss": 1.3,
+    "fett": 0.2,
+    "kohlenhydrate": 3.4,
+    "zucker": 0.3,
+    "ballaststoffe": 3.1,
+    "kalzium": 52,
+    "eisen": 0.8,
+    "magnesium": 15,
+    "kalium": 314,
+    "natrium": 22,
+    "zink": 0.8,
+    "vitamin_c": 6.5,
+    "folat": 142
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168412,
+    "beschreibung": "Endive, raw"
+   }
+  },
+  {
+   "id": "radicchio",
+   "name": "Radicchio",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Schüssel",
+     "menge": 40
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 23,
+   "naehrstoffe": {
+    "eiweiss": 1.4,
+    "fett": 0.3,
+    "kohlenhydrate": 4.5,
+    "zucker": 0.6,
+    "ballaststoffe": 0.9,
+    "kalzium": 19,
+    "eisen": 0.6,
+    "magnesium": 13,
+    "kalium": 302,
+    "natrium": 22,
+    "zink": 0.6,
+    "vitamin_c": 8,
+    "folat": 60
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168564,
+    "beschreibung": "Radicchio, raw"
+   }
+  },
+  {
+   "id": "mangold",
+   "name": "Mangold",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 19,
+   "naehrstoffe": {
+    "eiweiss": 1.8,
+    "fett": 0.2,
+    "kohlenhydrate": 3.7,
+    "zucker": 1.1,
+    "ballaststoffe": 1.6,
+    "kalzium": 51,
+    "eisen": 1.8,
+    "magnesium": 81,
+    "kalium": 379,
+    "natrium": 213,
+    "zink": 0.4,
+    "vitamin_c": 30,
+    "folat": 14
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169991,
+    "beschreibung": "Chard, swiss, raw"
+   }
+  },
+  {
+   "id": "pak_choi",
+   "name": "Pak Choi",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 13,
+   "naehrstoffe": {
+    "eiweiss": 1.5,
+    "fett": 0.2,
+    "kohlenhydrate": 2.2,
+    "zucker": 1.2,
+    "ballaststoffe": 1,
+    "kalzium": 105,
+    "eisen": 0.8,
+    "magnesium": 19,
+    "kalium": 252,
+    "natrium": 65,
+    "zink": 0.2,
+    "vitamin_c": 45,
+    "folat": 66
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170390,
+    "beschreibung": "Cabbage, chinese (pak-choi), raw"
+   }
+  },
+  {
+   "id": "chinakohl",
+   "name": "Chinakohl",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 16,
+   "naehrstoffe": {
+    "eiweiss": 1.2,
+    "fett": 0.2,
+    "kohlenhydrate": 3.2,
+    "zucker": 1.4,
+    "ballaststoffe": 1.2,
+    "kalzium": 77,
+    "eisen": 0.3,
+    "magnesium": 13,
+    "kalium": 238,
+    "natrium": 9,
+    "zink": 0.2,
+    "vitamin_c": 27,
+    "folat": 79
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169979,
+    "beschreibung": "Cabbage, chinese (pe-tsai), raw"
+   }
+  },
+  {
+   "id": "wirsing",
+   "name": "Wirsing",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 27,
+   "naehrstoffe": {
+    "eiweiss": 2,
+    "fett": 0.1,
+    "kohlenhydrate": 6.1,
+    "zucker": 2.3,
+    "ballaststoffe": 3.1,
+    "kalzium": 35,
+    "eisen": 0.4,
+    "magnesium": 28,
+    "kalium": 230,
+    "natrium": 28,
+    "zink": 0.3,
+    "vitamin_c": 31,
+    "folat": 80
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170388,
+    "beschreibung": "Cabbage, savoy, raw"
+   }
+  },
+  {
+   "id": "pastinake",
+   "name": "Pastinake",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 75,
+   "naehrstoffe": {
+    "eiweiss": 1.2,
+    "fett": 0.3,
+    "kohlenhydrate": 18,
+    "zucker": 4.8,
+    "ballaststoffe": 4.9,
+    "kalzium": 36,
+    "eisen": 0.6,
+    "magnesium": 29,
+    "kalium": 375,
+    "natrium": 10,
+    "zink": 0.6,
+    "vitamin_c": 17,
+    "folat": 67
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170417,
+    "beschreibung": "Parsnips, raw"
+   }
+  },
+  {
+   "id": "steckrueben",
+   "name": "Steckrübe",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 37,
+   "naehrstoffe": {
+    "eiweiss": 1.1,
+    "fett": 0.2,
+    "kohlenhydrate": 8.6,
+    "zucker": 4.5,
+    "ballaststoffe": 2.3,
+    "kalzium": 43,
+    "eisen": 0.4,
+    "magnesium": 20,
+    "kalium": 305,
+    "natrium": 12,
+    "zink": 0.2,
+    "vitamin_c": 25,
+    "folat": 21
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168454,
+    "beschreibung": "Rutabagas, raw"
+   }
+  },
+  {
+   "id": "meerrettich",
+   "name": "Meerrettich",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 5
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 48,
+   "naehrstoffe": {
+    "eiweiss": 1.2,
+    "fett": 0.7,
+    "kohlenhydrate": 11.3,
+    "zucker": 8,
+    "ballaststoffe": 3.3,
+    "kalzium": 56,
+    "eisen": 0.4,
+    "magnesium": 27,
+    "kalium": 246,
+    "natrium": 420,
+    "zink": 0.8,
+    "vitamin_c": 24.9,
+    "folat": 57
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173472,
+    "beschreibung": "Horseradish, prepared"
+   }
+  },
+  {
+   "id": "artischocke",
+   "name": "Artischocke, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 120
+    }
+   ],
+   "kategorie": "gemuese",
+   "genuss": 3,
+   "kcal100": 53,
+   "naehrstoffe": {
+    "eiweiss": 2.9,
+    "fett": 0.3,
+    "kohlenhydrate": 12,
+    "zucker": 1,
+    "ballaststoffe": 5.7,
+    "kalzium": 21,
+    "eisen": 0.6,
+    "magnesium": 42,
+    "kalium": 286,
+    "natrium": 60,
+    "zink": 0.4,
+    "vitamin_c": 7.4,
+    "folat": 89
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168386,
+    "beschreibung": "Artichokes, (globe or french), cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 33,
+   "naehrstoffe": {
+    "eiweiss": 1.9,
+    "fett": 0.2,
+    "kohlenhydrate": 7.5,
+    "zucker": 1.5,
+    "ballaststoffe": 3.2,
+    "kalzium": 82,
+    "eisen": 0.6,
+    "magnesium": 57,
+    "kalium": 299,
+    "natrium": 7,
+    "zink": 0.6,
+    "vitamin_c": 23,
+    "folat": 60
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169260,
+    "beschreibung": "Okra, raw"
+   }
+  },
+  {
+   "id": "paprika_gelb",
+   "name": "Paprika, gelb",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 150
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 27,
+   "naehrstoffe": {
+    "eiweiss": 1,
+    "fett": 0.2,
+    "kohlenhydrate": 6.3,
+    "zucker": null,
+    "ballaststoffe": 0.9,
+    "kalzium": 11,
+    "eisen": 0.5,
+    "magnesium": 12,
+    "kalium": 212,
+    "natrium": 2,
+    "zink": 0.2,
+    "vitamin_c": 183.5,
+    "folat": 26
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169383,
+    "beschreibung": "Peppers, sweet, yellow, raw"
+   }
+  },
+  {
+   "id": "fruehlingszwiebel",
+   "name": "Frühlingszwiebel",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 15
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 32,
+   "naehrstoffe": {
+    "eiweiss": 1.8,
+    "fett": 0.2,
+    "kohlenhydrate": 7.3,
+    "zucker": 2.3,
+    "ballaststoffe": 2.6,
+    "kalzium": 72,
+    "eisen": 1.5,
+    "magnesium": 20,
+    "kalium": 276,
+    "natrium": 16,
+    "zink": 0.4,
+    "vitamin_c": 18.8,
+    "folat": 64
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170005,
+    "beschreibung": "Onions, spring or scallions (includes tops and bulb), raw"
+   }
+  },
+  {
+   "id": "schalotte",
+   "name": "Schalotte",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 25
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 72,
+   "naehrstoffe": {
+    "eiweiss": 2.5,
+    "fett": 0.1,
+    "kohlenhydrate": 16.8,
+    "zucker": 7.9,
+    "ballaststoffe": 3.2,
+    "kalzium": 37,
+    "eisen": 1.2,
+    "magnesium": 21,
+    "kalium": 334,
+    "natrium": 12,
+    "zink": 0.4,
+    "vitamin_c": 8,
+    "folat": 34
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170499,
+    "beschreibung": "Shallots, raw"
+   }
+  },
+  {
+   "id": "ingwer",
+   "name": "Ingwer",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 10
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 80,
+   "naehrstoffe": {
+    "eiweiss": 1.8,
+    "fett": 0.8,
+    "kohlenhydrate": 17.8,
+    "zucker": 1.7,
+    "ballaststoffe": 2,
+    "kalzium": 16,
+    "eisen": 0.6,
+    "magnesium": 43,
+    "kalium": 415,
+    "natrium": 13,
+    "zink": 0.3,
+    "vitamin_c": 5,
+    "folat": 11
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169231,
+    "beschreibung": "Ginger root, raw"
+   }
+  },
+  {
+   "id": "petersilie",
+   "name": "Petersilie",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 10
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 36,
+   "naehrstoffe": {
+    "eiweiss": 3,
+    "fett": 0.8,
+    "kohlenhydrate": 6.3,
+    "zucker": 0.9,
+    "ballaststoffe": 3.3,
+    "kalzium": 138,
+    "eisen": 6.2,
+    "magnesium": 50,
+    "kalium": 554,
+    "natrium": 56,
+    "zink": 1.1,
+    "vitamin_c": 133,
+    "folat": 152
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170416,
+    "beschreibung": "Parsley, fresh"
+   }
+  },
+  {
+   "id": "schnittlauch",
+   "name": "Schnittlauch",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 3
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 30,
+   "naehrstoffe": {
+    "eiweiss": 3.3,
+    "fett": 0.7,
+    "kohlenhydrate": 4.4,
+    "zucker": 1.9,
+    "ballaststoffe": 2.5,
+    "kalzium": 92,
+    "eisen": 1.6,
+    "magnesium": 42,
+    "kalium": 296,
+    "natrium": 3,
+    "zink": 0.6,
+    "vitamin_c": 58.1,
+    "folat": 105
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169994,
+    "beschreibung": "Chives, raw"
+   }
+  },
+  {
+   "id": "basilikum",
+   "name": "Basilikum",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 10
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 23,
+   "naehrstoffe": {
+    "eiweiss": 3.2,
+    "fett": 0.6,
+    "kohlenhydrate": 2.7,
+    "zucker": 0.3,
+    "ballaststoffe": 1.6,
+    "kalzium": 177,
+    "eisen": 3.2,
+    "magnesium": 64,
+    "kalium": 295,
+    "natrium": 4,
+    "zink": 0.8,
+    "vitamin_c": 18,
+    "folat": 68
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172232,
+    "beschreibung": "Basil, fresh"
+   }
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 10
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 43,
+   "naehrstoffe": {
+    "eiweiss": 3.5,
+    "fett": 1.1,
+    "kohlenhydrate": 7,
+    "zucker": null,
+    "ballaststoffe": 2.1,
+    "kalzium": 208,
+    "eisen": 6.6,
+    "magnesium": 55,
+    "kalium": 738,
+    "natrium": 61,
+    "zink": 0.9,
+    "vitamin_c": 85,
+    "folat": 150
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172233,
+    "beschreibung": "Dill weed, fresh"
+   }
+  },
+  {
+   "id": "minze",
+   "name": "Minze",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 10
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 44,
+   "naehrstoffe": {
+    "eiweiss": 3.3,
+    "fett": 0.7,
+    "kohlenhydrate": 8.4,
+    "zucker": null,
+    "ballaststoffe": 6.8,
+    "kalzium": 199,
+    "eisen": 11.9,
+    "magnesium": 63,
+    "kalium": 458,
+    "natrium": 30,
+    "zink": 1.1,
+    "vitamin_c": 13.3,
+    "folat": 105
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173475,
+    "beschreibung": "Spearmint, fresh"
+   }
+  },
+  {
+   "id": "brunnenkresse",
+   "name": "Brunnenkresse",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 30
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 11,
+   "naehrstoffe": {
+    "eiweiss": 2.3,
+    "fett": 0.1,
+    "kohlenhydrate": 1.3,
+    "zucker": 0.2,
+    "ballaststoffe": 0.5,
+    "kalzium": 120,
+    "eisen": 0.2,
+    "magnesium": 21,
+    "kalium": 330,
+    "natrium": 41,
+    "zink": 0.1,
+    "vitamin_c": 43,
+    "folat": 9
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170068,
+    "beschreibung": "Watercress, raw"
+   }
+  },
+  {
+   "id": "alfalfa",
+   "name": "Alfalfa-Sprossen",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 30
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 23,
+   "naehrstoffe": {
+    "eiweiss": 4,
+    "fett": 0.7,
+    "kohlenhydrate": 2.1,
+    "zucker": 0.2,
+    "ballaststoffe": 1.9,
+    "kalzium": 32,
+    "eisen": 1,
+    "magnesium": 27,
+    "kalium": 79,
+    "natrium": 6,
+    "zink": 0.9,
+    "vitamin_c": 8.2,
+    "folat": 36
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168384,
+    "beschreibung": "Alfalfa seeds, sprouted, raw"
+   }
+  },
+  {
+   "id": "mungbohnensprossen",
+   "name": "Mungbohnensprossen",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 50
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 30,
+   "naehrstoffe": {
+    "eiweiss": 3,
+    "fett": 0.2,
+    "kohlenhydrate": 5.9,
+    "zucker": 4.1,
+    "ballaststoffe": 1.8,
+    "kalzium": 13,
+    "eisen": 0.9,
+    "magnesium": 21,
+    "kalium": 149,
+    "natrium": 6,
+    "zink": 0.4,
+    "vitamin_c": 13.2,
+    "folat": 61
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169957,
+    "beschreibung": "Mung beans, mature seeds, sprouted, raw"
+   }
+  },
+  {
+   "id": "maiskolben",
+   "name": "Maiskolben, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Kolben",
+     "menge": 120
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 96,
+   "naehrstoffe": {
+    "eiweiss": 3.4,
+    "fett": 1.5,
+    "kohlenhydrate": 21,
+    "zucker": 4.5,
+    "ballaststoffe": 2.4,
+    "kalzium": 3,
+    "eisen": 0.5,
+    "magnesium": 26,
+    "kalium": 218,
+    "natrium": 1,
+    "zink": 0.6,
+    "vitamin_c": 5.5,
+    "folat": 23
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169999,
+    "beschreibung": "Corn, sweet, yellow, cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "pellkartoffel",
+   "name": "Pellkartoffeln",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 87,
+   "naehrstoffe": {
+    "eiweiss": 1.9,
+    "fett": 0.1,
+    "kohlenhydrate": 20.1,
+    "zucker": 0.9,
+    "ballaststoffe": 1.8,
+    "kalzium": 5,
+    "eisen": 0.3,
+    "magnesium": 22,
+    "kalium": 379,
+    "natrium": 4,
+    "zink": 0.3,
+    "vitamin_c": 13,
+    "folat": 10
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170438,
+    "beschreibung": "Potatoes, boiled, cooked in skin, flesh, without salt"
+   }
+  },
+  {
+   "id": "rettich",
+   "name": "Rettich (Daikon)",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 18,
+   "naehrstoffe": {
+    "eiweiss": 0.6,
+    "fett": 0.1,
+    "kohlenhydrate": 4.1,
+    "zucker": 2.5,
+    "ballaststoffe": 1.6,
+    "kalzium": 27,
+    "eisen": 0.4,
+    "magnesium": 16,
+    "kalium": 227,
+    "natrium": 21,
+    "zink": 0.2,
+    "vitamin_c": 22,
+    "folat": 28
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168451,
+    "beschreibung": "Radishes, oriental, raw"
+   }
+  },
+  {
+   "id": "tomaten_dose",
+   "name": "Tomaten, Dose",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 16,
+   "naehrstoffe": {
+    "eiweiss": 0.8,
+    "fett": 0.3,
+    "kohlenhydrate": 3.5,
+    "zucker": 2.6,
+    "ballaststoffe": 1.9,
+    "kalzium": 33,
+    "eisen": 0.6,
+    "magnesium": 10,
+    "kalium": 191,
+    "natrium": 115,
+    "zink": 0.1,
+    "vitamin_c": 12.6,
+    "folat": 8
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170051,
+    "beschreibung": "Tomatoes, red, ripe, canned, packed in tomato juice"
+   }
+  },
+  {
+   "id": "tomatenmark",
+   "name": "Tomatenmark",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 15
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 82,
+   "naehrstoffe": {
+    "eiweiss": 4.3,
+    "fett": 0.5,
+    "kohlenhydrate": 18.9,
+    "zucker": 12.2,
+    "ballaststoffe": 4.1,
+    "kalzium": 36,
+    "eisen": 3,
+    "magnesium": 42,
+    "kalium": 1014,
+    "natrium": 59,
+    "zink": 0.6,
+    "vitamin_c": 21.9,
+    "folat": 12
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170459,
+    "beschreibung": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)"
+   }
+  },
+  {
+   "id": "gewuerzgurke",
+   "name": "Gewürzgurke",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 35
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 12,
+   "naehrstoffe": {
+    "eiweiss": 0.5,
+    "fett": 0.3,
+    "kohlenhydrate": 2.4,
+    "zucker": 1.1,
+    "ballaststoffe": 1,
+    "kalzium": 57,
+    "eisen": 0.3,
+    "magnesium": 7,
+    "kalium": 117,
+    "natrium": 809,
+    "zink": 0.1,
+    "vitamin_c": 2.3,
+    "folat": 8
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168558,
+    "beschreibung": "Pickles, cucumber, dill or kosher dill"
+   }
+  },
+  {
+   "id": "rote_bete_gekocht",
+   "name": "Rote Bete, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 44,
+   "naehrstoffe": {
+    "eiweiss": 1.7,
+    "fett": 0.2,
+    "kohlenhydrate": 10,
+    "zucker": 8,
+    "ballaststoffe": 2,
+    "kalzium": 16,
+    "eisen": 0.8,
+    "magnesium": 23,
+    "kalium": 305,
+    "natrium": 77,
+    "zink": 0.4,
+    "vitamin_c": 3.6,
+    "folat": 80
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169146,
+    "beschreibung": "Beets, cooked, boiled, drained"
+   }
+  },
+  {
+   "id": "karotten_gekocht",
+   "name": "Karotten, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 35,
+   "naehrstoffe": {
+    "eiweiss": 0.8,
+    "fett": 0.2,
+    "kohlenhydrate": 8.2,
+    "zucker": 3.5,
+    "ballaststoffe": 3,
+    "kalzium": 30,
+    "eisen": 0.3,
+    "magnesium": 10,
+    "kalium": 235,
+    "natrium": 58,
+    "zink": 0.2,
+    "vitamin_c": 3.6,
+    "folat": 14
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170394,
+    "beschreibung": "Carrots, cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "spinat_gekocht",
+   "name": "Spinat, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 23,
+   "naehrstoffe": {
+    "eiweiss": 3,
+    "fett": 0.3,
+    "kohlenhydrate": 3.8,
+    "zucker": 0.4,
+    "ballaststoffe": 2.4,
+    "kalzium": 136,
+    "eisen": 3.6,
+    "magnesium": 87,
+    "kalium": 466,
+    "natrium": 70,
+    "zink": 0.8,
+    "vitamin_c": 9.8,
+    "folat": 146
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168463,
+    "beschreibung": "Spinach, cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "blumenkohl_gekocht",
+   "name": "Blumenkohl, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 23,
+   "naehrstoffe": {
+    "eiweiss": 1.8,
+    "fett": 0.5,
+    "kohlenhydrate": 4.1,
+    "zucker": 2.1,
+    "ballaststoffe": 2.3,
+    "kalzium": 16,
+    "eisen": 0.3,
+    "magnesium": 9,
+    "kalium": 142,
+    "natrium": 15,
+    "zink": 0.2,
+    "vitamin_c": 44.3,
+    "folat": 44
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170397,
+    "beschreibung": "Cauliflower, cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "zucchini_gekocht",
+   "name": "Zucchini, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 15,
+   "naehrstoffe": {
+    "eiweiss": 1.1,
+    "fett": 0.4,
+    "kohlenhydrate": 2.7,
+    "zucker": 1.7,
+    "ballaststoffe": 1,
+    "kalzium": 18,
+    "eisen": 0.4,
+    "magnesium": 19,
+    "kalium": 264,
+    "natrium": 3,
+    "zink": 0.3,
+    "vitamin_c": 12.9,
+    "folat": 28
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169292,
+    "beschreibung": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "kuerbis_gekocht",
+   "name": "Kürbis, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 20,
+   "naehrstoffe": {
+    "eiweiss": 0.7,
+    "fett": 0.1,
+    "kohlenhydrate": 4.9,
+    "zucker": 2.1,
+    "ballaststoffe": 1.1,
+    "kalzium": 15,
+    "eisen": 0.6,
+    "magnesium": 9,
+    "kalium": 230,
+    "natrium": 1,
+    "zink": 0.2,
+    "vitamin_c": 4.7,
+    "folat": 9
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168449,
+    "beschreibung": "Pumpkin, cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "spargel_gekocht",
+   "name": "Spargel, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 22,
+   "naehrstoffe": {
+    "eiweiss": 2.4,
+    "fett": 0.2,
+    "kohlenhydrate": 4.1,
+    "zucker": 1.3,
+    "ballaststoffe": 2,
+    "kalzium": 23,
+    "eisen": 0.9,
+    "magnesium": 14,
+    "kalium": 224,
+    "natrium": 14,
+    "zink": 0.6,
+    "vitamin_c": 7.7,
+    "folat": 149
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168390,
+    "beschreibung": "Asparagus, cooked, boiled, drained"
+   }
+  },
+  {
+   "id": "rosenkohl_gekocht",
+   "name": "Rosenkohl, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 36,
+   "naehrstoffe": {
+    "eiweiss": 2.6,
+    "fett": 0.5,
+    "kohlenhydrate": 7.1,
+    "zucker": 1.7,
+    "ballaststoffe": 2.6,
+    "kalzium": 36,
+    "eisen": 1.2,
+    "magnesium": 20,
+    "kalium": 317,
+    "natrium": 21,
+    "zink": 0.3,
+    "vitamin_c": 62,
+    "folat": 60
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169971,
+    "beschreibung": "Brussels sprouts, cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "gruenkohl_gekocht",
+   "name": "Grünkohl, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 36,
+   "naehrstoffe": {
+    "eiweiss": 2.9,
+    "fett": 1.2,
+    "kohlenhydrate": 5.3,
+    "zucker": 1.2,
+    "ballaststoffe": 4,
+    "kalzium": 150,
+    "eisen": 0.8,
+    "magnesium": 25,
+    "kalium": 144,
+    "natrium": 16,
+    "zink": 0.3,
+    "vitamin_c": 17.8,
+    "folat": 65
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169238,
+    "beschreibung": "Kale, cooked, boiled, drained, without salt"
+   }
+  },
+  {
+   "id": "pfifferlinge",
+   "name": "Pfifferlinge",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "genuss": 4,
+   "kcal100": 32,
+   "naehrstoffe": {
+    "eiweiss": 1.5,
+    "fett": 0.5,
+    "kohlenhydrate": 6.9,
+    "zucker": 1.2,
+    "ballaststoffe": 3.8,
+    "kalzium": 15,
+    "eisen": 3.5,
+    "magnesium": 13,
+    "kalium": 506,
+    "natrium": 9,
+    "zink": 0.7,
+    "vitamin_c": null,
+    "folat": 2
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168422,
+    "beschreibung": "Mushrooms, Chanterelle, raw"
+   }
+  },
+  {
+   "id": "shiitake",
+   "name": "Shiitake, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 56,
+   "naehrstoffe": {
+    "eiweiss": 1.6,
+    "fett": 0.2,
+    "kohlenhydrate": 14.4,
+    "zucker": 3.8,
+    "ballaststoffe": 2.1,
+    "kalzium": 3,
+    "eisen": 0.4,
+    "magnesium": 14,
+    "kalium": 117,
+    "natrium": 4,
+    "zink": 1.3,
+    "vitamin_c": 0.3,
+    "folat": 21
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168437,
+    "beschreibung": "Mushrooms, shiitake, cooked, without salt"
+   }
+  },
+  {
+   "id": "austernpilze",
+   "name": "Austernpilze",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 33,
+   "naehrstoffe": {
+    "eiweiss": 3.3,
+    "fett": 0.4,
+    "kohlenhydrate": 6.1,
+    "zucker": 1.1,
+    "ballaststoffe": 2.3,
+    "kalzium": 3,
+    "eisen": 1.3,
+    "magnesium": 18,
+    "kalium": 420,
+    "natrium": 18,
+    "zink": 0.8,
+    "vitamin_c": 0,
+    "folat": 38
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168580,
+    "beschreibung": "Mushrooms, oyster, raw"
+   }
+  },
+  {
+   "id": "portobello",
+   "name": "Portobello",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 85
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 22,
+   "naehrstoffe": {
+    "eiweiss": 2.1,
+    "fett": 0.4,
+    "kohlenhydrate": 3.9,
+    "zucker": 2.5,
+    "ballaststoffe": 1.3,
+    "kalzium": 3,
+    "eisen": 0.3,
+    "magnesium": null,
+    "kalium": 364,
+    "natrium": 9,
+    "zink": 0.5,
+    "vitamin_c": 0,
+    "folat": 28
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169255,
+    "beschreibung": "Mushrooms, portabella, raw"
+   }
+  },
+  {
+   "id": "roggenmehl",
+   "name": "Roggenvollkornmehl",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 8
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 325,
+   "naehrstoffe": {
+    "eiweiss": 15.9,
+    "fett": 2.2,
+    "kohlenhydrate": 68.6,
+    "zucker": 2.3,
+    "ballaststoffe": 23.8,
+    "kalzium": 37,
+    "eisen": 5,
+    "magnesium": 160,
+    "kalium": 717,
+    "natrium": 2,
+    "zink": 5,
+    "vitamin_c": 0,
+    "folat": 33
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168885,
+    "beschreibung": "Rye flour, dark"
+   }
+  },
+  {
+   "id": "dinkel",
+   "name": "Dinkel, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 127,
+   "naehrstoffe": {
+    "eiweiss": 5.5,
+    "fett": 0.9,
+    "kohlenhydrate": 26.4,
+    "zucker": null,
+    "ballaststoffe": 3.9,
+    "kalzium": 10,
+    "eisen": 1.7,
+    "magnesium": 49,
+    "kalium": 143,
+    "natrium": 5,
+    "zink": 1.3,
+    "vitamin_c": 0,
+    "folat": 13
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169746,
+    "beschreibung": "Spelt, cooked"
+   }
+  },
+  {
+   "id": "graupen",
+   "name": "Graupen (Gerste), gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "getreide",
+   "synonyme": [
+    "gerste"
+   ],
+   "kcal100": 123,
+   "naehrstoffe": {
+    "eiweiss": 2.3,
+    "fett": 0.4,
+    "kohlenhydrate": 28.2,
+    "zucker": 0.3,
+    "ballaststoffe": 3.8,
+    "kalzium": 11,
+    "eisen": 1.3,
+    "magnesium": 22,
+    "kalium": 93,
+    "natrium": 3,
+    "zink": 0.8,
+    "vitamin_c": 0,
+    "folat": 16
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170285,
+    "beschreibung": "Barley, pearled, cooked"
+   }
+  },
+  {
+   "id": "buchweizen",
+   "name": "Buchweizen, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 92,
+   "naehrstoffe": {
+    "eiweiss": 3.4,
+    "fett": 0.6,
+    "kohlenhydrate": 19.9,
+    "zucker": 0.9,
+    "ballaststoffe": 2.7,
+    "kalzium": 7,
+    "eisen": 0.8,
+    "magnesium": 51,
+    "kalium": 88,
+    "natrium": 4,
+    "zink": 0.6,
+    "vitamin_c": 0,
+    "folat": 14
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170686,
+    "beschreibung": "Buckwheat groats, roasted, cooked"
+   }
+  },
+  {
+   "id": "amaranth",
+   "name": "Amaranth, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 102,
+   "naehrstoffe": {
+    "eiweiss": 3.8,
+    "fett": 1.6,
+    "kohlenhydrate": 18.7,
+    "zucker": null,
+    "ballaststoffe": 2.1,
+    "kalzium": 47,
+    "eisen": 2.1,
+    "magnesium": 65,
+    "kalium": 135,
+    "natrium": 6,
+    "zink": 0.9,
+    "vitamin_c": null,
+    "folat": 22
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170683,
+    "beschreibung": "Amaranth grain, cooked"
+   }
+  },
+  {
+   "id": "haferkleie",
+   "name": "Haferkleie",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 10
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 246,
+   "naehrstoffe": {
+    "eiweiss": 17.3,
+    "fett": 7,
+    "kohlenhydrate": 66.2,
+    "zucker": 1.5,
+    "ballaststoffe": 15.4,
+    "kalzium": 58,
+    "eisen": 5.4,
+    "magnesium": 235,
+    "kalium": 566,
+    "natrium": 4,
+    "zink": 3.1,
+    "vitamin_c": 0,
+    "folat": 52
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168872,
+    "beschreibung": "Oat bran, raw"
+   }
+  },
+  {
+   "id": "weizenkleie",
+   "name": "Weizenkleie",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 7
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 216,
+   "naehrstoffe": {
+    "eiweiss": 15.6,
+    "fett": 4.3,
+    "kohlenhydrate": 64.5,
+    "zucker": 0.4,
+    "ballaststoffe": 42.8,
+    "kalzium": 73,
+    "eisen": 10.6,
+    "magnesium": 611,
+    "kalium": 1182,
+    "natrium": 2,
+    "zink": 7.3,
+    "vitamin_c": 0,
+    "folat": 79
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169722,
+    "beschreibung": "Wheat bran, crude"
+   }
+  },
+  {
+   "id": "vollkornmehl",
+   "name": "Weizenvollkornmehl",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 10
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 332,
+   "naehrstoffe": {
+    "eiweiss": 9.6,
+    "fett": 2,
+    "kohlenhydrate": 74.5,
+    "zucker": 1,
+    "ballaststoffe": 13.1,
+    "kalzium": 33,
+    "eisen": 3.7,
+    "magnesium": 117,
+    "kalium": 394,
+    "natrium": 3,
+    "zink": 3,
+    "vitamin_c": 0,
+    "folat": 28
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168944,
+    "beschreibung": "Wheat flour, whole-grain, soft wheat"
+   }
+  },
+  {
+   "id": "weizenkeime",
+   "name": "Weizenkeime",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 7
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 360,
+   "naehrstoffe": {
+    "eiweiss": 23.2,
+    "fett": 9.7,
+    "kohlenhydrate": 51.8,
+    "zucker": null,
+    "ballaststoffe": 13.2,
+    "kalzium": 39,
+    "eisen": 6.3,
+    "magnesium": 239,
+    "kalium": 892,
+    "natrium": 12,
+    "zink": 12.3,
+    "vitamin_c": 0,
+    "folat": 281
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168892,
+    "beschreibung": "Wheat germ, crude"
+   }
+  },
+  {
+   "id": "wildreis",
+   "name": "Wildreis, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 101,
+   "naehrstoffe": {
+    "eiweiss": 4,
+    "fett": 0.3,
+    "kohlenhydrate": 21.3,
+    "zucker": 0.7,
+    "ballaststoffe": 1.8,
+    "kalzium": 3,
+    "eisen": 0.6,
+    "magnesium": 32,
+    "kalium": 101,
+    "natrium": 3,
+    "zink": 1.3,
+    "vitamin_c": 0,
+    "folat": 26
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168897,
+    "beschreibung": "Wild rice, cooked"
+   }
+  },
+  {
+   "id": "reisnudeln",
+   "name": "Reisnudeln, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 108,
+   "naehrstoffe": {
+    "eiweiss": 1.8,
+    "fett": 0.2,
+    "kohlenhydrate": 24,
+    "zucker": 0,
+    "ballaststoffe": 1,
+    "kalzium": 4,
+    "eisen": 0.1,
+    "magnesium": 3,
+    "kalium": 4,
+    "natrium": 19,
+    "zink": 0.3,
+    "vitamin_c": 0,
+    "folat": 1
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168914,
+    "beschreibung": "Rice noodles, cooked"
+   }
+  },
+  {
+   "id": "pumpernickel",
+   "name": "Pumpernickel",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Scheibe",
+     "menge": 50
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 250,
+   "naehrstoffe": {
+    "eiweiss": 8.7,
+    "fett": 3.1,
+    "kohlenhydrate": 47.5,
+    "zucker": 0.5,
+    "ballaststoffe": 6.5,
+    "kalzium": 68,
+    "eisen": 2.9,
+    "magnesium": 54,
+    "kalium": 208,
+    "natrium": 596,
+    "zink": 1.5,
+    "vitamin_c": 0,
+    "folat": 93
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174918,
+    "beschreibung": "Bread, pumpernickel"
+   }
+  },
+  {
+   "id": "baguette",
+   "name": "Baguette",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Scheibe",
+     "menge": 30
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 272,
+   "naehrstoffe": {
+    "eiweiss": 10.8,
+    "fett": 2.4,
+    "kohlenhydrate": 51.9,
+    "zucker": 4.6,
+    "ballaststoffe": 2.2,
+    "kalzium": 52,
+    "eisen": 3.9,
+    "magnesium": 32,
+    "kalium": 117,
+    "natrium": 602,
+    "zink": 1,
+    "vitamin_c": 0,
+    "folat": 123
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172675,
+    "beschreibung": "Bread, french or vienna (includes sourdough)"
+   }
+  },
+  {
+   "id": "fladenbrot",
+   "name": "Fladenbrot (Pita), Vollkorn",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 60
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 262,
+   "naehrstoffe": {
+    "eiweiss": 9.8,
+    "fett": 1.7,
+    "kohlenhydrate": 55.9,
+    "zucker": 2.9,
+    "ballaststoffe": 6.1,
+    "kalzium": 15,
+    "eisen": 3.1,
+    "magnesium": 69,
+    "kalium": 170,
+    "natrium": 421,
+    "zink": 1.5,
+    "vitamin_c": 0,
+    "folat": 35
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174916,
+    "beschreibung": "Bread, pita, whole-wheat"
+   }
+  },
+  {
+   "id": "tortilla",
+   "name": "Tortilla (Weizen)",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 45
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 297,
+   "naehrstoffe": {
+    "eiweiss": 8,
+    "fett": 7.6,
+    "kohlenhydrate": 49.3,
+    "zucker": 2.7,
+    "ballaststoffe": 2.4,
+    "kalzium": 163,
+    "eisen": 3.3,
+    "magnesium": 21,
+    "kalium": 133,
+    "natrium": 742,
+    "zink": 0.6,
+    "vitamin_c": 0,
+    "folat": 118
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 167535,
+    "beschreibung": "Tortillas, ready-to-bake or -fry, flour, shelf stable"
+   }
+  },
+  {
+   "id": "bagel",
+   "name": "Bagel",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 90
+    }
+   ],
+   "kategorie": "getreide",
+   "kcal100": 264,
+   "naehrstoffe": {
+    "eiweiss": 10.6,
+    "fett": 1.3,
+    "kohlenhydrate": 52.4,
+    "zucker": 8.4,
+    "ballaststoffe": 1.6,
+    "kalzium": 219,
+    "eisen": 3.6,
+    "magnesium": 29,
+    "kalium": 107,
+    "natrium": 422,
+    "zink": 0.8,
+    "vitamin_c": 0,
+    "folat": 106
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174899,
+    "beschreibung": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)"
+   }
+  },
+  {
+   "id": "eigelb",
+   "name": "Eigelb",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 17
+    }
+   ],
+   "kategorie": "ei",
+   "kcal100": 322,
+   "naehrstoffe": {
+    "eiweiss": 15.9,
+    "fett": 26.5,
+    "kohlenhydrate": 3.6,
+    "zucker": 0.6,
+    "ballaststoffe": 0,
+    "kalzium": 129,
+    "eisen": 2.7,
+    "magnesium": 5,
+    "kalium": 109,
+    "natrium": 48,
+    "zink": 2.3,
+    "vitamin_c": 0,
+    "folat": 146
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172184,
+    "beschreibung": "Egg, yolk, raw, fresh"
+   }
+  },
+  {
+   "id": "eiklar",
+   "name": "Eiklar",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 33
+    }
+   ],
+   "kategorie": "ei",
+   "synonyme": [
+    "eiweiß"
+   ],
+   "kcal100": 52,
+   "naehrstoffe": {
+    "eiweiss": 10.9,
+    "fett": 0.2,
+    "kohlenhydrate": 0.7,
+    "zucker": 0.7,
+    "ballaststoffe": 0,
+    "kalzium": 7,
+    "eisen": 0.1,
+    "magnesium": 11,
+    "kalium": 163,
+    "natrium": 166,
+    "zink": 0,
+    "vitamin_c": 0,
+    "folat": 4
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172183,
+    "beschreibung": "Egg, white, raw, fresh"
+   }
+  },
+  {
+   "id": "lamm",
+   "name": "Lammkeule, gebraten",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 180,
+   "naehrstoffe": {
+    "eiweiss": 28.2,
+    "fett": 6.7,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 8,
+    "eisen": 2.1,
+    "magnesium": 26,
+    "kalium": 342,
+    "natrium": 66,
+    "zink": 5,
+    "vitamin_c": 0,
+    "folat": 24
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172487,
+    "beschreibung": "Lamb, leg, shank half, separable lean only, trimmed to 1/4\" fat, choice, cooked, roasted"
+   }
+  },
+  {
+   "id": "rinderleber",
+   "name": "Rinderleber, gebraten",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "fleisch",
+   "synonyme": [
+    "leber"
+   ],
+   "kcal100": 175,
+   "naehrstoffe": {
+    "eiweiss": 26.5,
+    "fett": 4.7,
+    "kohlenhydrate": 5.2,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 6,
+    "eisen": 6.2,
+    "magnesium": 22,
+    "kalium": 351,
+    "natrium": 77,
+    "zink": 5.2,
+    "vitamin_c": 0.7,
+    "folat": 260
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168627,
+    "beschreibung": "Beef, variety meats and by-products, liver, cooked, pan-fried"
+   }
+  },
+  {
+   "id": "haehnchenleber",
+   "name": "Hähnchenleber, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "fleisch",
+   "synonyme": [
+    "leber"
+   ],
+   "kcal100": 167,
+   "naehrstoffe": {
+    "eiweiss": 24.5,
+    "fett": 6.5,
+    "kohlenhydrate": 0.9,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 11,
+    "eisen": 11.6,
+    "magnesium": 25,
+    "kalium": 263,
+    "natrium": 76,
+    "zink": 4,
+    "vitamin_c": 27.9,
+    "folat": 578
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171061,
+    "beschreibung": "Chicken, liver, all classes, cooked, simmered"
+   }
+  },
+  {
+   "id": "kalb",
+   "name": "Kalbfleisch, geschmort",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 203,
+   "naehrstoffe": {
+    "eiweiss": 36.7,
+    "fett": 5.1,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 9,
+    "eisen": 1.3,
+    "magnesium": 30,
+    "kalium": 387,
+    "natrium": 67,
+    "zink": 4,
+    "vitamin_c": 0,
+    "folat": 18
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 175270,
+    "beschreibung": "Veal, leg (top round), separable lean only, cooked, braised"
+   }
+  },
+  {
+   "id": "wild",
+   "name": "Reh / Hirsch, gebraten",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fleisch",
+   "synonyme": [
+    "wild",
+    "reh"
+   ],
+   "kcal100": 158,
+   "naehrstoffe": {
+    "eiweiss": 30.2,
+    "fett": 3.2,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 7,
+    "eisen": 4.5,
+    "magnesium": 24,
+    "kalium": 335,
+    "natrium": 54,
+    "zink": 2.8,
+    "vitamin_c": 0,
+    "folat": null
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 175085,
+    "beschreibung": "Game meat, deer, cooked, roasted"
+   }
+  },
+  {
+   "id": "kaninchen",
+   "name": "Kaninchen, gebraten",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 197,
+   "naehrstoffe": {
+    "eiweiss": 29.1,
+    "fett": 8.1,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 19,
+    "eisen": 2.3,
+    "magnesium": 21,
+    "kalium": 383,
+    "natrium": 47,
+    "zink": 2.3,
+    "vitamin_c": 0,
+    "folat": 11
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172522,
+    "beschreibung": "Game meat, rabbit, domesticated, composite of cuts, cooked, roasted"
+   }
+  },
+  {
+   "id": "ente",
+   "name": "Ente, gebraten",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 201,
+   "naehrstoffe": {
+    "eiweiss": 23.5,
+    "fett": 11.2,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 12,
+    "eisen": 2.7,
+    "magnesium": 20,
+    "kalium": 252,
+    "natrium": 65,
+    "zink": 2.6,
+    "vitamin_c": 0,
+    "folat": 10
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172411,
+    "beschreibung": "Duck, domesticated, meat only, cooked, roasted"
+   }
+  },
+  {
+   "id": "schweinefilet",
+   "name": "Schweinefilet, gebraten",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 143,
+   "naehrstoffe": {
+    "eiweiss": 26.2,
+    "fett": 3.5,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 6,
+    "eisen": 1.2,
+    "magnesium": 29,
+    "kalium": 421,
+    "natrium": 57,
+    "zink": 2.4,
+    "vitamin_c": 0,
+    "folat": 0
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168250,
+    "beschreibung": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted"
+   }
+  },
+  {
+   "id": "rinderfilet",
+   "name": "Rinderfilet, gebraten (mit Fett)",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 267,
+   "naehrstoffe": {
+    "eiweiss": 26.5,
+    "fett": 17.1,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 19,
+    "eisen": 1.7,
+    "magnesium": 22,
+    "kalium": 329,
+    "natrium": 54,
+    "zink": 4.8,
+    "vitamin_c": 0,
+    "folat": 8
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169543,
+    "beschreibung": "Beef, tenderloin, steak, separable lean and fat, trimmed to 1/8\" fat, all grades, cooked, broiled"
+   }
+  },
+  {
+   "id": "rinderbraten",
+   "name": "Rinderbraten, geschmort (mit Fett)",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 297,
+   "naehrstoffe": {
+    "eiweiss": 28.9,
+    "fett": 19.2,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 16,
+    "eisen": 2.4,
+    "magnesium": 19,
+    "kalium": 231,
+    "natrium": 47,
+    "zink": 6.7,
+    "vitamin_c": 0,
+    "folat": 9
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170213,
+    "beschreibung": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 0\" fat, all grades, cooked, braised"
+   }
+  },
+  {
+   "id": "schweinehack",
+   "name": "Schweinehack, gebraten",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 297,
+   "naehrstoffe": {
+    "eiweiss": 25.7,
+    "fett": 20.8,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 22,
+    "eisen": 1.3,
+    "magnesium": 24,
+    "kalium": 362,
+    "natrium": 73,
+    "zink": 3.2,
+    "vitamin_c": 0.7,
+    "folat": 6
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 167903,
+    "beschreibung": "Pork, fresh, ground, cooked"
+   }
+  },
+  {
+   "id": "corned_beef",
+   "name": "Corned Beef",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 50
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 251,
+   "naehrstoffe": {
+    "eiweiss": 18.2,
+    "fett": 19,
+    "kohlenhydrate": 0.5,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 8,
+    "eisen": 1.9,
+    "magnesium": 12,
+    "kalium": 145,
+    "natrium": 973,
+    "zink": 4.6,
+    "vitamin_c": 0,
+    "folat": 6
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170200,
+    "beschreibung": "Beef, cured, corned beef, brisket, cooked"
+   }
+  },
+  {
+   "id": "mortadella",
+   "name": "Mortadella",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 40
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 311,
+   "naehrstoffe": {
+    "eiweiss": 16.4,
+    "fett": 25.4,
+    "kohlenhydrate": 3.1,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 18,
+    "eisen": 1.4,
+    "magnesium": 11,
+    "kalium": 163,
+    "natrium": 1246,
+    "zink": 2.1,
+    "vitamin_c": 0,
+    "folat": 3
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174573,
+    "beschreibung": "Mortadella, beef, pork"
+   }
+  },
+  {
+   "id": "lyoner",
+   "name": "Fleischwurst / Lyoner",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 40
+    }
+   ],
+   "kategorie": "fleisch",
+   "synonyme": [
+    "fleischwurst"
+   ],
+   "kcal100": 308,
+   "naehrstoffe": {
+    "eiweiss": 15.2,
+    "fett": 24.6,
+    "kohlenhydrate": 5.5,
+    "zucker": 4.4,
+    "ballaststoffe": 0,
+    "kalzium": 85,
+    "eisen": 1.2,
+    "magnesium": 17,
+    "kalium": 315,
+    "natrium": 960,
+    "zink": 2.3,
+    "vitamin_c": 0.8,
+    "folat": 6
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172013,
+    "beschreibung": "Bologna, beef and pork"
+   }
+  },
+  {
+   "id": "wiener",
+   "name": "Wiener Würstchen",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 50
+    }
+   ],
+   "kategorie": "fleisch",
+   "synonyme": [
+    "würstchen",
+    "bockwurst"
+   ],
+   "kcal100": 322,
+   "naehrstoffe": {
+    "eiweiss": 11.7,
+    "fett": 29.4,
+    "kohlenhydrate": 2.7,
+    "zucker": 1.3,
+    "ballaststoffe": 0,
+    "kalzium": 11,
+    "eisen": 1.2,
+    "magnesium": 9,
+    "kalium": 252,
+    "natrium": 852,
+    "zink": 2.2,
+    "vitamin_c": null,
+    "folat": 10
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174614,
+    "beschreibung": "Frankfurter, beef, heated"
+   }
+  },
+  {
+   "id": "haehnchenfluegel",
+   "name": "Hähnchenflügel, gebraten",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Stück",
+     "menge": 100
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 254,
+   "naehrstoffe": {
+    "eiweiss": 23.8,
+    "fett": 16.9,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 18,
+    "eisen": 0.8,
+    "magnesium": 19,
+    "kalium": 212,
+    "natrium": 98,
+    "zink": 1.6,
+    "vitamin_c": 0,
+    "folat": 9
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173630,
+    "beschreibung": "Chicken, broilers or fryers, wing, meat and skin, cooked, roasted"
+   }
+  },
+  {
+   "id": "putenaufschnitt",
+   "name": "Putenbrust, Aufschnitt",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 40
+    }
+   ],
+   "kategorie": "fleisch",
+   "kcal100": 106,
+   "naehrstoffe": {
+    "eiweiss": 14.8,
+    "fett": 3.8,
+    "kohlenhydrate": 2.2,
+    "zucker": 0.9,
+    "ballaststoffe": 0,
+    "kalzium": 14,
+    "eisen": 0.4,
+    "magnesium": 19,
+    "kalium": 371,
+    "natrium": 898,
+    "zink": 0.9,
+    "vitamin_c": 0,
+    "folat": 4
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172941,
+    "beschreibung": "Turkey breast, sliced, prepackaged"
+   }
+  },
+  {
+   "id": "makrele",
+   "name": "Makrele, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 262,
+   "naehrstoffe": {
+    "eiweiss": 23.9,
+    "fett": 17.8,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 15,
+    "eisen": 1.6,
+    "magnesium": 97,
+    "kalium": 401,
+    "natrium": 83,
+    "zink": 0.9,
+    "vitamin_c": 0.4,
+    "folat": 2
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 175120,
+    "beschreibung": "Fish, mackerel, Atlantic, cooked, dry heat"
+   }
+  },
+  {
+   "id": "sardinen",
+   "name": "Sardinen, Dose (Öl)",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Dose",
+     "menge": 90
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 208,
+   "naehrstoffe": {
+    "eiweiss": 24.6,
+    "fett": 11.5,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 382,
+    "eisen": 2.9,
+    "magnesium": 39,
+    "kalium": 397,
+    "natrium": 307,
+    "zink": 1.3,
+    "vitamin_c": 0,
+    "folat": 10
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 175139,
+    "beschreibung": "Fish, sardine, Atlantic, canned in oil, drained solids with bone"
+   }
+  },
+  {
+   "id": "scholle",
+   "name": "Scholle, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 86,
+   "naehrstoffe": {
+    "eiweiss": 15.2,
+    "fett": 2.4,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 25,
+    "eisen": 0.2,
+    "magnesium": 22,
+    "kalium": 197,
+    "natrium": 363,
+    "zink": 0.4,
+    "vitamin_c": 0,
+    "folat": 6
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174197,
+    "beschreibung": "Fish, flatfish (flounder and sole species), cooked, dry heat"
+   }
+  },
+  {
+   "id": "seelachs",
+   "name": "Seelachs, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 118,
+   "naehrstoffe": {
+    "eiweiss": 24.9,
+    "fett": 1.3,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 77,
+    "eisen": 0.6,
+    "magnesium": 86,
+    "kalium": 456,
+    "natrium": 110,
+    "zink": 0.6,
+    "vitamin_c": 0,
+    "folat": 3
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174237,
+    "beschreibung": "Fish, pollock, Atlantic, cooked, dry heat"
+   }
+  },
+  {
+   "id": "thunfisch_frisch",
+   "name": "Thunfisch, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 130,
+   "naehrstoffe": {
+    "eiweiss": 29.2,
+    "fett": 0.6,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 4,
+    "eisen": 0.9,
+    "magnesium": 42,
+    "kalium": 527,
+    "natrium": 54,
+    "zink": 0.5,
+    "vitamin_c": 0,
+    "folat": 2
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172006,
+    "beschreibung": "Fish, tuna, yellowfin, fresh, cooked, dry heat"
+   }
+  },
+  {
+   "id": "zander",
+   "name": "Zander, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 119,
+   "naehrstoffe": {
+    "eiweiss": 24.5,
+    "fett": 1.6,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 141,
+    "eisen": 1.7,
+    "magnesium": 38,
+    "kalium": 499,
+    "natrium": 65,
+    "zink": 0.8,
+    "vitamin_c": 0,
+    "folat": 17
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171997,
+    "beschreibung": "Fish, pike, walleye, cooked, dry heat"
+   }
+  },
+  {
+   "id": "karpfen",
+   "name": "Karpfen, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 162,
+   "naehrstoffe": {
+    "eiweiss": 22.9,
+    "fett": 7.2,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 52,
+    "eisen": 1.6,
+    "magnesium": 38,
+    "kalium": 427,
+    "natrium": 63,
+    "zink": 1.9,
+    "vitamin_c": 1.6,
+    "folat": 17
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174185,
+    "beschreibung": "Fish, carp, cooked, dry heat"
+   }
+  },
+  {
+   "id": "miesmuscheln",
+   "name": "Miesmuscheln, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "fisch",
+   "genuss": 3,
+   "kcal100": 172,
+   "naehrstoffe": {
+    "eiweiss": 23.8,
+    "fett": 4.5,
+    "kohlenhydrate": 7.4,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 33,
+    "eisen": 6.7,
+    "magnesium": 37,
+    "kalium": 268,
+    "natrium": 369,
+    "zink": 2.7,
+    "vitamin_c": 13.6,
+    "folat": 76
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174217,
+    "beschreibung": "Mollusks, mussel, blue, cooked, moist heat"
+   }
+  },
+  {
+   "id": "tintenfisch",
+   "name": "Tintenfisch",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "fisch",
+   "synonyme": [
+    "calamari"
+   ],
+   "kcal100": 92,
+   "naehrstoffe": {
+    "eiweiss": 15.6,
+    "fett": 1.4,
+    "kohlenhydrate": 3.1,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 32,
+    "eisen": 0.7,
+    "magnesium": 33,
+    "kalium": 246,
+    "natrium": 44,
+    "zink": 1.5,
+    "vitamin_c": 4.7,
+    "folat": 5
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174223,
+    "beschreibung": "Mollusks, squid, mixed species, raw"
+   }
+  },
+  {
+   "id": "raeucherlachs",
+   "name": "Räucherlachs",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 50
+    }
+   ],
+   "kategorie": "fisch",
+   "genuss": 5,
+   "kcal100": 117,
+   "naehrstoffe": {
+    "eiweiss": 18.3,
+    "fett": 4.3,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 11,
+    "eisen": 0.9,
+    "magnesium": 18,
+    "kalium": 175,
+    "natrium": 672,
+    "zink": 0.3,
+    "vitamin_c": 0,
+    "folat": 2
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173687,
+    "beschreibung": "Fish, salmon, chinook, smoked"
+   }
+  },
+  {
+   "id": "aal",
+   "name": "Aal, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 236,
+   "naehrstoffe": {
+    "eiweiss": 23.7,
+    "fett": 15,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 26,
+    "eisen": 0.6,
+    "magnesium": 26,
+    "kalium": 349,
+    "natrium": 65,
+    "zink": 2.1,
+    "vitamin_c": 1.8,
+    "folat": 17
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174194,
+    "beschreibung": "Fish, eel, mixed species, cooked, dry heat"
+   }
+  },
+  {
+   "id": "sardellen",
+   "name": "Sardellen, Dose",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "3 Stück",
+     "menge": 10
+    }
+   ],
+   "kategorie": "fisch",
+   "genuss": 2,
+   "kcal100": 210,
+   "naehrstoffe": {
+    "eiweiss": 28.9,
+    "fett": 9.7,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 232,
+    "eisen": 4.6,
+    "magnesium": 69,
+    "kalium": 544,
+    "natrium": 3668,
+    "zink": 2.4,
+    "vitamin_c": 0,
+    "folat": 13
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174183,
+    "beschreibung": "Fish, anchovy, european, canned in oil, drained solids"
+   }
+  },
+  {
+   "id": "hering_frisch",
+   "name": "Hering, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 203,
+   "naehrstoffe": {
+    "eiweiss": 23,
+    "fett": 11.6,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 74,
+    "eisen": 1.4,
+    "magnesium": 41,
+    "kalium": 419,
+    "natrium": 115,
+    "zink": 1.3,
+    "vitamin_c": 0.7,
+    "folat": 12
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 175117,
+    "beschreibung": "Fish, herring, Atlantic, cooked, dry heat"
+   }
+  },
+  {
+   "id": "heilbutt",
+   "name": "Heilbutt, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 111,
+   "naehrstoffe": {
+    "eiweiss": 22.5,
+    "fett": 1.6,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 9,
+    "eisen": 0.2,
+    "magnesium": 28,
+    "kalium": 528,
+    "natrium": 82,
+    "zink": 0.4,
+    "vitamin_c": 0,
+    "folat": 14
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174201,
+    "beschreibung": "Fish, halibut, Atlantic and Pacific, cooked, dry heat"
+   }
+  },
+  {
+   "id": "barsch",
+   "name": "Barsch, gegart",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fisch",
+   "kcal100": 117,
+   "naehrstoffe": {
+    "eiweiss": 24.9,
+    "fett": 1.2,
+    "kohlenhydrate": 0,
+    "zucker": null,
+    "ballaststoffe": 0,
+    "kalzium": 102,
+    "eisen": 1.2,
+    "magnesium": 38,
+    "kalium": 344,
+    "natrium": 79,
+    "zink": 1.4,
+    "vitamin_c": 1.7,
+    "folat": 6
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173679,
+    "beschreibung": "Fish, perch, mixed species, cooked, dry heat"
+   }
+  },
+  {
+   "id": "krabben",
+   "name": "Krabben / Krebs, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "fisch",
+   "genuss": 4,
+   "kcal100": 83,
+   "naehrstoffe": {
+    "eiweiss": 17.9,
+    "fett": 0.7,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 91,
+    "eisen": 0.5,
+    "magnesium": 36,
+    "kalium": 259,
+    "natrium": 395,
+    "zink": 3.8,
+    "vitamin_c": 3.3,
+    "folat": 51
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174205,
+    "beschreibung": "Crustaceans, crab, blue, cooked, moist heat"
+   }
+  },
+  {
+   "id": "hummer",
+   "name": "Hummer, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fisch",
+   "genuss": 4,
+   "kcal100": 89,
+   "naehrstoffe": {
+    "eiweiss": 19,
+    "fett": 0.9,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 96,
+    "eisen": 0.3,
+    "magnesium": 43,
+    "kalium": 230,
+    "natrium": 486,
+    "zink": 4.1,
+    "vitamin_c": 0,
+    "folat": 11
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174209,
+    "beschreibung": "Crustaceans, lobster, northern, cooked, moist heat"
+   }
+  },
+  {
+   "id": "rote_linsen",
+   "name": "Rote Linsen, roh",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 60
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 358,
+   "naehrstoffe": {
+    "eiweiss": 23.9,
+    "fett": 2.2,
+    "kohlenhydrate": 63.1,
+    "zucker": null,
+    "ballaststoffe": 10.8,
+    "kalzium": 48,
+    "eisen": 7.4,
+    "magnesium": 59,
+    "kalium": 668,
+    "natrium": 7,
+    "zink": 3.6,
+    "vitamin_c": 1.7,
+    "folat": 204
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174284,
+    "beschreibung": "Lentils, pink or red, raw"
+   }
+  },
+  {
+   "id": "schwarze_bohnen",
+   "name": "Schwarze Bohnen, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 132,
+   "naehrstoffe": {
+    "eiweiss": 8.9,
+    "fett": 0.5,
+    "kohlenhydrate": 23.7,
+    "zucker": 0.3,
+    "ballaststoffe": 8.7,
+    "kalzium": 27,
+    "eisen": 2.1,
+    "magnesium": 70,
+    "kalium": 355,
+    "natrium": 1,
+    "zink": 1.1,
+    "vitamin_c": 0,
+    "folat": 149
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173735,
+    "beschreibung": "Beans, black, mature seeds, cooked, boiled, without salt"
+   }
+  },
+  {
+   "id": "pintobohnen",
+   "name": "Pintobohnen, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 143,
+   "naehrstoffe": {
+    "eiweiss": 9,
+    "fett": 0.7,
+    "kohlenhydrate": 26.2,
+    "zucker": 0.3,
+    "ballaststoffe": 9,
+    "kalzium": 46,
+    "eisen": 2.1,
+    "magnesium": 50,
+    "kalium": 436,
+    "natrium": 1,
+    "zink": 1,
+    "vitamin_c": 0.8,
+    "folat": 172
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 175200,
+    "beschreibung": "Beans, pinto, mature seeds, cooked, boiled, without salt"
+   }
+  },
+  {
+   "id": "limabohnen",
+   "name": "Limabohnen, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 115,
+   "naehrstoffe": {
+    "eiweiss": 7.8,
+    "fett": 0.4,
+    "kohlenhydrate": 20.9,
+    "zucker": 2.9,
+    "ballaststoffe": 7,
+    "kalzium": 17,
+    "eisen": 2.4,
+    "magnesium": 43,
+    "kalium": 508,
+    "natrium": 2,
+    "zink": 1,
+    "vitamin_c": 0,
+    "folat": 83
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174253,
+    "beschreibung": "Lima beans, large, mature seeds, cooked, boiled, without salt"
+   }
+  },
+  {
+   "id": "sojabohnen",
+   "name": "Sojabohnen, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 172,
+   "naehrstoffe": {
+    "eiweiss": 18.2,
+    "fett": 9,
+    "kohlenhydrate": 8.4,
+    "zucker": 2.4,
+    "ballaststoffe": 6,
+    "kalzium": 102,
+    "eisen": 5.1,
+    "magnesium": 86,
+    "kalium": 515,
+    "natrium": 237,
+    "zink": 1.2,
+    "vitamin_c": 1.7,
+    "folat": 54
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174299,
+    "beschreibung": "Soybeans, mature seeds, cooked, boiled, with salt"
+   },
+   "hinweis": "Die USDA-Zeile ist mit Salz gekocht."
+  },
+  {
+   "id": "erbsen_getrocknet",
+   "name": "Erbsen, getrocknet, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 118,
+   "naehrstoffe": {
+    "eiweiss": 8.3,
+    "fett": 0.4,
+    "kohlenhydrate": 21.1,
+    "zucker": 2.9,
+    "ballaststoffe": 8.3,
+    "kalzium": 14,
+    "eisen": 1.3,
+    "magnesium": 36,
+    "kalium": 362,
+    "natrium": 2,
+    "zink": 1,
+    "vitamin_c": 0.4,
+    "folat": 65
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172429,
+    "beschreibung": "Peas, split, mature seeds, cooked, boiled, without salt"
+   }
+  },
+  {
+   "id": "lupinen",
+   "name": "Lupinen, gekocht",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 119,
+   "naehrstoffe": {
+    "eiweiss": 15.6,
+    "fett": 2.9,
+    "kohlenhydrate": 9.9,
+    "zucker": null,
+    "ballaststoffe": 2.8,
+    "kalzium": 51,
+    "eisen": 1.2,
+    "magnesium": 54,
+    "kalium": 245,
+    "natrium": 4,
+    "zink": 1.4,
+    "vitamin_c": 1.1,
+    "folat": 59
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172424,
+    "beschreibung": "Lupins, mature seeds, cooked, boiled, without salt"
+   }
+  },
+  {
+   "id": "falafel",
+   "name": "Falafel",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "3 Stück",
+     "menge": 50
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 333,
+   "naehrstoffe": {
+    "eiweiss": 13.3,
+    "fett": 17.8,
+    "kohlenhydrate": 31.8,
+    "zucker": null,
+    "ballaststoffe": null,
+    "kalzium": 54,
+    "eisen": 3.4,
+    "magnesium": 82,
+    "kalium": 585,
+    "natrium": 294,
+    "zink": 1.5,
+    "vitamin_c": 1.6,
+    "folat": 93
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172455,
+    "beschreibung": "Falafel, home-prepared"
+   }
+  },
+  {
+   "id": "miso",
+   "name": "Miso",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 17
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 198,
+   "naehrstoffe": {
+    "eiweiss": 12.8,
+    "fett": 6,
+    "kohlenhydrate": 25.4,
+    "zucker": 6.2,
+    "ballaststoffe": 5.4,
+    "kalzium": 57,
+    "eisen": 2.5,
+    "magnesium": 48,
+    "kalium": 210,
+    "natrium": 3728,
+    "zink": 2.6,
+    "vitamin_c": 0,
+    "folat": 19
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172442,
+    "beschreibung": "Miso"
+   }
+  },
+  {
+   "id": "natto",
+   "name": "Natto",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 50
+    }
+   ],
+   "kategorie": "huelsen",
+   "kcal100": 211,
+   "naehrstoffe": {
+    "eiweiss": 19.4,
+    "fett": 11,
+    "kohlenhydrate": 12.7,
+    "zucker": 4.9,
+    "ballaststoffe": 5.4,
+    "kalzium": 217,
+    "eisen": 8.6,
+    "magnesium": 115,
+    "kalium": 729,
+    "natrium": 7,
+    "zink": 3,
+    "vitamin_c": 13,
+    "folat": 8
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172443,
+    "beschreibung": "Natto"
+   }
+  },
+  {
+   "id": "macadamia",
+   "name": "Macadamianüsse",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 30
+    }
+   ],
+   "kategorie": "nuesse",
+   "genuss": 4,
+   "kcal100": 718,
+   "naehrstoffe": {
+    "eiweiss": 7.9,
+    "fett": 75.8,
+    "kohlenhydrate": 13.8,
+    "zucker": 4.6,
+    "ballaststoffe": 8.6,
+    "kalzium": 85,
+    "eisen": 3.7,
+    "magnesium": 130,
+    "kalium": 368,
+    "natrium": 5,
+    "zink": 1.3,
+    "vitamin_c": 1.2,
+    "folat": 11
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170178,
+    "beschreibung": "Nuts, macadamia nuts, raw"
+   }
+  },
+  {
+   "id": "pekan",
+   "name": "Pekannüsse",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 30
+    }
+   ],
+   "kategorie": "nuesse",
+   "kcal100": 691,
+   "naehrstoffe": {
+    "eiweiss": 9.2,
+    "fett": 72,
+    "kohlenhydrate": 13.9,
+    "zucker": 4,
+    "ballaststoffe": 9.6,
+    "kalzium": 70,
+    "eisen": 2.5,
+    "magnesium": 121,
+    "kalium": 410,
+    "natrium": 0,
+    "zink": 4.5,
+    "vitamin_c": 1.1,
+    "folat": 22
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170182,
+    "beschreibung": "Nuts, pecans"
+   }
+  },
+  {
+   "id": "paranuesse",
+   "name": "Paranüsse",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Stück",
+     "menge": 10
+    }
+   ],
+   "kategorie": "nuesse",
+   "kcal100": 659,
+   "naehrstoffe": {
+    "eiweiss": 14.3,
+    "fett": 67.1,
+    "kohlenhydrate": 11.7,
+    "zucker": 2.3,
+    "ballaststoffe": 7.5,
+    "kalzium": 160,
+    "eisen": 2.4,
+    "magnesium": 376,
+    "kalium": 659,
+    "natrium": 3,
+    "zink": 4.1,
+    "vitamin_c": 0.7,
+    "folat": 22
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170569,
+    "beschreibung": "Nuts, brazilnuts, dried, unblanched"
+   }
+  },
+  {
+   "id": "mandelmus",
+   "name": "Mandelmus",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 16
+    }
+   ],
+   "kategorie": "nuesse",
+   "kcal100": 614,
+   "naehrstoffe": {
+    "eiweiss": 21,
+    "fett": 55.5,
+    "kohlenhydrate": 18.8,
+    "zucker": 4.4,
+    "ballaststoffe": 10.3,
+    "kalzium": 347,
+    "eisen": 3.5,
+    "magnesium": 279,
+    "kalium": 748,
+    "natrium": 7,
+    "zink": 3.3,
+    "vitamin_c": 0,
+    "folat": 53
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 168588,
+    "beschreibung": "Nuts, almond butter, plain, without salt added"
+   }
+  },
+  {
+   "id": "tahini",
+   "name": "Tahini (Sesammus)",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 15
+    }
+   ],
+   "kategorie": "nuesse",
+   "kcal100": 595,
+   "naehrstoffe": {
+    "eiweiss": 17,
+    "fett": 53.8,
+    "kohlenhydrate": 21.2,
+    "zucker": 0.5,
+    "ballaststoffe": 9.3,
+    "kalzium": 426,
+    "eisen": 9,
+    "magnesium": 95,
+    "kalium": 414,
+    "natrium": 115,
+    "zink": 4.6,
+    "vitamin_c": 0,
+    "folat": 98
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170189,
+    "beschreibung": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)"
+   }
+  },
+  {
+   "id": "maronen",
+   "name": "Maronen, geröstet",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "5 Stück",
+     "menge": 50
+    }
+   ],
+   "kategorie": "nuesse",
+   "genuss": 4,
+   "kcal100": 245,
+   "naehrstoffe": {
+    "eiweiss": 3.2,
+    "fett": 2.2,
+    "kohlenhydrate": 53,
+    "zucker": 10.6,
+    "ballaststoffe": 5.1,
+    "kalzium": 29,
+    "eisen": 0.9,
+    "magnesium": 33,
+    "kalium": 592,
+    "natrium": 2,
+    "zink": 0.6,
+    "vitamin_c": 26,
+    "folat": 70
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170190,
+    "beschreibung": "Nuts, chestnuts, european, roasted"
+   }
+  },
+  {
+   "id": "kokosraspel",
+   "name": "Kokosraspeln",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 7
+    }
+   ],
+   "kategorie": "nuesse",
+   "kcal100": 660,
+   "naehrstoffe": {
+    "eiweiss": 6.9,
+    "fett": 64.5,
+    "kohlenhydrate": 23.7,
+    "zucker": 7.4,
+    "ballaststoffe": 16.3,
+    "kalzium": 26,
+    "eisen": 3.3,
+    "magnesium": 90,
+    "kalium": 543,
+    "natrium": 37,
+    "zink": 2,
+    "vitamin_c": 1.5,
+    "folat": 9
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170170,
+    "beschreibung": "Nuts, coconut meat, dried (desiccated), not sweetened"
+   }
+  },
+  {
+   "id": "pinienkerne",
+   "name": "Pinienkerne",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 9
+    }
+   ],
+   "kategorie": "nuesse",
+   "kcal100": 673,
+   "naehrstoffe": {
+    "eiweiss": 13.7,
+    "fett": 68.4,
+    "kohlenhydrate": 13.1,
+    "zucker": 3.6,
+    "ballaststoffe": 3.7,
+    "kalzium": 16,
+    "eisen": 5.5,
+    "magnesium": 251,
+    "kalium": 597,
+    "natrium": 2,
+    "zink": 6.5,
+    "vitamin_c": 0.8,
+    "folat": 34
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170591,
+    "beschreibung": "Nuts, pine nuts, dried"
+   }
+  },
+  {
+   "id": "hanfsamen",
+   "name": "Hanfsamen, geschält",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 10
+    }
+   ],
+   "kategorie": "nuesse",
+   "kcal100": 553,
+   "naehrstoffe": {
+    "eiweiss": 31.6,
+    "fett": 48.8,
+    "kohlenhydrate": 8.7,
+    "zucker": 1.5,
+    "ballaststoffe": 4,
+    "kalzium": 70,
+    "eisen": 8,
+    "magnesium": 700,
+    "kalium": 1200,
+    "natrium": 5,
+    "zink": 9.9,
+    "vitamin_c": 0.5,
+    "folat": 110
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170148,
+    "beschreibung": "Seeds, hemp seed, hulled"
+   }
+  },
+  {
+   "id": "buttermilch",
+   "name": "Buttermilch",
+   "art": "milch",
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 200
+    }
+   ],
+   "kategorie": "milch",
+   "kcal100": 40,
+   "naehrstoffe": {
+    "eiweiss": 3.3,
+    "fett": 1.1,
+    "kohlenhydrate": 4.8,
+    "zucker": 5.4,
+    "ballaststoffe": 0,
+    "kalzium": 116,
+    "eisen": 0.1,
+    "magnesium": 11,
+    "kalium": 151,
+    "natrium": 148,
+    "zink": 0.4,
+    "vitamin_c": 1,
+    "folat": 5
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170874,
+    "beschreibung": "Milk, buttermilk, fluid, cultured, lowfat"
+   }
+  },
+  {
+   "id": "ziegenmilch",
+   "name": "Ziegenmilch",
+   "art": "milch",
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 200
+    }
+   ],
+   "kategorie": "milch",
+   "kcal100": 69,
+   "naehrstoffe": {
+    "eiweiss": 3.6,
+    "fett": 4.1,
+    "kohlenhydrate": 4.5,
+    "zucker": 4.5,
+    "ballaststoffe": 0,
+    "kalzium": 134,
+    "eisen": 0.1,
+    "magnesium": 14,
+    "kalium": 204,
+    "natrium": 50,
+    "zink": 0.3,
+    "vitamin_c": 1.3,
+    "folat": 1
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171278,
+    "beschreibung": "Milk, goat, fluid, with added vitamin D"
+   }
+  },
+  {
+   "id": "mandelmilch",
+   "name": "Mandeldrink, ungesüßt",
+   "art": "milch",
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 200
+    }
+   ],
+   "kategorie": "milch",
+   "kcal100": 15,
+   "naehrstoffe": {
+    "eiweiss": 0.4,
+    "fett": 1,
+    "kohlenhydrate": 1.3,
+    "zucker": 0.8,
+    "ballaststoffe": 0.2,
+    "kalzium": 184,
+    "eisen": 0.3,
+    "magnesium": 6,
+    "kalium": 67,
+    "natrium": 72,
+    "zink": 0.1,
+    "vitamin_c": 0,
+    "folat": 1
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174832,
+    "beschreibung": "Beverages, almond milk, unsweetened, shelf stable"
+   }
+  },
+  {
+   "id": "kokosmilch",
+   "name": "Kokosmilch, Dose",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "100 ml",
+     "menge": 100
+    }
+   ],
+   "kategorie": "milch",
+   "kcal100": 197,
+   "naehrstoffe": {
+    "eiweiss": 2,
+    "fett": 21.3,
+    "kohlenhydrate": 2.8,
+    "zucker": null,
+    "ballaststoffe": null,
+    "kalzium": 18,
+    "eisen": 3.3,
+    "magnesium": 46,
+    "kalium": 220,
+    "natrium": 13,
+    "zink": 0.6,
+    "vitamin_c": 1,
+    "folat": 14
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170173,
+    "beschreibung": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+   }
+  },
+  {
+   "id": "joghurt_griechisch",
+   "name": "Griechischer Joghurt, fettfrei",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Becher",
+     "menge": 150
+    }
+   ],
+   "kategorie": "milch",
+   "genuss": 3,
+   "kcal100": 54,
+   "naehrstoffe": {
+    "eiweiss": 9.5,
+    "fett": 0.2,
+    "kohlenhydrate": 3.4,
+    "zucker": null,
+    "ballaststoffe": 0.2,
+    "kalzium": 112,
+    "eisen": 0,
+    "magnesium": null,
+    "kalium": null,
+    "natrium": 37,
+    "zink": null,
+    "vitamin_c": 0.3,
+    "folat": null
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171312,
+    "beschreibung": "Yogurt, Greek, nonfat, plain, CHOBANI"
+   }
+  },
+  {
+   "id": "ricotta",
+   "name": "Ricotta",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 60
+    }
+   ],
+   "kategorie": "milch",
+   "kcal100": 150,
+   "naehrstoffe": {
+    "eiweiss": 7.5,
+    "fett": 10.2,
+    "kohlenhydrate": 7.3,
+    "zucker": 0.3,
+    "ballaststoffe": 0,
+    "kalzium": 206,
+    "eisen": 0.1,
+    "magnesium": 20,
+    "kalium": 219,
+    "natrium": 110,
+    "zink": 0.5,
+    "vitamin_c": 0,
+    "folat": 4
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170851,
+    "beschreibung": "Cheese, ricotta, whole milk"
+   }
+  },
+  {
+   "id": "ziegenkaese",
+   "name": "Ziegenkäse, weich",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 30
+    }
+   ],
+   "kategorie": "milch",
+   "genuss": 3,
+   "kcal100": 264,
+   "naehrstoffe": {
+    "eiweiss": 18.5,
+    "fett": 21.1,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 140,
+    "eisen": 1.9,
+    "magnesium": 16,
+    "kalium": 26,
+    "natrium": 459,
+    "zink": 0.9,
+    "vitamin_c": 0,
+    "folat": 12
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173435,
+    "beschreibung": "Cheese, goat, soft type"
+   }
+  },
+  {
+   "id": "brie",
+   "name": "Brie",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 30
+    }
+   ],
+   "kategorie": "milch",
+   "genuss": 4,
+   "kcal100": 334,
+   "naehrstoffe": {
+    "eiweiss": 20.8,
+    "fett": 27.7,
+    "kohlenhydrate": 0.5,
+    "zucker": 0.5,
+    "ballaststoffe": 0,
+    "kalzium": 184,
+    "eisen": 0.5,
+    "magnesium": 20,
+    "kalium": 152,
+    "natrium": 629,
+    "zink": 2.4,
+    "vitamin_c": 0,
+    "folat": 65
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172177,
+    "beschreibung": "Cheese, brie"
+   }
+  },
+  {
+   "id": "gorgonzola",
+   "name": "Blauschimmelkäse",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 30
+    }
+   ],
+   "kategorie": "milch",
+   "genuss": 3,
+   "synonyme": [
+    "gorgonzola"
+   ],
+   "kcal100": 353,
+   "naehrstoffe": {
+    "eiweiss": 21.4,
+    "fett": 28.7,
+    "kohlenhydrate": 2.3,
+    "zucker": 0.5,
+    "ballaststoffe": 0,
+    "kalzium": 528,
+    "eisen": 0.3,
+    "magnesium": 23,
+    "kalium": 256,
+    "natrium": 1146,
+    "zink": 2.7,
+    "vitamin_c": 0,
+    "folat": 36
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172175,
+    "beschreibung": "Cheese, blue"
+   }
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 40
+    }
+   ],
+   "kategorie": "milch",
+   "kcal100": 410,
+   "naehrstoffe": {
+    "eiweiss": 24.3,
+    "fett": 33.8,
+    "kohlenhydrate": 2.1,
+    "zucker": 0.3,
+    "ballaststoffe": 0,
+    "kalzium": 711,
+    "eisen": 0.2,
+    "magnesium": 27,
+    "kalium": 76,
+    "natrium": 644,
+    "zink": 3.7,
+    "vitamin_c": 0,
+    "folat": 27
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170899,
+    "beschreibung": "Cheese, cheddar, sharp, sliced"
+   }
+  },
+  {
+   "id": "edamer",
+   "name": "Edamer",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 40
+    }
+   ],
+   "kategorie": "milch",
+   "kcal100": 357,
+   "naehrstoffe": {
+    "eiweiss": 25,
+    "fett": 28.6,
+    "kohlenhydrate": 1.4,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 731,
+    "eisen": 0.4,
+    "magnesium": 30,
+    "kalium": 188,
+    "natrium": 973,
+    "zink": 3.8,
+    "vitamin_c": 0,
+    "folat": 16
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173419,
+    "beschreibung": "Cheese, edam"
+   }
+  },
+  {
+   "id": "schmelzkaese",
+   "name": "Schmelzkäse",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Scheibe",
+     "menge": 20
+    }
+   ],
+   "kategorie": "milch",
+   "kcal100": 307,
+   "naehrstoffe": {
+    "eiweiss": 16.1,
+    "fett": 23.1,
+    "kohlenhydrate": 8.9,
+    "zucker": 6.2,
+    "ballaststoffe": 0,
+    "kalzium": 1375,
+    "eisen": 1,
+    "magnesium": 34,
+    "kalium": 295,
+    "natrium": 1279,
+    "zink": 2.2,
+    "vitamin_c": 0,
+    "folat": 18
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171289,
+    "beschreibung": "Cheese product, pasteurized process, American, vitamin D fortified"
+   }
+  },
+  {
+   "id": "schokolade_dunkel",
+   "name": "Schokolade, dunkel (70 %)",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Stück",
+     "menge": 10
+    },
+    {
+     "label": "1 Riegel",
+     "menge": 25
+    }
+   ],
+   "kategorie": "suesses",
+   "genuss": 5,
+   "synonyme": [
+    "zartbitter"
+   ],
+   "kcal100": 598,
+   "naehrstoffe": {
+    "eiweiss": 7.8,
+    "fett": 42.6,
+    "kohlenhydrate": 45.9,
+    "zucker": 24,
+    "ballaststoffe": 10.9,
+    "kalzium": 73,
+    "eisen": 11.9,
+    "magnesium": 228,
+    "kalium": 715,
+    "natrium": 20,
+    "zink": 3.3,
+    "vitamin_c": null,
+    "folat": null
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170273,
+    "beschreibung": "Chocolate, dark, 70-85% cacao solids"
+   }
+  },
+  {
+   "id": "schokolade_weiss",
+   "name": "Schokolade, weiß",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Riegel",
+     "menge": 25
+    }
+   ],
+   "kategorie": "suesses",
+   "kcal100": 539,
+   "naehrstoffe": {
+    "eiweiss": 5.9,
+    "fett": 32.1,
+    "kohlenhydrate": 59.2,
+    "zucker": 59,
+    "ballaststoffe": 0.2,
+    "kalzium": 199,
+    "eisen": 0.2,
+    "magnesium": 12,
+    "kalium": 286,
+    "natrium": 90,
+    "zink": 0.7,
+    "vitamin_c": 0.5,
+    "folat": 7
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 167571,
+    "beschreibung": "Candies, white chocolate"
+   }
+  },
+  {
+   "id": "waffeln",
+   "name": "Waffeln",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 35
+    }
+   ],
+   "kategorie": "suesses",
+   "kcal100": 285,
+   "naehrstoffe": {
+    "eiweiss": 6.5,
+    "fett": 9.7,
+    "kohlenhydrate": 43,
+    "zucker": 4.9,
+    "ballaststoffe": 2.2,
+    "kalzium": 308,
+    "eisen": 5.6,
+    "magnesium": 23,
+    "kalium": 125,
+    "natrium": 638,
+    "zink": 0.6,
+    "vitamin_c": 0,
+    "folat": 68
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 175038,
+    "beschreibung": "Waffles, plain, frozen, ready-to-heat"
+   }
+  },
+  {
+   "id": "donut",
+   "name": "Berliner / Donut",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 60
+    }
+   ],
+   "kategorie": "suesses",
+   "synonyme": [
+    "krapfen"
+   ],
+   "kcal100": 434,
+   "naehrstoffe": {
+    "eiweiss": 5.3,
+    "fett": 24.9,
+    "kohlenhydrate": 47.1,
+    "zucker": 18.2,
+    "ballaststoffe": 1.7,
+    "kalzium": 40,
+    "eisen": 2.5,
+    "magnesium": 17,
+    "kalium": 134,
+    "natrium": 477,
+    "zink": 0.5,
+    "vitamin_c": 0,
+    "folat": 92
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174990,
+    "beschreibung": "Doughnuts, cake-type, plain (includes unsugared, old-fashioned)"
+   }
+  },
+  {
+   "id": "muffin",
+   "name": "Muffin",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 110
+    }
+   ],
+   "kategorie": "suesses",
+   "kcal100": 375,
+   "naehrstoffe": {
+    "eiweiss": 4.5,
+    "fett": 16.1,
+    "kohlenhydrate": 53,
+    "zucker": 31.5,
+    "ballaststoffe": 1.1,
+    "kalzium": 44,
+    "eisen": 1.3,
+    "magnesium": 10,
+    "kalium": 121,
+    "natrium": 336,
+    "zink": 0.4,
+    "vitamin_c": 0.9,
+    "folat": 48
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172765,
+    "beschreibung": "Muffins, blueberry, commercially prepared (Includes mini-muffins)"
+   }
+  },
+  {
+   "id": "marshmallow",
+   "name": "Marshmallows",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "3 Stück",
+     "menge": 15
+    }
+   ],
+   "kategorie": "suesses",
+   "genuss": 2,
+   "kcal100": 318,
+   "naehrstoffe": {
+    "eiweiss": 1.8,
+    "fett": 0.2,
+    "kohlenhydrate": 81.3,
+    "zucker": 57.6,
+    "ballaststoffe": 0.1,
+    "kalzium": 3,
+    "eisen": 0.2,
+    "magnesium": 2,
+    "kalium": 5,
+    "natrium": 80,
+    "zink": 0,
+    "vitamin_c": 0,
+    "folat": 1
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 167995,
+    "beschreibung": "Candies, marshmallows"
+   }
+  },
+  {
+   "id": "ahornsirup",
+   "name": "Ahornsirup",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 20
+    }
+   ],
+   "kategorie": "suesses",
+   "genuss": 3,
+   "kcal100": 260,
+   "naehrstoffe": {
+    "eiweiss": 0,
+    "fett": 0.1,
+    "kohlenhydrate": 67,
+    "zucker": 60.5,
+    "ballaststoffe": 0,
+    "kalzium": 102,
+    "eisen": 0.1,
+    "magnesium": 21,
+    "kalium": 212,
+    "natrium": 12,
+    "zink": 1.5,
+    "vitamin_c": 0,
+    "folat": 0
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 169661,
+    "beschreibung": "Syrups, maple"
+   }
+  },
+  {
+   "id": "kaesekuchen",
+   "name": "Käsekuchen",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 100
+    }
+   ],
+   "kategorie": "suesses",
+   "genuss": 3,
+   "kcal100": 321,
+   "naehrstoffe": {
+    "eiweiss": 5.5,
+    "fett": 22.5,
+    "kohlenhydrate": 25.5,
+    "zucker": 21.8,
+    "ballaststoffe": 0.4,
+    "kalzium": 51,
+    "eisen": 0.6,
+    "magnesium": 11,
+    "kalium": 90,
+    "natrium": 438,
+    "zink": 0.5,
+    "vitamin_c": 0.4,
+    "folat": 18
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 172711,
+    "beschreibung": "Cake, cheesecake, commercially prepared"
+   }
+  },
+  {
+   "id": "gruener_tee",
+   "name": "Grüner Tee",
+   "art": "getraenk",
+   "portionen": [
+    {
+     "label": "1 Tasse",
+     "menge": 250
+    }
+   ],
+   "kategorie": "getraenke",
+   "genuss": 2,
+   "kcal100": 1,
+   "naehrstoffe": {
+    "eiweiss": 0.2,
+    "fett": 0,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 0,
+    "eisen": 0,
+    "magnesium": 1,
+    "kalium": 8,
+    "natrium": 1,
+    "zink": 0,
+    "vitamin_c": 0,
+    "folat": 0
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171917,
+    "beschreibung": "Beverages, tea, green, brewed, regular"
+   }
+  },
+  {
+   "id": "kraeutertee",
+   "name": "Kräutertee (Kamille)",
+   "art": "getraenk",
+   "portionen": [
+    {
+     "label": "1 Tasse",
+     "menge": 250
+    }
+   ],
+   "kategorie": "getraenke",
+   "kcal100": 1,
+   "naehrstoffe": {
+    "eiweiss": 0,
+    "fett": 0,
+    "kohlenhydrate": 0.2,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 2,
+    "eisen": 0.1,
+    "magnesium": 1,
+    "kalium": 9,
+    "natrium": 1,
+    "zink": 0,
+    "vitamin_c": 0,
+    "folat": 1
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174156,
+    "beschreibung": "Beverages, tea, herb, brewed, chamomile"
+   }
+  },
+  {
+   "id": "traubensaft",
+   "name": "Traubensaft",
+   "art": "getraenk",
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 200
+    }
+   ],
+   "kategorie": "getraenke",
+   "kcal100": 60,
+   "naehrstoffe": {
+    "eiweiss": 0.4,
+    "fett": 0.1,
+    "kohlenhydrate": 14.8,
+    "zucker": 14.2,
+    "ballaststoffe": 0.2,
+    "kalzium": 11,
+    "eisen": 0.3,
+    "magnesium": 10,
+    "kalium": 104,
+    "natrium": 5,
+    "zink": 0.1,
+    "vitamin_c": 0.1,
+    "folat": 0
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173042,
+    "beschreibung": "Grape juice, canned or bottled, unsweetened, without added ascorbic acid"
+   }
+  },
+  {
+   "id": "tomatensaft",
+   "name": "Tomatensaft",
+   "art": "getraenk",
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 200
+    }
+   ],
+   "kategorie": "getraenke",
+   "kcal100": 17,
+   "naehrstoffe": {
+    "eiweiss": 0.9,
+    "fett": 0.3,
+    "kohlenhydrate": 3.5,
+    "zucker": 2.6,
+    "ballaststoffe": 0.4,
+    "kalzium": 10,
+    "eisen": 0.4,
+    "magnesium": 11,
+    "kalium": 217,
+    "natrium": 10,
+    "zink": 0.1,
+    "vitamin_c": 70.1,
+    "folat": 20
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170545,
+    "beschreibung": "Tomato juice, canned, without salt added"
+   }
+  },
+  {
+   "id": "espresso",
+   "name": "Espresso",
+   "art": "getraenk",
+   "portionen": [
+    {
+     "label": "1 Tasse",
+     "menge": 30
+    }
+   ],
+   "kategorie": "getraenke",
+   "genuss": 4,
+   "kcal100": 9,
+   "naehrstoffe": {
+    "eiweiss": 0.1,
+    "fett": 0.2,
+    "kohlenhydrate": 1.7,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 2,
+    "eisen": 0.1,
+    "magnesium": 80,
+    "kalium": 115,
+    "natrium": 14,
+    "zink": 0.1,
+    "vitamin_c": 0.2,
+    "folat": 1
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 171891,
+    "beschreibung": "Beverages, coffee, brewed, espresso, restaurant-prepared"
+   }
+  },
+  {
+   "id": "wodka",
+   "name": "Wodka / Spirituosen",
+   "art": "getraenk",
+   "portionen": [
+    {
+     "label": "2 cl",
+     "menge": 20
+    }
+   ],
+   "kategorie": "getraenke",
+   "kcal100": 231,
+   "naehrstoffe": {
+    "eiweiss": 0,
+    "fett": 0,
+    "kohlenhydrate": 0,
+    "zucker": 0,
+    "ballaststoffe": 0,
+    "kalzium": 0,
+    "eisen": 0,
+    "magnesium": 0,
+    "kalium": 1,
+    "natrium": 1,
+    "zink": 0,
+    "vitamin_c": 0,
+    "folat": 0
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 174818,
+    "beschreibung": "Alcoholic beverage, distilled, vodka, 80 proof"
+   }
+  },
+  {
+   "id": "likoer",
+   "name": "Likör",
+   "art": "getraenk",
+   "portionen": [
+    {
+     "label": "2 cl",
+     "menge": 20
+    }
+   ],
+   "kategorie": "getraenke",
+   "kcal100": 336,
+   "naehrstoffe": {
+    "eiweiss": 0.1,
+    "fett": 0.3,
+    "kohlenhydrate": 46.8,
+    "zucker": 38.3,
+    "ballaststoffe": 0,
+    "kalzium": 1,
+    "eisen": 0.1,
+    "magnesium": 3,
+    "kalium": 30,
+    "natrium": 8,
+    "zink": 0,
+    "vitamin_c": 0,
+    "folat": 0
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 175097,
+    "beschreibung": "Alcoholic beverage, liqueur, coffee, 53 proof"
+   }
+  },
+  {
+   "id": "tiefkuehlpizza",
+   "name": "Pizza, Tiefkühl",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 268,
+   "naehrstoffe": {
+    "eiweiss": 10.4,
+    "fett": 12.3,
+    "kohlenhydrate": 29,
+    "zucker": 3.6,
+    "ballaststoffe": 2.2,
+    "kalzium": 179,
+    "eisen": 2.3,
+    "magnesium": 23,
+    "kalium": 152,
+    "natrium": 447,
+    "zink": 1.3,
+    "vitamin_c": 1.2,
+    "folat": 38
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170317,
+    "beschreibung": "Pizza, cheese topping, regular crust, frozen, cooked"
+   }
+  },
+  {
+   "id": "lasagne",
+   "name": "Lasagne",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 300
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 130,
+   "naehrstoffe": {
+    "eiweiss": 6.5,
+    "fett": 5.3,
+    "kohlenhydrate": 13.8,
+    "zucker": 4.2,
+    "ballaststoffe": 1.7,
+    "kalzium": 111,
+    "eisen": 1.3,
+    "magnesium": 21,
+    "kalium": 182,
+    "natrium": 284,
+    "zink": 0.9,
+    "vitamin_c": 17.1,
+    "folat": 32
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 173333,
+    "beschreibung": "Lasagna, cheese, frozen, prepared"
+   }
+  },
+  {
+   "id": "hamburger",
+   "name": "Hamburger",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 120
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 297,
+   "naehrstoffe": {
+    "eiweiss": 16.5,
+    "fett": 12,
+    "kohlenhydrate": 31.5,
+    "zucker": 4.9,
+    "ballaststoffe": 1.7,
+    "kalzium": 62,
+    "eisen": 3.1,
+    "magnesium": 27,
+    "kalium": 197,
+    "natrium": 331,
+    "zink": 2.5,
+    "vitamin_c": 0,
+    "folat": 80
+   },
+   "quelle": {
+    "typ": "usda",
+    "datensatz": "SR Legacy 2018-04",
+    "fdc_id": 170693,
+    "beschreibung": "Fast foods, hamburger; single, regular patty; plain"
+   }
+  },
+  {
+   "id": "apfelschorle",
+   "name": "Apfelschorle",
+   "art": "getraenk",
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 250
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 22,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "bratkartoffeln",
+   "name": "Bratkartoffeln",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 250
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 140,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "kartoffelsuppe",
+   "name": "Kartoffelsuppe",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Teller",
+     "menge": 300
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 65,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "tomatensuppe",
+   "name": "Tomatensuppe",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Teller",
+     "menge": 300
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 45,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "eintopf",
+   "name": "Gemüseeintopf mit Fleisch",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Teller",
+     "menge": 350
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 90,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "nudelsalat",
+   "name": "Nudelsalat",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 170,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "maultaschen",
+   "name": "Maultaschen",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "2 Stück",
+     "menge": 200
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 190,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "gulasch",
+   "name": "Gulasch",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 250
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 130,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "kaesespaetzle",
+   "name": "Käsespätzle",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 300
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 220,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "rouladen",
+   "name": "Rinderroulade mit Sauce",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 200
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 150,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "rotkohl_gekocht",
+   "name": "Rotkohl, gekocht mit Apfel",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ],
+   "kategorie": "fertig",
+   "kcal100": 55,
    "naehrstoffe": null,
    "quelle": {
     "typ": "schaetzung"

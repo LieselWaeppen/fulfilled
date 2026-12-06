@@ -37,6 +37,7 @@ export function defaultState() {
     begleitung: [],              // gemerkte "Gerade jetzt"-Momente (optional)
     hinweise: { letzterHinweis: null },
     eigeneLebensmittel: [],
+    planer: { form: 'alles', ausgeschlossen: [], aktuell: null }, // Wocheneinkauf-Planer
   };
 }
 
