@@ -1,0 +1,741 @@
+{
+ "_hinweis": "Startliste mit Näherungswerten aus allgemeinem Wissen. Noch NICHT gegen USDA FoodData Central abgeglichen (docs/06-datenquellen.md). Mikronährstoffe folgen in M2.",
+ "lebensmittel": [
+  {
+   "id": "apfel",
+   "name": "Apfel",
+   "art": "lebensmittel",
+   "kcal100": 52,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 180
+    }
+   ]
+  },
+  {
+   "id": "banane",
+   "name": "Banane",
+   "art": "lebensmittel",
+   "kcal100": 89,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 120
+    }
+   ]
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "art": "lebensmittel",
+   "kcal100": 47,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "beeren",
+   "name": "Beeren gemischt",
+   "art": "lebensmittel",
+   "kcal100": 45,
+   "portionen": [
+    {
+     "label": "1 Schale",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "trauben",
+   "name": "Trauben",
+   "art": "lebensmittel",
+   "kcal100": 69,
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 100
+    }
+   ]
+  },
+  {
+   "id": "karotte",
+   "name": "Karotte",
+   "art": "lebensmittel",
+   "kcal100": 41,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 100
+    }
+   ]
+  },
+  {
+   "id": "gurke",
+   "name": "Gurke",
+   "art": "lebensmittel",
+   "kcal100": 15,
+   "portionen": [
+    {
+     "label": "½ Stück",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "tomate",
+   "name": "Tomate",
+   "art": "lebensmittel",
+   "kcal100": 18,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 120
+    }
+   ]
+  },
+  {
+   "id": "paprika",
+   "name": "Paprika",
+   "art": "lebensmittel",
+   "kcal100": 31,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "brokkoli",
+   "name": "Brokkoli",
+   "art": "lebensmittel",
+   "kcal100": 34,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "salat",
+   "name": "Salat gemischt",
+   "art": "lebensmittel",
+   "kcal100": 15,
+   "portionen": [
+    {
+     "label": "1 Schüssel",
+     "menge": 100
+    }
+   ]
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "art": "lebensmittel",
+   "kcal100": 17,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "pilze",
+   "name": "Pilze",
+   "art": "lebensmittel",
+   "kcal100": 22,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "spinat",
+   "name": "Spinat",
+   "art": "lebensmittel",
+   "kcal100": 23,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "art": "lebensmittel",
+   "kcal100": 160,
+   "portionen": [
+    {
+     "label": "½ Stück",
+     "menge": 100
+    }
+   ]
+  },
+  {
+   "id": "kartoffeln",
+   "name": "Kartoffeln, gekocht",
+   "art": "lebensmittel",
+   "kcal100": 77,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "reis",
+   "name": "Reis, gekocht",
+   "art": "lebensmittel",
+   "kcal100": 130,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "nudeln",
+   "name": "Nudeln, gekocht",
+   "art": "lebensmittel",
+   "kcal100": 158,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "haferbrei",
+   "name": "Haferbrei mit Milch",
+   "art": "lebensmittel",
+   "kcal100": 100,
+   "portionen": [
+    {
+     "label": "1 Schüssel",
+     "menge": 250
+    }
+   ]
+  },
+  {
+   "id": "muesli",
+   "name": "Müsli mit Joghurt",
+   "art": "lebensmittel",
+   "kcal100": 130,
+   "portionen": [
+    {
+     "label": "1 Schüssel",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "vollkornbrot",
+   "name": "Vollkornbrot",
+   "art": "lebensmittel",
+   "kcal100": 250,
+   "portionen": [
+    {
+     "label": "1 Scheibe",
+     "menge": 45
+    }
+   ]
+  },
+  {
+   "id": "broetchen",
+   "name": "Brötchen",
+   "art": "lebensmittel",
+   "kcal100": 280,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 60
+    }
+   ]
+  },
+  {
+   "id": "ei",
+   "name": "Ei, gekocht",
+   "art": "lebensmittel",
+   "kcal100": 143,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 55
+    }
+   ]
+  },
+  {
+   "id": "haehnchen",
+   "name": "Hähnchenbrust",
+   "art": "lebensmittel",
+   "kcal100": 165,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "lachs",
+   "name": "Lachs",
+   "art": "lebensmittel",
+   "kcal100": 208,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "tofu",
+   "name": "Tofu natur",
+   "art": "lebensmittel",
+   "kcal100": 120,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ]
+  },
+  {
+   "id": "linsen",
+   "name": "Linsen, gekocht",
+   "art": "lebensmittel",
+   "kcal100": 116,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "kichererbsen",
+   "name": "Kichererbsen, gekocht",
+   "art": "lebensmittel",
+   "kcal100": 164,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "magerquark",
+   "name": "Magerquark",
+   "art": "lebensmittel",
+   "kcal100": 67,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ]
+  },
+  {
+   "id": "joghurt",
+   "name": "Naturjoghurt 1,5 %",
+   "art": "lebensmittel",
+   "kcal100": 63,
+   "portionen": [
+    {
+     "label": "1 Becher",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "huettenkaese",
+   "name": "Hüttenkäse",
+   "art": "lebensmittel",
+   "kcal100": 98,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 100
+    }
+   ]
+  },
+  {
+   "id": "gouda",
+   "name": "Käse (Gouda)",
+   "art": "lebensmittel",
+   "kcal100": 356,
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 40
+    }
+   ]
+  },
+  {
+   "id": "milch",
+   "name": "Milch 1,5 %",
+   "art": "milch",
+   "kcal100": 47,
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "haferdrink",
+   "name": "Haferdrink",
+   "art": "milch",
+   "kcal100": 45,
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "cappuccino",
+   "name": "Cappuccino",
+   "art": "milch",
+   "kcal100": 45,
+   "portionen": [
+    {
+     "label": "1 Tasse",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "gemuesesuppe",
+   "name": "Gemüsesuppe",
+   "art": "lebensmittel",
+   "kcal100": 35,
+   "portionen": [
+    {
+     "label": "1 Teller",
+     "menge": 300
+    }
+   ]
+  },
+  {
+   "id": "linsensuppe",
+   "name": "Linsensuppe",
+   "art": "lebensmittel",
+   "kcal100": 80,
+   "portionen": [
+    {
+     "label": "1 Teller",
+     "menge": 300
+    }
+   ]
+  },
+  {
+   "id": "pasta_tomate",
+   "name": "Pasta mit Tomatensauce",
+   "art": "lebensmittel",
+   "kcal100": 140,
+   "portionen": [
+    {
+     "label": "1 Teller",
+     "menge": 350
+    }
+   ]
+  },
+  {
+   "id": "hummus",
+   "name": "Hummus",
+   "art": "lebensmittel",
+   "kcal100": 177,
+   "portionen": [
+    {
+     "label": "2 EL",
+     "menge": 30
+    }
+   ]
+  },
+  {
+   "id": "olivenoel",
+   "name": "Olivenöl",
+   "art": "lebensmittel",
+   "kcal100": 884,
+   "portionen": [
+    {
+     "label": "1 EL",
+     "menge": 10
+    }
+   ]
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "art": "lebensmittel",
+   "kcal100": 740,
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 10
+    }
+   ]
+  },
+  {
+   "id": "nuesse",
+   "name": "Nüsse gemischt",
+   "art": "lebensmittel",
+   "kcal100": 600,
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 30
+    }
+   ]
+  },
+  {
+   "id": "schokolade",
+   "name": "Schokolade",
+   "art": "lebensmittel",
+   "kcal100": 540,
+   "portionen": [
+    {
+     "label": "1 Riegel",
+     "menge": 25
+    }
+   ]
+  },
+  {
+   "id": "gummibaerchen",
+   "name": "Gummibärchen",
+   "art": "lebensmittel",
+   "kcal100": 340,
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 30
+    }
+   ]
+  },
+  {
+   "id": "kekse",
+   "name": "Kekse",
+   "art": "lebensmittel",
+   "kcal100": 450,
+   "portionen": [
+    {
+     "label": "2 Stück",
+     "menge": 20
+    }
+   ]
+  },
+  {
+   "id": "chips",
+   "name": "Chips",
+   "art": "lebensmittel",
+   "kcal100": 536,
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 30
+    }
+   ]
+  },
+  {
+   "id": "croissant",
+   "name": "Croissant",
+   "art": "lebensmittel",
+   "kcal100": 406,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 60
+    }
+   ]
+  },
+  {
+   "id": "eis",
+   "name": "Eis",
+   "art": "lebensmittel",
+   "kcal100": 200,
+   "portionen": [
+    {
+     "label": "1 Kugel",
+     "menge": 50
+    },
+    {
+     "label": "2 Kugeln",
+     "menge": 100
+    }
+   ]
+  },
+  {
+   "id": "pizza",
+   "name": "Pizza",
+   "art": "lebensmittel",
+   "kcal100": 266,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "pommes",
+   "name": "Pommes",
+   "art": "lebensmittel",
+   "kcal100": 312,
+   "portionen": [
+    {
+     "label": "1 Portion",
+     "menge": 150
+    }
+   ]
+  },
+  {
+   "id": "doener",
+   "name": "Döner",
+   "art": "lebensmittel",
+   "kcal100": 215,
+   "portionen": [
+    {
+     "label": "1 Stück",
+     "menge": 300
+    }
+   ]
+  },
+  {
+   "id": "salami",
+   "name": "Salami",
+   "art": "lebensmittel",
+   "kcal100": 450,
+   "portionen": [
+    {
+     "label": "2 Scheiben",
+     "menge": 20
+    }
+   ]
+  },
+  {
+   "id": "marmelade",
+   "name": "Marmelade",
+   "art": "lebensmittel",
+   "kcal100": 250,
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 15
+    }
+   ]
+  },
+  {
+   "id": "wasser",
+   "name": "Wasser",
+   "art": "getraenk",
+   "kcal100": 0,
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 250
+    }
+   ]
+  },
+  {
+   "id": "tee",
+   "name": "Tee ungesüßt",
+   "art": "getraenk",
+   "kcal100": 1,
+   "portionen": [
+    {
+     "label": "1 Tasse",
+     "menge": 250
+    }
+   ]
+  },
+  {
+   "id": "kaffee",
+   "name": "Kaffee schwarz",
+   "art": "getraenk",
+   "kcal100": 1,
+   "portionen": [
+    {
+     "label": "1 Tasse",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "cola",
+   "name": "Cola",
+   "art": "getraenk",
+   "kcal100": 42,
+   "portionen": [
+    {
+     "label": "1 Dose",
+     "menge": 330
+    }
+   ]
+  },
+  {
+   "id": "apfelsaft",
+   "name": "Apfelsaft",
+   "art": "getraenk",
+   "kcal100": 46,
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 200
+    }
+   ]
+  },
+  {
+   "id": "schorle",
+   "name": "Apfelschorle",
+   "art": "getraenk",
+   "kcal100": 22,
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 250
+    }
+   ]
+  },
+  {
+   "id": "bier",
+   "name": "Bier",
+   "art": "getraenk",
+   "kcal100": 43,
+   "portionen": [
+    {
+     "label": "0,5 l",
+     "menge": 500
+    }
+   ]
+  },
+  {
+   "id": "wein",
+   "name": "Wein",
+   "art": "getraenk",
+   "kcal100": 73,
+   "portionen": [
+    {
+     "label": "1 Glas",
+     "menge": 150
+    }
+   ]
+  }
+ ]
+}

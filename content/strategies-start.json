@@ -1,0 +1,170 @@
+{
+ "_hinweis": "Startideen zum Übernehmen (ST-1). Eigene Texte, keine Wirksamkeitsaussage.",
+ "ideen": [
+  {
+   "id": "idee-01",
+   "titel": "Stricken",
+   "typ": "ersatzhandlung",
+   "situationen": [
+    "abends",
+    "stress",
+    "langeweile"
+   ],
+   "dauer_min": 30
+  },
+  {
+   "id": "idee-02",
+   "titel": "Nähen",
+   "typ": "ersatzhandlung",
+   "situationen": [
+    "abends",
+    "langeweile"
+   ],
+   "dauer_min": 30
+  },
+  {
+   "id": "idee-03",
+   "titel": "Lesen",
+   "typ": "ersatzhandlung",
+   "situationen": [
+    "abends",
+    "muede",
+    "langeweile"
+   ],
+   "dauer_min": 20
+  },
+  {
+   "id": "idee-04",
+   "titel": "Eine Serie aussuchen",
+   "typ": "ersatzhandlung",
+   "situationen": [
+    "abends",
+    "langeweile"
+   ],
+   "dauer_min": 10
+  },
+  {
+   "id": "idee-05",
+   "titel": "Tee kochen",
+   "typ": "beruhigen",
+   "situationen": [
+    "abends",
+    "stress",
+    "muede"
+   ],
+   "dauer_min": 10
+  },
+  {
+   "id": "idee-06",
+   "titel": "Spaziergang um den Block",
+   "typ": "energie",
+   "situationen": [
+    "stress",
+    "langeweile",
+    "muede"
+   ],
+   "dauer_min": 15
+  },
+  {
+   "id": "idee-07",
+   "titel": "Warm duschen",
+   "typ": "beruhigen",
+   "situationen": [
+    "abends",
+    "stress"
+   ],
+   "dauer_min": 10
+  },
+  {
+   "id": "idee-08",
+   "titel": "Jemanden anrufen",
+   "typ": "glueck",
+   "situationen": [
+    "langeweile",
+    "stress"
+   ],
+   "dauer_min": 15
+  },
+  {
+   "id": "idee-09",
+   "titel": "Lieblingsmusik hören",
+   "typ": "glueck",
+   "situationen": [
+    "abends",
+    "stress",
+    "langeweile"
+   ],
+   "dauer_min": 10
+  },
+  {
+   "id": "idee-10",
+   "titel": "Fünf ruhige Atemzüge",
+   "typ": "beruhigen",
+   "situationen": [
+    "stress",
+    "heisshunger"
+   ],
+   "dauer_min": 2
+  },
+  {
+   "id": "idee-11",
+   "titel": "Fenster öffnen und frische Luft",
+   "typ": "energie",
+   "situationen": [
+    "muede",
+    "stress"
+   ],
+   "dauer_min": 3
+  },
+  {
+   "id": "idee-12",
+   "titel": "Drei Sätze aufschreiben",
+   "typ": "fokus",
+   "situationen": [
+    "stress",
+    "abends"
+   ],
+   "dauer_min": 5
+  },
+  {
+   "id": "idee-13",
+   "titel": "Sanft dehnen",
+   "typ": "energie",
+   "situationen": [
+    "muede",
+    "abends"
+   ],
+   "dauer_min": 5
+  },
+  {
+   "id": "idee-14",
+   "titel": "Ein kleines Puzzle",
+   "typ": "fokus",
+   "situationen": [
+    "abends",
+    "langeweile"
+   ],
+   "dauer_min": 20
+  },
+  {
+   "id": "idee-15",
+   "titel": "Pflanzen gießen",
+   "typ": "fokus",
+   "situationen": [
+    "langeweile",
+    "stress"
+   ],
+   "dauer_min": 5
+  },
+  {
+   "id": "idee-16",
+   "titel": "Ein Foto von etwas Schönem machen",
+   "typ": "glueck",
+   "situationen": [
+    "langeweile",
+    "unterwegs"
+   ],
+   "dauer_min": 5
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+// Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
+const CACHE = 'fulfilled-v1';
+const DATEIEN = [
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  'src/main.js', 'src/config.js', 'src/content.js',
+  'src/i18n/de.js', 'src/util/date.js', 'src/util/html.js',
+  'src/rules/ampel.js', 'src/rules/budget.js', 'src/rules/hinweise.js', 'src/rules/programm.js',
+  'src/store/store.js',
+  'src/views/home.js', 'src/views/diary.js', 'src/views/now.js', 'src/views/learn.js', 'src/views/me.js',
+  'content/lessons.json', 'content/situations.json', 'content/strategies-start.json', 'content/tasks/phase-1.json',
+  'data/foods.json', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+];
+self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)).then(() => self.skipWaiting())));
+self.addEventListener('activate', (e) => e.waitUntil(
+  caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+// Erst Netz (damit Änderungen sofort ankommen), sonst Zwischenspeicher.
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(fetch(e.request).then((r) => {
+    const kopie = r.clone();
+    caches.open(CACHE).then((c) => c.put(e.request, kopie));
+    return r;
+  }).catch(() => caches.match(e.request)));
+});

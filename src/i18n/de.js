@@ -1,0 +1,111 @@
+// Alle Texte der Oberfläche (QS-6). Kein Fließtext im Code. Eine zweite Sprache wäre eine zweite Datei.
+// Sprache: gewöhnlich, ohne Schuldwörter, ohne Fachjargon. Siehe docs/07 (Prinzipien).
+
+const DE = {
+  'app.name': 'Fulfilled',
+  'nav.heute': 'Heute', 'nav.tagebuch': 'Tagebuch', 'nav.jetzt': 'Jetzt', 'nav.lernen': 'Lernen', 'nav.ich': 'Ich',
+  'fehler.inhalte': 'Die Inhalte konnten nicht geladen werden.',
+
+  'home.morgen': 'Guten Morgen', 'home.tag': 'Hallo', 'home.abend': 'Guten Abend',
+  'home.uebrig': 'kcal übrig', 'home.drueber': 'kcal drüber',
+  'home.noch_nichts': 'Noch nichts eingetragen. Fang einfach mit dem nächsten Bissen an.',
+  'home.neuanfang': 'Jede Mahlzeit ist ein neuer Anfang.',
+  'home.eintragen': '+ Essen eintragen', 'home.tageskarten': 'Deine Tageskarten',
+  'home.erledigt_markieren': 'Als erledigt markieren', 'home.tag_nr': 'Tag {n}',
+  'home.notiz_platzhalter': 'Optional: Gedanken notieren …',
+  'home.programm_ende': 'Du hast alle vorhandenen Aufgaben durch. Neue Aufgaben folgen.',
+  'home.lektion': 'Lektion · 2 Min', 'home.nochmal': 'Nochmal lesen', 'home.start': 'Starten',
+  'home.gerade_jetzt': 'Gerade jetzt: Ich brauche einen Moment',
+
+  'typ.wahrnehmen': 'Wahrnehmen', 'typ.ausprobieren': 'Ausprobieren', 'typ.nachdenken': 'Nachdenken',
+  'typ.selbstmitgefuehl': 'Freundlich sein', 'typ.wichtig': 'Wichtig', 'typ.genuss': 'Genuss', 'typ.rueckblick': 'Rückblick',
+  'typ.s.glueck': 'Macht mich glücklich', 'typ.s.fokus': 'Darauf kann ich mich fokussieren', 'typ.s.beruhigen': 'Beruhigt mich',
+  'typ.s.energie': 'Gibt mir Energie', 'typ.s.ersatzhandlung': 'Statt Essen', 'typ.s.wichtig': 'Ist mir wichtig', 'typ.s.satz': 'Ein Satz an mich',
+  'sit.abends': 'Abends', 'sit.muede': 'Müde', 'sit.stress': 'Stress', 'sit.langeweile': 'Langeweile', 'sit.heisshunger': 'Heißhunger', 'sit.unterwegs': 'Unterwegs',
+
+  'hinweis.titel': 'Ein ehrlicher Hinweis',
+  'hinweis.grund.energie': 'Du hast an mehreren Tagen hintereinander sehr wenig Energie eingetragen',
+  'hinweis.grund.gewicht': 'Dein Gewicht ist zuletzt um etwa {kg} kg pro Woche gesunken',
+  'hinweis.und': 'und',
+  'hinweis.text': 'Wenn dich das Essen gerade belastet oder es dir schwerfällt, kann ein Gespräch helfen.',
+  'hinweis.ok': 'Danke, ausblenden', 'hinweis.keine_diagnose': 'Das ist keine Diagnose und kein Urteil.',
+
+  'willkommen.titel': 'Willkommen bei Fulfilled',
+  'willkommen.text1': 'Fulfilled ist ein Begleiter zum Hinschauen: Was esse ich, warum, und was tut mir gut? Es ist ein Lernwerkzeug, kein medizinischer Rat, und es ersetzt keine Fachleute.',
+  'willkommen.text2': 'Die Ampel zeigt Energiedichte, nicht gut oder schlecht. Rot heißt: viel Energie auf wenig Raum.',
+  'willkommen.text3': 'Deine Daten bleiben auf diesem Gerät. Sichere sie regelmäßig unter „Ich“ mit „Exportieren“, denn der Browser kann Daten löschen.',
+  'willkommen.ok': 'Verstanden',
+
+  'diary.heute': 'Heute', 'diary.loeschen': 'Eintrag löschen', 'diary.hinzufuegen': '+ Hinzufügen',
+  'diary.zurueck': 'Zurück', 'diary.vor': 'Weiter', 'diary.portion': 'Portion', 'diary.anzahl': 'Anzahl',
+  'diary.warum': 'Warum isst du gerade? (optional)', 'diary.eintragen': 'Eintragen', 'diary.weiter': 'Weiter',
+  'diary.suchen': 'Suchen', 'diary.eigenes': '+ Eigenes Lebensmittel', 'diary.nichts_gefunden': 'Nichts gefunden.',
+  'diary.eingetragen': 'Eingetragen',
+  'mahlzeit.fr': 'Frühstück', 'mahlzeit.mi': 'Mittagessen', 'mahlzeit.ab': 'Abendessen', 'mahlzeit.sn': 'Snacks',
+  'warum.hunger': 'Hunger', 'warum.appetit': 'Appetit', 'warum.stress': 'Stress', 'warum.langeweile': 'Langeweile',
+  'warum.gesellschaft': 'Gesellschaft', 'warum.belohnung': 'Belohnung', 'warum.gewohnheit': 'Gewohnheit',
+  'ampel.hinweis.g': 'Leicht: viel Volumen für wenig Energie.',
+  'ampel.hinweis.y': 'Solide: eine gute Basis, bewusst portioniert.',
+  'ampel.hinweis.r': 'Dicht: viel Energie auf wenig Raum. Bewusst gewählt ist das in Ordnung.',
+  'eigen.name': 'Name', 'eigen.gramm': 'Menge der Portion (g oder ml)', 'eigen.kcal': 'Kalorien dieser Portion',
+  'eigen.art': 'Art', 'eigen.art_essen': 'Lebensmittel', 'eigen.art_trinken': 'Getränk',
+  'eigen.ampel_berechnet': 'Die Ampel wird aus Menge und Kalorien berechnet.',
+  'eigen.unvollstaendig': 'Bitte Name, Menge und Kalorien angeben.',
+
+  'learn.titel': 'Mikro-Lektionen',
+  'learn.einleitung': 'Kurze Lerneinheiten zu Verhalten, Denken und Freundlichkeit mit dir selbst.',
+  'learn.stand': '{n} von {m} gelesen.', 'learn.gelesen': '✓ gelesen', 'learn.dauer': '2 Min',
+  'learn.wiederholen': 'Wiederholen', 'learn.start': 'Start', 'learn.zurueck': 'Zurück', 'learn.weiter': 'Weiter', 'learn.fertig': 'Fertig',
+
+  'now.titel': 'Gerade jetzt', 'now.einleitung': 'Nimm dir einen Moment. Was passt am ehesten?',
+  'now.ohne_situation': 'Keine davon, ich möchte einfach hinschauen',
+  'now.schritt': 'Schritt {n} von 3',
+  'now.erleben': 'Was erlebst du gerade?', 'now.hunger': 'Hunger', 'now.gefuehl': 'Wie fühlst du dich?', 'now.energie': 'Und deine Energie?',
+  'now.weiter': 'Weiter',
+  'now.wichtig': 'Was ist dir jetzt wichtig?', 'now.eigenes_wort': 'Oder dein eigenes Wort',
+  'now.waehlen': 'Was wählst du?', 'now.dir_wichtig': 'Dir ist wichtig: {w}', 'now.idee': 'Idee zum Ausprobieren',
+  'now.timer_titel': 'Eine kurze Pause', 'now.timer_text': 'Du musst nichts tun. Atme, trink etwas oder mach, was dir einfällt.',
+  'now.timer_vorbei': 'Pause beenden', 'now.timer_vorbei_toast': 'Die Pause ist vorbei.',
+  'now.essen_eintragen': 'Essen eintragen',
+  'now.nochmal_text': 'Der Impuls ist noch da. Das ist in Ordnung. Du darfst neu wählen, auch Essen.', 'now.nochmal': 'Neu wählen',
+  'now.merken': 'Für mich merken', 'now.schliessen': 'Schließen', 'now.gemerkt': 'Gemerkt', 'now.fertig': 'Fertig',
+
+  'me.gewicht': 'Gewicht', 'me.gewicht_aus': 'Die Gewichtsanzeige ist ausgeblendet.', 'me.gewicht_einblenden': 'Einblenden',
+  'me.gewicht_ausblenden': 'Ausblenden', 'me.verlauf': 'Gewichtsverlauf', 'me.kg_heute': 'kg heute', 'me.speichern': 'Speichern',
+  'me.start': 'Start', 'me.aktuell': 'Aktuell', 'me.ziel': 'Ziel', 'me.differenz': 'Differenz',
+  'me.gewicht_leer': 'Trage dein Gewicht ein. Du siehst Start, Verlauf, Ziel und Differenz.',
+  'me.gewicht_ungueltig': 'Bitte ein gültiges Gewicht eingeben.',
+  'me.strategien': 'Meine Strategien',
+  'me.strategien_text': 'Was macht dich glücklich, worauf kannst du dich fokussieren, was beruhigt dich? Sammle es hier. Es erscheint in „Gerade jetzt“.',
+  'me.strategien_leer': 'Noch nichts gesammelt. Füge etwas hinzu oder übernimm eine Idee.',
+  'me.strategie_neu': '+ Neue Strategie', 'me.strategie_bearbeiten': 'Strategie bearbeiten', 'me.ideen': 'Ideen zum Übernehmen', 'me.bearbeiten': 'Bearbeiten',
+  'me.budget': 'Tagesbudget', 'me.budget_label': 'Kalorien pro Tag', 'me.zielgewicht': 'Zielgewicht in kg (optional)',
+  'me.hilfe': 'Hilfe und Beratung', 'me.hilfe_text': 'Wenn dich Essen, Gewicht oder Körper belasten, gibt es Menschen, die zuhören.',
+  'me.hilfe_quelle': 'Quelle:', 'me.hilfe_seite': 'Bundesgesundheitsministerium', 'me.geprueft': 'geprüft am',
+  'me.darstellung': 'Darstellung', 'modus.auto': 'Automatisch', 'modus.hell': 'Hell', 'modus.dunkel': 'Dunkel',
+  'me.daten': 'Deine Daten', 'me.daten_text': 'Alles bleibt auf diesem Gerät. Exportiere regelmäßig eine Sicherung.',
+  'me.export': 'Exportieren', 'me.import': 'Importieren', 'me.alles_loeschen': 'Alle Daten löschen',
+  'me.kein_rat': 'Fulfilled ist ein Lern- und Begleitwerkzeug, kein medizinischer Rat.',
+  'me.s_titel': 'Titel', 'me.s_typ': 'Art', 'me.s_dauer': 'Dauer in Minuten (optional)', 'me.s_situationen': 'Wann passt das?',
+  'me.s_notiz': 'Notiz', 'me.s_favorit': 'Favorit', 'me.loeschen': 'Löschen',
+  'me.budget_ungueltig': 'Bitte einen Wert zwischen {min} und {max} eingeben.', 'me.gespeichert': 'Gespeichert',
+  'me.uebernommen': 'Übernommen', 'me.s_titel_fehlt': 'Bitte einen Titel eingeben.', 'me.s_loeschen_frage': 'Diese Strategie löschen?',
+  'me.exportiert': 'Sicherung wurde heruntergeladen', 'me.loeschen_1': 'Wirklich alle Daten auf diesem Gerät löschen? Exportiere vorher eine Sicherung.',
+  'me.loeschen_2': 'Letzte Bestätigung: Alles unwiderruflich löschen?', 'me.geloescht': 'Alle Daten gelöscht',
+  'me.import_frage': 'Den aktuellen Stand durch die Sicherung ersetzen?', 'me.importiert': 'Sicherung importiert',
+  'budget.warnung': 'Dein Budget liegt unter {schwelle} kcal. Das ist weniger, als viele Menschen im Alltag brauchen. Prüfe, ob das für dich passt, am besten mit einer Ärztin oder einem Arzt. Trotzdem speichern?',
+  'import.fehler.kein_json': 'Die Datei ist kein gültiges JSON.',
+  'import.fehler.falsche_datei': 'Das ist keine Fulfilled-Sicherung.',
+  'import.fehler.zu_neu': 'Die Sicherung stammt von einer neueren Version der App.',
+  'import.fehler.keine_version': 'In der Datei fehlt die Versionsangabe.',
+  'import.fehler.kein_objekt': 'Die Datei hat ein unerwartetes Format.',
+  'import.fehler.unbekannt': 'Die Sicherung konnte nicht gelesen werden.',
+};
+
+/** Text holen; {name} in der Vorlage wird durch vars.name ersetzt. Fehlt ein Schlüssel, erscheint er selbst. */
+export function t(key, vars = {}) {
+  const text = DE[key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
+}
+
+export const SCHLUESSEL = Object.keys(DE);

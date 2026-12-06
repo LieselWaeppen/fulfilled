@@ -1,0 +1,145 @@
+{
+ "_hinweis": "Programmtage 1-14 sind ein Startpaket. Tage 15-100 folgen in Wellen (docs/09-inhalte-und-strategien.md).",
+ "aufgaben": [
+  {
+   "id": "p1-001",
+   "tag": 1,
+   "phase": 1,
+   "typ": "wahrnehmen",
+   "thema": "Hunger",
+   "text": "Bevor du heute etwas isst, halte kurz inne und beschreibe deinen Hunger in drei Wörtern.",
+   "frage": "Wie fühlt sich dein Körper gerade an?",
+   "dauer_min": 3
+  },
+  {
+   "id": "p1-002",
+   "tag": 2,
+   "phase": 1,
+   "typ": "ausprobieren",
+   "thema": "Trinken",
+   "text": "Trinke heute zu einer Mahlzeit ein Glas Wasser und achte darauf, wie sich das anfühlt.",
+   "frage": "Was ist dir aufgefallen?",
+   "dauer_min": 3
+  },
+  {
+   "id": "p1-003",
+   "tag": 3,
+   "phase": 1,
+   "typ": "nachdenken",
+   "thema": "Aufmerksamkeit",
+   "text": "Denk an eine Mahlzeit von heute zurück. Warst du mit deinen Gedanken dabei oder woanders?",
+   "frage": "Wo war deine Aufmerksamkeit?",
+   "dauer_min": 5
+  },
+  {
+   "id": "p1-004",
+   "tag": 4,
+   "phase": 1,
+   "typ": "selbstmitgefuehl",
+   "thema": "Freundlichkeit",
+   "text": "Sprich dir einen Satz zu, den du einer guten Freundin an einem anstrengenden Tag sagen würdest.",
+   "frage": "Welcher Satz war es?",
+   "dauer_min": 3
+  },
+  {
+   "id": "p1-005",
+   "tag": 5,
+   "phase": 1,
+   "typ": "wichtig",
+   "thema": "Werte",
+   "text": "Was ist dir diese Woche beim Essen wichtig? Wähle ein einziges Wort dafür.",
+   "frage": "Welches Wort passt?",
+   "dauer_min": 3
+  },
+  {
+   "id": "p1-006",
+   "tag": 6,
+   "phase": 1,
+   "typ": "genuss",
+   "thema": "Freude",
+   "text": "Wähle eine Sache, die du heute wirklich genießt, und nimm dir dafür ein paar Minuten.",
+   "frage": "Was hast du dabei bemerkt?",
+   "dauer_min": 5
+  },
+  {
+   "id": "p1-007",
+   "tag": 7,
+   "phase": 1,
+   "typ": "rueckblick",
+   "thema": "Woche",
+   "text": "Schau auf die erste Woche. Was hat sich ein Stück leichter angefühlt als am Anfang?",
+   "frage": "Was war es?",
+   "dauer_min": 5
+  },
+  {
+   "id": "p1-008",
+   "tag": 8,
+   "phase": 1,
+   "typ": "wahrnehmen",
+   "thema": "Orte",
+   "text": "Beobachte heute, wo du isst. Merke dir einen Ort, an dem du oft nebenbei isst.",
+   "frage": "Welcher Ort war es?",
+   "dauer_min": 3
+  },
+  {
+   "id": "p1-009",
+   "tag": 9,
+   "phase": 1,
+   "typ": "ausprobieren",
+   "thema": "Tempo",
+   "text": "Iss heute den ersten Bissen deiner nächsten Mahlzeit langsam und ohne Ablenkung.",
+   "frage": "Wie war der erste Bissen?",
+   "dauer_min": 3
+  },
+  {
+   "id": "p1-010",
+   "tag": 10,
+   "phase": 1,
+   "typ": "nachdenken",
+   "thema": "Auslöser",
+   "text": "Wann hattest du heute Lust auf etwas, ohne hungrig zu sein? Was war kurz davor passiert?",
+   "frage": "Was war der Anlass?",
+   "dauer_min": 5
+  },
+  {
+   "id": "p1-011",
+   "tag": 11,
+   "phase": 1,
+   "typ": "selbstmitgefuehl",
+   "thema": "Anerkennung",
+   "text": "Erinnere dich an etwas, das dir heute gelungen ist, auch wenn es klein war.",
+   "frage": "Was war es?",
+   "dauer_min": 3
+  },
+  {
+   "id": "p1-012",
+   "tag": 12,
+   "phase": 1,
+   "typ": "wichtig",
+   "thema": "Energie",
+   "text": "Was gibt dir Energie? Nenne eine Sache, die du heute dafür tun kannst.",
+   "frage": "Was tust du?",
+   "dauer_min": 3
+  },
+  {
+   "id": "p1-013",
+   "tag": 13,
+   "phase": 1,
+   "typ": "genuss",
+   "thema": "Umgebung",
+   "text": "Setz dich zu einer Mahlzeit an einen Platz, der dir gefällt, auch wenn es nur kurz ist.",
+   "frage": "Was machte den Platz angenehm?",
+   "dauer_min": 5
+  },
+  {
+   "id": "p1-014",
+   "tag": 14,
+   "phase": 1,
+   "typ": "rueckblick",
+   "thema": "Woche",
+   "text": "Was hast du in den ersten zwei Wochen über dein Essen und über dich selbst bemerkt?",
+   "frage": "Was überrascht dich?",
+   "dauer_min": 5
+  }
+ ]
+}

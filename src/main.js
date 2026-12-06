@@ -1,0 +1,105 @@
+// Einstieg: Speicher laden, Inhalte laden, Ansichten zeichnen, Ereignisse verteilen.
+// Jede Ansicht (src/views/*.js) exportiert render(ctx), optional renderModal(ctx), actions, inputs.
+// Elemente mit data-act="ansicht:aktion" lösen beim Klick actions[aktion] aus,
+// data-input="ansicht:aktion" bei Eingabe oder Änderung inputs[aktion].
+
+import { createStore, localStorageAdapter, persistenzAnfragen } from './store/store.js';
+import { ladeInhalte } from './content.js';
+import { t } from './i18n/de.js';
+import { heute } from './util/date.js';
+import * as home from './views/home.js';
+import * as diary from './views/diary.js';
+import * as now from './views/now.js';
+import * as learn from './views/learn.js';
+import * as me from './views/me.js';
+
+const ansichten = { home, diary, now, learn, me };
+const NAV = [['home', '🏠', 'nav.heute'], ['diary', '📒', 'nav.tagebuch'], ['now', '＋', 'nav.jetzt'], ['learn', '💡', 'nav.lernen'], ['me', '👤', 'nav.ich']];
+
+const ui = { ansicht: 'home', tag: heute(), modal: null, now: null };
+let store, inhalte, toastTimer;
+
+const ctx = () => ({ store, state: store.get(), inhalte, ui, zeichne, toast, setUi });
+
+function setUi(patch) {
+  Object.assign(ui, patch);
+  zeichne();
+}
+
+function modus(state) {
+  const m = state.settings.modus;
+  if (m === 'hell') return 'light';
+  if (m === 'dunkel') return 'dark';
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function toast(text) {
+  clearTimeout(toastTimer);
+  document.querySelectorAll('.toast').forEach((x) => x.remove());
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  el.textContent = text;
+  document.body.appendChild(el);
+  toastTimer = setTimeout(() => el.remove(), 2600);
+}
+
+export function zeichne() {
+  const c = ctx();
+  document.documentElement.dataset.mode = modus(c.state);
+  const v = ansichten[ui.ansicht];
+  const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
+  document.getElementById('app').innerHTML =
+    `<header><h1>${t('app.name')}</h1></header>${v.render(c)}${modal}`;
+  document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
+    `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''} ${k === 'now' ? 'jetzt' : ''}" aria-label="${t(lb)}"><span aria-hidden="true">${ic}</span>${t(lb)}</button>`).join('');
+  v.nachRender?.(c);
+}
+
+function ausfuehren(attr, el, ereignis) {
+  const [ansicht, aktion] = el.dataset[attr].split(':');
+  if (ansicht === 'main') {
+    if (aktion === 'nav') {
+      ui.modal = null;
+      ui.ansicht = el.dataset.v;
+      if (el.dataset.v === 'now') ui.now = null;
+      zeichne();
+      window.scrollTo(0, 0);
+    }
+    return;
+  }
+  const fn = ansichten[ansicht]?.[attr === 'act' ? 'actions' : 'inputs']?.[aktion];
+  fn?.(ctx(), el, ereignis);
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  // Klick auf den Hintergrund eines Dialogs schließt nur, wenn wirklich der Hintergrund getroffen wurde.
+  if (el.classList.contains('sheet') && e.target !== el) return;
+  ausfuehren('act', el, e);
+});
+for (const art of ['input', 'change']) {
+  document.addEventListener(art, (e) => {
+    const el = e.target.closest('[data-input]');
+    if (el && (el.dataset.on || 'input') === art) ausfuehren('input', el, e);
+  });
+}
+
+async function start() {
+  store = createStore(localStorageAdapter());
+  try {
+    inhalte = await ladeInhalte();
+  } catch (e) {
+    document.getElementById('app').innerHTML = `<div class="card"><h2>${t('fehler.inhalte')}</h2><p class="mute">${String(e.message)}</p></div>`;
+    return;
+  }
+  store.subscribe(zeichne);
+  zeichne();
+  persistenzAnfragen();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+start();

@@ -1,0 +1,121 @@
+{
+ "situationen": [
+  {
+   "id": "abends",
+   "titel": "Abends auf dem Sofa",
+   "symbol": "🛋️",
+   "einstieg": "Der Abend ist eine häufige Zeit für Snacks. Schauen wir kurz hin."
+  },
+  {
+   "id": "muede",
+   "titel": "Ich bin erschöpft",
+   "symbol": "😴",
+   "einstieg": "Wenn du müde bist, meldet der Körper manchmal Hunger, obwohl er eher Ruhe braucht."
+  },
+  {
+   "id": "hunger",
+   "titel": "Hunger als Signal",
+   "symbol": "🍽️",
+   "einstieg": "Hunger ist eine Information. Wie stark ist er gerade?"
+  },
+  {
+   "id": "heisshunger",
+   "titel": "Heißhunger oder Stress",
+   "symbol": "🌪️",
+   "einstieg": "Ein starker Impuls kommt und geht oft wie eine Welle."
+  },
+  {
+   "id": "ausrutscher",
+   "titel": "Es ist etwas passiert",
+   "symbol": "🌱",
+   "einstieg": "Es ist in Ordnung. Wir schauen freundlich darauf."
+  },
+  {
+   "id": "unterwegs",
+   "titel": "Unterwegs oder in Gesellschaft",
+   "symbol": "🧑‍🤝‍🧑",
+   "einstieg": "Mit anderen gelten oft andere Regeln. Was ist dir heute wichtig?"
+  }
+ ],
+ "hunger": {
+  "skala": [
+   "sehr hungrig",
+   "sehr satt"
+  ],
+  "hinweise": {
+   "niedrig": "Dein Körper meldet Hunger. Essen ist eine gute Wahl.",
+   "mittel": "Du bist im mittleren Bereich. Du könntest kurz warten oder bewusst etwas essen.",
+   "hoch": "Du bist eher satt. Vielleicht geht es gerade um etwas anderes als Hunger."
+  }
+ },
+ "gefuehle": [
+  "ruhig",
+  "müde",
+  "gestresst",
+  "gelangweilt",
+  "traurig",
+  "unruhig",
+  "froh",
+  "einsam",
+  "gereizt"
+ ],
+ "energie": [
+  "müde",
+  "wach",
+  "unruhig"
+ ],
+ "wichtig": [
+  "Ruhe",
+  "Genuss",
+  "Gesundheit",
+  "Schlaf",
+  "Verbindung",
+  "Freiheit",
+  "Energie",
+  "Leichtigkeit"
+ ],
+ "optionen": {
+  "essen": {
+   "titel": "Bewusst essen",
+   "text": "Wähle etwas, das dir schmeckt, und iss langsam."
+  },
+  "pause": {
+   "titel": "10 Minuten warten",
+   "text": "Wir stellen einen Timer. Danach schaust du, wie es ist."
+  },
+  "anderes": {
+   "titel": "Etwas anderes",
+   "text": "Du entscheidest. Notiere es, wenn du magst."
+  }
+ },
+ "danach": {
+  "frage": "Wie ist der Impuls jetzt?",
+  "antworten": [
+   [
+    "weg",
+    "Weg"
+   ],
+   [
+    "kleiner",
+    "Kleiner"
+   ],
+   [
+    "gleich",
+    "Gleich"
+   ],
+   [
+    "staerker",
+    "Stärker"
+   ]
+  ]
+ },
+ "ausrutscher": {
+  "satz": "Eine Mahlzeit oder ein Abend entscheidet nicht über dich. Du darfst freundlich mit dir sein.",
+  "frage": "Was ist dir bei der nächsten Mahlzeit wichtig?"
+ },
+ "abschluss": [
+  "Danke, dass du hingeschaut hast.",
+  "Das war ein guter Moment, innezuhalten.",
+  "Du hast dir Zeit genommen. Das zählt."
+ ]
+}

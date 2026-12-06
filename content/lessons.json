@@ -1,0 +1,243 @@
+{
+ "lektionen": [
+  {
+   "id": "l1",
+   "titel": "Warum strenge Regeln oft nicht tragen",
+   "symbol": "🧠",
+   "karten": [
+    "Viele Menschen erleben: Je strenger ein Verbot, desto größer wird die Lust darauf. Das ist keine Charakterschwäche, sondern ein bekanntes Muster.",
+    "Kurzfristige Strenge hält meist nur, solange die Kraft reicht. Kleine Gewohnheiten, die sich wiederholen lassen, tragen länger.",
+    "Hier zählen wir, um hinzuschauen, nicht um zu bewerten."
+   ],
+   "frage": "Was trägt auf Dauer eher?",
+   "optionen": [
+    "Strenge Verbote",
+    "Kleine, wiederholbare Gewohnheiten",
+    "Möglichst schnelle Ergebnisse"
+   ],
+   "richtig": 1,
+   "erklaerung": "Kleine Schritte lassen sich wiederholen, und Wiederholung formt Gewohnheiten.",
+   "quellen": []
+  },
+  {
+   "id": "l2",
+   "titel": "Die Ampel verstehen",
+   "symbol": "🚦",
+   "karten": [
+    "Lebensmittel unterscheiden sich in ihrer Energiedichte: wie viel Energie steckt pro Gramm drin? Wasser- und ballaststoffreiche Lebensmittel füllen den Teller mit wenig Energie.",
+    "Grün steht für niedrige, Gelb für mittlere, Rot für hohe Energiedichte. Formen helfen zusätzlich: Kreis, Raute, Dreieck.",
+    "Eine einjährige Studie (Ello-Martin und Kollegen, 2007) zeigte, dass sich die Energiedichte der Ernährung durch mehr Obst und Gemüse senken lässt, bei größeren Mengen auf dem Teller.",
+    "Keine Farbe ist tabu. Die Ampel zeigt nur, wovon du bei gleicher Energie mehr essen könntest."
+   ],
+   "frage": "Was bedeutet Rot in der Ampel?",
+   "optionen": [
+    "Tabu",
+    "Viel Energie auf wenig Raum",
+    "Ungesund"
+   ],
+   "richtig": 1,
+   "erklaerung": "Rot heißt: energiedicht. Bewusst gewählt ist das in Ordnung.",
+   "quellen": [
+    "E1"
+   ]
+  },
+  {
+   "id": "l3",
+   "titel": "Hunger oder Appetit?",
+   "symbol": "🍽️",
+   "karten": [
+    "Körperlicher Hunger baut sich langsam auf und ist mit vielem zufrieden. Appetit kommt oft plötzlich und hat ein Ziel, zum Beispiel Schokolade.",
+    "Eine einfache Skala hilft: 1 steht für sehr hungrig, 10 für sehr satt. Du fragst dich nur, wo du gerade stehst, ohne Ziel und ohne Urteil.",
+    "Wenn du beim Eintragen notierst, warum du isst, erkennst du nach einiger Zeit Muster."
+   ],
+   "frage": "Appetit erkennst du oft daran, dass er …",
+   "optionen": [
+    "langsam kommt und mit allem zufrieden ist",
+    "plötzlich kommt und ein bestimmtes Ziel hat",
+    "nur nachts auftritt"
+   ],
+   "richtig": 1,
+   "erklaerung": "Appetit ist oft plötzlich und gezielt, Hunger wächst langsam und ist offen.",
+   "quellen": []
+  },
+  {
+   "id": "l4",
+   "titel": "Gedanken sind keine Fakten",
+   "symbol": "💭",
+   "karten": [
+    "In der kognitiven Verhaltenstherapie lernst du, Gedanken zu beobachten, statt ihnen automatisch zu folgen. „Heute ist eh alles egal“ ist ein Gedanke, kein Urteil über deinen Tag.",
+    "Typische Denkfallen sind Alles-oder-nichts, Schwarzmalen und „Ich muss“.",
+    "Frage dich: Was würde ich einer Freundin in derselben Lage sagen?"
+   ],
+   "frage": "„Heute ist alles verloren“ ist …",
+   "optionen": [
+    "eine Tatsache",
+    "eine Alles-oder-nichts-Denkfalle",
+    "ein guter Plan"
+   ],
+   "richtig": 1,
+   "erklaerung": "Eine Mahlzeit entscheidet nicht über den ganzen Tag. Die nächste ist ein neuer Anfang.",
+   "quellen": []
+  },
+  {
+   "id": "l5",
+   "titel": "Freundlich mit dir sein",
+   "symbol": "💚",
+   "karten": [
+    "Wer sich nach einem Rückschlag freundlich behandelt, bleibt oft eher dran als jemand, der sich hart kritisiert.",
+    "In einem Experiment legten stark restriktiv Essende nach einem „Ausrutscher“ weniger nach, wenn zuvor Selbstmitgefühl angeregt worden war (Adams und Leary, 2007). Das war eine Laborstudie, kein Beweis für den Alltag.",
+    "Freundlichkeit heißt nicht, Ziele aufzugeben. Du verfolgst sie mit Wärme statt mit Druck."
+   ],
+   "frage": "Freundlich mit sich zu sein bedeutet …",
+   "optionen": [
+    "alles durchgehen lassen",
+    "nach Rückschlägen warm mit sich umgehen",
+    "keine Ziele haben"
+   ],
+   "richtig": 1,
+   "erklaerung": "Wärme hält dich im Spiel, Härte lässt dich eher aufgeben.",
+   "quellen": [
+    "E5"
+   ]
+  },
+  {
+   "id": "l6",
+   "titel": "Achtsam essen",
+   "symbol": "🌿",
+   "karten": [
+    "Wer nebenbei isst, merkt oft später nicht, wie viel es war. Das Sättigungssignal braucht Zeit, um anzukommen.",
+    "Probiere: Besteck zwischendurch ablegen, ein paar Atemzüge nehmen, auf Geruch, Textur und Geschmack achten.",
+    "Schon ein achtsamer Bissen pro Mahlzeit verändert, wie bewusst du isst."
+   ],
+   "frage": "Langsam essen hilft, weil …",
+   "optionen": [
+    "der Körper Zeit braucht, um Sättigung zu melden",
+    "es weniger Spaß macht",
+    "Kalorien dabei verschwinden"
+   ],
+   "richtig": 0,
+   "erklaerung": "Sättigung meldet sich nicht sofort. Langsamer essen gibt ihr Raum.",
+   "quellen": []
+  },
+  {
+   "id": "l7",
+   "titel": "Auslöser erkennen",
+   "symbol": "🔍",
+   "karten": [
+    "Essen hat oft Auslöser: Uhrzeit, Ort, Gefühl, Menschen. Wenn du sie kennst, kannst du eine Alternative vorbereiten.",
+    "Wenn-dann-Pläne helfen dabei: „Wenn ich abends auf dem Sofa Lust auf Snacks habe, dann koche ich Tee und hole mein Strickzeug.“ In einer großen Übersichtsarbeit verbesserten solche Pläne die Zielerreichung deutlich (Gollwitzer und Sheeran, 2006).",
+    "Du verbietest nichts. Du schaffst nur eine kleine Pause zwischen Impuls und Handlung."
+   ],
+   "frage": "Ein Wenn-dann-Plan …",
+   "optionen": [
+    "verbietet Essen",
+    "schafft eine Pause zwischen Impuls und Handlung",
+    "ersetzt Mahlzeiten"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Pause gibt dir die Wahl zurück.",
+   "quellen": [
+    "E6"
+   ]
+  },
+  {
+   "id": "l8",
+   "titel": "Gewicht und Selbstwert",
+   "symbol": "🪞",
+   "karten": [
+    "Dein Wert hängt nicht an der Waage. Das Gewicht schwankt von Tag zu Tag, etwa durch Wasser, Salz und Verdauung.",
+    "Schau auf den Verlauf über Wochen statt auf einzelne Tage. Eine Zahl beschreibt nicht, wer du bist.",
+    "Du darfst die Gewichtsanzeige jederzeit ausblenden."
+   ],
+   "frage": "Einzelne Tageswerte beim Gewicht sind …",
+   "optionen": [
+    "immer genau",
+    "nur ein kleiner Ausschnitt",
+    "das Wichtigste"
+   ],
+   "richtig": 1,
+   "erklaerung": "Schwankungen sind normal. Der Verlauf sagt mehr als ein einzelner Tag.",
+   "quellen": []
+  },
+  {
+   "id": "l9",
+   "titel": "Wenn Gefühle essen wollen",
+   "symbol": "🌧️",
+   "karten": [
+    "Essen beruhigt kurzfristig. Das ist menschlich. Schwierig wird es, wenn es die einzige Strategie ist.",
+    "Sammle eigene Alternativen in deiner Strategie-Liste: ein Spaziergang, Tee, Handarbeit, ein Anruf, Musik. Probiere sie aus, ohne dir etwas zu verbieten.",
+    "Wenn du trotzdem isst: bewusst, ohne Schuld, und dann weiter."
+   ],
+   "frage": "Was hilft bei emotionalem Essen?",
+   "optionen": [
+    "Schuldgefühle",
+    "Mehrere Möglichkeiten zum Beruhigen kennen",
+    "Nie wieder Süßes"
+   ],
+   "richtig": 1,
+   "erklaerung": "Je mehr Werkzeuge du hast, desto weniger musst du allein auf Essen setzen.",
+   "quellen": []
+  },
+  {
+   "id": "l10",
+   "titel": "Schlaf, Stress und Appetit",
+   "symbol": "😴",
+   "karten": [
+    "In einer kleinen Studie mit jungen Männern war nach kurzen Nächten der Hunger größer, besonders der Appetit auf energiedichte Speisen (Spiegel und Kollegen, 2004).",
+    "Das heißt nicht, dass du dich nicht im Griff hast. Müdigkeit verschiebt, wonach dein Körper verlangt.",
+    "Etwas mehr Schlaf oder ein ruhigerer Abend kann deshalb mehr bewirken als Disziplin."
+   ],
+   "frage": "Nach kurzem Schlaf ist der Appetit auf energiedichte Speisen oft …",
+   "optionen": [
+    "geringer",
+    "größer",
+    "gleich"
+   ],
+   "richtig": 1,
+   "erklaerung": "Müdigkeit macht Appetit auf schnelle Energie wahrscheinlicher.",
+   "quellen": [
+    "E8"
+   ]
+  },
+  {
+   "id": "l11",
+   "titel": "Gewohnheiten klein beginnen",
+   "symbol": "🌱",
+   "karten": [
+    "Eine Gewohnheit wächst am besten, wenn sie fast zu leicht ist: ein Glas Wasser zum Frühstück, ein Apfel am Nachmittag.",
+    "Hänge sie an etwas an, das du ohnehin tust, zum Beispiel Kaffee kochen.",
+    "In einer Studie mit 96 Freiwilligen schadete ein verpasster Tag der Gewohnheitsbildung kaum (Lally und Kollegen, 2010). Wiederholung zählt mehr als Perfektion."
+   ],
+   "frage": "Was schadet einer entstehenden Gewohnheit am wenigsten?",
+   "optionen": [
+    "Ein verpasster Tag",
+    "Jeden Tag etwas anderes",
+    "Gar nicht anfangen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein einzelner verpasster Tag wirft dich nicht zurück.",
+   "quellen": [
+    "E7"
+   ]
+  },
+  {
+   "id": "l12",
+   "titel": "Rückschläge gehören dazu",
+   "symbol": "🧗",
+   "karten": [
+    "Niemand verändert Verhalten gleichmäßig. Pausen und Ausrutscher sind eingeplant.",
+    "Entscheidend ist, wie du danach weitermachst: mit der nächsten Mahlzeit wie geplant statt mit „jetzt ist es auch egal“.",
+    "Frage nicht „Warum ist es nicht gelungen?“, sondern „Was hat mir das gezeigt?“"
+   ],
+   "frage": "Ein Ausrutscher ist …",
+   "optionen": [
+    "das Ende",
+    "eine Information",
+    "ein Urteil über dich"
+   ],
+   "richtig": 1,
+   "erklaerung": "Neugier statt Urteil bringt dich weiter.",
+   "quellen": []
+  }
+ ]
+}

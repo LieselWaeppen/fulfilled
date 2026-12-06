@@ -1,0 +1,28 @@
+// Lädt die Inhaltsdateien (Aufgaben, Lektionen, Situationen, Ideen, Lebensmittel).
+// Neue Aufgaben-Wellen: Datei in content/tasks/ anlegen und in TASK_DATEIEN eintragen (und in sw.js).
+
+const TASK_DATEIEN = ['content/tasks/phase-1.json'];
+
+async function json(pfad) {
+  const r = await fetch(pfad);
+  if (!r.ok) throw new Error(`${pfad}: ${r.status}`);
+  return r.json();
+}
+
+export async function ladeInhalte() {
+  const [lektionen, situationen, ideen, lebensmittel, ...taskDateien] = await Promise.all([
+    json('content/lessons.json'),
+    json('content/situations.json'),
+    json('content/strategies-start.json'),
+    json('data/foods.json'),
+    ...TASK_DATEIEN.map(json),
+  ]);
+  const aufgaben = taskDateien.flatMap((d) => d.aufgaben).sort((a, b) => a.tag - b.tag);
+  return {
+    aufgaben,
+    lektionen: lektionen.lektionen,
+    situationen,
+    ideen: ideen.ideen,
+    lebensmittel: lebensmittel.lebensmittel,
+  };
+}
