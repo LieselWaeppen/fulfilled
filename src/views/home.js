@@ -47,7 +47,7 @@ export function render({ state, inhalte }) {
   <div class="card"><div class="row"><div class="ring">${ring(kcal, state.settings.budget)}<div class="mid"><b>${Math.abs(rest)}</b><span class="mute">${rest >= 0 ? t('home.uebrig') : t('home.drueber')}</span></div></div>
     <div class="grow"><h2>${gruss}</h2><div class="mute">${liste.length ? t('home.neuanfang') : t('home.noch_nichts')}</div>
     <div style="margin-top:10px">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
-    <button class="block" data-act="home:eintragen">${t('home.eintragen')}</button></div>
+    <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button></div>
 
   <div class="card"><h2>${t('home.tageskarten')}</h2>
     ${aufgabe}

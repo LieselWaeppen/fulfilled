@@ -10,7 +10,7 @@ export function render({ state, inhalte }) {
   return `<div class="card"><h2>${icon('gluehbirne', { groesse: 22 })} ${t('learn.titel')}</h2><div class="mute">${t('learn.einleitung')} ${t('learn.stand', { n: fertig, m: inhalte.lektionen.length })}</div>
     <div class="prog" style="margin-top:10px"><i style="width:${(fertig / inhalte.lektionen.length) * 100}%"></i></div></div>` +
     inhalte.lektionen.map((l) => `<div class="card"><div class="row">${icon(l.symbol, { groesse: 30 })}
-      <div class="grow"><h3>${esc(l.titel)}</h3><div class="mute">${state.fortschritt.lektionen[l.id] ? icon('haken', { groesse: 14 }) + ' ' + t('learn.gelesen') : t('learn.dauer')}</div></div>
+      <div class="grow"><h3>${esc(l.titel)}</h3><div class="mute">${state.fortschritt.lektionen[l.id] ? icon('haken', { groesse: 14, klasse: 'nackt' }) + ' ' + t('learn.gelesen') : t('learn.dauer')}</div></div>
       <button class="ghost" data-act="learn:oeffne" data-id="${esc(l.id)}">${state.fortschritt.lektionen[l.id] ? t('learn.wiederholen') : t('learn.start')}</button></div></div>`).join('');
 }
 

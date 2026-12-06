@@ -10,7 +10,7 @@ const DE = {
   'home.uebrig': 'kcal übrig', 'home.drueber': 'kcal drüber',
   'home.noch_nichts': 'Noch nichts eingetragen. Fang einfach mit dem nächsten Bissen an.',
   'home.neuanfang': 'Jede Mahlzeit ist ein neuer Anfang.',
-  'home.eintragen': '+ Essen eintragen', 'home.tageskarten': 'Deine Tageskarten',
+  'home.eintragen': 'Essen eintragen', 'home.tageskarten': 'Deine Tageskarten',
   'home.erledigt_markieren': 'Als erledigt markieren', 'home.tag_nr': 'Tag {n}',
   'home.notiz_platzhalter': 'Optional: Gedanken notieren …',
   'home.programm_ende': 'Du hast alle vorhandenen Aufgaben durch. Neue Aufgaben folgen.',

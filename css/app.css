@@ -1,13 +1,13 @@
 /* Fulfilled · grüne Gestaltung (D-09), dunkler Modus, Ampel nie nur über Farbe (QS-5). */
 :root{
-  --bg:#f3f6f2; --card:#fff; --ink:#22302a; --mute:#5d6b63; --line:#e3e9e4; --tint:#e6f3ea; --track:#e8efe9;
-  --brand:#2a8449; --brand-d:#1f6b3a; --on-brand:#fff; --hero:#2f9d57; --on-hero:#fff;
+  --bg:#f3f7f1; --card:#fff; --ink:#22302a; --mute:#5d6b63; --line:#e3e9e4; --tint:#e6f8e2; --track:#e6eee4;
+  --brand:#3bbb45; --brand-d:#1f7a25; --on-brand:#0b2a1a; --hero:#3bbb45; --on-hero:#0b2a1a;
   --g:#3fa85c; --y:#f2b632; --r:#e0583f; --warn-bg:#fff6e3; --warn-line:#e0a43a;
   --rad:16px;
 }
 [data-mode=dark]{
-  --bg:#141a18; --card:#1e2624; --ink:#e8eeea; --mute:#a3b3aa; --line:#2c3733; --tint:#263a2f; --track:#2b3a34;
-  --brand:#4fbf78; --brand-d:#86dca6; --on-brand:#10201a; --hero:#1f3a2a; --on-hero:#e8eeea;
+  --bg:#141a18; --card:#1e2624; --ink:#e8eeea; --mute:#a3b3aa; --line:#2c3733; --tint:#223a28; --track:#2b3a30;
+  --brand:#4fd45a; --brand-d:#8fe698; --on-brand:#0b2a1a; --hero:#1f3a2a; --on-hero:#e8eeea;
   --warn-bg:#3a3020; --warn-line:#c99a3a;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -32,7 +32,7 @@ input[type=range]{padding:0}textarea{min-height:70px;resize:vertical}
 label{font-size:13px;color:var(--mute);display:block;margin:10px 0 4px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;max-width:104px;background:none;color:var(--mute);border-radius:0;padding:8px 0 7px;font-size:11px;font-weight:600}
-nav button{display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button.on{color:var(--brand-d)}
 .dot{display:inline-block;width:13px;height:13px;flex:none;vertical-align:-2px;margin-right:6px}
 .dot.g{background:var(--g);border-radius:50%}
@@ -67,12 +67,21 @@ span.tick{cursor:default}
 .timer{font-size:44px;font-weight:700;text-align:center;margin:14px 0;font-variant-numeric:tabular-nums}
 .step{font-size:12px;color:var(--mute);margin-bottom:4px}
 
-/* Icons (Stil B · Duoton): Linie plus leichte Füllung auf geschlossenen Formen */
-.ic{flex:none;vertical-align:-5px;color:var(--brand-d)}
-.ic .f{fill:currentColor;fill-opacity:.18}
-button .ic,nav button .ic{color:inherit}
-nav button{color:var(--mute)}nav button.on{color:var(--brand-d)}
-h2 .ic,h3 .ic{margin-right:4px}
-.tick .ic{color:inherit}.tick.on .ic{color:var(--on-brand)}
+/* Icons (Stil C · Plakette): Icon auf getönter Fläche; geschlossene Formen leicht gefüllt */
+.ic{flex:none;vertical-align:middle;color:var(--brand-d);background:var(--tint);border-radius:12px;padding:6px;box-sizing:content-box}
+.ic .f{fill:currentColor;fill-opacity:.15}
+/* Ohne Plakette: kleine Symbole in Knöpfen, Haken, Kreuze, Pfeile */
+button .ic,.tick .ic,.nackt{background:none;padding:0;border-radius:0;color:inherit}
 button.link .ic{color:var(--mute)}
+/* Untere Leiste: runde Plakette, aktive Position gefüllt */
+nav button{color:var(--mute)}nav button.on{color:var(--brand-d)}
+nav button .ic{background:var(--tint);border-radius:50%;padding:6px;color:var(--brand-d)}
+nav button.on .ic{background:var(--brand);color:var(--on-brand)}nav button.on .ic .f{fill-opacity:.3}
+/* Situationsauswahl in "Gerade jetzt" */
 .opt{display:flex;align-items:center;gap:12px}
+.opt .ic{background:var(--tint);padding:6px;border-radius:12px;color:var(--brand-d)}
+/* Überschriften mit Icon */
+h2 .ic,h3 .ic{margin-right:6px}
+h3 .ic{padding:4px}
+.tick.on .ic{color:var(--on-brand)}
+.btn-icon{display:flex;align-items:center;justify-content:center;gap:8px}
