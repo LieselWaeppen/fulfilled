@@ -5,6 +5,7 @@ import { esc, ampelZeichen, ampelBalken, legende, sheet, pille } from '../util/h
 import { ampel, verteilung } from '../rules/ampel.js';
 import { addTage, heute, langesDatum } from '../util/date.js';
 import { icon } from '../util/icons.js';
+import { aendere, mengenText, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
 
 const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
 const WARUM = ['hunger', 'appetit', 'stress', 'langeweile', 'gesellschaft', 'belohnung', 'gewohnheit'];
@@ -32,7 +33,7 @@ export function render({ state, ui }) {
     const es = liste.filter((e) => e.mahlzeit === m);
     const summe = es.reduce((s, e) => s + e.kcal, 0);
     return `<div class="card"><div class="row sp"><h2 style="margin:0">${t('mahlzeit.' + m)}</h2><span class="mute">${summe} kcal</span></div>
-      ${es.map((e) => `<div class="entry">${ampelZeichen(ampel(e.kcal100, e.art))}<div class="grow"><b>${esc(e.name)}</b><div class="mute">${esc(e.portion)}${e.warum ? ' · ' + t('warum.' + e.warum) : ''}</div></div><span>${e.kcal}</span><button class="link" data-act="diary:loeschen" data-id="${esc(e.id)}" aria-label="${t('diary.loeschen')}">${icon('kreuz', { groesse: 18 })}</button></div>`).join('')}
+      ${es.map((e) => `<div class="entry">${ampelZeichen(ampel(e.kcal100, e.art))}<button class="link grow" style="text-align:left;color:var(--ink)" data-act="diary:bearbeiten" data-id="${esc(e.id)}" aria-label="${t('diary.bearbeiten')}: ${esc(e.name)}"><b>${esc(e.name)}</b><div class="mute" style="font-weight:400">${esc(e.portion)}${e.warum ? ' · ' + t('warum.' + e.warum) : ''}</div></button><span>${e.kcal}</span><button class="link" data-act="diary:loeschen" data-id="${esc(e.id)}" aria-label="${t('diary.loeschen')}">${icon('kreuz', { groesse: 18 })}</button></div>`).join('')}
       <button class="ghost block" style="margin-top:8px" data-act="diary:neu" data-m="${m}">${t('diary.hinzufuegen')}</button></div>`;
   }).join('');
   return `<div class="row sp" style="margin:6px 0"><button class="ghost" data-act="diary:tag" data-n="-1" aria-label="${t('diary.zurueck')}">${icon('links', { groesse: 20 })}</button><b>${istHeute ? t('diary.heute') : esc(langesDatum(ui.tag))}</b><button class="ghost" data-act="diary:tag" data-n="1" ${istHeute ? 'disabled' : ''} aria-label="${t('diary.vor')}">${icon('rechts', { groesse: 20 })}</button></div>
@@ -49,8 +50,27 @@ function foodZeile(f) {
   return `<button class="food" data-act="diary:waehle" data-id="${esc(f.id)}">${ampelZeichen(ampel(f.kcal100, f.art))}<span class="grow"><b>${esc(f.name)}</b><div class="mute">${esc(p.label)}</div></span><span>${Math.round((f.kcal100 * p.menge) / 100)} kcal</span></button>`;
 }
 
+function editModal({ state, inhalte, ui }) {
+  const m = ui.modal;
+  const e = (state.eintraege[m.tag] || []).find((x) => x.id === m.id);
+  if (!e) return '';
+  const f = m.food, einheit = e.art === 'getraenk' ? 'ml' : 'g';
+  const kcal = Number.isFinite(m.gramm) ? Math.round((e.kcal100 * m.gramm) / 100) : 0;
+  const portionen = f ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((p, i) => pille('diary:editPortion', { i }, `${esc(p.label)} (${p.menge} ${einheit})`, m.portionIdx === i)).join('')}</div>
+      <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:editMul', { m: x }, String(x).replace('.', ',') + '×', m.mul === x)).join('')}</div>` : '';
+  const body = `<div class="card" style="box-shadow:none;border:1px solid var(--line)"><div class="row">${ampelZeichen(ampel(e.kcal100, e.art))}<div class="grow"><b>${esc(e.name)}</b></div></div></div>
+    ${portionen}
+    <label for="eg">${t('diary.menge', { einheit })}</label><input id="eg" type="number" inputmode="decimal" min="1" max="${MAX_MENGE}" value="${Number.isFinite(m.gramm) ? m.gramm : ''}" data-input="diary:editGramm">
+    <label>${t('diary.mahlzeit')}</label><div>${MAHLZEITEN.map((x) => pille('diary:editMahlzeit', { m: x }, t('mahlzeit.' + x), m.mahlzeit === x)).join('')}</div>
+    <label>${t('diary.warum')}</label><div>${WARUM.map((w) => pille('diary:editWarum', { w }, t('warum.' + w), m.warum === w)).join('')}</div>
+    <button class="block" style="margin-top:14px" id="editSpeichern" data-act="diary:editSpeichern">${t('diary.aendern')} · <span id="editKcal">${kcal}</span> kcal</button>
+    <div class="row sp"><button class="link" data-act="diary:editLoeschen">${t('diary.loeschen')}</button><button class="link" data-act="diary:schliessen">${t('diary.abbrechen')}</button></div>`;
+  return sheet(`${icon('stift', { groesse: 22 })} ${t('diary.bearbeiten')}`, body, 'diary:schliessen');
+}
+
 export function renderModal({ state, inhalte, ui }) {
   const m = ui.modal;
+  if (m.typ === 'edit') return editModal({ state, inhalte, ui });
   const titel = `${t('mahlzeit.' + m.mahlzeit)}`;
   let body;
   if (m.pick) {
@@ -60,7 +80,7 @@ export function renderModal({ state, inhalte, ui }) {
       <div class="mute" style="margin-top:6px">${t('ampel.hinweis.' + farbe)}</div>${f.hinweis ? `<div class="mute" style="margin-top:6px">${esc(f.hinweis)}</div>` : ''}
       <div style="margin-top:6px">${naehrstoffZeile(f, p.menge * mul)}</div></div>
       ${f.portionen.length > 1 ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((q, i) => pille('diary:portion', { i }, esc(q.label), (m.portionIdx || 0) === i)).join('')}</div>` : `<div class="mute">${esc(p.label)}</div>`}
-      <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, x + '×', mul === x)).join('')}</div>
+      <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, String(x).replace('.', ',') + '×', mul === x)).join('')}</div>
       <label>${t('diary.warum')}</label><div>${WARUM.map((w) => pille('diary:warum', { w }, t('warum.' + w), m.warum === w)).join('')}</div>
       <button class="block" style="margin-top:14px" data-act="diary:speichern">${t('diary.eintragen')} · ${kcal} kcal</button>
       <button class="link block" data-act="diary:zurueckZurListe">${t('diary.zurueck')}</button>`;
@@ -127,10 +147,54 @@ export const actions = {
     setUi({ modal: null });
     toast(t('diary.eingetragen'));
   },
+  bearbeiten: ({ state, inhalte, ui, setUi }, el) => {
+    const e = (state.eintraege[ui.tag] || []).find((x) => x.id === el.dataset.id);
+    if (!e) return;
+    const f = e.foodId ? alleLebensmittel(state, inhalte).find((x) => x.id === e.foodId) : null;
+    // passende Portion und Vielfaches vorauswählen, falls die Menge einer Portion entspricht
+    let portionIdx = null, mul = null;
+    (f?.portionen || []).forEach((p, i) => [0.5, 1, 1.5, 2, 3].forEach((x) => { if (Math.abs(p.menge * x - e.gramm) < 0.01 && portionIdx === null) { portionIdx = i; mul = x; } }));
+    setUi({ modal: { von: 'diary', typ: 'edit', id: e.id, tag: ui.tag, food: f, kcal100: e.kcal100, gramm: e.gramm, portionIdx, mul, mahlzeit: e.mahlzeit, warum: e.warum || null } });
+  },
+  editPortion: ({ ui, setUi }, el) => {
+    const m = ui.modal, i = +el.dataset.i, mul = m.mul || 1;
+    setUi({ modal: { ...m, portionIdx: i, mul, gramm: m.food.portionen[i].menge * mul } });
+  },
+  editMul: ({ ui, setUi }, el) => {
+    const m = ui.modal, mul = +el.dataset.m, i = m.portionIdx ?? 0;
+    setUi({ modal: { ...m, portionIdx: i, mul, gramm: m.food.portionen[i].menge * mul } });
+  },
+  editMahlzeit: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mahlzeit: el.dataset.m } }),
+  editWarum: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, warum: ui.modal.warum === el.dataset.w ? null : el.dataset.w } }),
+  editSpeichern: ({ store, state, ui, setUi, toast }) => {
+    const m = ui.modal;
+    const alt = (state.eintraege[m.tag] || []).find((x) => x.id === m.id);
+    try {
+      const neu = aendere(alt, { gramm: m.gramm, mahlzeit: m.mahlzeit, warum: m.warum, food: m.food });
+      store.update((s) => { s.eintraege[m.tag] = s.eintraege[m.tag].map((x) => (x.id === m.id ? neu : x)); }, { silent: true });
+      setUi({ modal: null });
+      toast(t('diary.geaendert'));
+    } catch (e) {
+      if (e instanceof EintragFehler) toast(t('diary.menge_ungueltig', { max: MAX_MENGE }));
+      else throw e;
+    }
+  },
+  editLoeschen: ({ store, ui, setUi }) => {
+    if (!confirm(t('diary.loeschen_frage'))) return;
+    const m = ui.modal;
+    store.update((s) => { s.eintraege[m.tag] = (s.eintraege[m.tag] || []).filter((x) => x.id !== m.id); }, { silent: true });
+    setUi({ modal: null });
+  },
   loeschen: ({ store, ui }, el) => store.update((s) => { s.eintraege[ui.tag] = (s.eintraege[ui.tag] || []).filter((e) => e.id !== el.dataset.id); }),
 };
 
 export const inputs = {
+  editGramm: ({ ui }, el) => { // ohne Neuzeichnen, damit die Eingabe nicht springt
+    const m = ui.modal;
+    m.gramm = el.value === '' ? NaN : Number(el.value.replace(',', '.'));
+    const k = document.getElementById('editKcal');
+    if (k) k.textContent = Number.isFinite(m.gramm) ? Math.round((m.kcal100 * m.gramm) / 100) : 0;
+  },
   suche: ({ ui, setUi }, el) => {
     const pos = el.selectionStart;
     setUi({ modal: { ...ui.modal, q: el.value } });
