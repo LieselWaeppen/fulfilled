@@ -10,7 +10,7 @@ import { mulberry32 } from './zufall.js';
 import { inSaison } from './saison.js';
 import { haltbar, restAnteil } from './einkauf.js';
 
-export const FORMEN = ['alles', 'vegetarisch', 'vegan'];
+export const FORMEN = ['vegan', 'vegetarisch', 'alles'];
 const KATEGORIEN_NICHT_VEGETARISCH = ['fleisch', 'fisch'];
 const KATEGORIEN_NICHT_VEGAN = ['fleisch', 'fisch', 'ei', 'milch'];
 
