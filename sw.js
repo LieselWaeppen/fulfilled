@@ -1,5 +1,5 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v2';
+const CACHE = 'fulfilled-v3';
 const DATEIEN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
@@ -8,7 +8,7 @@ const DATEIEN = [
   'src/store/store.js',
   'src/views/home.js', 'src/views/diary.js', 'src/views/now.js', 'src/views/learn.js', 'src/views/me.js',
   'content/lessons.json', 'content/situations.json', 'content/strategies-start.json', 'content/tasks/phase-1.json',
-  'data/foods.json', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'data/foods.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(
