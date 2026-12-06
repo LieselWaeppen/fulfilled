@@ -27,8 +27,10 @@ export function render({ state, inhalte }) {
   const liste = state.eintraege[t0] || [];
   const kcal = liste.reduce((s, e) => s + e.kcal, 0), rest = state.settings.budget - kcal;
   const a = aufgabeHeute(state.fortschritt.programm, inhalte.aufgaben, t0);
-  const L = inhalte.lektionen.find((l) => !state.fortschritt.lektionen[l.id]) || inhalte.lektionen[0];
-  const lektionHeute = state.fortschritt.lektionen[L.id] === t0;
+  // Eine Lektion pro Tag: Wurde heute schon eine gelesen, bleibt sie als erledigt stehen; die nächste kommt morgen.
+  const heuteGelesen = inhalte.lektionen.find((l) => state.fortschritt.lektionen[l.id] === t0);
+  const L = heuteGelesen || inhalte.lektionen.find((l) => !state.fortschritt.lektionen[l.id]) || inhalte.lektionen[0];
+  const lektionHeute = !!heuteGelesen;
   const stunde = new Date().getHours();
   const gruss = stunde < 11 ? t('home.morgen') : stunde < 18 ? t('home.tag') : t('home.abend');
 
@@ -48,7 +50,7 @@ export function render({ state, inhalte }) {
 
   <div class="card"><h2>${t('home.tageskarten')}</h2>
     ${aufgabe}
-    <div class="task"><button class="tick ${lektionHeute ? 'on' : ''}" disabled aria-hidden="true">${lektionHeute ? '✓' : ''}</button>
+    <div class="task"><span class="tick ${lektionHeute ? 'on' : ''}" role="img" aria-label="${lektionHeute ? t('home.lektion_erledigt') : t('home.lektion_offen')}">${lektionHeute ? '✓' : ''}</span>
       <div class="grow"><span class="tag">${t('home.lektion')}</span><h3>${L.symbol} ${esc(L.titel)}</h3>
       <button class="ghost" data-act="home:lektion" data-id="${esc(L.id)}">${state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start')}</button></div></div>
   </div>

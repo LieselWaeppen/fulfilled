@@ -15,6 +15,7 @@ const DE = {
   'home.notiz_platzhalter': 'Optional: Gedanken notieren …',
   'home.programm_ende': 'Du hast alle vorhandenen Aufgaben durch. Neue Aufgaben folgen.',
   'home.lektion': 'Lektion · 2 Min', 'home.nochmal': 'Nochmal lesen', 'home.start': 'Starten',
+  'home.lektion_erledigt': 'Lektion heute gelesen', 'home.lektion_offen': 'Lektion noch nicht gelesen',
   'home.gerade_jetzt': 'Gerade jetzt: Ich brauche einen Moment',
 
   'typ.wahrnehmen': 'Wahrnehmen', 'typ.ausprobieren': 'Ausprobieren', 'typ.nachdenken': 'Nachdenken',
