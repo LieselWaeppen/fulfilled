@@ -1,5 +1,5 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v1';
+const CACHE = 'fulfilled-v2';
 const DATEIEN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
@@ -13,10 +13,11 @@ const DATEIEN = [
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
-// Erst Netz (damit Änderungen sofort ankommen), sonst Zwischenspeicher.
+// Erst Netz, sonst Zwischenspeicher. cache: 'no-cache' fragt den Server jedes Mal, ob die Datei neuer ist,
+// damit Änderungen sofort ankommen (GitHub Pages erlaubt sonst bis zu 10 Minuten Browser-Zwischenspeicher).
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then((r) => {
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => {
     const kopie = r.clone();
     caches.open(CACHE).then((c) => c.put(e.request, kopie));
     return r;
