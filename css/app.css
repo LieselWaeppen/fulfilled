@@ -84,4 +84,4 @@ nav button.on .ic{background:var(--brand);color:var(--on-brand)}nav button.on .i
 h2 .ic,h3 .ic{margin-right:6px}
 h3 .ic{padding:4px}
 .tick.on .ic{color:var(--on-brand)}
-.btn-icon{display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-icon{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px}
