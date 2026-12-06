@@ -7,10 +7,11 @@ import { esc, ring, ampelBalken, legende } from '../util/html.js';
 import { verteilung } from '../rules/ampel.js';
 import { reihenfolge, aufgabeHeute, erledige, macheRueckgaengig } from '../rules/programm.js';
 import { lektionHeute as waehleLektion } from '../rules/lektion.js';
-import { ziehe, starte, schrittHeute, istFertig } from '../rules/challenge.js';
+import { ziehe, starte, naechsterSchritt, istFertig, schrittZurueck } from '../rules/challenge.js';
 import { faellig, auswertung } from '../rules/standort.js';
 import { musterHinweis } from '../rules/hinweise.js';
 import { heute } from '../util/date.js';
+import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { icon } from '../util/icons.js';
 
 const folgeVon = (state, inhalte) => reihenfolge(inhalte.aufgaben, { seed: state.settings.seed, modus: state.settings.reihenfolge });
@@ -18,7 +19,8 @@ const folgeVon = (state, inhalte) => reihenfolge(inhalte.aufgaben, { seed: state
 function hinweisKarte(state) {
   const h = musterHinweis({
     eintraege: state.eintraege, gewichte: state.gewichte, heute: heute(),
-    warnschwelle: CONFIG.budget.warnschwelle, letzterHinweis: state.hinweise.letzterHinweis,
+    // ohne Warnschwelle (Index über der Grenze) gibt es keinen Energie-Hinweis; der Hinweis zum schnellen Gewichtsverlust bleibt
+    warnschwelle: ohneUntergrenze(state) ? 0 : CONFIG.budget.warnschwelle, letzterHinweis: state.hinweise.letzterHinweis,
   });
   if (!h.zeigen) return '';
   const gruende = h.gruende.map((g) => (g === 'gewicht' ? t('hinweis.grund.gewicht', { kg: String(h.kgProWoche).replace('.', ',') }) : t('hinweis.grund.energie'))).join(' ' + t('hinweis.und') + ' ');
@@ -29,18 +31,19 @@ function hinweisKarte(state) {
     <div class="mute" style="margin-top:6px">${t('hinweis.keine_diagnose')}</div></div>`;
 }
 
-function challengeKarte(state, inhalte, t0) {
+function challengeKarte(state, inhalte) {
   const aktiv = state.fortschritt.challenges.aktiv;
   const c = aktiv && inhalte.challenges.find((x) => x.id === aktiv.id);
   if (!c) {
     return `<div class="task"><span class="tick" role="img" aria-label="${t('home.challenge_titel')}"></span><div class="grow"><span class="tag">${t('home.challenge_titel')}</span>
       <div class="mute">${t('home.challenge_text')}</div><button class="ghost" style="margin-top:8px" data-act="home:challengeZiehen">${t('home.challenge_ziehen')}</button></div></div>`;
   }
-  const s = schrittHeute(aktiv, c, t0);
-  return `<div class="task"><button class="tick ${s.erledigt ? 'on' : ''}" data-act="home:challengeSchritt" aria-label="${t('home.challenge_schritt_markieren')}" aria-pressed="${s.erledigt}">${s.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
+  const s = naechsterSchritt(aktiv, c);
+  return `<div class="task"><button class="tick" data-act="home:challengeSchritt" aria-label="${t('home.challenge_schritt_markieren')}" aria-pressed="false"></button>
     <div class="grow"><span class="tag">${t('home.challenge_titel')} · ${t('home.challenge_schritt', { n: s.index + 1, m: s.anzahl })}</span>
     <h3>${esc(c.titel)}</h3><div>${esc(s.text)}</div>
-    <button class="link" data-act="home:challengeAbbrechen">${t('home.challenge_abbrechen')}</button></div></div>`;
+    <div class="prog" style="margin:8px 0"><i style="width:${(s.geschafft / s.anzahl) * 100}%"></i></div>
+    <div class="row wrap">${s.geschafft ? `<button class="link" data-act="home:challengeZurueck">${t('home.challenge_zurueck')}</button>` : ''}<button class="link" data-act="home:challengeAbbrechen">${t('home.challenge_abbrechen')}</button></div></div></div>`;
 }
 
 function standortKarte(state, t0) {
@@ -81,7 +84,7 @@ export function render({ state, inhalte }) {
     <div class="task"><span class="tick ${lektionHeute ? 'on' : ''}" role="img" aria-label="${lektionHeute ? t('home.lektion_erledigt') : t('home.lektion_offen')}">${lektionHeute ? icon('haken', { groesse: 16 }) : ''}</span>
       <div class="grow"><span class="tag">${t('home.lektion')}</span><h3>${icon(L.symbol, { groesse: 20 })} ${esc(L.titel)}</h3>
       <button class="ghost" data-act="home:lektion" data-id="${esc(L.id)}">${state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start')}</button></div></div>
-    ${challengeKarte(state, inhalte, t0)}
+    ${challengeKarte(state, inhalte)}
     ${standortKarte(state, t0)}
   </div>
   <button class="block ghost" data-act="main:nav" data-v="now">${t('home.gerade_jetzt')}</button>`;
@@ -142,16 +145,17 @@ export const actions = {
     const aktiv = state.fortschritt.challenges.aktiv;
     const c = aktiv && inhalte.challenges.find((x) => x.id === aktiv.id);
     if (!c) return;
-    const s = schrittHeute(aktiv, c, t0);
+    const s = naechsterSchritt(aktiv, c);
     if (s.fertig) return;
     let fertig = false;
     store.update((st) => {
       const a = st.fortschritt.challenges.aktiv;
-      if (s.erledigt) delete a.done[s.index]; else a.done[s.index] = t0;
+      a.done[s.index] = t0;
       if (istFertig(a, c)) { st.fortschritt.challenges.abgeschlossen.push(c.id); st.fortschritt.challenges.aktiv = null; fertig = true; }
     });
     if (fertig) toast(t('home.challenge_fertig'));
   },
+  challengeZurueck: ({ store }) => store.update((s) => { s.fortschritt.challenges.aktiv = schrittZurueck(s.fortschritt.challenges.aktiv); }),
   challengeAbbrechen: ({ store }) => store.update((s) => { s.fortschritt.challenges.aktiv = null; }),
   standortStart: ({ setUi }) => setUi({ modal: { von: 'home', typ: 'standort', antworten: {} } }),
   standortSpaeter: ({ store }) => store.update((s) => { s.settings.standortVerschoben = heute(); }),

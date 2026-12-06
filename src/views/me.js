@@ -4,6 +4,7 @@ import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
 import { esc, sheet, pille } from '../util/html.js';
 import { pruefeBudget } from '../rules/budget.js';
+import { ohneUntergrenze, gewichtsindex } from '../rules/gewichtsindex.js';
 import { exportiere, importiere, ImportFehler, mitStartwerten } from '../store/store.js';
 import { heute, kurzesDatum, addTage } from '../util/date.js';
 import { icon } from '../util/icons.js';
@@ -48,6 +49,8 @@ export function render({ state, inhalte }) {
   return `${gewichtKarte(state)}
   <div class="card"><h2>${t('me.budget')}</h2>
     <label for="budget">${t('me.budget_label')}</label><div class="row"><input id="budget" type="number" inputmode="numeric" value="${state.settings.budget}"><button data-act="me:budgetSpeichern">${t('me.speichern')}</button></div>
+    <label for="groesse">${t('me.groesse')}</label><input id="groesse" type="number" inputmode="numeric" min="100" max="240" value="${state.settings.koerpergroesse ?? ''}" data-input="me:groesse" data-on="change">
+    ${ohneUntergrenze(state) ? `<div class="mute" style="margin-top:6px">${t('me.ohne_schwelle')}</div>` : ''}
     <label for="ziel">${t('me.zielgewicht')}</label><input id="ziel" type="number" step="0.1" inputmode="decimal" value="${state.settings.zielgewicht ?? ''}" data-input="me:ziel" data-on="change"></div>
   ${strategieKarte(state, inhalte)}
   <div class="card"><h2>${t('me.hilfe')}</h2><p style="margin:6px 0">${t('me.hilfe_text')}</p><p style="margin:6px 0"><b>${esc(hi.name)}</b><br>${esc(hi.telefon)} · ${esc(hi.zeiten)}<br><span class="mute">${esc(hi.kosten)}</span></p>
@@ -93,10 +96,11 @@ export const actions = {
   },
   gewichtAus: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = false; }),
   gewichtAn: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = true; }),
-  budgetSpeichern: ({ store, toast }) => {
+  budgetSpeichern: ({ store, state, toast }) => {
     const v = +document.getElementById('budget').value;
-    const p = pruefeBudget(v);
-    if (!p.gueltig) { toast(t('me.budget_ungueltig', { min: CONFIG.budget.min, max: CONFIG.budget.max })); return; }
+    const frei = ohneUntergrenze(state);
+    const p = pruefeBudget(v, { ohneUntergrenze: frei });
+    if (!p.gueltig) { toast(t('me.budget_ungueltig', { min: frei ? CONFIG.budget.minOhneUntergrenze : CONFIG.budget.min, max: CONFIG.budget.max })); return; }
     if (p.warnung && !confirm(t('budget.warnung', { schwelle: CONFIG.budget.warnschwelle }))) return;
     store.update((s) => { s.settings.budget = v; });
     toast(t('me.gespeichert'));
@@ -165,6 +169,11 @@ export const actions = {
 };
 
 export const inputs = {
+  groesse: ({ store, toast }, el) => {
+    const v = el.value === '' ? null : Math.round(Number(el.value.replace(',', '.')));
+    if (v !== null && !(v >= 100 && v <= 240)) { toast(t('me.groesse_ungueltig')); return; }
+    store.update((s) => { s.settings.koerpergroesse = v; });
+  },
   ziel: ({ store }, el) => store.update((s) => { s.settings.zielgewicht = el.value ? +el.value.replace(',', '.') : null; }, { silent: true }),
   import: ({ store, toast }, el) => {
     const datei = el.files?.[0];

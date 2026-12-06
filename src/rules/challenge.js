@@ -1,4 +1,5 @@
-// Mini-Challenges: kurze Serien, ein Schritt pro Kalendertag, Auswahl zufällig.
+// Mini-Challenges: kurze Serien, du bestimmst das Tempo. Nach dem Abhaken kommt sofort der nächste Schritt;
+// wer will, macht einen pro Tag. Auswahl der Challenge zufällig.
 // Zustand: fortschritt.challenges = { aktiv: { id, start, done: { "<index>": Datum } } | null, abgeschlossen: [id] }
 
 import { waehle } from './zufall.js';
@@ -12,18 +13,22 @@ export function starte(id, heute) {
   return { id, start: heute, done: {} };
 }
 
-/** Schritt für heute: bereits erledigter heutiger Schritt, sonst der nächste offene. */
-export function schrittHeute(aktiv, challenge, heute) {
+/** Nächster offener Schritt. */
+export function naechsterSchritt(aktiv, challenge) {
   const done = aktiv?.done || {};
-  const heuteIndex = Object.entries(done).find(([, d]) => d === heute)?.[0];
-  if (heuteIndex !== undefined) {
-    const index = Number(heuteIndex);
-    return { index, text: challenge.schritte[index], erledigt: true, fertig: false, anzahl: challenge.schritte.length, geschafft: Object.keys(done).length };
-  }
   const index = challenge.schritte.findIndex((_, i) => !(String(i) in done));
-  return { index, text: index >= 0 ? challenge.schritte[index] : null, erledigt: false, fertig: index < 0, anzahl: challenge.schritte.length, geschafft: Object.keys(done).length };
+  return { index, text: index >= 0 ? challenge.schritte[index] : null, fertig: index < 0, anzahl: challenge.schritte.length, geschafft: Object.keys(done).length };
 }
 
 export function istFertig(aktiv, challenge) {
   return Object.keys(aktiv?.done || {}).length >= challenge.schritte.length;
+}
+
+/** Nimmt den zuletzt erledigten Schritt zurück. Liefert den Zustand ohne Mutation. */
+export function schrittZurueck(aktiv) {
+  const indizes = Object.keys(aktiv?.done || {}).map(Number);
+  if (!indizes.length) return aktiv;
+  const done = { ...aktiv.done };
+  delete done[Math.max(...indizes)];
+  return { ...aktiv, done };
 }

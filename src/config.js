@@ -13,8 +13,10 @@ export const CONFIG = {
     standard: 1800,
     warnschwelle: 1200,     // Warnschwelle, keine medizinische Grenze (SI-2)
     min: 500,
+    minOhneUntergrenze: 300, // nur Eingabeprüfung gegen Tippfehler, keine Schutzgrenze
     max: 6000,
   },
+  gewichtsindexGrenze: 25,  // darüber gilt keine Warnschwelle beim Budget (Nutzerin, 2026-12-06)
   hinweis: {                // Muster-Hinweis SI-5
     tageInFolge: 3,
     minMahlzeiten: 2,

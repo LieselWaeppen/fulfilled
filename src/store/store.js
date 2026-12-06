@@ -15,6 +15,7 @@ export function defaultState() {
     settings: {
       budget: CONFIG.budget.standard,
       zielgewicht: null,
+      koerpergroesse: null,      // cm, nur für die Regel zur Warnschwelle, wird nicht angezeigt
       zeigeGewicht: true,        // SI-7: Gewicht ausblendbar
       modus: 'auto',             // 'auto' | 'hell' | 'dunkel'
       hinweisGelesen: false,     // SI-1: Hinweis beim ersten Start
