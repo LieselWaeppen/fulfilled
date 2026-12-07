@@ -16,6 +16,7 @@ import { heute } from '../util/date.js';
 import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { icon } from '../util/icons.js';
 import { wahlHeute, wahlInhalt } from './kochen.js';
+import { entdeckenKarte } from './entdecken.js';
 
 // Ankommen (Tage 1 bis 28), danach die Bausteine des Lernpfads
 const folgeVon = (state, inhalte) => [
@@ -134,6 +135,8 @@ export function render({ state, inhalte }) {
     <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button></div>
 
   ${kochBlock(state)}
+
+  ${entdeckenKarte(state, inhalte)}
 
   <div class="card"><h2>${t('home.tageskarten')}</h2>
     ${aufgabe}

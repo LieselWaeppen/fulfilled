@@ -53,6 +53,7 @@ export function defaultState() {
     eigeneLebensmittel: [],
     planer: { form: 'vegan', ausgeschlossen: [], saison: true, aktuell: null }, // Wocheneinkauf-Planer
     kochen: { klassiker: [], heute: null }, // „Was kochen wir?“: [ { id, name } ], { datum, name, beilage }
+    wg: { einzug: {}, stimmen: {}, heute: null }, // „Entdecken“: { '<runde>': gast }, { gast: 'bleibt' | 'besuch' | 'aus' }, { datum, name, beilage }
   };
 }
 
@@ -87,6 +88,7 @@ export function migrate(daten) {
       klassiker: Array.isArray(daten.kochen?.klassiker) ? daten.kochen.klassiker : [],
       heute: daten.kochen?.heute ?? null,
     },
+    wg: { einzug: { ...(daten.wg?.einzug || {}) }, stimmen: { ...(daten.wg?.stimmen || {}) }, heute: daten.wg?.heute ?? null },
     hinweise: { ...basis.hinweise, ...(daten.hinweise || {}) },
     schemaVersion: SCHEMA_VERSION,
   };

@@ -17,10 +17,11 @@ import * as kochen from './views/kochen.js';
 import * as start_ from './views/start.js';
 import * as weg from './views/weg.js';
 import * as rituale from './views/rituale.js';
+import * as entdecken from './views/entdecken.js';
 import { icon } from './util/icons.js';
 import { kopfzeile } from './util/logo.js';
 
-const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale };
+const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale, entdecken };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
 
 const ui = { ansicht: 'home', tag: heute(), modal: null, now: null };
@@ -75,6 +76,7 @@ function ausfuehren(attr, el, ereignis) {
       ui.start = null;
       if (el.dataset.v === 'now') ui.now = null;
       if (el.dataset.v === 'kochen') ui.kochNeu = false; // beim Öffnen zuerst die heutige Wahl zeigen
+      if (el.dataset.v === 'entdecken') ui.wgSeite = 0;
       zeichne();
       window.scrollTo(0, 0);
     }
