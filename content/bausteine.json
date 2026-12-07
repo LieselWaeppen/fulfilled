@@ -1,0 +1,95 @@
+{
+ "_hinweis": "Ausgeschriebene Wochenbausteine, Schlüssel bereich-stufe-teil: sechs Tagesaufgaben (höchstens 2 Minuten) und eine Rückblickfrage. Fehlt ein Baustein, gilt der Wochenauftrag aus lernpfad.json.",
+ "bausteine": {
+  "kueche-1-1": [
+   "Mach den Kühlschrank auf und nenn die drei Dinge, die dir zuerst ins Auge springen. Dann Tür zu.",
+   "Achte heute darauf, wann die Frage „Was essen wir?“ zum ersten Mal auftaucht. Nur die Uhrzeit.",
+   "Schau beim Essen auf den Teller: Wie viele Farben liegen da? Zählen genügt, nichts ändern.",
+   "Such im Vorrat eine Sache, die schon lange wartet. Begrüß sie. Kochen musst du sie nicht.",
+   "Wer hat heute entschieden, was es gibt: du, die andere Hälfte, die Zeit oder das vorderste Fach?",
+   "Nenn ein Gericht, das bei euch fast ohne Nachdenken geht. Ein Name reicht.",
+   "Küchenwoche eins: Was hast du gesehen, das dir vorher nicht aufgefallen war?"
+  ],
+  "kueche-1-2": [
+   "Wirf einen Blick ins Gemüsefach. Was darin würde sich roh essen lassen? Nur nachsehen.",
+   "Merk dir heute, an welcher Stelle beim Kochen die Geduld ausgeht.",
+   "Wenn heute etwas aus der Timeline Appetit macht: Was genau daran? Knusprig, warm, cremig, bunt?",
+   "Schau, was beim Abendessen übrig bleibt, und wohin es wandert.",
+   "Frag die andere Hälfte: „Was von dem, was wir kochen, magst du richtig gern?“ Nur zuhören.",
+   "Welche Frische hat dir an einer Mahlzeit gefallen, diese Woche oder irgendwann? Ein Wort.",
+   "Küchenwoche zwei: Was entscheidet bei euch am häufigsten, was auf den Tisch kommt?"
+  ],
+  "kueche-2-1": [
+   "Stell zu einer Mahlzeit heute etwas Rohes dazu. Eine Handvoll, ungeschnippelt ist erlaubt.",
+   "Leg nach dem Einkauf oder jetzt eine Sache Frisches nach vorne in den Kühlschrank, wo sonst anderes gewinnt.",
+   "Gib einem vertrauten Gericht eine Kleinigkeit Neues: Zitrone, Kräuter, Nüsse oder etwas Knuspriges.",
+   "Schreib drei Gerichte für müde Köpfe auf, die ihr mögt. Unter „Was kochen wir?“ kannst du sie als Klassiker speichern.",
+   "Probier unter „Was kochen wir?“ einen Vorschlag aus oder sag laut, warum heute keiner passt.",
+   "Überlass die Beilage heute der anderen Hälfte. Kommentar erst nach dem Essen, wenn überhaupt.",
+   "Was davon ging leichter als gedacht?"
+  ],
+  "gefuehle-2-1": [
+   "Wenn heute ein Impuls kommt, trink zuerst ein paar Schlucke. Danach entscheidest du frei, auch fürs Essen.",
+   "Wechsle beim nächsten Griff zur Schublade einmal den Raum, bevor du zugreifst. Dann wie du willst.",
+   "Gib dem Gefühl vor dem Essen ein Wetter: Nieselregen, Föhn, Gewitter. Ein Wort.",
+   "Nimm eine Strategie aus deiner Liste unter „Ich“ und probier sie zwei Minuten, auch ohne Anlass.",
+   "Tu bei einem Impuls zwei Minuten etwas mit den Händen. Es muss nichts werden.",
+   "Wenn du heute isst, obwohl es nicht um Hunger geht: Mach es mit Teller und im Sitzen.",
+   "Welcher Zwischenschritt hat am wenigsten genervt?"
+  ],
+  "bewegung-1-1": [
+   "Dreh langsam den Kopf nach links und rechts. Wo geht es leicht, wo nicht? Nur bemerken.",
+   "Steh einmal auf und achte darauf, was sich als Erstes meldet.",
+   "Roll die Schultern dreimal. Fühlt sich rückwärts anders an als vorwärts?",
+   "Merk dir heute einen Moment, in dem Bewegung angenehm war, und sei er winzig.",
+   "Achte darauf, wie lange du am Stück gesessen hast, wenn es dir auffällt. Nichts weiter.",
+   "Wann am Tag wäre eine Pause am willkommensten? Nur die Uhrzeit. Bei anhaltenden Schmerzen frag Ärztin oder Physio.",
+   "Bewegungswoche eins: Was ging angenehm?"
+  ],
+  "bewegung-1-2": [
+   "Streck die Arme nach oben, so weit es angenehm ist. Wo hört „angenehm“ auf?",
+   "Geh ein paar Schritte barfuß oder in Socken. Was melden die Füße?",
+   "Achte auf deinen Atem nach einer Treppe oder einem Weg. Beobachten, nicht beurteilen.",
+   "Such die bequemste Haltung, die du heute findest, und bleib eine Minute darin.",
+   "Welche Bewegung machst du gern, ohne sie „Sport“ zu nennen? Ein Wort.",
+   "Merk dir, ob du nach dem Schlafen eher steif, ausgeruht oder unentschieden bist.",
+   "Was hat dein Körper diese Woche gern mitgemacht?"
+  ],
+  "bewegung-2-1": [
+   "Beweg dich zu einem Lied. Sitzend zählt. Aufhören geht jederzeit.",
+   "Geh eine kleine Runde vor die Tür, so kurz, wie es sich gut anfühlt.",
+   "Dehn dich einmal wie eine Katze nach dem Schlaf. Niemand schaut zu.",
+   "Mach beim Warten auf Wasser oder Kaffee eine Bewegung, die dir gerade einfällt.",
+   "Leg dich zwei Minuten hin, ohne Handy. Das ist heute die Übung.",
+   "Probier eine Bewegung, die du lange nicht gemacht hast, in der vorsichtigen Version. Bei Schmerzen aufhören.",
+   "Was davon würdest du freiwillig wiederholen?"
+  ],
+  "team-2-1": [
+   "Gib heute der leisesten Stimme das Mikro. Was will sie? Ein Satz.",
+   "Lass den Kritiker einmal in einer albernen Stimme sprechen. Nur im Kopf oder wenn niemand zuhört.",
+   "Besetz eine neue Figur: Wer fehlt in deinem Theater? Gib ihr einen Namen.",
+   "Wenn zwei Stimmen sich heute streiten, lass jede genau einen Satz sagen. Dann entscheidest du.",
+   "Gib der Antreiberin zwei Minuten Pause. Wer rückt nach?",
+   "Frag die Füße um Rat bei einer Kleinigkeit. Sie antworten kurz.",
+   "Welche Figur hat dich diese Woche überrascht?"
+  ],
+  "alltag-2-1": [
+   "Ergänz einen Satz und probier ihn heute: „Wenn ich heimkomme, dann zuerst …“",
+   "Leg am Abend eine Sache für morgen sichtbar bereit.",
+   "Räum eine Kleinigkeit aus dem Weg, über die du bei einem Vorhaben regelmäßig stolperst.",
+   "Häng eine Winzigkeit an etwas, das du sowieso tust, zum Beispiel ans Zähneputzen.",
+   "Mach ein Vorhaben heute absichtlich halb so groß. Dann mach es.",
+   "Probier etwas zu einer anderen Uhrzeit als sonst. Passt sie besser?",
+   "Welches Wenn-dann hat gehalten, welches nicht? Ein Stichwort."
+  ],
+  "menschen-2-1": [
+   "Wenn heute eine Bemerkung kommt, hol dir etwas zu trinken, statt gleich zu antworten.",
+   "Sag einmal „Mhm“ und sonst nichts. Schau, was passiert.",
+   "Wechsle in einem harmlosen Gespräch absichtlich das Thema. Übungshalber.",
+   "Sag heute zu einer Kleinigkeit „Nein, danke“, ohne Begründung.",
+   "Bitte jemanden um eine kleine Sache, die dir den Tag leichter macht.",
+   "Überlege, wer am Tisch auf deiner Seite ist. Gib dieser Person bei Gelegenheit ein Zeichen.",
+   "Welcher Ausweg hat sich brauchbar angefühlt, auch nur in Gedanken?"
+  ]
+ }
+}

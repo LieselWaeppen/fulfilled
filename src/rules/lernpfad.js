@@ -80,9 +80,11 @@ export function lernAufgaben(lernpfad, inhalte) {
   const L = inhalte.lernpfad;
   return folge.flatMap((b) => tageVon(b.i).map((tag, k) => {
     const rueck = k === BAUSTEIN_TAGE - 1;
+    // Ausgeschriebener Baustein, sonst der vorläufige Wochenauftrag
+    const eigen = inhalte.bausteine?.[`${b.bereich}-${b.stufe}-${b.teil}`]?.[k];
     return {
       id: aufgabenId(tag), tag, position: tag, woche: 1 + (b.i % 4), typ: rueck ? 'rueckblick' : 'ausprobieren',
-      text: rueck ? L.rueckblick : L.auftraege[b.bereich][b.stufe - 1],
+      text: eigen ?? (rueck ? L.rueckblick : L.auftraege[b.bereich][b.stufe - 1]),
       baustein: b,
     };
   }));
