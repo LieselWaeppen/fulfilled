@@ -115,7 +115,7 @@ export const actions = {
       for (const [k, d] of Object.entries(s.fortschritt.lektionen)) if (d === t0) s.fortschritt.lektionen[k] = gestern;
       const a = s.fortschritt.challenges.aktiv;
       if (a) for (const [k, d] of Object.entries(a.done)) if (d === t0) a.done[k] = gestern;
-      s.settings.standortVerschoben = null;
+      s.lernpfad.spaeter = null;
     });
     toast(t('me.test_weiter'));
   },

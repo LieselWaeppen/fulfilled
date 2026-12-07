@@ -6,8 +6,21 @@
 
 import { CONFIG } from '../config.js';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export const APP_ID = 'fulfilled';
+
+export function leererLernpfad() {
+  return {
+    quiz: [],          // [ { datum, tag, abBlock, stufen: { bereich: 1..4 }, fokus: [bereich] } ]
+    spaeter: null,     // Datum, an dem Einführung oder Quiz verschoben wurden
+    entwurf: null,     // angefangene Einführung oder Quiz: { teil, i, stufen, fokus }
+    bloecke: {},       // begonnene Bausteine: { '<nr>': { bereich, stufe } }
+    rueckmeldung: {},  // { '<nr>': 'leicht' | 'passt' | 'viel' }
+    buehne: [],        // [ { nr, datum, fest, mikro, ende, fehlte } ] oder { nr, datum, zu: true }
+    rueckblicke: [],   // [ { nr, datum, haken, antworten } ]
+    saetze: [],        // [ { nr, datum, antworten: [6 Texte] } ]
+  };
+}
 
 export function defaultState() {
   return {
@@ -32,7 +45,8 @@ export function defaultState() {
       programm: { erledigt: {} }, // { erledigt: { '<aufgabeId>': Datum } }
       challenges: { aktiv: null, abgeschlossen: [] }, // aktiv: { id, start, done: { '<index>': Datum } }
     },
-    standort: [],                // Antworten der Standortbestimmung: [ { datum, antworten: { id: 1..5|null } } ]
+    standort: [],                // frühere Standortbestimmung (bis Version 2), wird nur noch aufbewahrt
+    lernpfad: leererLernpfad(),
     strategien: [],              // siehe docs/09, ST-1
     begleitung: [],              // gemerkte "Gerade jetzt"-Momente (optional)
     hinweise: { letzterHinweis: null },
@@ -67,6 +81,8 @@ export function migrate(daten) {
       },
     },
     standort: Array.isArray(daten.standort) ? daten.standort : [],
+    // v2 -> v3: Lernpfad ergänzt
+    lernpfad: { ...leererLernpfad(), ...(daten.lernpfad || {}) },
     kochen: {
       klassiker: Array.isArray(daten.kochen?.klassiker) ? daten.kochen.klassiker : [],
       heute: daten.kochen?.heute ?? null,

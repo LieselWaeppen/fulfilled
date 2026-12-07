@@ -1,0 +1,270 @@
+{
+ "_hinweis": "Vorrat für die Bühne. Einstiege: alle einmal, bevor einer wiederkommt. Mikro-Antworten passen zu jedem Einstieg.",
+ "einstiege": [
+  "19 Uhr. Nichts geplant. Alle Beteiligten sind anwesend, leider.",
+  "Der Kühlschrank ist offen. Niemand weiß, wer ihn geöffnet hat.",
+  "Vorne im Kühlschrank steht etwas. Es hält sich deshalb für den Plan.",
+  "Der Wocheneinkauf ist da. Der Fenchel schaut vorwurfsvoll.",
+  "Der Salat im Gemüsefach bittet um ein letztes Gespräch.",
+  "Jemand hat ein Rezept mit 23 Zutaten geschickt. „Ganz einfach!“",
+  "Die Timeline zeigt etwas mit sehr viel geschmolzenem Käse. In Zeitlupe.",
+  "Die Frage „Was kochen wir?“ ist gefallen. Alle schauen woanders hin.",
+  "Es sind noch drei Dinge im Haus: Senf, Hoffnung und eine halbe Zwiebel.",
+  "Etwas ist angebrannt. Es war als Abendessen vorgesehen.",
+  "Der Supermarkt, 18 Uhr, ohne Zettel. Die Regale haben Pläne.",
+  "Die andere Hälfte des Haushalts sagt: „Mir ist alles recht.“ Es ist nicht alles recht.",
+  "Besuch kündigt sich an. In einer Stunde. „Bitte keine Umstände!“",
+  "Im Büro steht Kuchen. Er hat Blickkontakt aufgenommen.",
+  "Die Mittagspause beginnt. Laut Plan endet sie in neun Minuten.",
+  "Das Meeting hat überzogen. Das nächste hat schon angefangen.",
+  "15 Uhr. Die Schublade mit den Keksen meldet Gesprächsbedarf.",
+  "Eine E-Mail beginnt mit „Nur ganz kurz“ und hat vier Anhänge.",
+  "Der Laptop macht ein Update. Alle haben plötzlich Zeit zum Nachdenken.",
+  "Feierabend. Das Sofa macht ein Angebot.",
+  "Der Tag war lang. Er möchte, dass das gewürdigt wird.",
+  "Auf der Heimfahrt riecht es nach Bäckerei. Mit Absicht, vermutlich.",
+  "22 Uhr. Die Serie fragt, ob noch jemand zuschaut.",
+  "Es ist spät. Eigentlich Bett. Uneigentlich Küche.",
+  "Drei Uhr nachts. Das Oberstübchen möchte ein Gespräch von 2019 neu verhandeln.",
+  "Der Wecker klingelt. Die Abstimmung über das Aufstehen wird angefochten.",
+  "Montagmorgen. Er hat sich nicht angekündigt, nur sieben Tage vorher.",
+  "Sonntagmorgen. Zum ersten Mal seit Tagen hat niemand etwas vor.",
+  "Sonntag, 17 Uhr. Die kommende Woche klopft schon.",
+  "Ein freier Nachmittag ist aufgetaucht. Niemand hat Erfahrung damit.",
+  "Es regnet. Der Spaziergang bittet um Verschiebung.",
+  "Die Sonne scheint. Das ist eine unangekündigte Aufforderung.",
+  "Es ist um halb fünf dunkel. Der Antrag auf Winterschlaf liegt vor.",
+  "Der erste heiße Tag. Kochen wird offiziell infrage gestellt.",
+  "Die Sportschuhe stehen im Flur. Sie sagen nichts. Sehr laut.",
+  "Die Treppe oder der Aufzug. Beide sind sich ihrer Sache sicher.",
+  "Der Rücken hat eine Wortmeldung, schon seit dem Vormittag.",
+  "Die Gartenarbeit war „nur eine halbe Stunde“. Vor drei Stunden.",
+  "Ein Arzttermin steht im Kalender. Er steht dort sehr groß.",
+  "Das Wartezimmer. Ein Heft von vorletztem Sommer und viel Zeit für Gedanken.",
+  "Eine Verwandte hat „Du siehst aber …“ gesagt und dann Luft geholt.",
+  "Familienessen. Jemand reicht die Schüssel mit einem Kommentar dazu.",
+  "„Nimm doch noch, ich hab extra für dich gekocht!“ Der Löffel schwebt bereits.",
+  "Jemand am Tisch hat seit Neuestem eine Ernährungsform und sehr viel Redezeit.",
+  "Eine Einladung zum Buffet. Das Buffet ist lang und selbstbewusst.",
+  "Feiertage. Es gibt Essen, danach Essen, dann eine Diskussion über Essen.",
+  "Urlaub, Tag eins. Alle Gewohnheiten sind zu Hause geblieben.",
+  "Raststätte. Neonlicht. Die Auswahl liegt hinter beschlagenem Glas.",
+  "Der Zug steht auf freier Strecke. Das Bordbistro ist „heute leider eingeschränkt“.",
+  "Die Nase läuft, der Hals kratzt. Die Belegschaft arbeitet in Notbesetzung.",
+  "Etwas ist richtig gut gelaufen. Die Sitzung ist darauf nicht vorbereitet.",
+  "Gar nichts ist los. Genau das wird jetzt als Problem gemeldet."
+ ],
+ "organe": {
+  "Magen": [
+   "Ich melde: nichts Genaues. Möglicherweise Hunger. Möglicherweise Dienstag.",
+   "Ich knurre. Das ist keine Meinung, nur Akustik.",
+   "Von hier unten keine Nachricht. Auch das ist eine Meldung.",
+   "Ich wurde wieder nicht gefragt.",
+   "Ich kann „leer“ und „aufgeregt“ gerade nicht unterscheiden. Bitte Geduld.",
+   "Zur Kenntnis: Mittag war eine Brezel im Stehen.",
+   "Ich nehme Anregungen entgegen, aber nicht alle gleichzeitig.",
+   "Ich bin nur die Poststelle. Beschweren Sie sich oben."
+  ],
+  "Füße": [
+   "Wir beantragen Sitzen.",
+   "Wir stimmen für alles, was ohne uns geht.",
+   "Wir sind auch noch da. Unten. Wie immer.",
+   "Antrag: Schuhe aus, dann reden wir.",
+   "Wir tragen diese Entscheidung nicht mit. Wir tragen schon genug.",
+   "Links ist dafür, rechts ist eingeschlafen.",
+   "Eine kleine Runde ginge. Klein. Wir meinen klein.",
+   "Kalt hier. Nur so zur Tagesordnung."
+  ],
+  "Zunge": [
+   "Ich nehme alles mit Käse. Auch Käse.",
+   "Hat jemand knusprig gesagt?",
+   "Ich will nur kurz probieren. Alles.",
+   "Salz. Mehr habe ich nicht vorzubringen.",
+   "Etwas Saures wäre ein starkes Argument.",
+   "Ich bin für Abwechslung, solange es das Gleiche wie gestern ist.",
+   "Lauwarm lehne ich aus Prinzip ab.",
+   "Ich hätte gern mitgeschmeckt, nicht nur durchgewunken."
+  ],
+  "Oberstübchen": [
+   "Ich eröffne die Sitzung. Warum immer ich?",
+   "Dazu habe ich eine Liste. Ich finde sie nicht.",
+   "Ich schlage einen Arbeitskreis vor.",
+   "Bitte nacheinander. Ich habe nur zwei Hälften.",
+   "Ich habe 41 Tabs offen. Einer davon spielt Musik.",
+   "Ich habe das schon durchdacht. Dreimal. Im Kreis.",
+   "Für Entscheidungen ist heute leider geschlossen.",
+   "Protokoll läuft. Niemand liest es."
+  ]
+ },
+ "wortwechsel": [
+  [
+   "Andere hätten das längst im Griff.",
+   "Welche anderen? Namen!",
+   "… Die aus dem Internet."
+  ],
+  [
+   "Das war ja klar.",
+   "Wenn es so klar war, warum kam nichts Schriftliches?",
+   "… Ich hatte zu tun."
+  ],
+  [
+   "Du immer.",
+   "Immer? Wir haben Gegenbeweise von Donnerstag.",
+   "… Donnerstag zählt nicht."
+  ],
+  [
+   "So wird das nie was.",
+   "Was genau ist „das“?",
+   "… Das Große. Das Ganze. Du weißt schon."
+  ],
+  [
+   "Früher ging das besser.",
+   "Welches Früher? Bitte mit Datum.",
+   "… Ein Mittwoch. Glaube ich."
+  ],
+  [
+   "Ich sag ja nur.",
+   "Du sagst nie nur.",
+   "… Diesmal fast."
+  ],
+  [
+   "Das hätte man vorbereiten können.",
+   "Man? Dann hätte man ja anpacken können.",
+   "… Ich bin in der Beratung tätig."
+  ],
+  [
+   "Typisch.",
+   "Typisch für wen? Belege bitte.",
+   "… Ich habe sie gerade nicht dabei."
+  ],
+  [
+   "Alle gucken schon.",
+   "Alle sind mit sich selbst beschäftigt.",
+   "… Eine Person hat kurz geguckt."
+  ],
+  [
+   "Das bringt doch nichts.",
+   "Hast du das ausprobiert?",
+   "… Ich probiere grundsätzlich nichts aus."
+  ],
+  [
+   "Ich habe da Bedenken.",
+   "Alle 400 oder nur die neuen?",
+   "… Ich kann sie priorisieren."
+  ],
+  [
+   "Perfekt wird das nicht.",
+   "Wer hat perfekt bestellt?",
+   "… Ich. Auf eigene Rechnung."
+  ],
+  [
+   "Erst die Arbeit, dann das Vergnügen.",
+   "Die Arbeit hört nicht auf.",
+   "… Eben. Toller Plan, oder?"
+  ],
+  [
+   "Jetzt ist es auch schon egal.",
+   "Dann ist ja alles möglich, auch etwas Schönes.",
+   "… So war das nicht gemeint."
+  ],
+  [
+   "Das macht man nicht.",
+   "Wer ist „man“, und wo wohnt er?",
+   "… Bei den Eltern, soweit ich weiß."
+  ],
+  [
+   "Du hättest früher anfangen sollen.",
+   "Gut, dann beantragen wir eine Zeitmaschine.",
+   "… Die Haushaltsmittel fehlen."
+  ],
+  [
+   "Ich meine es nur gut.",
+   "Dann meine es mal leiser.",
+   "… Leise kann ich nicht gut."
+  ],
+  [
+   "Das war gestern auch schon so.",
+   "Dann haben wir ja Übung.",
+   "… So kann man das nicht drehen. Doch? Mist."
+  ],
+  [
+   "Ich übernehme jetzt.",
+   "Mit welchem Mandat?",
+   "… Gewohnheitsrecht."
+  ],
+  [
+   "Ich bin hier der Einzige, der aufpasst.",
+   "Du hast den Herd nicht bemerkt.",
+   "… Welchen Herd?"
+  ]
+ ],
+ "mikro": {
+  "Magen": [
+   "Wenn ich ehrlich bin: kurz nachfragen reicht mir schon.",
+   "Etwas Warmes wäre nett. Ich unterschreibe aber nichts.",
+   "Gebt mir fünf Minuten, dann weiß ich vielleicht mehr.",
+   "Ich weiß es nicht. Das darf ins Protokoll.",
+   "Weniger Hektik wäre mir lieber als jede Zutat.",
+   "Erst mal ein Glas Wasser, dann verhandeln wir.",
+   "Ich bin ruhig. Verdächtig ruhig, aber ruhig.",
+   "Fragt mich nachher nochmal. Wirklich nachher."
+  ],
+  "Füße": [
+   "Die kleine Version. Mehr Konzept haben wir nicht.",
+   "Zwei Minuten bewegen, dann sitzen. Beides ernst gemeint.",
+   "Warmes Wasser, und wir sind verhandlungsbereit.",
+   "Erst hinlegen, dann Meinung.",
+   "Einmal ums Haus. Dabei fällt uns meist was ein.",
+   "Wir stehen dahinter, solange wir nicht stehen müssen.",
+   "Schritt für Schritt. Wir kennen uns da aus.",
+   "Hat jemand an die dicken Socken gedacht?"
+  ],
+  "Die Genießerin": [
+   "Ich war die ganze Zeit da. Macht es so, dass es schmeckt oder gut tut.",
+   "Eine schöne Sache dazu. Eine reicht.",
+   "Wenn schon, dann am Tisch und nicht über der Spüle.",
+   "Was Frisches, Knackiges. Nur eine Handvoll, der Stimmung wegen.",
+   "Musik an. Dann wird aus Pflicht wenigstens Szene.",
+   "Das gute Geschirr nimmt sonst nie jemand.",
+   "Langsam. Nicht als Regel, nur weil mehr davon ankommt.",
+   "Fragt doch mal, worauf ich mich diese Woche freue."
+  ],
+  "Die Versorgerin": [
+   "Ich frage die ganze Zeit alle anderen. Hat jemand mich gefragt?",
+   "Wann hat hier zuletzt jemand Pause gemacht?",
+   "Es muss nicht für alle toll sein. Satt und friedlich genügt.",
+   "Die andere Hälfte des Haushalts hat auch Hände.",
+   "Ich koche gern. Ich entscheide nur ungern jeden Tag.",
+   "Heute versorgen wir mit dem, was da ist.",
+   "Decke, Tee, zehn Minuten ohne Auftrag. Ärztlich nicht geprüft.",
+   "Um Hilfe bitten steht auf der Liste. Ganz unten. Schieben wir hoch."
+  ],
+  "Kritiker": [
+   "Na gut. Meinetwegen. Aber ich hätte es anders gemacht. Ich sage nur nicht wie.",
+   "Eigentlich will ich nur nicht, dass es peinlich wird.",
+   "Ich habe Angst, wenn keiner aufpasst. So, jetzt ist es raus.",
+   "Ich könnte heute auch mal prüfen, was geklappt hat. Unüblich, ich weiß.",
+   "Einen Einwand. Nur einen. Der Rest bleibt in der Tasche.",
+   "Wenn jemand einen Plan hat, bin ich leiser.",
+   "Ich werde nie nach Vorschlägen gefragt, nur nach Ruhe.",
+   "Kein Kommentar. Ich möchte, dass das gewürdigt wird."
+  ],
+  "Gast: die Querfragerin": [
+   "Wer hat eigentlich festgelegt, dass das jetzt entschieden werden muss?",
+   "Was wäre, wenn die Frage falsch gestellt ist?",
+   "Wessen Regel ist das, und gilt sie noch?",
+   "Was passiert, wenn heute niemand gewinnt?",
+   "Was müsste sich ändern, damit diese Sitzung nicht wieder nötig wird?",
+   "Welche Geschichte erzählt hier gerade wer?",
+   "Und wenn die lauteste Stimme nur die älteste ist?",
+   "Was würdet ihr tun, wenn es ein Versuch wäre und kein Urteil?"
+  ]
+ },
+ "feste_szene": "19 Uhr. Nichts geplant. Alle haben Hunger.",
+ "enden": [
+  "Wir machen es einfach",
+  "Wir machen die kleine Version",
+  "Vertagt, erst mal Tee",
+  "Jemand anderes darf entscheiden"
+ ]
+}

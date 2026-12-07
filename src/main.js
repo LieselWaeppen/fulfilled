@@ -14,9 +14,12 @@ import * as learn from './views/learn.js';
 import * as me from './views/me.js';
 import * as plan from './views/plan.js';
 import * as kochen from './views/kochen.js';
+import * as start_ from './views/start.js';
+import * as weg from './views/weg.js';
+import * as rituale from './views/rituale.js';
 import { icon } from './util/icons.js';
 
-const ansichten = { home, diary, now, learn, me, plan, kochen };
+const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
 
 const ui = { ansicht: 'home', tag: heute(), modal: null, now: null };
@@ -68,6 +71,7 @@ function ausfuehren(attr, el, ereignis) {
     if (aktion === 'nav') {
       ui.modal = null;
       ui.ansicht = el.dataset.v;
+      ui.start = null;
       if (el.dataset.v === 'now') ui.now = null;
       if (el.dataset.v === 'kochen') ui.kochNeu = false; // beim Öffnen zuerst die heutige Wahl zeigen
       zeichne();

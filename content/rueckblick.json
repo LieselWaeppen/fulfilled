@@ -1,0 +1,111 @@
+{
+ "_hinweis": "Eigene Formulierungen, keine übernommenen Testfragen.",
+ "felder": [
+  {
+   "id": "absicht",
+   "name": "Absicht",
+   "fragen": [
+    "Worum ging es dir in diesem Baustein eigentlich?",
+    "Was sollte danach leichter sein?",
+    "Wofür hättest du die zwei Minuten freiwillig hergegeben?",
+    "Was wolltest du herausfinden?",
+    "Wem oder was sollte das nützen?",
+    "Was war dir dabei nicht verhandelbar?",
+    "Hand aufs Herz: Wessen Idee war das Vorhaben?",
+    "Wenn der Baustein eine Überschrift von dir bekäme, welche?"
+   ]
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "fragen": [
+    "Wie wolltest du das anstellen?",
+    "Wann sollte es passieren, und woran hing das?",
+    "Mit welchem Trick hast du gerechnet?",
+    "Was hattest du für schwierige Tage vorgesehen?",
+    "Wer sollte davon wissen oder mitmachen?",
+    "Welche Annahme steckte in deinem Plan?",
+    "Wie klein war die kleine Version?",
+    "Gab es einen Plan? „Nein“ ist eine Antwort."
+   ]
+  },
+  {
+   "id": "tun",
+   "name": "Tun",
+   "fragen": [
+    "Was hast du tatsächlich gemacht?",
+    "Was hätte eine Kamera gesehen?",
+    "Was ist passiert, ohne dass du es vorhattest?",
+    "An welchem Tag lief es am ehesten, und was hast du da getan?",
+    "Was hast du anders gemacht als sonst, auch winzig?",
+    "Was hast du weggelassen?",
+    "Wo hast du improvisiert?",
+    "Was kam stattdessen?"
+   ]
+  },
+  {
+   "id": "wirkung",
+   "name": "Wirkung",
+   "fragen": [
+    "Was kam dabei heraus?",
+    "Hat jemand etwas bemerkt, zum Beispiel am Tisch?",
+    "Was war hinterher anders, und sei es die Laune?",
+    "Welche Nebenwirkung hatte niemand bestellt?",
+    "Was hat dein Körper dazu gemeldet? „Nichts“ zählt.",
+    "Was ist leichter geworden, was umständlicher?",
+    "Was davon würde dir fehlen, wenn du es lässt?",
+    "Was hat dich überrascht?"
+   ]
+  }
+ ],
+ "haken": [
+  {
+   "id": "nichts",
+   "wahl": "Nichts, das passte zusammen",
+   "folge": [
+    "Was davon hat getragen?",
+    "Was nimmst du unverändert mit?",
+    "Woran lag es, dass es zusammenpasste?",
+    "Wo könnte dasselbe auch klappen?"
+   ]
+  },
+  {
+   "id": "tun",
+   "wahl": "Beim Tun",
+   "folge": [
+    "Was machst du beim nächsten Mal eine Nummer kleiner?",
+    "Welcher Handgriff davor würde helfen?",
+    "Zu welcher anderen Uhrzeit ginge es eher?",
+    "Was müsste bereitliegen?"
+   ]
+  },
+  {
+   "id": "plan",
+   "wahl": "Beim Plan",
+   "folge": [
+    "Welche Annahme im Plan stimmte nicht?",
+    "Wie sähe ein ganz anderer Weg zum selben Ziel aus?",
+    "Für welchen Tag war der Plan gemacht, und welcher kam?",
+    "Wen oder was hat der Plan vergessen?"
+   ]
+  },
+  {
+   "id": "absicht",
+   "wahl": "Bei der Absicht selbst",
+   "folge": [
+    "Ist das noch dein Anliegen?",
+    "Was wäre dir stattdessen wichtig?",
+    "Woher kam diese Absicht?",
+    "Was darf davon weg?"
+   ]
+  }
+ ],
+ "satzanfaenge": [
+  "Wenn ein Vorsatz nicht klappt, dann …",
+  "Wer beim Essen mitreden darf, …",
+  "Gut für mich ist, was …",
+  "Regeln sind dazu da, …",
+  "Wenn andere etwas anders machen als ich, …",
+  "Veränderung heißt für mich …"
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "_hinweis": "Einführung und Quiz. Antworten stehen in der Reihenfolge Stufe 1 bis 4; die Anzeige mischt sie.",
+ "einfuehrung": [
+  {
+   "titel": "Worum es geht",
+   "absaetze": [
+    "Wissen, was gut tut, ist selten das Problem. Es an einem vollen Dienstag zu tun, schon eher.",
+    "Hier übst du in kleinen Schritten, meist höchstens zwei Minuten. Nichts wird bewertet, nichts verfällt, wenn du aussetzt."
+   ]
+  },
+  {
+   "titel": "Was wann passiert",
+   "absaetze": [
+    "Jeden Tag: eine kleine Aufgabe.",
+    "Jede Woche: ein Thema. Dazu einmal die Bühne.",
+    "Alle vier Wochen: ein kurzer Rückblick. Was wolltest du, was hast du getan, was kam heraus?",
+    "Jederzeit: dein Fortschritt. Was du schon ausprobiert hast und in welchen Bereichen du weitergekommen bist.",
+    "Alle halbe Jahre: sechs Sätze zu Ende schreiben. So wird sichtbar, wie sich dein Denken bewegt."
+   ]
+  },
+  {
+   "titel": "Dein inneres Theater",
+   "absaetze": [
+    "In dir reden mehrere mit: ein Kritiker, eine Genießerin, ein Magen mit unklaren Angaben, Füße mit sehr klaren.",
+    "Auf der Bühne dürfen sie streiten. Du führst Regie und entscheidest, wer das Mikro bekommt. „Vorhang zu“ geht immer."
+   ]
+  },
+  {
+   "titel": "Was das hier nicht ist",
+   "absaetze": [
+    "Keine Therapie, keine Diagnose, kein ärztlicher Rat. Wenn Essen oder Stimmung dich stark belasten, hol dir Hilfe bei Menschen, die das gelernt haben.",
+    "Deine Antworten bleiben auf deinem Gerät."
+   ]
+  }
+ ],
+ "quizEinleitung": "Acht kleine Szenen. Wähle, was dir am ähnlichsten sieht, nicht, was am besten klingt. Es gibt keine Punkte. „Weiß ich nicht“ ist immer erlaubt.",
+ "fragen": [
+  {
+   "bereich": "spueren",
+   "name": "Spüren",
+   "szene": "Es ist Nachmittag. Meldet sich dein Magen?",
+   "antworten": [
+    "Welcher Magen? Ich merke es erst, wenn gar nichts mehr geht.",
+    "Manchmal. Meistens ein bisschen spät.",
+    "Meistens kriege ich es rechtzeitig mit.",
+    "Ja, und ich richte den Nachmittag auch an vollen Tagen danach."
+   ]
+  },
+  {
+   "bereich": "gefuehle",
+   "name": "Gefühle und Impulse",
+   "szene": "Ärger bei der Arbeit. Zehn Minuten später stehst du vor der Schublade.",
+   "antworten": [
+    "Ich merke es, wenn die Packung leer ist.",
+    "Hinterher ist mir klar, was los war.",
+    "Manchmal schiebe ich etwas dazwischen.",
+    "Ich habe ein paar Wege, die meistens tragen."
+   ]
+  },
+  {
+   "bereich": "team",
+   "name": "Inneres Team",
+   "szene": "Etwas geht schief. Der Kritiker räuspert sich.",
+   "antworten": [
+    "Er redet, und ich halte das für die Nachrichten.",
+    "Ich erkenne ihn, werde ihn aber schwer los.",
+    "Ich kann ihm manchmal widersprechen oder über ihn lachen.",
+    "Er darf mitreden. Den Vorsitz hat er nicht."
+   ]
+  },
+  {
+   "bereich": "alltag",
+   "name": "Alltag und Gewohnheiten",
+   "szene": "Du hast dir morgens etwas vorgenommen. Es ist 19 Uhr.",
+   "antworten": [
+    "Vorgenommen? Ach ja.",
+    "An ruhigen Tagen wird etwas daraus.",
+    "Oft wird auch an vollen Tagen etwas daraus.",
+    "Es läuft ohnehin, und ich passe es an, wenn der Tag anders kommt."
+   ]
+  },
+  {
+   "bereich": "kueche",
+   "name": "Küche und Essen",
+   "szene": "„Was kochen wir?“",
+   "antworten": [
+    "Was vorne im Kühlschrank steht, gewinnt.",
+    "Ich habe ein paar sichere Gerichte.",
+    "Für ein paar Tage gibt es einen Plan.",
+    "Ich baue aus dem, was da ist, ohne lange nachzudenken."
+   ]
+  },
+  {
+   "bereich": "bewegung",
+   "name": "Bewegung und Erholung",
+   "szene": "Die Treppe schaut dich an.",
+   "antworten": [
+    "Bewegung ist gerade vor allem anstrengend oder tut weh.",
+    "Ab und zu tut mir etwas richtig gut.",
+    "Ich habe feste Dinge, die mir gut tun.",
+    "Ich wähle Bewegung und Pause selbst, je nach Tag."
+   ]
+  },
+  {
+   "bereich": "menschen",
+   "name": "Andere Menschen",
+   "szene": "Jemand sagt beim Essen etwas über deinen Teller oder deinen Körper.",
+   "antworten": [
+    "Das trifft voll.",
+    "Ich komme heraus, hänge aber lange nach.",
+    "Ich habe einen Satz oder einen Ausweg parat.",
+    "Ich antworte frei oder lasse es stehen."
+   ]
+  },
+  {
+   "bereich": "wichtig",
+   "name": "Wichtig und Genuss",
+   "szene": "Ein freier Nachmittag, einfach so.",
+   "antworten": [
+    "Er verschwindet, und ich weiß nicht wohin.",
+    "Ich ahne, was mir gut täte.",
+    "Ich halte Platz für Dinge frei, die mir wichtig sind.",
+    "Dafür sage ich auch anderes ab."
+   ]
+  }
+ ],
+ "stufen": [
+  {
+   "name": "Bemerken",
+   "bedeutet": "erst hinschauen, noch nichts ändern"
+  },
+  {
+   "name": "Ausprobieren",
+   "bedeutet": "einmal etwas anders machen"
+  },
+  {
+   "name": "Einüben",
+   "bedeutet": "wiederholen, auch an schwierigen Tagen"
+  },
+  {
+   "name": "Selbst gestalten",
+   "bedeutet": "eigene Regeln bauen und anpassen"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "_hinweis": "Vorläufig: ein Wochenauftrag je Bereich und Stufe, abhakbar an sieben Tagen. Eigene Tagesaufgaben je Baustein folgen in Wellen.",
+ "auftraege": {
+  "spueren": [
+   "Halt heute einmal kurz inne: Was meldet der Körper? „Nichts“ ist eine Antwort.",
+   "Frag vor einer Mahlzeit einmal nach, was der Magen meldet, und fang erst dann an.",
+   "Such dir den vollsten Moment des Tages und sieh genau dort kurz nach, wie es dem Körper geht.",
+   "Leg selbst fest, welches Zeichen für dich heute zählt, und richte eine kleine Sache danach."
+  ],
+  "gefuehle": [
+   "Wenn heute ein Griff zum Essen kommt: Gib dem, was davor war, ein Wort.",
+   "Schieb heute einmal zwei Minuten zwischen Impuls und Handlung. Danach entscheidest du frei.",
+   "Nutz deinen Zwischenschritt heute auch dann, wenn du müde bist. Zwei Minuten reichen.",
+   "Schreib eine Wenn-dann-Karte in deinen Worten oder bessere die alte aus."
+  ],
+  "team": [
+   "Wer redet gerade in dir am lautesten? Nur den Namen der Figur.",
+   "Gib heute einer leisen Stimme das Mikro. Ein Satz genügt, im Kopf oder auf Papier.",
+   "Kurze Ratssitzung an einer vollen Stelle des Tages: drei Stimmen, je ein Satz, du entscheidest.",
+   "Besetz eine Rolle um: Wer bekommt eine neue Aufgabe, wer darf in die Pause?"
+  ],
+  "alltag": [
+   "Achte heute darauf, an welcher Stelle der Tag kippt. Merk dir nur die Uhrzeit.",
+   "Formuliere ein Wenn-dann für heute und probier es einmal.",
+   "Mach dein Wenn-dann auch am sperrigsten Punkt des Tages, notfalls in der Miniversion.",
+   "Bau eine Gewohnheit um, die zwar läuft, aber nicht mehr passt."
+  ],
+  "kueche": [
+   "Sieh nach, was vorne im Kühlschrank steht und deshalb gern gewinnt.",
+   "Stell zu einer Mahlzeit eine Handvoll Frisches dazu.",
+   "Denk heute zwei Mahlzeiten voraus und leg eine Sache dafür bereit.",
+   "Bau aus dem, was da ist, etwas Neues, ohne Rezept."
+  ],
+  "bewegung": [
+   "Welche Bewegung geht heute angenehm? Nur bemerken. Bei Schmerzen frag Ärztin oder Physio.",
+   "Zwei Minuten eine Bewegung, die sich freundlich anfühlt. Aufhören ist jederzeit erlaubt.",
+   "Häng deine zwei Minuten an etwas, das sowieso jeden Tag passiert.",
+   "Wähl heute selbst: Bewegung oder Pause. Sag in einem Wort, warum."
+  ],
+  "menschen": [
+   "Achte darauf, welche Bemerkung anderer bei dir hängen bleibt. Mehr nicht.",
+   "Leg dir einen Ausweg zurecht, der ohne Worte geht: aufstehen, Glas holen, Fenster öffnen.",
+   "Übe einen kurzen Satz für unerbetene Kommentare, einmal laut, wenn niemand zuhört.",
+   "Überlege, welches Gespräch du selbst eröffnen willst, und welches du stehen lässt."
+  ],
+  "wichtig": [
+   "Was war heute okay? Eine Sache reicht.",
+   "Tu heute eine kleine Sache nur, weil sie dir gefällt.",
+   "Halte in dieser Woche eine Stelle frei für etwas, das dir wichtig ist, und verteidige sie.",
+   "Sag heute zu etwas Nein oder Ja, weil es zu dem passt, was dir wichtig ist."
+  ]
+ },
+ "rueckblick": "Die Woche ist durch. Was nimmst du mit? Ein Stichwort reicht."
+}

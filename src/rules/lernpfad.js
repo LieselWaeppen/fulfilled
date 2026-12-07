@@ -1,0 +1,140 @@
+// Lernpfad über 1000 Programmtage (docs/13). Reine Regeln ohne Oberfläche.
+// Programmtag = erledigte Aufgaben vor heute + 1. Pausen verschieben, nichts verfällt.
+// Tage 1 bis 28 sind das Ankommen, danach Wochen-Bausteine je Bereich und Stufe.
+
+import { mische } from './zufall.js';
+
+export const MAX_TAGE = 1000;
+export const ANKOMMEN = 28;
+export const BAUSTEIN_TAGE = 7;
+export const SCHWELLE = 6; // Bausteine eines Bereichs bis zur nächsten Stufe
+export const ANZAHL_BAUSTEINE = Math.ceil((MAX_TAGE - ANKOMMEN) / BAUSTEIN_TAGE);
+const QUIZ_ERSTMALS = 29; // Programmtag der ersten Wiederholung, danach alle 12 Wochen
+const QUIZ_ABSTAND = 84;
+
+export const programmtag = (programm, heute) =>
+  Math.min(MAX_TAGE, Object.values(programm?.erledigt || {}).filter((d) => d !== heute).length + 1);
+
+export const aufgabenId = (tag) => `w-${String(tag).padStart(4, '0')}`;
+
+/** Nummer des Bausteins (ab 0) zu einem Programmtag; im Ankommen -1. */
+export const bausteinVon = (tag) => (tag <= ANKOMMEN ? -1 : Math.floor((tag - ANKOMMEN - 1) / BAUSTEIN_TAGE));
+
+const tageVon = (i) => Array.from({ length: BAUSTEIN_TAGE }, (_, k) => ANKOMMEN + 1 + i * BAUSTEIN_TAGE + k).filter((d) => d <= MAX_TAGE);
+export const bausteinBegonnen = (programm, i) => tageVon(i).some((d) => programm.erledigt[aufgabenId(d)]);
+export const bausteinFertig = (programm, i) => i >= 0 && tageVon(i).every((d) => programm.erledigt[aufgabenId(d)]);
+
+export function fertigeBausteine(programm) {
+  let n = 0;
+  while (n < ANZAHL_BAUSTEINE && bausteinFertig(programm, n)) n++;
+  return n;
+}
+
+/**
+ * Reihenfolge: Schwerpunkt, anderer, Schwerpunkt, anderer. Niedrige Stufen zuerst.
+ * Begonnene Bausteine (lernpfad.bloecke) bleiben, wie sie waren.
+ * @returns {{folge: object[], stand: Record<string,{stufe:number, schritte:number, wochen:number}>}}
+ */
+export function simuliere(lernpfad, bereiche, anzahl) {
+  const stand = Object.fromEntries(bereiche.map((id) => [id, { stufe: 1, schritte: 0, wochen: 0 }]));
+  let vorne = [], andere = [], v = 0, a = 0;
+  const ordne = (fokus) => {
+    const nachStufe = [...bereiche].sort((x, y) => stand[x].stufe - stand[y].stufe);
+    vorne = fokus.length ? fokus : nachStufe.slice(0, 2);
+    andere = nachStufe.filter((id) => !vorne.includes(id));
+  };
+  const wende = (q) => {
+    for (const id of bereiche) {
+      const s = q.stufen[id] || 1;
+      if (s !== stand[id].stufe) Object.assign(stand[id], { stufe: s, schritte: 0 });
+    }
+    ordne(q.fokus.filter((id) => bereiche.includes(id)));
+  };
+  ordne([]);
+  const folge = [];
+  for (let i = 0; i <= anzahl; i++) {
+    for (const q of lernpfad.quiz) if (q.abBlock === i) wende(q);
+    if (i === anzahl) break;
+    const fest = lernpfad.bloecke[i];
+    const geplant = i % 2 === 0 ? vorne[v++ % vorne.length] : andere[a++ % andere.length];
+    const bereich = fest && stand[fest.bereich] ? fest.bereich : geplant;
+    const z = stand[bereich];
+    const stufe = fest?.stufe ?? z.stufe;
+    folge.push({ i, bereich, stufe, teil: z.schritte + 1, vorne: vorne.includes(bereich) });
+    // Stand nach diesem Baustein, abhängig von der Rückmeldung (ohne Antwort gilt „passt“)
+    const r = lernpfad.rueckmeldung[i];
+    z.wochen++;
+    z.schritte++;
+    if (r === 'viel') Object.assign(z, { stufe: Math.max(1, stufe - 1), schritte: 0 });
+    else if (r === 'leicht' || (z.schritte >= SCHWELLE && z.stufe < 4)) Object.assign(z, { stufe: Math.min(4, stufe + 1), schritte: 0 });
+  }
+  return { folge, stand };
+}
+
+export const bereicheVon = (inhalte) => inhalte.einstieg.fragen.map((f) => f.bereich);
+export const bereichName = (inhalte, id) => inhalte.einstieg.fragen.find((f) => f.bereich === id)?.name ?? id;
+
+/** Aufgaben der Tage 29 bis 1000 im selben Format wie die Ankommens-Aufgaben. */
+export function lernAufgaben(lernpfad, inhalte) {
+  const { folge } = simuliere(lernpfad, bereicheVon(inhalte), ANZAHL_BAUSTEINE);
+  const L = inhalte.lernpfad;
+  return folge.flatMap((b) => tageVon(b.i).map((tag, k) => {
+    const rueck = k === BAUSTEIN_TAGE - 1;
+    return {
+      id: aufgabenId(tag), tag, position: tag, woche: 1 + (b.i % 4), typ: rueck ? 'rueckblick' : 'ausprobieren',
+      text: rueck ? L.rueckblick : L.auftraege[b.bereich][b.stufe - 1],
+      baustein: b,
+    };
+  }));
+}
+
+/* ---------- Wiederkehrendes: je eine offene Runde, Verpasstes wird nicht nachgeholt ---------- */
+
+const buehneNr = (tag) => (tag < 3 ? 0 : Math.floor((tag - 3) / 7) + 1);
+const rueckblickNr = (tag) => Math.floor(tag / 28);
+const saetzeNr = (tag) => (tag < 2 ? 0 : Math.floor((tag - 2) / 168) + 1);
+
+const offen = (liste, nr) => (nr > 0 && !liste.some((x) => x.nr === nr) ? nr : null);
+
+export function faellig(lernpfad, tag) {
+  return {
+    buehne: offen(lernpfad.buehne, buehneNr(tag)),
+    rueckblick: offen(lernpfad.rueckblicke, rueckblickNr(tag)),
+    saetze: offen(lernpfad.saetze, saetzeNr(tag)),
+  };
+}
+
+/** Quiz: sofort, solange es fehlt; später ab Tag 29 und alle 12 Wochen. */
+export function quizFaellig(lernpfad, tag) {
+  const letztes = lernpfad.quiz.at(-1);
+  if (!letztes) return true;
+  const naechstes = letztes.tag < QUIZ_ERSTMALS ? QUIZ_ERSTMALS : letztes.tag + QUIZ_ABSTAND;
+  return tag >= naechstes;
+}
+
+/** Rückmeldung zur zuletzt abgeschlossenen Woche, solange die nächste noch nicht begonnen hat. */
+export function rueckmeldungOffen(lernpfad, programm) {
+  const n = fertigeBausteine(programm);
+  if (!n || lernpfad.rueckmeldung[n - 1] || bausteinBegonnen(programm, n)) return null;
+  return n - 1;
+}
+
+/* ---------- Bühne ---------- */
+
+/** Gleiche Nummer ergibt dasselbe Drehbuch. Jede 12. Sitzung ist die feste Vergleichsszene. */
+export function drehbuch(B, seed, nr) {
+  const n = nr - 1;
+  const fest = n % 12 === 0;
+  const einstiege = mische(B.einstiege, seed + Math.floor(n / B.einstiege.length));
+  const namen = Object.keys(B.organe);
+  const wahl = [0, 1, 2].map((i) => namen[(n + i) % namen.length]);
+  const w = B.wortwechsel[(n + seed) % B.wortwechsel.length];
+  const zeilen = [
+    ['Ansage', fest ? B.feste_szene : einstiege[n % einstiege.length]],
+    ...wahl.map((name, i) => [name, B.organe[name][(n + i * 3) % B.organe[name].length]]),
+    ['Kritiker', w[0]], [wahl[0], w[1]], ['Kritiker', w[2]],
+  ];
+  return { fest, zeilen };
+}
+
+export const mikroAntwort = (B, stimme, nr) => B.mikro[stimme][(nr - 1) % B.mikro[stimme].length];
