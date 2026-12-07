@@ -42,6 +42,8 @@ const DE = {
   'saetze.titel': 'Sätze zu Ende schreiben', 'saetze.text': 'Schreib, was zuerst kommt. Es gibt kein richtig oder falsch.',
   'saetze.erste': 'Gemerkt. Beim nächsten Mal siehst du beide Fassungen untereinander.', 'saetze.damals': 'am {datum}', 'saetze.heute': 'heute',
   'weg.titel': 'Mein Weg', 'weg.aufgaben': 'Aufgaben', 'weg.buehnen': 'Bühnen', 'weg.rueckblicke': 'Rückblicke', 'weg.bereiche': 'Deine Bereiche',
+  'weg.kommt': 'So geht es weiter', 'weg.startpunkt': 'Dein Startpunkt', 'weg.erste_woche': 'Deine erste Themenwoche läuft.',
+  'weg.ankommen': 'Du bist im Ankommen, Programmtag {n} von {m}. Danach kommen diese Wochen:',
   'weg.gestartet': 'gestartet bei {name}', 'weg.wochen': 'Wochen geübt: {n}', 'weg.zur_naechsten': '{n} von {m} Wochen auf dem Weg zu {name}',
   'weg.kein_koennen': 'Die Stufe zeigt, welchen Weg du gegangen bist. Sie misst kein Können.', 'weg.denken': 'Dein Denken im Verlauf',
   'weg.noch_keine_saetze': 'Noch keine Sätze. Sie kommen am zweiten Programmtag.', 'weg.rueck_titel': 'Aus deinen Rückblicken', 'weg.quiz_nochmal': 'Szenen nochmal ansehen',
