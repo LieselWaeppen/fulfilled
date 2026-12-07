@@ -38,6 +38,7 @@ export function defaultState() {
     hinweise: { letzterHinweis: null },
     eigeneLebensmittel: [],
     planer: { form: 'vegan', ausgeschlossen: [], saison: true, aktuell: null }, // Wocheneinkauf-Planer
+    kochen: { klassiker: [], heute: null }, // „Was kochen wir?“: [ { id, name } ], { datum, name, beilage }
   };
 }
 
@@ -66,6 +67,10 @@ export function migrate(daten) {
       },
     },
     standort: Array.isArray(daten.standort) ? daten.standort : [],
+    kochen: {
+      klassiker: Array.isArray(daten.kochen?.klassiker) ? daten.kochen.klassiker : [],
+      heute: daten.kochen?.heute ?? null,
+    },
     hinweise: { ...basis.hinweise, ...(daten.hinweise || {}) },
     schemaVersion: SCHEMA_VERSION,
   };

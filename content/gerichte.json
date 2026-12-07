@@ -1,0 +1,263 @@
+{
+ "_hinweis": "Kochideen für „Was kochen wir?“: vegan, Zeiten und Beilagen sind Annahmen und nicht nachgekocht. Beilagen erscheinen nur, wenn alle genannten Kennungen Saison haben.",
+ "vorrat": [
+  "Nudeln",
+  "Reis",
+  "Kartoffeln",
+  "Brot",
+  "Linsen",
+  "Kichererbsen",
+  "Bohnen",
+  "Tofu",
+  "Hummus",
+  "Möhren",
+  "Zwiebel",
+  "Dosentomaten",
+  "TK-Gemüse"
+ ],
+ "gerichte": [
+  {
+   "id": "g01",
+   "name": "Pasta mit Linsen-Tomaten-Soße",
+   "minuten": 20,
+   "zutaten": [
+    "Nudeln",
+    "Linsen",
+    "Dosentomaten",
+    "Zwiebel"
+   ]
+  },
+  {
+   "id": "g02",
+   "name": "Kartoffel-Möhren-Pfanne mit Räuchertofu",
+   "minuten": 25,
+   "zutaten": [
+    "Kartoffeln",
+    "Möhren",
+    "Tofu",
+    "Zwiebel"
+   ]
+  },
+  {
+   "id": "g03",
+   "name": "Kichererbsen-Curry mit Reis",
+   "minuten": 25,
+   "zutaten": [
+    "Reis",
+    "Kichererbsen",
+    "Dosentomaten",
+    "Zwiebel"
+   ]
+  },
+  {
+   "id": "g04",
+   "name": "Gebratener Reis mit Tofu",
+   "minuten": 15,
+   "zutaten": [
+    "Reis",
+    "Tofu",
+    "Möhren",
+    "TK-Gemüse"
+   ]
+  },
+  {
+   "id": "g05",
+   "name": "Bohnen-Tomaten-Topf mit Brot",
+   "minuten": 15,
+   "zutaten": [
+    "Bohnen",
+    "Dosentomaten",
+    "Brot",
+    "Zwiebel"
+   ]
+  },
+  {
+   "id": "g06",
+   "name": "Nudeln mit TK-Erbsen und Zitrone",
+   "minuten": 15,
+   "zutaten": [
+    "Nudeln",
+    "TK-Gemüse"
+   ]
+  },
+  {
+   "id": "g07",
+   "name": "Ofenkartoffeln mit Hummus",
+   "minuten": 35,
+   "zutaten": [
+    "Kartoffeln",
+    "Hummus",
+    "Kichererbsen"
+   ]
+  },
+  {
+   "id": "g08",
+   "name": "Linsensuppe mit Möhren",
+   "minuten": 25,
+   "zutaten": [
+    "Linsen",
+    "Möhren",
+    "Kartoffeln",
+    "Zwiebel"
+   ]
+  },
+  {
+   "id": "g09",
+   "name": "Warmes Brot aus dem Ofen mit Tomate und Hummus",
+   "minuten": 10,
+   "zutaten": [
+    "Brot",
+    "Hummus",
+    "Dosentomaten"
+   ]
+  },
+  {
+   "id": "g10",
+   "name": "Tofu-Gemüse-Pfanne mit Nudeln",
+   "minuten": 20,
+   "zutaten": [
+    "Nudeln",
+    "Tofu",
+    "TK-Gemüse",
+    "Zwiebel"
+   ]
+  },
+  {
+   "id": "g11",
+   "name": "Reis mit Bohnen und Tomate",
+   "minuten": 20,
+   "zutaten": [
+    "Reis",
+    "Bohnen",
+    "Dosentomaten",
+    "Zwiebel"
+   ]
+  },
+  {
+   "id": "g12",
+   "name": "Kartoffelsuppe mit Brot",
+   "minuten": 25,
+   "zutaten": [
+    "Kartoffeln",
+    "Möhren",
+    "Zwiebel",
+    "Brot"
+   ]
+  }
+ ],
+ "beilagen": [
+  {
+   "text": "Möhrenstifte",
+   "saison": []
+  },
+  {
+   "text": "Möhrenraspel mit Zitrone",
+   "saison": []
+  },
+  {
+   "text": "Chicorée in Streifen mit Orange",
+   "saison": [
+    "chicoree",
+    "orange"
+   ]
+  },
+  {
+   "text": "Apfelspalten mit Zitrone",
+   "saison": [
+    "apfel"
+   ]
+  },
+  {
+   "text": "Weißkohl fein geschnitten mit Limette",
+   "saison": [
+    "weisskohl"
+   ]
+  },
+  {
+   "text": "Radicchio mit Birne",
+   "saison": [
+    "radicchio",
+    "birne"
+   ]
+  },
+  {
+   "text": "Birne in Scheiben",
+   "saison": [
+    "birne"
+   ]
+  },
+  {
+   "text": "Mandarinen",
+   "saison": [
+    "mandarine"
+   ]
+  },
+  {
+   "text": "Kaki in Spalten",
+   "saison": [
+    "kaki"
+   ]
+  },
+  {
+   "text": "Radieschen mit etwas Salz",
+   "saison": [
+    "radieschen"
+   ]
+  },
+  {
+   "text": "Kohlrabi in Stiften",
+   "saison": [
+    "kohlrabi"
+   ]
+  },
+  {
+   "text": "Rucola mit Zitrone",
+   "saison": [
+    "rucola"
+   ]
+  },
+  {
+   "text": "Gurkenscheiben mit Essig",
+   "saison": [
+    "gurke"
+   ]
+  },
+  {
+   "text": "Tomatensalat",
+   "saison": [
+    "tomate"
+   ]
+  },
+  {
+   "text": "Paprikastreifen",
+   "saison": [
+    "paprika_rot"
+   ]
+  },
+  {
+   "text": "Erdbeeren hinterher",
+   "saison": [
+    "erdbeeren"
+   ]
+  },
+  {
+   "text": "Wassermelone in Würfeln",
+   "saison": [
+    "wassermelone"
+   ]
+  },
+  {
+   "text": "Kopfsalat mit Essig und Öl",
+   "saison": [
+    "kopfsalat"
+   ]
+  }
+ ],
+ "abwandlungen": [
+  "Ein Gewürz, das ihr sonst nicht nehmt",
+  "Zum Schluss geröstete Nüsse oder Kerne drüber",
+  "Eine Handvoll Hülsenfrüchte dazu",
+  "Frische Kräuter oder Zitronenschale",
+  "Eine Zutat aus dem Ofen statt aus dem Topf"
+ ]
+}

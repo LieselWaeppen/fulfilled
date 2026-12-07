@@ -98,3 +98,6 @@ h3 .ic{padding:4px}
 .fertig .num{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .num .ic{background:none;padding:0;color:inherit}
 .nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Was kochen wir? */
+.reiter{margin:12px 0 2px}
+.frisch{background:var(--tint);border-radius:12px;padding:8px 10px;margin:8px 0}

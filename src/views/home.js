@@ -13,6 +13,7 @@ import { musterHinweis } from '../rules/hinweise.js';
 import { heute } from '../util/date.js';
 import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { icon } from '../util/icons.js';
+import { wahlHeute, wahlInhalt } from './kochen.js';
 
 const folgeVon = (state, inhalte) => reihenfolge(inhalte.aufgaben, { seed: state.settings.seed, modus: state.settings.reihenfolge });
 
@@ -69,6 +70,11 @@ function challengeDialog({ c, s }) {
   return sheet(esc(c.titel), `${punkte(s)}<div class="mute">${t('home.challenge_stand', { n: s.geschafft, m: s.anzahl })}</div><ol class="schritte">${zeilen}</ol>${ende}`, 'home:challengeSchliessen');
 }
 
+function kochBlock(state) {
+  const w = wahlHeute(state);
+  return `<div class="card">${w ? wahlInhalt(w) : ''}<button class="block btn-icon" style="margin-top:0" data-act="main:nav" data-v="kochen">${icon('kochmuetze', { groesse: 20 })} ${t('kochen.titel')}</button></div>`;
+}
+
 function standortKarte(state, t0) {
   if (!faellig(state, t0)) return '';
   return `<div class="task"><span class="tick" role="img" aria-label="${t('standort.karte_titel')}"></span><div class="grow"><span class="tag">${t('standort.karte_titel')}</span>
@@ -101,6 +107,8 @@ export function render({ state, inhalte }) {
     <div class="grow"><h2>${gruss}</h2><div class="mute">${liste.length ? t('home.neuanfang') : t('home.noch_nichts')}</div>
     <div style="margin-top:10px">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
     <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button></div>
+
+  ${kochBlock(state)}
 
   <div class="card"><h2>${t('home.tageskarten')}</h2>
     ${aufgabe}

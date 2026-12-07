@@ -13,9 +13,10 @@ import * as now from './views/now.js';
 import * as learn from './views/learn.js';
 import * as me from './views/me.js';
 import * as plan from './views/plan.js';
+import * as kochen from './views/kochen.js';
 import { icon } from './util/icons.js';
 
-const ansichten = { home, diary, now, learn, me, plan };
+const ansichten = { home, diary, now, learn, me, plan, kochen };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
 
 const ui = { ansicht: 'home', tag: heute(), modal: null, now: null };
@@ -68,6 +69,7 @@ function ausfuehren(attr, el, ereignis) {
       ui.modal = null;
       ui.ansicht = el.dataset.v;
       if (el.dataset.v === 'now') ui.now = null;
+      if (el.dataset.v === 'kochen') ui.kochNeu = false; // beim Öffnen zuerst die heutige Wahl zeigen
       zeichne();
       window.scrollTo(0, 0);
     }
