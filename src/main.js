@@ -18,6 +18,7 @@ import * as start_ from './views/start.js';
 import * as weg from './views/weg.js';
 import * as rituale from './views/rituale.js';
 import { icon } from './util/icons.js';
+import { kopfzeile } from './util/logo.js';
 
 const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
@@ -57,7 +58,7 @@ export function zeichne() {
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
   document.getElementById('app').innerHTML =
-    `<header><h1>${t('app.name')}</h1></header>${v.render(c)}${modal}`;
+    `${kopfzeile(t('app.name'))}${v.render(c)}${modal}`;
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');
