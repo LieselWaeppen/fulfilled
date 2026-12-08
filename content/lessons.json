@@ -289,27 +289,6 @@
    "quellen": []
   },
   {
-   "id": "l14",
-   "titel": "Arzttermine vorbereiten",
-   "symbol": "buch",
-   "wochen": [
-    3
-   ],
-   "karten": [
-    "Ein Termin läuft besser mit einem Zettel: zwei, drei Fragen und ein, zwei Werte, die du kennst. So bestimmst du mit, worum es geht.",
-    "Wird das Gewicht Thema, ohne dass du es wolltest: Du darfst fragen, was das mit deinem Anliegen zu tun hat, oder bei deiner Frage bleiben."
-   ],
-   "frage": "Ein Zettel für den Termin …",
-   "optionen": [
-    "ist unnötig",
-    "gibt dir mehr Einfluss auf das Gespräch",
-    "ersetzt das Gespräch"
-   ],
-   "richtig": 1,
-   "erklaerung": "Mit Zettel steuerst du das Gespräch mit.",
-   "quellen": []
-  },
-  {
    "id": "l15",
    "titel": "Der Preis der Veränderung",
    "symbol": "waage",

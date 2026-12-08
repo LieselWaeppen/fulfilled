@@ -50,17 +50,6 @@
    ]
   },
   {
-   "id": "c5",
-   "titel": "Arzttermin vorbereiten",
-   "kanal": "keiner",
-   "schritte": [
-    "Schreib eine Frage auf, die du beim nächsten Termin klären willst.",
-    "Notier einen Wert oder ein Datum, das du kennst.",
-    "Entscheide, was du tust, wenn das Gewicht ohne Anlass Thema wird: bei deiner Frage bleiben oder nachfragen, was es mit deinem Anliegen zu tun hat.",
-    "Pack Zettel und Wert dahin, wo du sie beim Termin findest."
-   ]
-  },
-  {
    "id": "c6",
    "titel": "Den Preis zählen",
    "kanal": "keiner",

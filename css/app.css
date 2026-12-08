@@ -101,3 +101,12 @@ h3 .ic{padding:4px}
 /* Was kochen wir? */
 .reiter{margin:12px 0 2px}
 .frisch{background:var(--tint);border-radius:12px;padding:8px 10px;margin:8px 0}
+/* Mein Weg: Karte der laufenden Woche */
+.wochenkarte{padding:0;overflow:hidden}
+.wochenkarte svg{display:block;width:100%;height:auto;background:var(--tint)}
+.wochenkarte .innen{padding:14px 16px 16px}
+.wochenkarte h2{font-size:22px;margin:0}
+.wochenkarte .frage{color:var(--brand-d);font-weight:600;margin:2px 0 8px}
+.wochenkarte p{margin:0}
+.wochenkarte .linie{fill:none;stroke:var(--brand-d);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wochenkarte .voll{fill:var(--brand)}

@@ -7,7 +7,7 @@ import { esc, ring, ampelBalken, legende, sheet } from '../util/html.js';
 import { verteilung } from '../rules/ampel.js';
 import { reihenfolge, aufgabeHeute, erledige, macheRueckgaengig } from '../rules/programm.js';
 import { lektionHeute as waehleLektion } from '../rules/lektion.js';
-import { ziehe, starte, naechsterSchritt, istFertig, schrittZurueck } from '../rules/challenge.js';
+import { ziehe, challengeDerWoche, starte, naechsterSchritt, istFertig, schrittZurueck } from '../rules/challenge.js';
 import { programmtag, lernAufgaben, bausteinVon, bereichName, faellig, quizFaellig, rueckmeldungOffen } from '../rules/lernpfad.js';
 import { oeffne } from './rituale.js';
 import { neuerStart } from './start.js';
@@ -189,7 +189,8 @@ export const actions = {
   },
   challengeZiehen: ({ store, state, inhalte, setUi }) => {
     const t0 = heute();
-    const c = ziehe(inhalte.challenges, state.fortschritt.challenges.abgeschlossen, t0, state.settings.seed);
+    const c = ziehe(inhalte.challenges, state.fortschritt.challenges.abgeschlossen, t0, state.settings.seed,
+      challengeDerWoche(programmtag(state.fortschritt.programm, t0)));
     store.update((s) => { s.fortschritt.challenges.aktiv = starte(c.id, t0); });
     setUi({ modal: { von: 'home', typ: 'challenge' } });
   },

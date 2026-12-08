@@ -4,8 +4,13 @@
 
 import { waehle } from './zufall.js';
 
-export function ziehe(challenges, abgeschlossen, heute, seed = 1) {
+/** Challenge, die zur Woche eines Programmtags gehört (D-90, D-92 bis D-94); sonst null. */
+export const challengeDerWoche = (tag) => (tag <= 7 ? 'c2' : tag <= 14 ? 'c1' : tag <= 21 ? 'c4' : tag <= 28 ? 'c6' : null);
+
+export function ziehe(challenges, abgeschlossen, heute, seed = 1, bevorzugt = null) {
   const offen = challenges.filter((c) => !abgeschlossen.includes(c.id));
+  const passend = offen.find((c) => c.id === bevorzugt);
+  if (passend) return passend;
   return waehle(offen.length ? offen : challenges, seed, 'challenge-' + heute + '-' + abgeschlossen.length);
 }
 
