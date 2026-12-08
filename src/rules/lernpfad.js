@@ -123,20 +123,30 @@ export function rueckmeldungOffen(lernpfad, programm) {
 
 /* ---------- Bühne ---------- */
 
-/** Gleiche Nummer ergibt dasselbe Drehbuch. Jede 12. Sitzung ist die feste Vergleichsszene. */
+/** Gleiche Nummer ergibt dasselbe Drehbuch. Zuerst die geschriebenen Szenen, danach aus Teilen zusammengesetzt. */
 export function drehbuch(B, seed, nr) {
   const n = nr - 1;
-  const fest = n % 12 === 0;
+  const szene = B.szenen[n];
+  if (szene) return [['Ansage', szene.ansage], ...szene.zeilen];
   const einstiege = mische(B.einstiege, seed + Math.floor(n / B.einstiege.length));
   const namen = Object.keys(B.organe);
   const wahl = [0, 1, 2].map((i) => namen[(n + i) % namen.length]);
   const w = B.wortwechsel[(n + seed) % B.wortwechsel.length];
-  const zeilen = [
-    ['Ansage', fest ? B.feste_szene : einstiege[n % einstiege.length]],
+  return [
+    ['Ansage', einstiege[n % einstiege.length]],
     ...wahl.map((name, i) => [name, B.organe[name][(n + i * 3) % B.organe[name].length]]),
     ['Kritiker', w[0]], [wahl[0], w[1]], ['Kritiker', w[2]],
   ];
-  return { fest, zeilen };
+}
+
+/** Ein Schritt je Satz; Reaktionen hängen am Satz davor. */
+export function schritte(zeilen) {
+  const liste = [];
+  for (const z of zeilen) {
+    if (Array.isArray(z)) liste.push({ wer: z[0], satz: z[1], reaktionen: [] });
+    else liste.at(-1).reaktionen.push(z.r);
+  }
+  return liste;
 }
 
 export const mikroAntwort = (B, stimme, nr) => B.mikro[stimme][(nr - 1) % B.mikro[stimme].length];

@@ -16,7 +16,7 @@ export function leererLernpfad() {
     entwurf: null,     // angefangene Einführung oder Quiz: { teil, i, stufen, fokus }
     bloecke: {},       // begonnene Bausteine: { '<nr>': { bereich, stufe } }
     rueckmeldung: {},  // { '<nr>': 'leicht' | 'passt' | 'viel' }
-    buehne: [],        // [ { nr, datum, fest, mikro, ende, fehlte } ] oder { nr, datum, zu: true }
+    buehne: [],        // [ { nr, datum } ]; ältere Einträge tragen noch fest, mikro, ende, fehlte oder zu
     rueckblicke: [],   // [ { nr, datum, haken, antworten } ]
     saetze: [],        // [ { nr, datum, antworten: [6 Texte] } ]
   };

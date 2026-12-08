@@ -1,5 +1,372 @@
 {
- "_hinweis": "Vorrat für die Bühne. Einstiege: alle einmal, bevor einer wiederkommt. Mikro-Antworten passen zu jedem Einstieg.",
+ "_hinweis": "Vorrat für die Bühne. Die ersten Sitzungen sind geschriebene Szenen, danach wird aus den Teilen zusammengesetzt (Einstiege: alle einmal, bevor einer wiederkommt). {\"r\": [wer, zeichen]} ist eine Reaktion auf den Satz davor.",
+ "szenen": [
+  {
+   "ansage": "19 Uhr. Nichts geplant. Alle haben Hunger.",
+   "zeilen": [
+    [
+     "Magen",
+     "Ich kann „leer“ und „aufgeregt“ gerade nicht unterscheiden. Bitte Geduld."
+    ],
+    [
+     "Zunge",
+     "Geduld? Hat jemand knusprig gesagt?"
+    ],
+    [
+     "Magen",
+     "Niemand hat knusprig gesagt."
+    ],
+    [
+     "Zunge",
+     "Dann sage ich es. Knusprig."
+    ],
+    {
+     "r": [
+      "Magen",
+      "🙄"
+     ]
+    },
+    [
+     "Füße",
+     "Wir beantragen etwas, wofür niemand stehen muss."
+    ],
+    [
+     "Zunge",
+     "Knuspern geht im Sitzen."
+    ],
+    [
+     "Oberstübchen",
+     "Ich schlage einen Arbeitskreis vor."
+    ],
+    [
+     "Füße",
+     "Im Sitzen?"
+    ],
+    [
+     "Oberstübchen",
+     "Mit Unterausschuss für Beilagen."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "🧀"
+     ]
+    },
+    [
+     "Kritiker",
+     "Andere hätten das längst im Griff."
+    ],
+    [
+     "Füße",
+     "Welche anderen? Namen!"
+    ],
+    [
+     "Kritiker",
+     "… Die aus dem Internet."
+    ],
+    {
+     "r": [
+      "Oberstübchen",
+      "🔍"
+     ]
+    },
+    [
+     "Magen",
+     "Ich knurre inzwischen. Das ist keine Meinung, nur Akustik."
+    ],
+    [
+     "Kritiker",
+     "Das hätte man vorbereiten können."
+    ],
+    [
+     "Oberstübchen",
+     "Habe ich. Die Liste ist nur weg."
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "🫠"
+     ]
+    },
+    [
+     "Zunge",
+     "🍝❓"
+    ],
+    [
+     "Füße",
+     "🛋️❗"
+    ]
+   ]
+  },
+  {
+   "ansage": "Die Sportschuhe stehen im Flur. Sie sagen nichts. Sehr laut.",
+   "zeilen": [
+    [
+     "Füße",
+     "Wir haben nichts gesehen."
+    ],
+    [
+     "Kritiker",
+     "Sie stehen direkt vor euch."
+    ],
+    [
+     "Füße",
+     "Wir schauen grundsätzlich nach unten. Da sind nur Socken."
+    ],
+    [
+     "Oberstübchen",
+     "Ich habe das durchdacht. Dreimal. Im Kreis."
+    ],
+    [
+     "Füße",
+     "Im Kreis gehen ist unser Ressort."
+    ],
+    {
+     "r": [
+      "Oberstübchen",
+      "😤"
+     ]
+    },
+    [
+     "Magen",
+     "Ich wurde wieder nicht gefragt."
+    ],
+    [
+     "Oberstübchen",
+     "Es geht um Schuhe."
+    ],
+    [
+     "Magen",
+     "Es geht immer irgendwie auch um mich."
+    ],
+    [
+     "Kritiker",
+     "So wird das nie was."
+    ],
+    [
+     "Magen",
+     "Was genau ist „das“?"
+    ],
+    [
+     "Kritiker",
+     "… Das Große. Das Ganze. Du weißt schon."
+    ],
+    [
+     "Füße",
+     "🧦"
+    ],
+    [
+     "Kritiker",
+     "Das ist kein Argument."
+    ],
+    [
+     "Füße",
+     "Es ist ein sehr warmes Argument."
+    ],
+    {
+     "r": [
+      "Magen",
+      "👏"
+     ]
+    },
+    [
+     "Die Versorgerin",
+     "Wann hat hier zuletzt jemand Pause gemacht?"
+    ],
+    [
+     "Füße",
+     "Wir! Gerade eben. Wir sind noch dabei."
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "🙄"
+     ]
+    }
+   ]
+  },
+  {
+   "ansage": "Feierabend. Das Sofa macht ein Angebot.",
+   "zeilen": [
+    [
+     "Füße",
+     "Angenommen."
+    ],
+    [
+     "Oberstübchen",
+     "Moment. Erst die Bedingungen prüfen."
+    ],
+    [
+     "Füße",
+     "Weich. Da. Fertig geprüft."
+    ],
+    [
+     "Zunge",
+     "Gibt es auf diesem Sofa auch etwas Salziges?"
+    ],
+    [
+     "Magen",
+     "Ich bin nur die Poststelle. Beschweren Sie sich oben."
+    ],
+    [
+     "Oberstübchen",
+     "Oben ist heute leider geschlossen."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "🤷"
+     ]
+    },
+    [
+     "Kritiker",
+     "Erst die Arbeit, dann das Vergnügen."
+    ],
+    [
+     "Die Genießerin",
+     "Die Arbeit hört nicht auf."
+    ],
+    [
+     "Kritiker",
+     "… Eben. Toller Plan, oder?"
+    ],
+    [
+     "Die Genießerin",
+     "Dann fange ich mit dem Vergnügen an. Rein organisatorisch."
+    ],
+    {
+     "r": [
+      "Füße",
+      "🎉"
+     ]
+    },
+    [
+     "Kritiker",
+     "Ich habe da Bedenken."
+    ],
+    [
+     "Zunge",
+     "Alle 400 oder nur die neuen?"
+    ],
+    [
+     "Kritiker",
+     "… Ich kann sie priorisieren."
+    ],
+    {
+     "r": [
+      "Oberstübchen",
+      "📋"
+     ]
+    },
+    [
+     "Füße",
+     "🛋️"
+    ]
+   ]
+  }
+ ],
+ "nachklang": {
+  "Wir machen es einfach": [
+   [
+    "Oberstübchen",
+    "Einfach? Ohne Arbeitskreis?"
+   ],
+   [
+    "Füße",
+    "Moment. Wer ist „wir“? Wir wurden nicht gefragt."
+   ],
+   [
+    "Kritiker",
+    "Das geht schief."
+   ],
+   [
+    "Die Genießerin",
+    "Dann geht es wenigstens mit Musik schief."
+   ],
+   {
+    "r": [
+     "Kritiker",
+     "🙄"
+    ]
+   }
+  ],
+  "Wir machen die kleine Version": [
+   [
+    "Kritiker",
+    "Klein? Das zählt doch nicht."
+   ],
+   [
+    "Füße",
+    "Bei uns zählt jeder Schritt. Auch der kurze."
+   ],
+   [
+    "Zunge",
+    "Wie klein? Mit oder ohne knusprig?"
+   ],
+   [
+    "Oberstübchen",
+    "Ich lege eine Akte an. Eine kleine."
+   ],
+   {
+    "r": [
+     "Füße",
+     "👏"
+    ]
+   }
+  ],
+  "Vertagt, erst mal Tee": [
+   [
+    "Füße",
+    "Angenommen. Einstimmig. Also von uns."
+   ],
+   [
+    "Kritiker",
+    "Vertagt auf wann?"
+   ],
+   [
+    "Oberstübchen",
+    "Auf nach dem Tee."
+   ],
+   [
+    "Kritiker",
+    "Und wenn der Tee nie endet?"
+   ],
+   [
+    "Die Versorgerin",
+    "Dann war es guter Tee."
+   ],
+   {
+    "r": [
+     "Magen",
+     "🫖"
+    ]
+   }
+  ],
+  "Jemand anderes darf entscheiden": [
+   [
+    "Zunge",
+    "Ich! Ich entscheide!"
+   ],
+   [
+    "Oberstübchen",
+    "Jemand anderes. Nicht irgendwer."
+   ],
+   [
+    "Kritiker",
+    "Ich übernehme jetzt."
+   ],
+   [
+    "Die Versorgerin",
+    "Du nicht."
+   ],
+   {
+    "r": [
+     "Kritiker",
+     "🫠"
+    ]
+   }
+  ]
+ },
  "einstiege": [
   "19 Uhr. Nichts geplant. Alle Beteiligten sind anwesend, leider.",
   "Der Kühlschrank ist offen. Niemand weiß, wer ihn geöffnet hat.",
@@ -260,7 +627,6 @@
    "Was würdet ihr tun, wenn es ein Versuch wäre und kein Urteil?"
   ]
  },
- "feste_szene": "19 Uhr. Nichts geplant. Alle haben Hunger.",
  "enden": [
   "Wir machen es einfach",
   "Wir machen die kleine Version",
