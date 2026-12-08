@@ -1,5 +1,5 @@
 // Speicher-Schnittstelle (Port, QS-10). Die Oberfläche und die Regeln kennen nur diese Schnittstelle.
-// M1 hat einen lokalen Adapter. Ein Google-Drive-Adapter (M2) wird später ergänzt.
+// Es gibt einen lokalen Adapter (Google Drive ist gestrichen, D-44).
 //
 // Datenformat: siehe defaultState(). schemaVersion steigt bei jeder Änderung des Formats;
 // migrate() hebt ältere Stände (auch aus Importen) auf die aktuelle Version.
@@ -128,14 +128,40 @@ export function importiere(text) {
 
 /* ---------- Adapter ---------- */
 
+/** Es liegt ein gespeicherter Stand vor, den diese Version nicht lesen kann. Er darf nicht überschrieben werden. */
+export class LadeFehler extends Error {
+  constructor(code, roh) {
+    super(code);
+    this.code = code; // 'zu_neu' oder 'unlesbar'
+    this.roh = roh;
+  }
+}
+
 export function localStorageAdapter(key = 'fulfilled.v1', storage = globalThis.localStorage) {
   return {
+    /** null, wenn nichts gespeichert ist. Wirft LadeFehler, wenn etwas da ist, das sich nicht lesen lässt. */
     load() {
+      let raw;
       try {
-        const raw = storage.getItem(key);
-        return raw ? migrate(JSON.parse(raw)) : null;
+        raw = storage.getItem(key);
       } catch {
-        return null;
+        return null; // Speicher gesperrt: Dann scheitert auch das Schreiben.
+      }
+      if (!raw) return null;
+      try {
+        return migrate(JSON.parse(raw));
+      } catch (e) {
+        throw new LadeFehler(e.code === 'zu_neu' ? 'zu_neu' : 'unlesbar', raw);
+      }
+    },
+    /** Hebt den gespeicherten Stand unter eigenem Schlüssel auf und gibt erst dann den Platz frei. */
+    beiseitelegen(jetzt = new Date()) {
+      try {
+        storage.setItem(`${key}.unlesbar-${jetzt.toISOString()}`, storage.getItem(key));
+        storage.removeItem(key);
+        return true;
+      } catch {
+        return false;
       }
     },
     save(state) {

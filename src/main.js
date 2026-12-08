@@ -3,8 +3,9 @@
 // Elemente mit data-act="ansicht:aktion" lösen beim Klick actions[aktion] aus,
 // data-input="ansicht:aktion" bei Eingabe oder Änderung inputs[aktion].
 
-import { createStore, localStorageAdapter, persistenzAnfragen, mitStartwerten } from './store/store.js';
+import { createStore, localStorageAdapter, persistenzAnfragen, mitStartwerten, LadeFehler } from './store/store.js';
 import { ladeInhalte } from './content.js';
+import * as sperre from './views/sperre.js';
 import { t } from './i18n/de.js';
 import { heute } from './util/date.js';
 import * as home from './views/home.js';
@@ -101,7 +102,18 @@ for (const art of ['input', 'change']) {
 }
 
 async function start() {
-  store = createStore(localStorageAdapter());
+  // Zuerst registrieren, damit auch von der Sperrseite aus eine neue Version ankommt.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  const adapter = localStorageAdapter();
+  try {
+    store = createStore(adapter);
+  } catch (e) {
+    if (!(e instanceof LadeFehler)) throw e;
+    sperre.zeige(e, adapter);
+    return;
+  }
   try {
     inhalte = await ladeInhalte();
   } catch (e) {
@@ -113,9 +125,6 @@ async function start() {
   store.subscribe(zeichne);
   zeichne();
   persistenzAnfragen();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
 }
 
 start();
