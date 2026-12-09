@@ -1,11 +1,11 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v32';
+const CACHE = 'fulfilled-v33';
 const DATEIEN = [
   './', 'index.html', 'favicon.ico', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
   'src/i18n/de.js', 'src/util/date.js', 'src/util/frage.js', 'src/util/html.js', 'src/util/icons.js', 'src/util/logo.js',
   'src/rules/ampel.js', 'src/rules/budget.js', 'src/rules/hinweise.js', 'src/rules/programm.js',
-  'src/rules/zufall.js', 'src/rules/eintrag.js', 'src/rules/gewichtsindex.js', 'src/rules/naehrstoffe.js', 'src/rules/hunger.js', 'src/rules/planer.js', 'src/rules/einkauf.js', 'src/rules/saison.js', 'src/rules/offsuche.js', 'src/rules/lektion.js', 'src/rules/challenge.js', 'src/rules/lernpfad.js', 'src/rules/kochen.js', 'src/rules/wg.js',
+  'src/rules/zufall.js', 'src/rules/eintrag.js', 'src/rules/gewichtsindex.js', 'src/rules/naehrstoffe.js', 'src/rules/hunger.js', 'src/rules/planer.js', 'src/rules/einkauf.js', 'src/rules/saison.js', 'src/rules/offsuche.js', 'src/rules/lektion.js', 'src/rules/challenge.js', 'src/rules/lernpfad.js', 'src/rules/kochen.js', 'src/rules/wg.js', 'src/rules/haeufig.js',
   'src/store/store.js',
   'src/views/home.js', 'src/views/diary.js', 'src/views/now.js', 'src/views/learn.js', 'src/views/me.js', 'src/views/plan.js', 'src/views/kochen.js', 'src/views/start.js', 'src/views/weg.js', 'src/views/rituale.js', 'src/views/entdecken.js', 'src/views/sperre.js',
   'content/lessons.json', 'content/situations.json', 'content/strategies-start.json', 'content/challenges.json', 'content/einstieg.json', 'content/buehne.json', 'content/rueckblick.json', 'content/lernpfad.json', 'content/bausteine.json', 'content/gerichte.json', 'content/wg.json', 'content/tasks/phase-1.json',

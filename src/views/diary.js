@@ -7,6 +7,7 @@ import { addTage, heute, langesDatum } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { frage } from '../util/frage.js';
 import { offUrl, trefferAusAntwort, quelleKurz } from '../rules/offsuche.js';
+import { haeufigkeit, istOft, sortiere } from '../rules/haeufig.js';
 import { aendere, mengenText, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
 
 const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
@@ -107,9 +108,11 @@ export function renderModal({ state, inhalte, ui }) {
     const q = normal((m.q || '').trim());
     const o = m.online || { status: 'leer', treffer: [] };
     const alle = alleLebensmittel(state, inhalte);
-    // ohne Suche: häufige und eigene Lebensmittel; mit Suche: alle, Treffer am Namensanfang zuerst
-    const liste = (q ? alle.filter((f) => passt(f, q)) : alle.filter((f) => f.haeufig || f.eigen))
-      .sort((a, b) => (q ? Number(normal(b.name).startsWith(q)) - Number(normal(a.name).startsWith(q)) : 0) || a.name.localeCompare(b.name, 'de'));
+    // ohne Suche: häufige, eigene und von dir oft zur Mahlzeit eingetragene Lebensmittel, Häufiges oben;
+    // mit Suche: alle, Treffer am Namensanfang zuerst, Häufigkeit nur bei Gleichstand
+    const zaehler = haeufigkeit(state.eintraege, m.mahlzeit, heute());
+    const liste = sortiere(q ? alle.filter((f) => passt(f, q)) : alle.filter((f) => f.haeufig || f.eigen || istOft(zaehler, f.id)),
+      { q, zaehler, praefix: (f) => normal(f.name).startsWith(q) });
     const ids = new Set(alle.map((f) => f.id));
     const online = o.q === (m.q || '').trim() ? o.treffer.filter((f) => !ids.has(f.id)) : []; // nur Treffer zur aktuellen Eingabe
     const offStatus = { laedt: t('off.laedt'), fehler: t('off.fehler'), offline: t('off.offline'), leer: '' }[o.status] || '';
