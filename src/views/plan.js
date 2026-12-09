@@ -3,7 +3,6 @@
 // Die Nährstoffziele sind Annahmen (config.js). Das ist eine Berechnung, keine Ernährungsberatung.
 
 import { t } from '../i18n/de.js';
-import { CONFIG } from '../config.js';
 import { esc, sheet, pille } from '../util/html.js';
 import { icon } from '../util/icons.js';
 import { plane, FORMEN } from '../rules/planer.js';
@@ -13,12 +12,34 @@ import { normal } from './diary.js';
 import { heute } from '../util/date.js';
 
 const REIHENFOLGE = ['gemuese', 'obst', 'getreide', 'huelsen', 'fleisch', 'fisch', 'ei', 'milch', 'nuesse', 'getraenke', 'fette', 'suesses', 'fertig'];
-const proz = (x) => Math.round(x * 100);
 
 function suchTreffer(state, inhalte, q) {
   const n = normal(q.trim());
   if (!n) return [];
   return inhalte.lebensmittel.filter((f) => f.naehrstoffe && (normal(f.name).includes(n) || (f.synonyme || []).some((s) => normal(s).includes(n))) && !state.planer.ausgeschlossen.includes(f.id)).slice(0, 8);
+}
+
+/** Die Einkaufsliste des Wochenplans, nach Gruppe geordnet. */
+function liste(state, nach) {
+  const posten = (state.planer.aktuell?.einkauf || []).filter((e) => nach.get(e.id)).map((e) => ({ kat: nach.get(e.id).kategorie, name: nach.get(e.id).name, e }));
+  return REIHENFOLGE.map((kat) => ({ kat, posten: posten.filter((x) => x.kat === kat).sort((a, b) => a.name.localeCompare(b.name, 'de')) })).filter((g) => g.posten.length);
+}
+
+function zeile(x, nach, A) {
+  const f = nach.get(x.e.id), p = f.portionen[0], geplant = x.e.portionen * p.menge, h = handelsmenge(f, geplant);
+  const saison = A.saison !== false && hatSaisonJetzt(x.e.id, A.monat);
+  return `<div class="entry"><button class="tick ${x.e.erledigt ? 'on' : ''}" data-act="plan:haken" data-id="${esc(x.e.id)}" aria-pressed="${!!x.e.erledigt}" aria-label="${esc(f.name)}">${x.e.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
+    <div class="grow" style="${x.e.erledigt ? 'opacity:.5;text-decoration:line-through' : ''}"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="tag" style="margin:0">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: x.e.portionen, portion: esc(p.label) })}</div></div></div>`;
+}
+
+function listeKarte(nach, A, ui, gruppen) {
+  const zu = new Set(ui.planZu || []);
+  const html = gruppen.map(({ kat, posten }) => {
+    const offen = !zu.has(kat), erledigt = posten.filter((x) => x.e.erledigt).length;
+    return `<button class="ghost block row sp" style="margin-top:12px;text-align:left" data-act="plan:gruppe" data-k="${kat}" aria-expanded="${offen}"><b>${t('kat.' + kat)}</b><span class="mute">${erledigt} / ${posten.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A)).join('') : ''}`;
+  }).join('');
+  return `<div class="card"><div class="row sp"><h2 style="margin:0">${t('plan.liste')}</h2><button class="ghost" data-act="plan:kopieren">${t('plan.kopieren')}</button></div>
+    <div class="row wrap" style="margin-top:6px"><button class="link" data-act="plan:alle" data-v="auf">${t('plan.alle_auf')}</button><button class="link" data-act="plan:alle" data-v="zu">${t('plan.alle_zu')}</button></div>${html}</div>`;
 }
 
 export function render({ state, inhalte, ui }) {
@@ -35,43 +56,17 @@ export function render({ state, inhalte, ui }) {
     ${P.ausgeschlossen.length ? `<div class="mute" style="margin-top:6px">${t('plan.ausgeschlossen')}</div><div>${P.ausgeschlossen.map((id) => pille('plan:wieder', { id }, esc(nach.get(id)?.name ?? id) + ' ' + icon('kreuz', { groesse: 14, klasse: 'nackt' }), true)).join('')}</div>` : ''}
     <button class="block" style="margin-top:12px" data-act="plan:planen">${A ? t('plan.neu') : t('plan.planen')}</button>
     <div class="mute" style="margin-top:8px">${t('plan.hinweis')}</div></div>`;
-  if (!A) return kopf;
-
-  const bars = Object.entries(CONFIG.naehrstoffziele).map(([nid, z]) => {
-    const a = A.schnitt.abdeckung[nid];
-    return `<div style="margin:6px 0"><div class="row sp"><span>${z.label}</span><span class="mute">${proz(a)} % · ${t('plan.von', { ziel: z.ziel, einheit: z.einheit })}</span></div><div class="prog"><i style="width:${Math.min(100, proz(a))}%"></i></div></div>`;
-  }).join('');
-  const zu = new Set(ui.planZu || []);
-  const gruppen = REIHENFOLGE.map((kat) => {
-    const posten = A.einkauf.filter((e) => nach.get(e.id)?.kategorie === kat).sort((a, b) => nach.get(a.id).name.localeCompare(nach.get(b.id).name, 'de'));
-    if (!posten.length) return '';
-    const offen = !zu.has(kat), erledigt = posten.filter((e) => e.erledigt).length;
-    const zeilen = posten.map((e) => {
-      const f = nach.get(e.id), p = f.portionen[0], geplant = e.portionen * p.menge, h = handelsmenge(f, geplant);
-      const saison = A.saison !== false && hatSaisonJetzt(e.id, A.monat);
-      return `<div class="entry"><button class="tick ${e.erledigt ? 'on' : ''}" data-act="plan:haken" data-id="${esc(e.id)}" aria-pressed="${!!e.erledigt}" aria-label="${esc(f.name)}">${e.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
-        <div class="grow" style="${e.erledigt ? 'opacity:.5;text-decoration:line-through' : ''}"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="tag" style="margin:0">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: e.portionen, portion: esc(p.label) })}</div></div></div>`;
-    }).join('');
-    return `<button class="ghost block row sp" style="margin-top:12px;text-align:left" data-act="plan:gruppe" data-k="${kat}" aria-expanded="${offen}"><b>${t('kat.' + kat)}</b><span class="mute">${erledigt} / ${posten.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? zeilen : ''}`;
-  }).join('');
-  const tage = A.tage.map((d, i) => `<details style="margin:6px 0"><summary><b>${t('plan.tag', { n: i + 1 })}</b> · ${d.kcal} kcal</summary>
-    <div class="mute" style="margin:6px 0">${d.posten.map((p) => { const f = nach.get(p.id); return `${p.portionen > 1 ? p.portionen + '× ' : ''}${esc(f?.name ?? p.id)} (${esc(f?.portionen[0].label ?? '')})`; }).join(' · ')}</div></details>`).join('');
-  return `${kopf}
-  <div class="card"><h2>${t('plan.ergebnis')}</h2>
-    <div class="row sp"><div><b>${A.schnitt.kcal} kcal</b><div class="mute">${t('plan.pro_tag')}</div></div><div><b>${A.schnitt.basisKcal} kcal</b><div class="mute">${t('plan.basis')}</div></div></div>
-    <p class="mute" style="margin:8px 0">${t('plan.basis_text')}</p>${bars}</div>
-  <div class="card"><div class="row sp"><h2 style="margin:0">${t('plan.liste')}</h2><button class="ghost" data-act="plan:kopieren">${t('plan.kopieren')}</button></div>
-    <div class="row" style="margin-top:6px"><button class="link" data-act="plan:alle" data-v="auf">${t('plan.alle_auf')}</button><button class="link" data-act="plan:alle" data-v="zu">${t('plan.alle_zu')}</button></div>${gruppen}</div>
-  <div class="card"><h2>${t('plan.tage')}</h2>${tage}</div>`;
+  const gruppenListe = liste(state, nach);
+  const listenKarte = gruppenListe.length ? listeKarte(nach, A, ui, gruppenListe) : '';
+  return kopf + listenKarte; // Ergebnis (Nährstoffe) und Tagesansicht sind ausgeblendet (D-120); der Plan rechnet sie weiter mit
 }
 
 export function renderModal() { return ''; }
 
 function listeAlsText(state, inhalte) {
   const nach = new Map(inhalte.lebensmittel.map((f) => [f.id, f]));
-  const A = state.planer.aktuell;
-  return REIHENFOLGE.map((kat) => {
-    const zeilen = A.einkauf.filter((e) => nach.get(e.id)?.kategorie === kat && !e.erledigt).map((e) => { const f = nach.get(e.id); return `- ${f.name}: ${handelsmenge(f, e.portionen * f.portionen[0].menge).text}`; });
+  return liste(state, nach).map(({ kat, posten }) => {
+    const zeilen = posten.filter((x) => !x.e.erledigt).map((x) => { const f = nach.get(x.e.id); return `- ${f.name}: ${handelsmenge(f, x.e.portionen * f.portionen[0].menge).text}`; });
     return zeilen.length ? `${t('kat.' + kat)}\n${zeilen.join('\n')}` : '';
   }).filter(Boolean).join('\n\n');
 }

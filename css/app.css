@@ -127,3 +127,11 @@ h3 .ic{padding:4px}
 .wochenkarte p{margin:0}
 .wochenkarte .linie{fill:none;stroke:var(--brand-d);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .wochenkarte .voll{fill:var(--brand)}
+
+/* Wochenblick: Beet, ein Spross-Icon je Pflanze: grün auf Weiß, leere Plätze blass, ab der 31. dunkelgrün */
+.zahl-gross{font-size:42px;font-weight:700;line-height:1;color:var(--brand-d)}
+.beet{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0}
+.beet .ic{width:100%;height:auto;aspect-ratio:1;color:var(--track)}
+.beet .ic .f{fill:none}
+.beet .ic.da{color:var(--brand-d)}.beet .ic.da .f{fill:var(--brand);fill-opacity:.35}
+.beet .ic.mehr{color:var(--brand-d)}.beet .ic.mehr .f{fill:var(--brand-d);fill-opacity:.5}

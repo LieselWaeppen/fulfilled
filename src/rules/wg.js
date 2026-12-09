@@ -68,3 +68,26 @@ export function gastDer(wg, r, einzug = {}) {
     frage: wg.fragen[r % wg.fragen.length],
   };
 }
+
+const klein = (s) => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9 ,]/g, '').trim();
+
+/** Passendes Lebensmittel zu einem Namen (Id, Name, Name vor dem Komma oder Synonym), sonst undefined. */
+export function lebensmittelZu(name, lebensmittel = []) {
+  const n = klein(name);
+  if (!n) return undefined;
+  return lebensmittel.find((f) => f.id === n.replace(/ /g, '_') || klein(f.name) === n || klein(f.name).split(',')[0] === n || (f.synonyme || []).some((s) => klein(s) === n));
+}
+
+/**
+ * Zutaten eines Gasts (für die Anregungen im Beet, "Was ginge noch?"). Hülsen-Runden tragen eine eigene Zutatenliste (Annahme, nicht
+ * nachgekocht); bei Bewerbern nur der Gast selbst, die Zutaten der Gerichte sind nicht erfasst.
+ * @returns {Array<{id?: string, name: string}>} mit Id, wenn es das Lebensmittel in den Daten gibt, sonst nur mit Namen
+ */
+export function zutatenDer(gast, lebensmittel = []) {
+  if (!gast) return [];
+  const nach = new Map(lebensmittel.map((f) => [f.id, f]));
+  const posten = Array.isArray(gast.zutaten) ? gast.zutaten.map((z) => (z.id ? (nach.has(z.id) ? { id: z.id, name: nach.get(z.id).name } : null) : z.name ? { name: z.name } : null)).filter(Boolean)
+    : [(() => { const f = lebensmittelZu(gast.gast, lebensmittel); return f ? { id: f.id, name: f.name } : { name: gast.gast }; })()];
+  const gesehen = new Set();
+  return posten.filter((p) => { const k = p.id || klein(p.name); if (gesehen.has(k)) return false; gesehen.add(k); return true; });
+}

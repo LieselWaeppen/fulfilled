@@ -7829,6 +7829,176 @@
    }
   },
   {
+   "id": "zimt",
+   "name": "Zimt",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 3
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 247,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "kreuzkuemmel",
+   "name": "Kreuzkümmel",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 2
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 375,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "kurkuma",
+   "name": "Kurkuma",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 3
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 354,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "paprikapulver",
+   "name": "Paprikapulver",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 2
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 282,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano, getrocknet",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 1
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 265,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "thymian",
+   "name": "Thymian, getrocknet",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 1
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 276,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "rosmarin",
+   "name": "Rosmarin",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Zweig",
+     "menge": 3
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 131,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "koriander",
+   "name": "Koriander, frisch",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Handvoll",
+     "menge": 10
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 23,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "kuemmel",
+   "name": "Kümmel",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 TL",
+     "menge": 2
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 333,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
+   "id": "pfeffer",
+   "name": "Pfeffer, schwarz",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "1 Prise",
+     "menge": 1
+    }
+   ],
+   "kategorie": "gemuese",
+   "kcal100": 251,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
    "id": "brunnenkresse",
    "name": "Brunnenkresse",
    "art": "lebensmittel",

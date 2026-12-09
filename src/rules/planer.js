@@ -11,8 +11,8 @@ import { inSaison } from './saison.js';
 import { haltbar, restAnteil } from './einkauf.js';
 
 export const FORMEN = ['vegan', 'vegetarisch', 'alles'];
-const KATEGORIEN_NICHT_VEGETARISCH = ['fleisch', 'fisch'];
-const KATEGORIEN_NICHT_VEGAN = ['fleisch', 'fisch', 'ei', 'milch'];
+export const KATEGORIEN_NICHT_VEGETARISCH = ['fleisch', 'fisch'];
+export const KATEGORIEN_NICHT_VEGAN = ['fleisch', 'fisch', 'ei', 'milch'];
 
 export function zulaessig(f, { form = 'alles', ausgeschlossen = [], monat } = {}) {
   const c = CONFIG.planer;

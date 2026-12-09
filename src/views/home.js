@@ -17,6 +17,9 @@ import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { icon } from '../util/icons.js';
 import { wahlHeute, wahlInhalt } from './kochen.js';
 import { entdeckenKarte } from './entdecken.js';
+import { wochenblick, vorschlaege, stufe, RICHTWERT } from '../rules/wochenblick.js';
+import { rundeVon, gastDer, zutatenDer } from '../rules/wg.js';
+import { monatVon } from '../rules/saison.js';
 
 // Ankommen (Tage 1 bis 28), danach die Bausteine des Lernpfads
 const folgeVon = (state, inhalte) => [
@@ -107,6 +110,28 @@ function wegKarten(state, t0) {
   return teile.join('');
 }
 
+/** „Was ginge noch?“: drei Anregungen, passend zur Form des Wocheneinkaufs (vegan: kein Joghurt). Nur Anzeige, kein Knopf. */
+function mehrBlock(state, inhalte) {
+  const lebensmittel = inhalte.lebensmittel || [];
+  const gast = inhalte.wg ? gastDer(inhalte.wg, rundeVon(inhalte.wg, heute()), state.wg.einzug) : null;
+  const gastIds = zutatenDer(gast, lebensmittel).map((p) => p.id).filter(Boolean);
+  const v = vorschlaege({ eintraege: state.eintraege, heute: heute(), lebensmittel, gastIds, monat: monatVon(heute()), form: state.planer.form });
+  if (!v.length) return '';
+  return `<h3 style="margin-top:14px">${t('woche.mehr')}</h3><p class="mute" style="margin:0 0 4px">${t('woche.mehr_text')}</p>`
+    + v.map((x) => `<div style="padding:6px 0;border-top:1px solid var(--track)"><b>${esc(x.name)}</b>${x.tags.map((g) => ` <span class="tag" style="margin:0">${t('woche.tag.' + g)}</span>`).join('')}</div>`).join('');
+}
+
+/** Wochenblick im Beet: ein Spross-Icon (aus dem Icon-Satz der App) je Pflanze, grün auf Weiß, ab dem 31. dunkelgrün; darunter Fermentiertes und Ballaststoff-Futter. */
+export function beetKarte(state, inhalte) {
+  const w = wochenblick(state.eintraege, heute(), inhalte.lebensmittel || []);
+  const punkte = Array.from({ length: Math.max(RICHTWERT, w.anzahl) }, (_, i) => icon('spross', { klasse: `nackt bp${i < w.anzahl ? (i >= RICHTWERT ? ' mehr' : ' da') : ''}` })).join('');
+  return `<div class="card"><h2 style="display:flex;align-items:center;gap:8px">${icon('spross', { groesse: 20 })} ${t('woche.titel')}</h2>
+    <div class="zahl-gross" role="status">${w.anzahl}</div><div>${w.anzahl === 1 ? t('woche.eins') : t('woche.viele')}</div>
+    <div class="beet" aria-hidden="true">${punkte}</div>
+    <p>${t('woche.satz.' + stufe(w.anzahl))}</p>
+    ${mehrBlock(state, inhalte)}</div>`;
+}
+
 export function render({ state, inhalte }) {
   const t0 = heute();
   const liste = state.eintraege[t0] || [];
@@ -137,6 +162,8 @@ export function render({ state, inhalte }) {
   ${kochBlock(state)}
 
   ${entdeckenKarte(state, inhalte)}
+
+  ${beetKarte(state, inhalte)}
 
   <div class="card"><h2>${t('home.tageskarten')}</h2>
     ${aufgabe}

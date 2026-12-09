@@ -43,7 +43,8 @@ function gastKarten(g, state) {
   return `<div class="card"><h2>${t('wg.eingezogen', { gast: esc(g.gast) })}</h2>
       ${g.steckbrief ? `<p>${esc(g.steckbrief)}</p>` : ''}${g.bereich ? `<div class="mute">${esc(g.bereich)}</div>` : ''}
       ${g.hinweis ? `<p class="mute">${t('wg.achtung')} ${esc(g.hinweis)}</p>` : ''}</div>
-    <div class="card"><h2>${t('wg.was_kochen')}</h2>${gerichte}${g.tausch ? `<p class="mute">${t('wg.tausch')} ${esc(g.tausch)}</p>` : ''}</div>
+    <div class="card"><h2>${t('wg.was_kochen')}</h2>${gerichte}
+      ${g.tausch ? `<p class="mute">${t('wg.tausch')} ${esc(g.tausch)}</p>` : ''}</div>
     <div class="card"><h2>${t('wg.frage')}</h2><p>${esc(g.frage)}</p></div>
     <div class="card"><h2>${t('wg.versammlung')}</h2><div class="row wrap">${STIMMEN.map((s) => pille('entdecken:stimme', { name: g.gast, s }, t('wg.stimme.' + s), stimme === s)).join('')}</div>
       ${stimme ? `<p class="mute" role="status">${t('wg.echo.' + stimme)}</p>` : ''}</div>`;

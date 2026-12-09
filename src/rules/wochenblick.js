@@ -1,0 +1,79 @@
+// Wochenblick: wie viele verschiedene Pflanzen standen in den letzten 7 Tagen im Tagebuch, und war Fermentiertes
+// oder Präbiotisches dabei? Reine Funktionen, nichts wird gespeichert; alles wird aus den Einträgen abgeleitet.
+// Der Richtwert 30 stammt aus einer Beobachtungsstudie und ist kein Ziel. Zählregeln sind Annahmen des Teams.
+
+import { FERMENTIERT, PRAEBIOTISCH } from './darm.js';
+import { inSaison } from './saison.js';
+import { KATEGORIEN_NICHT_VEGETARISCH, KATEGORIEN_NICHT_VEGAN } from './planer.js';
+
+export const FENSTER_TAGE = 7;
+export const RICHTWERT = 30;
+const PFLANZLICH = new Set(['gemuese', 'obst', 'getreide', 'huelsen', 'nuesse']); // Süßes, Fette, Getränke, Fertiges, Tierisches zählen nicht
+
+const ms = (s) => new Date(s + 'T12:00:00').getTime();
+/** Gekochte und rohe Fassung zählen einmal ("spinat" und "spinat_gekocht"). */
+export const pflanzenId = (id) => id.replace(/_gekocht$/, '');
+
+/**
+ * @param {Object<string, Array>} eintraege  { 'JJJJ-MM-TT': [ { foodId } ] }
+ * @param {string} heute  'JJJJ-MM-TT'
+ * @param {object[]} lebensmittel  Lebensmittel mit id, name, kategorie
+ * @returns {{anzahl:number, fermentiert:string[], praebiotisch:string[]}} Namen in der Reihenfolge des ersten Auftretens
+ */
+export function wochenblick(eintraege, heute, lebensmittel) {
+  const nach = new Map(lebensmittel.map((f) => [f.id, f]));
+  const pflanzen = new Set(), ferm = new Map(), praeb = new Map();
+  const ende = ms(heute);
+  for (const [tag, liste] of Object.entries(eintraege || {}).sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const alter = Math.round((ende - ms(tag)) / 864e5);
+    if (!(alter >= 0 && alter < FENSTER_TAGE)) continue;
+    for (const e of liste || []) {
+      const f = e && e.foodId ? nach.get(e.foodId) : null;
+      if (!f) continue;
+      if (PFLANZLICH.has(f.kategorie)) pflanzen.add(pflanzenId(f.id));
+      if (FERMENTIERT.has(f.id) && !ferm.has(f.id)) ferm.set(f.id, f.name);
+      if (PRAEBIOTISCH.has(f.id) && !praeb.has(f.id)) praeb.set(f.id, f.name);
+    }
+  }
+  return { anzahl: pflanzen.size, fermentiert: [...ferm.values()], praebiotisch: [...praeb.values()] };
+}
+
+/** Stufe des Satzes (0 bis 4); nie eine Wertung, nur eine Beschreibung. */
+export const stufe = (n) => (n === 0 ? 0 : n < 10 ? 1 : n < 20 ? 2 : n < 30 ? 3 : 4);
+
+/**
+ * „Was ginge noch?“: bis zu drei Dinge, die diese Woche noch fehlen. Zuerst Zutaten des WG-Gasts, dann Fermentiertes
+ * (nur wenn noch keins dabei war), dann Ballaststoff-Futter, dann Pflanzen aus Gruppen, die diese Woche noch leer sind.
+ * Nur Saisonales, nur Bekanntes, und passend zur gewählten Form des Wocheneinkaufs (vegan, vegetarisch, alles); Getreide nur, wenn es häufig gegessen wird oder präbiotisch ist. Kein Zwang, nur Anregung.
+ * @param {{eintraege:object, heute:string, lebensmittel:object[], gastIds?:string[], monat?:number, anzahl?:number, form?:'vegan'|'vegetarisch'|'alles'}} o
+ * @returns {Array<{id:string, name:string, tags:string[]}>} tags: 'wg' | 'fermentiert' | 'praebiotisch'
+ */
+export function vorschlaege({ eintraege, heute, lebensmittel, gastIds = [], monat, anzahl = 3, form = 'alles' }) {
+  const nach = new Map(lebensmittel.map((f) => [f.id, f]));
+  const gegessen = new Set(), gruppen = new Set();
+  const ende = ms(heute);
+  for (const [tag, liste] of Object.entries(eintraege || {})) {
+    const alter = Math.round((ende - ms(tag)) / 864e5);
+    if (!(alter >= 0 && alter < FENSTER_TAGE)) continue;
+    for (const e of liste || []) { const f = e && e.foodId ? nach.get(e.foodId) : null; if (f) { gegessen.add(pflanzenId(f.id)); gruppen.add(f.kategorie); } }
+  }
+  const fermDabei = [...gegessen].some((id) => FERMENTIERT.has(id));
+  const wg = new Set(gastIds.map(pflanzenId));
+  const frei = lebensmittel.filter((f) => {
+    if (gegessen.has(pflanzenId(f.id)) || f.id.endsWith('_gekocht') || f.art === 'getraenk' || !inSaison(f.id, monat)) return false;
+    if (form === 'vegan' && KATEGORIEN_NICHT_VEGAN.includes(f.kategorie)) return false; // wie beim Wocheneinkauf: bei vegan kein Joghurt, kein Ei
+    if (form === 'vegetarisch' && KATEGORIEN_NICHT_VEGETARISCH.includes(f.kategorie)) return false;
+    if (wg.has(f.id) || FERMENTIERT.has(f.id) || PRAEBIOTISCH.has(f.id)) return true;
+    return PFLANZLICH.has(f.kategorie) && (f.kategorie !== 'getreide' || !!f.haeufig);
+  });
+  const rang = (f) => (wg.has(f.id) ? 0 : FERMENTIERT.has(f.id) && !fermDabei ? 1 : PRAEBIOTISCH.has(f.id) ? 2 : !gruppen.has(f.kategorie) ? 3 : 4);
+  const sortiert = frei.map((f, i) => ({ f, i, r: rang(f) })).sort((a, b) => a.r - b.r || Number(!!b.f.haeufig) - Number(!!a.f.haeufig) || a.f.name.localeCompare(b.f.name, 'de'));
+  const gewaehlt = [], wgMax = Math.max(1, anzahl - 1); // mindestens ein Platz bleibt für etwas anderes als den Gast
+  const wgZahl = () => gewaehlt.filter((g) => wg.has(g.id)).length;
+  for (const { f } of sortiert) { // verschiedene Gruppen zuerst, damit nicht dreimal Gemüse kommt
+    if (gewaehlt.length < anzahl && !gewaehlt.some((g) => g.kategorie === f.kategorie) && !(wg.has(f.id) && wgZahl() >= wgMax)) gewaehlt.push(f);
+  }
+  for (const { f } of sortiert) if (gewaehlt.length < anzahl && !gewaehlt.includes(f) && !(wg.has(f.id) && wgZahl() >= wgMax)) gewaehlt.push(f);
+  for (const { f } of sortiert) if (gewaehlt.length < anzahl && !gewaehlt.includes(f)) gewaehlt.push(f);
+  return gewaehlt.map((f) => ({ id: f.id, name: f.name.split(',')[0], tags: [wg.has(f.id) && 'wg', FERMENTIERT.has(f.id) && 'fermentiert', PRAEBIOTISCH.has(f.id) && 'praebiotisch'].filter(Boolean) }));
+}
