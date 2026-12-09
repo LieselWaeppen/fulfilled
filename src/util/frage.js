@@ -1,0 +1,40 @@
+// Rückfrage als Fenster der App, statt des Systemdialogs `confirm`.
+// Gleiches Aussehen wie der Willkommenshinweis, im Browser-Fenster des Claude-Programms sichtbar und testbar.
+// Der sichere Knopf ("Abbrechen") hat den Fokus; Escape und ein Klick daneben antworten mit "nein".
+
+import { t } from '../i18n/de.js';
+import { esc } from './html.js';
+
+/**
+ * @param {string} text
+ * @param {{ja?: string, nein?: string|null, gefahr?: boolean}} opt  nein: null = nur ein Knopf (Hinweis)
+ * @returns {Promise<boolean>}
+ */
+export function frage(text, { ja = t('frage.ja'), nein = t('frage.nein'), gefahr = false } = {}) {
+  if (document.querySelector('.frage')) return Promise.resolve(false); // eine Rückfrage zur Zeit
+  return new Promise((fertig) => {
+    const vorher = document.activeElement;
+    const el = document.createElement('div');
+    el.className = 'sheet frage';
+    el.innerHTML = `<div class="box" role="alertdialog" aria-modal="true" aria-describedby="frage-text">
+      <p id="frage-text" style="margin:0 0 14px">${esc(text)}</p>
+      <div class="row wrap" style="justify-content:flex-end">
+        ${nein === null ? '' : `<button type="button" class="ghost frage-nein">${esc(nein)}</button>`}
+        <button type="button" class="${gefahr ? 'danger ' : ''}frage-ja">${esc(ja)}</button></div></div>`;
+    const zu = (antwort) => {
+      document.removeEventListener('keydown', taste, true);
+      el.remove();
+      vorher?.focus?.();
+      fertig(antwort);
+    };
+    const taste = (e) => { if (e.key === 'Escape') { e.stopPropagation(); zu(false); } };
+    el.addEventListener('click', (e) => {
+      if (e.target === el) zu(false);
+      else if (e.target.closest('.frage-ja')) zu(true);
+      else if (e.target.closest('.frage-nein')) zu(false);
+    });
+    document.addEventListener('keydown', taste, true);
+    document.body.appendChild(el);
+    (el.querySelector('.frage-nein') || el.querySelector('.frage-ja')).focus();
+  });
+}

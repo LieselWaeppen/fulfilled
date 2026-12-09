@@ -8,4 +8,4 @@ const UMRISS = 'M13.8 0Q11 0 9.3 -1.8Q7.5 -3.5 7.5 -6.1L7.5 -63.9Q7.5 -66.5 9.3 
 
 const schriftzug = `<svg class="schriftzug" viewBox="7.5 -74 368.5 75" width="107" height="22" fill="currentColor" aria-hidden="true"><path d="${UMRISS}"/></svg>`;
 
-export const kopfzeile = (name) => `<header><h1>${spross}${schriftzug}<span class="nur-sr">${name}</span></h1></header>`;
+export const kopfzeile = (name) => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${spross}${schriftzug}</button></h1></header>`;

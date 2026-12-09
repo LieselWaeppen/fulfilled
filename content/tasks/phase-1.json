@@ -59,9 +59,9 @@
    "woche": 1,
    "phase": 1,
    "typ": "nachdenken",
-   "thema": "Kritiker",
+   "thema": "Wer redet",
    "kanal": "kritiker",
-   "text": "Dein innerer Kritiker hat einen Ruf. Gib ihm einen Namen, der nicht schmeichelt. Ein Wort reicht.",
+   "text": "In dir reden mehrere mit, und der Kritiker hat den schlechtesten Ruf. Gib ihm einen Namen, der nicht schmeichelt. Ein Wort reicht.",
    "frage": "Wie heißt er?",
    "dauer_min": 1,
    "fest": false
@@ -124,10 +124,10 @@
    "woche": 2,
    "phase": 1,
    "typ": "nachdenken",
-   "thema": "Kritiker",
+   "thema": "Wer redet",
    "kanal": "kritiker",
-   "text": "Schreib auf, was dein Kritiker heute gesagt hat, wörtlich. Streich dann einen Satz durch, der nicht stimmt.",
-   "frage": "Welcher Satz war es?",
+   "text": "Wer hat heute am lautesten geredet: der Kritiker, der Magen, die Zunge oder jemand anderes? Schreib auf, was diese Stimme gesagt hat, wörtlich. Streich dann einen Satz durch, der nicht stimmt.",
+   "frage": "Wer war es, und welcher Satz?",
    "dauer_min": 2,
    "fest": false
   },
@@ -139,7 +139,7 @@
    "typ": "ausprobieren",
    "thema": "Rolle",
    "kanal": "humor",
-   "text": "Gib dem Kritiker heute eine Rolle: Wetteransager, Parkplatzwächter oder Reiseleiter. Lass ihn sein Urteil in dieser Rolle vortragen, im Kopf oder auf Papier.",
+   "text": "Gib dem Kritiker heute eine Rolle: Wetteransager, Sportreporter oder Reiseleiter. Lass ihn sein Urteil in dieser Rolle vortragen, im Kopf oder auf Papier.",
    "frage": "Welche Rolle hat er bekommen?",
    "dauer_min": 2,
    "fest": false
@@ -243,7 +243,7 @@
    "typ": "ausprobieren",
    "thema": "Dampf ablassen",
    "kanal": "humor",
-   "text": "Such dir aus, womit du nach so einem Kommentar Dampf ablässt: Bewegung, Hände, den Kritiker rauslassen oder Humor. Leg es als Strategie an und wähle „Kommentar“ als Situation.",
+   "text": "Such dir aus, womit du nach so einem Kommentar Dampf ablässt: Bewegung, Hände, eine Stimme aus deinem Team rauslassen oder Humor. Leg es als Strategie an und wähle „Kommentar“ als Situation.",
    "frage": "Was hast du gewählt?",
    "dauer_min": 2,
    "fest": false

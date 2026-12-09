@@ -184,6 +184,7 @@ const DE = {
   'diary.eingetragen': 'Eingetragen',
   'diary.bearbeiten': 'Eintrag bearbeiten', 'diary.menge': 'Menge ({einheit})', 'diary.mahlzeit': 'Mahlzeit', 'diary.aendern': 'Ändern',
   'diary.menge_ungueltig': 'Bitte eine Menge zwischen 1 und {max} angeben.', 'diary.geaendert': 'Geändert',
+  'frage.ja': 'Ja', 'frage.nein': 'Abbrechen', 'frage.loeschen': 'Löschen', 'frage.speichern': 'Trotzdem speichern', 'frage.ersetzen': 'Ersetzen', 'frage.neu': 'Neu beginnen', 'frage.ok': 'OK', 'frage.weiter': 'Weiter',
   'diary.loeschen_frage': 'Diesen Eintrag löschen?', 'diary.abbrechen': 'Abbrechen',
   'diary.treffer': '{n} Treffer', 'diary.such_hinweis': 'Häufige Lebensmittel. Tippe, um unter {n} zu suchen.',
   'naehr.keine': 'Für dieses Lebensmittel liegen keine Nährstoffangaben vor.', 'naehr.pro_menge': 'In {g} g',

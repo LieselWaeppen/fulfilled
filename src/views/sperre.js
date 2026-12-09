@@ -2,6 +2,7 @@
 
 import { t } from '../i18n/de.js';
 import { APP_ID } from '../store/store.js';
+import { frage } from '../util/frage.js';
 
 /** Inhalt der Sicherungsdatei: lesbare Stände im Export-Format (später importierbar), sonst unverändert. */
 export function sicherung(roh) {
@@ -29,9 +30,9 @@ export function zeige(fehler, adapter) {
     URL.revokeObjectURL(a.href);
   };
   const neu = document.getElementById('sperre-neu');
-  if (neu) neu.onclick = () => {
-    if (!confirm(t('sperre.neu_frage'))) return;
+  if (neu) neu.onclick = async () => {
+    if (!(await frage(t('sperre.neu_frage'), { ja: t('frage.neu'), gefahr: true }))) return;
     if (adapter.beiseitelegen()) location.reload();
-    else alert(t('sperre.neu_fehler'));
+    else await frage(t('sperre.neu_fehler'), { ja: t('frage.ok'), nein: null });
   };
 }

@@ -8,6 +8,7 @@ import { ohneUntergrenze, gewichtsindex } from '../rules/gewichtsindex.js';
 import { exportiere, importiere, ImportFehler, mitStartwerten } from '../store/store.js';
 import { heute, kurzesDatum, addTage } from '../util/date.js';
 import { icon } from '../util/icons.js';
+import { frage } from '../util/frage.js';
 
 const TYPEN = ['glueck', 'fokus', 'beruhigen', 'energie', 'ersatzhandlung', 'ventil', 'wichtig', 'satz'];
 const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', 'unterwegs', 'kommentar'];
@@ -96,12 +97,12 @@ export const actions = {
   },
   gewichtAus: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = false; }),
   gewichtAn: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = true; }),
-  budgetSpeichern: ({ store, state, toast }) => {
+  budgetSpeichern: async ({ store, state, toast }) => {
     const v = +document.getElementById('budget').value;
     const frei = ohneUntergrenze(state);
     const p = pruefeBudget(v, { ohneUntergrenze: frei });
     if (!p.gueltig) { toast(t('me.budget_ungueltig', { min: frei ? CONFIG.budget.minOhneUntergrenze : CONFIG.budget.min, max: CONFIG.budget.max })); return; }
-    if (p.warnung && !confirm(t('budget.warnung', { schwelle: CONFIG.budget.warnschwelle }))) return;
+    if (p.warnung && !(await frage(t('budget.warnung', { schwelle: CONFIG.budget.warnschwelle }), { ja: t('frage.speichern') }))) return;
     store.update((s) => { s.settings.budget = v; });
     toast(t('me.gespeichert'));
   },
@@ -144,9 +145,10 @@ export const actions = {
     }, { silent: true });
     setUi({ modal: null });
   },
-  sLoeschen: ({ store, ui, setUi }) => {
-    if (!confirm(t('me.s_loeschen_frage'))) return;
-    store.update((st) => { st.strategien = st.strategien.filter((x) => x.id !== ui.modal.s.id); }, { silent: true });
+  sLoeschen: async ({ store, ui, setUi }) => {
+    const id = ui.modal.s.id;
+    if (!(await frage(t('me.s_loeschen_frage'), { ja: t('frage.loeschen'), gefahr: true }))) return;
+    store.update((st) => { st.strategien = st.strategien.filter((x) => x.id !== id); }, { silent: true });
     setUi({ modal: null });
   },
   schliessen: ({ setUi }) => setUi({ modal: null }),
@@ -159,9 +161,9 @@ export const actions = {
     URL.revokeObjectURL(a.href);
     toast(t('me.exportiert'));
   },
-  loeschen: ({ store, toast }) => {
-    if (!confirm(t('me.loeschen_1'))) return;
-    if (!confirm(t('me.loeschen_2'))) return;
+  loeschen: async ({ store, toast }) => {
+    if (!(await frage(t('me.loeschen_1'), { ja: t('frage.weiter') }))) return;
+    if (!(await frage(t('me.loeschen_2'), { ja: t('frage.loeschen'), gefahr: true }))) return;
     store.zuruecksetzen();
     store.ersetze(mitStartwerten(store.get(), heute()));
     toast(t('me.geloescht'));
@@ -178,10 +180,10 @@ export const inputs = {
   import: ({ store, toast }, el) => {
     const datei = el.files?.[0];
     if (!datei) return;
-    datei.text().then((text) => {
+    datei.text().then(async (text) => {
       try {
         const neu = importiere(text);
-        if (!confirm(t('me.import_frage'))) return;
+        if (!(await frage(t('me.import_frage'), { ja: t('frage.ersetzen') }))) return;
         store.ersetze(mitStartwerten(neu, heute()));
         toast(t('me.importiert'));
       } catch (e) {

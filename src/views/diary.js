@@ -5,6 +5,7 @@ import { esc, ampelZeichen, ampelBalken, legende, sheet, pille } from '../util/h
 import { ampel, verteilung } from '../rules/ampel.js';
 import { addTage, heute, langesDatum } from '../util/date.js';
 import { icon } from '../util/icons.js';
+import { frage } from '../util/frage.js';
 import { offUrl, trefferAusAntwort, quelleKurz } from '../rules/offsuche.js';
 import { aendere, mengenText, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
 
@@ -214,9 +215,9 @@ export const actions = {
       else throw e;
     }
   },
-  editLoeschen: ({ store, ui, setUi }) => {
-    if (!confirm(t('diary.loeschen_frage'))) return;
+  editLoeschen: async ({ store, ui, setUi }) => {
     const m = ui.modal;
+    if (!(await frage(t('diary.loeschen_frage'), { ja: t('frage.loeschen'), gefahr: true }))) return;
     store.update((s) => { s.eintraege[m.tag] = (s.eintraege[m.tag] || []).filter((x) => x.id !== m.id); }, { silent: true });
     setUi({ modal: null });
   },
