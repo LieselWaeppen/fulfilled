@@ -27,21 +27,57 @@ const MISCHUNGEN = new Set(['muesli', 'nuesse_gemischt']); // mehrere Pflanzen i
 /** Gekochte und rohe Fassung und andere Formen derselben Pflanze zählen einmal ("rote_linsen" und "linsen", "spinat" und "spinat_gekocht"). */
 export const pflanzenId = (id) => { const roh = id.replace(/_gekocht$/, ''); return GLEICH[id] ?? GLEICH[roh] ?? roh; };
 
+// Einträge aus der Online-Suche (Open Food Facts) und eigene Einträge haben eigene Ids und kennen keine Pflanze.
+// Sie werden über den Namen einem bekannten Lebensmittel zugeordnet, aber nur vorsichtig: das Wort muss als ganzes Wort
+// vorkommen (Linsen, nicht Linsensuppe), der Name darf kein Gericht andeuten (mit, und, Suppe, Curry …) und es darf nur
+// eine Pflanze gemeint sein. Was so nicht eindeutig ist, zählt nicht. Annahme des Teams, nicht aus einer Quelle.
+const GERICHT = new Set(['mit', 'und', 'suppe', 'eintopf', 'curry', 'salat', 'bolognese', 'sosse', 'sauce', 'pfanne', 'burger', 'riegel', 'chips', 'mix', 'mischung', 'aufstrich', 'pizza', 'gericht', 'bowl', 'muesli', 'auflauf']);
+const klein = (x) => String(x || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
+const mehrzahl = (w, b) => w === b || w === b + 'n' || w === b + 'en' || w === b + 's' || w === b + 'e';
+
+function nameZuLebensmittel(name, kandidaten) {
+  const worte = klein(name).split(' ').filter(Boolean);
+  if (!worte.length || worte.some((w) => GERICHT.has(w))) return null;
+  const treffer = new Map(); // pflanzenId -> Lebensmittel mit dem längsten passenden Namen
+  for (const f of kandidaten) {
+    for (const roh of [f.name.split(',')[0], ...(f.synonyme || [])]) {
+      const b = klein(roh).split(' ').filter(Boolean);
+      if (!b.length || b.join('').length < 4) continue;
+      for (let i = 0; i + b.length <= worte.length; i++) {
+        if (b.every((bw, j) => mehrzahl(worte[i + j], bw))) {
+          const k = pflanzenId(f.id), alt = treffer.get(k);
+          if (!alt || b.length > alt.laenge) treffer.set(k, { f, laenge: b.length });
+        }
+      }
+    }
+  }
+  return treffer.size === 1 ? [...treffer.values()][0].f : null;
+}
+
+/** Das Lebensmittel zu einem Eintrag: über die Id, sonst vorsichtig über den Namen (Online-Suche, eigene Einträge). */
+function loeseAuf(e, nach, kandidaten) {
+  if (!e) return null;
+  const f = e.foodId ? nach.get(e.foodId) : null;
+  return f || nameZuLebensmittel(e.name, kandidaten);
+}
+const kandidatenAus = (lebensmittel) => lebensmittel.filter((f) => (PFLANZLICH.has(f.kategorie) && !MISCHUNGEN.has(f.id)) || FERMENTIERT.has(f.id) || PRAEBIOTISCH.has(f.id));
+
 /**
- * @param {Object<string, Array>} eintraege  { 'JJJJ-MM-TT': [ { foodId } ] }
+ * @param {Object<string, Array>} eintraege  { 'JJJJ-MM-TT': [ { foodId, name } ] }
  * @param {string} heute  'JJJJ-MM-TT'
  * @param {object[]} lebensmittel  Lebensmittel mit id, name, kategorie
  * @returns {{anzahl:number, fermentiert:string[], praebiotisch:string[]}} Namen in der Reihenfolge des ersten Auftretens
  */
 export function wochenblick(eintraege, heute, lebensmittel) {
   const nach = new Map(lebensmittel.map((f) => [f.id, f]));
+  const kandidaten = kandidatenAus(lebensmittel);
   const pflanzen = new Set(), ferm = new Map(), praeb = new Map();
   const ende = ms(heute);
   for (const [tag, liste] of Object.entries(eintraege || {}).sort(([a], [b]) => (a < b ? -1 : 1))) {
     const alter = Math.round((ende - ms(tag)) / 864e5);
     if (!(alter >= 0 && alter < FENSTER_TAGE)) continue;
     for (const e of liste || []) {
-      const f = e && e.foodId ? nach.get(e.foodId) : null;
+      const f = loeseAuf(e, nach, kandidaten);
       if (!f) continue;
       if (PFLANZLICH.has(f.kategorie) && !MISCHUNGEN.has(f.id)) pflanzen.add(pflanzenId(f.id));
       if (FERMENTIERT.has(f.id) && !ferm.has(f.id)) ferm.set(f.id, f.name);
@@ -63,12 +99,13 @@ export const stufe = (n) => (n === 0 ? 0 : n < 10 ? 1 : n < 20 ? 2 : n < 30 ? 3 
  */
 export function vorschlaege({ eintraege, heute, lebensmittel, gastIds = [], monat, anzahl = 3, form = 'alles' }) {
   const nach = new Map(lebensmittel.map((f) => [f.id, f]));
+  const kandidaten = kandidatenAus(lebensmittel);
   const gegessen = new Set(), gegesseneIds = new Set(), gruppen = new Set();
   const ende = ms(heute);
   for (const [tag, liste] of Object.entries(eintraege || {})) {
     const alter = Math.round((ende - ms(tag)) / 864e5);
     if (!(alter >= 0 && alter < FENSTER_TAGE)) continue;
-    for (const e of liste || []) { const f = e && e.foodId ? nach.get(e.foodId) : null; if (f) { gegessen.add(pflanzenId(f.id)); gegesseneIds.add(f.id); gruppen.add(f.kategorie); } }
+    for (const e of liste || []) { const f = loeseAuf(e, nach, kandidaten); if (f) { gegessen.add(pflanzenId(f.id)); gegesseneIds.add(f.id); gruppen.add(f.kategorie); } }
   }
   const fermDabei = [...gegesseneIds].some((id) => FERMENTIERT.has(id)); // nach der Id, denn Sauerkraut zählt als Weißkohl
   const wg = new Set(gastIds.map(pflanzenId));
