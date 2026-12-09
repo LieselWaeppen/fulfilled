@@ -34,10 +34,20 @@ export const istOft = (zaehler, id) => (zaehler.get(id) || 0) >= MIN_TAGE;
  * Mit Suche (`q` normalisiert, `praefix(f)` sagt, ob der Treffer am Namensanfang steht) zählt zuerst der
  * Namensanfang, die Häufigkeit hilft nur bei Gleichstand. Ohne Suche steht Häufiges oben.
  */
-export function sortiere(liste, { q = '', zaehler = new Map(), praefix = () => false } = {}) {
+export function sortiere(liste, { q = '', zaehler = new Map(), praefix = () => false, plan = new Set() } = {}) {
   const oft = (f) => (istOft(zaehler, f.id) ? zaehler.get(f.id) : 0);
   return [...liste].sort((a, b) =>
     (q ? Number(praefix(b)) - Number(praefix(a)) : 0)
     || oft(b) - oft(a)
+    || Number(plan.has(b.id)) - Number(plan.has(a.id)) // Lebensmittel aus dem Wocheneinkauf nach dem, was du wirklich isst
     || a.name.localeCompare(b.name, 'de'));
+}
+
+export const PLAN_TAGE = 7; // ein Wochenplan wirkt eine Woche lang
+
+/** Ids der Lebensmittel im aktuellen Wocheneinkauf; leer, wenn kein Plan da oder er älter als eine Woche ist. */
+export function planIds(aktuell, heute) {
+  if (!aktuell || !Array.isArray(aktuell.einkauf) || !aktuell.erstellt) return new Set();
+  const alter = Math.round((ms(heute) - ms(aktuell.erstellt)) / 864e5);
+  return alter >= 0 && alter < PLAN_TAGE ? new Set(aktuell.einkauf.map((e) => e.id)) : new Set();
 }
