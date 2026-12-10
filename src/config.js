@@ -25,16 +25,16 @@ export const CONFIG = {
     tageZwischenHinweisen: 7,
   },
   kommentarStufen: [0, 28, 120, 300], // ab wie vielen Tagen seit Start welche Stufe der Notfallkarte gilt (Vorschlag)
-  // Tagesziele für die Nährstoffdeckung (Annahme, NICHT gegen die DGE-Tabelle geprüft; hier änderbar).
-  // Orientiert an üblichen Referenzwerten für Erwachsene, jeweils der höhere Wert von Frauen und Männern.
+  // Tagesziele für die Nährstoffdeckung: DGE-Referenzwerte für 25 bis unter 51 Jahre, jeweils der höhere Wert
+  // von Frauen und Männern; Zink bei mittlerer Phytatzufuhr. Geprüft 2026-12-10 (docs/17-naehrstoffziele.md).
   naehrstoffziele: {
     ballaststoffe: { label: 'Ballaststoffe', einheit: 'g', ziel: 30 },
-    eiweiss: { label: 'Eiweiß', einheit: 'g', ziel: 60 },
+    eiweiss: { label: 'Eiweiß', einheit: 'g', ziel: 57 },
     kalzium: { label: 'Kalzium', einheit: 'mg', ziel: 1000 },
-    eisen: { label: 'Eisen', einheit: 'mg', ziel: 15 },
+    eisen: { label: 'Eisen', einheit: 'mg', ziel: 16 },
     magnesium: { label: 'Magnesium', einheit: 'mg', ziel: 350 },
     kalium: { label: 'Kalium', einheit: 'mg', ziel: 4000 },
-    zink: { label: 'Zink', einheit: 'mg', ziel: 11 },
+    zink: { label: 'Zink', einheit: 'mg', ziel: 14 },
     vitamin_c: { label: 'Vitamin C', einheit: 'mg', ziel: 110 },
     folat: { label: 'Folat', einheit: 'µg', ziel: 300 },
   },
