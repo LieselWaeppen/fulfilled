@@ -6,7 +6,7 @@ import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
 import { icon } from '../util/icons.js';
 import { heute, kurzesDatum } from '../util/date.js';
-import { drehbuch, schritte, mikroAntwort } from '../rules/lernpfad.js';
+import { drehbuch, schritte, mikroAntwort, nachklangFuer } from '../rules/lernpfad.js';
 
 const dialog = (titel, inhalt, klasse = '') =>
   `<div class="sheet"><div class="box ${klasse}" role="dialog" aria-modal="true"><div class="row sp"><h2 style="margin:0">${titel}</h2><button class="link" data-act="rituale:schliessen" aria-label="${t('standort.schliessen')}">${icon('kreuz', { groesse: 20 })}</button></div>${inhalt}</div></div>`;
@@ -22,7 +22,7 @@ const zeile = ({ wer, satz, reaktionen = [] }, neu) =>
 function buehneDialog({ state, inhalte, ui }) {
   const B = inhalte.buehne, m = ui.modal;
   const streit = schritte(drehbuch(B, state.settings.seed, m.nr));
-  const nachklang = m.ende ? schritte(B.nachklang[m.ende]) : [];
+  const nachklang = m.ende ? schritte(nachklangFuer(B, m.ende, m.nr)) : [];
   const verlauf = streit.slice(0, m.schritt);
   if (m.mikro) verlauf.push({ wer: m.mikro, satz: mikroAntwort(B, m.mikro, m.nr) });
   if (m.ende) verlauf.push({ wer: 'Regie', satz: `${m.ende}.` }, ...nachklang.slice(0, m.nach));

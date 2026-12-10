@@ -153,4 +153,7 @@ export function schritte(zeilen) {
   return liste;
 }
 
+/** Reaktionen auf die Entscheidung: je Ende mehrere Fassungen, reihum nach Sitzung. */
+export const nachklangFuer = (B, ende, nr) => B.nachklang[ende][(nr - 1) % B.nachklang[ende].length];
+
 export const mikroAntwort = (B, stimme, nr) => B.mikro[stimme][(nr - 1) % B.mikro[stimme].length];

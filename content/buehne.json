@@ -263,108 +263,1166 @@
      "🛋️"
     ]
    ]
+  },
+  {
+   "ansage": "Im Kühlschrank liegt ein Salat. Niemand will ihn gekauft haben.",
+   "zeilen": [
+    [
+     "Oberstübchen",
+     "Ich eröffne die Befragung. Wer war am Dienstag im Laden?"
+    ],
+    [
+     "Füße",
+     "Wir. Aber wir sind nur hingegangen. Gegriffen haben andere."
+    ],
+    [
+     "Zunge",
+     "Ich war es nicht. Ich habe an dem Tag ausschließlich an Käse gedacht."
+    ],
+    [
+     "Magen",
+     "Mich fragt ja vorher keiner. Ich kriege nur die Lieferung."
+    ],
+    [
+     "Kritiker",
+     "Typisch. Kaufen und liegen lassen."
+    ],
+    [
+     "Oberstübchen",
+     "Heißt das, du hast ihn gekauft?"
+    ],
+    [
+     "Kritiker",
+     "… Ich hatte einen starken Moment."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "😱"
+     ]
+    },
+    [
+     "Die Genießerin",
+     "Er sieht noch gut aus. Mit Zitrone und was Knusprigem wird das was."
+    ],
+    [
+     "Zunge",
+     "Hast du knusprig gesagt?"
+    ],
+    [
+     "Die Genießerin",
+     "Sehr knusprig."
+    ],
+    [
+     "Zunge",
+     "Ich kenne diesen Salat seit meiner Kindheit. Wir stehen uns nahe."
+    ],
+    {
+     "r": [
+      "Oberstübchen",
+      "🙄"
+     ]
+    },
+    [
+     "Füße",
+     "Muss man ihn waschen? Das wäre im Stehen."
+    ],
+    [
+     "Die Versorgerin",
+     "Er ist vorgewaschen."
+    ],
+    [
+     "Füße",
+     "Dann sind wir dafür."
+    ],
+    [
+     "Kritiker",
+     "Ich möchte festhalten, dass das meine Idee war."
+    ],
+    {
+     "r": [
+      "Magen",
+      "👏"
+     ]
+    },
+    [
+     "Zunge",
+     "🥗🧀"
+    ]
+   ]
+  },
+  {
+   "ansage": "23 Uhr. Alle wollen schlafen. Das Oberstübchen hat noch einen Tagesordnungspunkt.",
+   "zeilen": [
+    [
+     "Oberstübchen",
+     "Nur ganz kurz. Es geht um etwas, das ich 2019 gesagt habe."
+    ],
+    [
+     "Füße",
+     "Wir liegen bereits."
+    ],
+    [
+     "Oberstübchen",
+     "Es war bei einem Geburtstag. Ich habe „gleichfalls“ gesagt."
+    ],
+    [
+     "Magen",
+     "Und?"
+    ],
+    [
+     "Oberstübchen",
+     "Auf „Alles Gute zum Geburtstag“."
+    ],
+    {
+     "r": [
+      "Magen",
+      "😬"
+     ]
+    },
+    [
+     "Kritiker",
+     "Endlich nimmt das jemand ernst."
+    ],
+    [
+     "Oberstübchen",
+     "Ich habe drei Alternativen ausgearbeitet."
+    ],
+    [
+     "Kritiker",
+     "Zeig her."
+    ],
+    [
+     "Die Genießerin",
+     "Die Bettwäsche ist frisch. Merkt das jemand außer mir?"
+    ],
+    [
+     "Füße",
+     "Wir! Seit zwanzig Minuten."
+    ],
+    [
+     "Zunge",
+     "Gibt es nachts eigentlich Brot?"
+    ],
+    [
+     "Magen",
+     "Ich habe Feierabend. Reklamationen ab sieben."
+    ],
+    [
+     "Die Versorgerin",
+     "Oberstübchen. Schreib es auf einen Zettel. Der Zettel passt auf."
+    ],
+    [
+     "Oberstübchen",
+     "Und wenn der Zettel es vergisst?"
+    ],
+    [
+     "Die Versorgerin",
+     "Dann haben alle Ruhe."
+    ],
+    [
+     "Oberstübchen",
+     "… Das ist ein sehr gefährlicher Gedanke."
+    ],
+    {
+     "r": [
+      "Füße",
+      "😴"
+     ]
+    },
+    [
+     "Kritiker",
+     "Eins noch."
+    ],
+    [
+     "Füße",
+     "💤"
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "🤫"
+     ]
+    }
+   ]
+  },
+  {
+   "ansage": "Samstag gibt es ein Buffet. Die Zunge beginnt mit der Streckenplanung.",
+   "zeilen": [
+    [
+     "Zunge",
+     "Ich habe eine Karte gezeichnet. Wir starten links, bei den Dingen im Teig."
+    ],
+    [
+     "Oberstübchen",
+     "Warum links?"
+    ],
+    [
+     "Zunge",
+     "Rechts steht Obst. Obst läuft nicht weg."
+    ],
+    [
+     "Magen",
+     "Ich hätte gern ein Mitspracherecht beim Tempo."
+    ],
+    [
+     "Zunge",
+     "Beantragt. Abgelehnt."
+    ],
+    {
+     "r": [
+      "Magen",
+      "😤"
+     ]
+    },
+    [
+     "Der Wächter",
+     "Moment. Da sind Leute. Leute, die Dinge sagen."
+    ],
+    [
+     "Oberstübchen",
+     "Welche Dinge?"
+    ],
+    [
+     "Der Wächter",
+     "„Na, schmeckt’s?“ In diesem Ton."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "😨"
+     ]
+    },
+    [
+     "Füße",
+     "Wir kennen den Weg zum Balkon."
+    ],
+    [
+     "Der Wächter",
+     "Das beruhigt mich. Ein bisschen. Zeigt ihn mir vorher."
+    ],
+    [
+     "Die Versorgerin",
+     "Wir setzen uns zu jemandem, der nett ist."
+    ],
+    [
+     "Kritiker",
+     "Und wenn alle nett sind?"
+    ],
+    [
+     "Die Versorgerin",
+     "Dann hast du ein ruhiges Wochenende."
+    ],
+    [
+     "Die Genießerin",
+     "Ich nehme das Beste, setze mich hin und schmecke es."
+    ],
+    [
+     "Zunge",
+     "Das ist mein Plan, nur langsamer."
+    ],
+    [
+     "Die Genießerin",
+     "Eben."
+    ],
+    {
+     "r": [
+      "Der Wächter",
+      "👍"
+     ]
+    },
+    [
+     "Zunge",
+     "🗺️🥟"
+    ]
+   ]
+  },
+  {
+   "ansage": "Die Füße stellen einen Antrag auf Spaziergang. Das Sofa legt Widerspruch ein.",
+   "zeilen": [
+    [
+     "Füße",
+     "Wir beantragen frische Luft. Kurze Strecke, keine Uniform."
+    ],
+    [
+     "Oberstübchen",
+     "Das Sofa lässt ausrichten, es habe sich gerade an uns gewöhnt."
+    ],
+    [
+     "Füße",
+     "Das Sofa hat keine Stimme."
+    ],
+    [
+     "Oberstübchen",
+     "Es hat eine Kuhle."
+    ],
+    {
+     "r": [
+      "Füße",
+      "🙄"
+     ]
+    },
+    [
+     "Kritiker",
+     "Wenn schon, dann richtig. Zehn Kilometer."
+    ],
+    [
+     "Füße",
+     "Du läufst nicht mit."
+    ],
+    [
+     "Kritiker",
+     "Ich begleite beratend."
+    ],
+    [
+     "Magen",
+     "Ist draußen eine Bäckerei?"
+    ],
+    [
+     "Zunge",
+     "Das ist die erste gute Frage heute."
+    ],
+    [
+     "Der Wächter",
+     "Draußen ist Wetter."
+    ],
+    [
+     "Füße",
+     "Welches?"
+    ],
+    [
+     "Der Wächter",
+     "Irgendeins. Man weiß es nie."
+    ],
+    [
+     "Die Genießerin",
+     "Es riecht nach nassem Laub. Das gibt es nur jetzt."
+    ],
+    {
+     "r": [
+      "Der Wächter",
+      "🍂"
+     ]
+    },
+    [
+     "Gast: die Querfragerin",
+     "Muss ein Spaziergang eigentlich irgendwohin führen?"
+    ],
+    [
+     "Oberstübchen",
+     "Wie, nirgendwohin?"
+    ],
+    [
+     "Füße",
+     "Bis zur Ecke. Die Ecke ist ein anerkanntes Ziel."
+    ],
+    [
+     "Oberstübchen",
+     "Ich trage ein: Expedition Ecke."
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "📋"
+     ]
+    },
+    [
+     "Füße",
+     "👟"
+    ]
+   ]
+  },
+  {
+   "ansage": "Montag. Der Kritiker stellt seinen Plan für ein völlig neues Leben vor. Er hat Folien.",
+   "zeilen": [
+    [
+     "Kritiker",
+     "Folie eins: Ab heute alles anders."
+    ],
+    [
+     "Oberstübchen",
+     "Alles?"
+    ],
+    [
+     "Kritiker",
+     "Alles. Folie zwei erklärt, was alles ist."
+    ],
+    [
+     "Oberstübchen",
+     "Da steht „alles“."
+    ],
+    {
+     "r": [
+      "Magen",
+      "🫠"
+     ]
+    },
+    [
+     "Kritiker",
+     "Folie drei: Aufstehen um fünf."
+    ],
+    [
+     "Füße",
+     "Wir waren um fünf noch nie jemand."
+    ],
+    [
+     "Kritiker",
+     "Folie vier: Freude."
+    ],
+    [
+     "Die Genießerin",
+     "Oh! Welche?"
+    ],
+    [
+     "Kritiker",
+     "… Noch in Arbeit."
+    ],
+    [
+     "Der Wächter",
+     "Ich habe die Folien gelesen. Ich lege mich quer."
+    ],
+    [
+     "Kritiker",
+     "Du hast sie noch nicht alle gesehen."
+    ],
+    [
+     "Der Wächter",
+     "Das war nicht nötig."
+    ],
+    [
+     "Die Versorgerin",
+     "Nimm eine Sache. Eine kleine."
+    ],
+    [
+     "Kritiker",
+     "Eine kleine Sache sieht auf Folien nach nichts aus."
+    ],
+    [
+     "Die Versorgerin",
+     "Sie sieht am Donnerstag noch nach etwas aus."
+    ],
+    {
+     "r": [
+      "Oberstübchen",
+      "💡"
+     ]
+    },
+    [
+     "Kritiker",
+     "Folie eins, neu: Ein Glas Wasser."
+    ],
+    [
+     "Der Wächter",
+     "… Dagegen habe ich nichts."
+    ],
+    [
+     "Kritiker",
+     "Er hat nichts dagegen! Notiert das!"
+    ],
+    {
+     "r": [
+      "Füße",
+      "🎉"
+     ]
+    },
+    [
+     "Zunge",
+     "Mit Zitrone."
+    ],
+    [
+     "Kritiker",
+     "Das ist Folie zwei."
+    ]
+   ]
+  },
+  {
+   "ansage": "Die Keksdose steht offen. Alle waren zufällig gerade in der Nähe.",
+   "zeilen": [
+    [
+     "Zunge",
+     "Ich wollte nur nach dem Deckel sehen."
+    ],
+    [
+     "Füße",
+     "Wir sind rein versehentlich hergelaufen."
+    ],
+    [
+     "Magen",
+     "Bei mir ist schon etwas angekommen. Ich sage nicht, was."
+    ],
+    [
+     "Kritiker",
+     "Wer war das?"
+    ],
+    [
+     "Oberstübchen",
+     "Technisch gesehen: wir."
+    ],
+    [
+     "Kritiker",
+     "Dann bin ich enttäuscht von wir."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "🍪"
+     ]
+    },
+    [
+     "Die Genießerin",
+     "War er gut?"
+    ],
+    [
+     "Zunge",
+     "Welcher?"
+    ],
+    [
+     "Die Genießerin",
+     "Der erste."
+    ],
+    [
+     "Zunge",
+     "Der erste war hervorragend. Beim vierten habe ich nicht aufgepasst."
+    ],
+    [
+     "Die Genießerin",
+     "Dann nimm den nächsten so, dass du ihn merkst."
+    ],
+    [
+     "Kritiker",
+     "Den NÄCHSTEN?"
+    ],
+    [
+     "Die Genießerin",
+     "Es ist eine Keksdose, kein Gerichtsverfahren."
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "😳"
+     ]
+    },
+    [
+     "Die Versorgerin",
+     "Wann gab es zuletzt etwas Richtiges zu essen?"
+    ],
+    [
+     "Magen",
+     "Danke. Endlich fragt jemand die Poststelle."
+    ],
+    [
+     "Die Versorgerin",
+     "Dann gibt es jetzt Brot, und die Kekse kommen mit an den Tisch."
+    ],
+    [
+     "Füße",
+     "Im Sitzen. Genehmigt."
+    ],
+    [
+     "Oberstübchen",
+     "Ich schließe den Fall."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "🙌"
+     ]
+    },
+    [
+     "Kritiker",
+     "Ich schließe ihn unter Protest."
+    ]
+   ]
+  },
+  {
+   "ansage": "Jemand hat die Lieblingstasse in ein anderes Fach gestellt. Der Wächter ruft den Notstand aus.",
+   "zeilen": [
+    [
+     "Der Wächter",
+     "Alle an Deck. Die Tasse steht links."
+    ],
+    [
+     "Oberstübchen",
+     "Sie stand rechts."
+    ],
+    [
+     "Der Wächter",
+     "SIE STAND RECHTS."
+    ],
+    [
+     "Magen",
+     "Kann man trotzdem daraus trinken?"
+    ],
+    [
+     "Der Wächter",
+     "Heute die Tasse. Morgen der Sofaplatz. Wo endet das?"
+    ],
+    {
+     "r": [
+      "Füße",
+      "😰"
+     ]
+    },
+    [
+     "Kritiker",
+     "Ich sage es seit Jahren: Hier herrscht keine Ordnung."
+    ],
+    [
+     "Gast: die Querfragerin",
+     "Wer hat festgelegt, dass rechts richtig ist?"
+    ],
+    [
+     "Der Wächter",
+     "Wir. 2021. Es gab keine Gegenstimmen."
+    ],
+    [
+     "Gast: die Querfragerin",
+     "Gab es eine Abstimmung?"
+    ],
+    [
+     "Der Wächter",
+     "Es gab keine Gegenstimmen."
+    ],
+    [
+     "Die Genießerin",
+     "Links kommt man besser ran."
+    ],
+    [
+     "Der Wächter",
+     "…"
+    ],
+    [
+     "Der Wächter",
+     "Wie viel besser?"
+    ],
+    [
+     "Die Genießerin",
+     "Einen halben Arm."
+    ],
+    {
+     "r": [
+      "Füße",
+      "💪"
+     ]
+    },
+    [
+     "Der Wächter",
+     "Ich genehmige links. Auf Probe. Bis Freitag."
+    ],
+    [
+     "Oberstübchen",
+     "Und am Freitag?"
+    ],
+    [
+     "Der Wächter",
+     "Berufe ich eine Sitzung ein."
+    ],
+    [
+     "Die Versorgerin",
+     "Soll ich dir in der Zwischenzeit einen Tee darin machen?"
+    ],
+    [
+     "Der Wächter",
+     "Ja. Aber vorsichtig."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "☕"
+     ]
+    },
+    [
+     "Der Wächter",
+     "🫡"
+    ]
+   ]
+  },
+  {
+   "ansage": "Nichts ist schiefgegangen. Der Kritiker sucht verzweifelt Arbeit.",
+   "zeilen": [
+    [
+     "Kritiker",
+     "Ich habe alles geprüft. Zweimal. Da ist nichts."
+    ],
+    [
+     "Die Genießerin",
+     "Dann setz dich. Es gibt Tee."
+    ],
+    [
+     "Kritiker",
+     "Der Tee ist zu heiß."
+    ],
+    [
+     "Füße",
+     "Er hat was gefunden!"
+    ],
+    [
+     "Kritiker",
+     "Danke. Ich dachte schon, ich werde nicht mehr gebraucht."
+    ],
+    {
+     "r": [
+      "Die Versorgerin",
+      "🥹"
+     ]
+    },
+    [
+     "Oberstübchen",
+     "Wir könnten eine Stelle für dich ausschreiben."
+    ],
+    [
+     "Kritiker",
+     "Welche?"
+    ],
+    [
+     "Oberstübchen",
+     "Prüfer für Dinge, die gut waren."
+    ],
+    [
+     "Kritiker",
+     "Das ist unter meiner Würde."
+    ],
+    [
+     "Magen",
+     "Das Mittagessen war gut."
+    ],
+    [
+     "Kritiker",
+     "Das Mittagessen war … ordentlich gewürzt."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "😮"
+     ]
+    },
+    [
+     "Die Genießerin",
+     "Weiter."
+    ],
+    [
+     "Kritiker",
+     "Die Pause war lang genug. Fast."
+    ],
+    [
+     "Füße",
+     "Und wir?"
+    ],
+    [
+     "Kritiker",
+     "Ihr habt euch … nicht beschwert."
+    ],
+    [
+     "Füße",
+     "Das ist das Netteste, was er je gesagt hat."
+    ],
+    [
+     "Kritiker",
+     "Gewöhnt euch nicht dran."
+    ],
+    {
+     "r": [
+      "Die Genießerin",
+      "🤍"
+     ]
+    },
+    [
+     "Kritiker",
+     "Der Tee ist jetzt übrigens genau richtig."
+    ],
+    [
+     "Oberstübchen",
+     "Ich rahme das ein."
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "🙄"
+     ]
+    }
+   ]
   }
  ],
  "nachklang": {
   "Wir machen es einfach": [
    [
-    "Oberstübchen",
-    "Einfach? Ohne Arbeitskreis?"
-   ],
-   [
-    "Füße",
-    "Moment. Wer ist „wir“? Wir wurden nicht gefragt."
-   ],
-   [
-    "Kritiker",
-    "Das geht schief."
-   ],
-   [
-    "Die Genießerin",
-    "Dann geht es wenigstens mit Musik schief."
-   ],
-   {
-    "r": [
+    [
+     "Oberstübchen",
+     "Einfach? Ohne Arbeitskreis?"
+    ],
+    [
+     "Füße",
+     "Moment. Wer ist „wir“? Wir wurden nicht gefragt."
+    ],
+    [
      "Kritiker",
-     "🙄"
-    ]
-   }
+     "Das geht schief."
+    ],
+    [
+     "Die Genießerin",
+     "Dann geht es wenigstens mit Musik schief."
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "🙄"
+     ]
+    }
+   ],
+   [
+    [
+     "Füße",
+     "Dann los, bevor jemand nachdenkt."
+    ],
+    [
+     "Oberstübchen",
+     "Zu spät."
+    ],
+    [
+     "Kritiker",
+     "Ich wasche meine Hände in Unschuld."
+    ],
+    [
+     "Die Genießerin",
+     "Wasch sie ruhig. Danach wird geschnippelt."
+    ],
+    {
+     "r": [
+      "Füße",
+      "💨"
+     ]
+    }
+   ],
+   [
+    [
+     "Der Wächter",
+     "Einfach? Das Wort kenne ich nicht."
+    ],
+    [
+     "Die Versorgerin",
+     "Es heißt: heute ohne Gutachten."
+    ],
+    [
+     "Der Wächter",
+     "Und wenn etwas passiert?"
+    ],
+    [
+     "Die Versorgerin",
+     "Dann ist endlich was passiert."
+    ],
+    {
+     "r": [
+      "Der Wächter",
+      "😬"
+     ]
+    }
+   ],
+   [
+    [
+     "Zunge",
+     "Ich bin dabei, wenn es hinterher etwas Knuspriges gibt."
+    ],
+    [
+     "Oberstübchen",
+     "Das stand nicht im Beschluss."
+    ],
+    [
+     "Zunge",
+     "Jetzt schon."
+    ],
+    {
+     "r": [
+      "Magen",
+      "✍️"
+     ]
+    }
+   ]
   ],
   "Wir machen die kleine Version": [
    [
-    "Kritiker",
-    "Klein? Das zählt doch nicht."
-   ],
-   [
-    "Füße",
-    "Bei uns zählt jeder Schritt. Auch der kurze."
-   ],
-   [
-    "Zunge",
-    "Wie klein? Mit oder ohne knusprig?"
-   ],
-   [
-    "Oberstübchen",
-    "Ich lege eine Akte an. Eine kleine."
-   ],
-   {
-    "r": [
+    [
+     "Kritiker",
+     "Klein? Das zählt doch nicht."
+    ],
+    [
      "Füße",
-     "👏"
-    ]
-   }
+     "Bei uns zählt jeder Schritt. Auch der kurze."
+    ],
+    [
+     "Zunge",
+     "Wie klein? Mit oder ohne knusprig?"
+    ],
+    [
+     "Oberstübchen",
+     "Ich lege eine Akte an. Eine kleine."
+    ],
+    {
+     "r": [
+      "Füße",
+      "👏"
+     ]
+    }
+   ],
+   [
+    [
+     "Der Wächter",
+     "Wie klein genau?"
+    ],
+    [
+     "Füße",
+     "Ein Schritt."
+    ],
+    [
+     "Der Wächter",
+     "Ein halber."
+    ],
+    [
+     "Füße",
+     "Abgemacht."
+    ],
+    {
+     "r": [
+      "Oberstübchen",
+      "🤝"
+     ]
+    }
+   ],
+   [
+    [
+     "Kritiker",
+     "Das ist ja kaum der Rede wert."
+    ],
+    [
+     "Die Genießerin",
+     "Gut, dann reden wir nicht und machen."
+    ],
+    [
+     "Kritiker",
+     "Ich rede trotzdem."
+    ],
+    [
+     "Füße",
+     "Wir hören nicht hin, wir sind unten."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "😄"
+     ]
+    }
+   ],
+   [
+    [
+     "Magen",
+     "Klein ist mir recht. Groß kommt bei mir immer spät an."
+    ],
+    [
+     "Oberstübchen",
+     "Ich brauche eine Maßeinheit."
+    ],
+    [
+     "Die Versorgerin",
+     "Ein Teelöffel."
+    ],
+    {
+     "r": [
+      "Oberstübchen",
+      "🥄"
+     ]
+    }
+   ]
   ],
   "Vertagt, erst mal Tee": [
    [
-    "Füße",
-    "Angenommen. Einstimmig. Also von uns."
+    [
+     "Füße",
+     "Angenommen. Einstimmig. Also von uns."
+    ],
+    [
+     "Kritiker",
+     "Vertagt auf wann?"
+    ],
+    [
+     "Oberstübchen",
+     "Auf nach dem Tee."
+    ],
+    [
+     "Kritiker",
+     "Und wenn der Tee nie endet?"
+    ],
+    [
+     "Die Versorgerin",
+     "Dann war es guter Tee."
+    ],
+    {
+     "r": [
+      "Magen",
+      "🫖"
+     ]
+    }
    ],
    [
-    "Kritiker",
-    "Vertagt auf wann?"
+    [
+     "Der Wächter",
+     "Hervorragend. Meine Lieblingsentscheidung."
+    ],
+    [
+     "Füße",
+     "Du stellst den Kessel an."
+    ],
+    [
+     "Der Wächter",
+     "Das ist ja schon wieder etwas Neues."
+    ],
+    {
+     "r": [
+      "Die Versorgerin",
+      "🫖"
+     ]
+    }
    ],
    [
-    "Oberstübchen",
-    "Auf nach dem Tee."
-   ],
-   [
-    "Kritiker",
-    "Und wenn der Tee nie endet?"
-   ],
-   [
-    "Die Versorgerin",
-    "Dann war es guter Tee."
-   ],
-   {
-    "r": [
+    [
+     "Kritiker",
+     "Wieder nichts erreicht."
+    ],
+    [
+     "Die Genießerin",
+     "Doch. Tee."
+    ],
+    [
+     "Kritiker",
+     "Tee ist kein Ergebnis."
+    ],
+    [
      "Magen",
-     "🫖"
-    ]
-   }
+     "Bei mir schon. Er ist gerade eingetroffen."
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "😑"
+     ]
+    }
+   ],
+   [
+    [
+     "Oberstübchen",
+     "Ich nehme das auf die Tagesordnung für morgen."
+    ],
+    [
+     "Füße",
+     "Was steht da sonst?"
+    ],
+    [
+     "Oberstübchen",
+     "Das von gestern."
+    ],
+    [
+     "Füße",
+     "Dann ist es in guter Gesellschaft."
+    ],
+    {
+     "r": [
+      "Die Genießerin",
+      "🍵"
+     ]
+    }
+   ]
   ],
   "Jemand anderes darf entscheiden": [
    [
-    "Zunge",
-    "Ich! Ich entscheide!"
-   ],
-   [
-    "Oberstübchen",
-    "Jemand anderes. Nicht irgendwer."
-   ],
-   [
-    "Kritiker",
-    "Ich übernehme jetzt."
-   ],
-   [
-    "Die Versorgerin",
-    "Du nicht."
-   ],
-   {
-    "r": [
+    [
+     "Zunge",
+     "Ich! Ich entscheide!"
+    ],
+    [
+     "Oberstübchen",
+     "Jemand anderes. Nicht irgendwer."
+    ],
+    [
      "Kritiker",
-     "🫠"
-    ]
-   }
+     "Ich übernehme jetzt."
+    ],
+    [
+     "Die Versorgerin",
+     "Du nicht."
+    ],
+    {
+     "r": [
+      "Kritiker",
+      "🫠"
+     ]
+    }
+   ],
+   [
+    [
+     "Oberstübchen",
+     "Wer ist jemand anderes?"
+    ],
+    [
+     "Füße",
+     "Wir zeigen auf die Zunge."
+    ],
+    [
+     "Zunge",
+     "Endlich. Alle mal herhören: Käse."
+    ],
+    [
+     "Oberstübchen",
+     "Ich beantrage eine Neuwahl."
+    ],
+    {
+     "r": [
+      "Zunge",
+      "👑"
+     ]
+    }
+   ],
+   [
+    [
+     "Die Versorgerin",
+     "Heute entscheidet mal die andere Hälfte des Haushalts."
+    ],
+    [
+     "Der Wächter",
+     "Und wenn sie etwas Neues vorschlägt?"
+    ],
+    [
+     "Die Versorgerin",
+     "Dann sitzt du daneben und atmest."
+    ],
+    {
+     "r": [
+      "Der Wächter",
+      "😮‍💨"
+     ]
+    }
+   ],
+   [
+    [
+     "Die Genießerin",
+     "Dann der Würfel."
+    ],
+    [
+     "Kritiker",
+     "Man kann doch nicht würfeln."
+    ],
+    [
+     "Die Genießerin",
+     "Eins bis drei: ja. Vier bis sechs: auch ja, aber mit Musik."
+    ],
+    [
+     "Kritiker",
+     "Das ist Betrug."
+    ],
+    {
+     "r": [
+      "Füße",
+      "🎲"
+     ]
+    }
+   ]
   ]
  },
  "einstiege": [
