@@ -215,7 +215,7 @@ const DE = {
   'eigen.ampel_berechnet': 'Die Ampel wird aus Menge und Kalorien berechnet.',
   'eigen.unvollstaendig': 'Bitte Name, Menge und Kalorien angeben.',
 
-  'learn.titel': 'Mikro-Lektionen',
+  'learn.beleg': 'Grundlage:', 'learn.titel': 'Mikro-Lektionen',
   'learn.einleitung': 'Kurze Lerneinheiten zu Verhalten, Denken und Freundlichkeit mit dir selbst.',
   'learn.stand': '{n} von {m} gelesen.', 'learn.gelesen': 'gelesen', 'learn.dauer': '2 Min',
   'learn.wiederholen': 'Wiederholen', 'learn.start': 'Start', 'learn.zurueck': 'Zurück', 'learn.weiter': 'Weiter', 'learn.fertig': 'Fertig',

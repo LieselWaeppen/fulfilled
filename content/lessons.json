@@ -308,6 +308,198 @@
    "richtig": 1,
    "erklaerung": "Das Bremsen schützt etwas. Das darfst du ernst nehmen.",
    "quellen": []
+  },
+  {
+   "id": "b-spueren",
+   "bereich": "spueren",
+   "titel": "Auf den Körper hören",
+   "symbol": "herz",
+   "karten": [
+    "Es gibt eine Art zu essen, die sich nach Hunger und Sattsein richtet statt nach Regeln. Die Forschung nennt das intuitives Essen.",
+    "Eine Auswertung von 97 Studien zeigt: Wer so isst, berichtet seltener von gestörtem Essverhalten und häufiger von Wohlbefinden und einem freundlicheren Blick auf den eigenen Körper.",
+    "Der Haken: Fast alle Studien haben nur einmal gemessen. Ob das Hinhören die Ursache ist, wissen sie nicht. Ausprobieren darfst du es trotzdem."
+   ],
+   "frage": "Was zeigen diese Studien?",
+   "optionen": [
+    "Hinhören macht garantiert zufrieden",
+    "Hinhören und Wohlbefinden kommen oft zusammen vor",
+    "Regeln sind besser als der Körper"
+   ],
+   "richtig": 1,
+   "erklaerung": "Es ist ein Zusammenhang. Was davon Ursache ist, ist offen.",
+   "quellen": [
+    "E19"
+   ],
+   "beleg": "Linardon u. a. 2021, Auswertung von 97 Studien",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/33786858/"
+  },
+  {
+   "id": "b-gefuehle",
+   "bereich": "gefuehle",
+   "titel": "Dem Gefühl einen Namen geben",
+   "symbol": "wolke",
+   "karten": [
+    "Ärger, Leere, Langeweile: Ein Gefühl zu benennen klingt nach wenig. Es ist ein eigener Handgriff.",
+    "In einem Versuch im Hirnscanner sahen Menschen Bilder mit unangenehmen Gefühlen. Wenn sie das Gefühl benannten, reagierte ein Bereich im Gehirn schwächer, der bei Aufregung anspringt.",
+    "Das war ein Laborversuch mit Bildern, nicht mit deiner Schublade. Ein Wort kostet aber zwei Sekunden."
+   ],
+   "frage": "Was passierte in dem Versuch beim Benennen?",
+   "optionen": [
+    "Das Gefühl verschwand für immer",
+    "Die Reaktion im Gehirn wurde schwächer",
+    "Die Leute bekamen Hunger"
+   ],
+   "richtig": 1,
+   "erklaerung": "Benennen dämpfte die Reaktion. Mehr hat der Versuch nicht gezeigt.",
+   "quellen": [
+    "E20"
+   ],
+   "beleg": "Lieberman u. a. 2007, Laborversuch im Hirnscanner",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/17576282/"
+  },
+  {
+   "id": "b-team",
+   "bereich": "team",
+   "titel": "Mit etwas Abstand",
+   "symbol": "leute",
+   "karten": [
+    "„Ich schaffe das nie“ klingt anders als „Der Kritiker meint, das klappt nie“. Der zweite Satz hat Abstand.",
+    "In mehreren Versuchen sollten Menschen vor einer aufregenden Aufgabe über sich nachdenken: die einen mit „ich“, die anderen mit ihrem Namen oder „du“. Die zweite Gruppe war weniger belastet und trat besser auf.",
+    "Untersucht war Lampenfieber, nicht Essen. Dass eine Stimme mit eigenem Namen bei dir ähnlich wirkt, ist unsere Vermutung."
+   ],
+   "frage": "Was half in den Versuchen?",
+   "optionen": [
+    "Möglichst oft „ich“ sagen",
+    "Mit etwas Abstand über sich nachdenken",
+    "Gar nicht nachdenken"
+   ],
+   "richtig": 1,
+   "erklaerung": "Abstand in der Sprache half den Versuchsgruppen. Auf das Innere Team ist das übertragen, nicht geprüft.",
+   "quellen": [
+    "E21"
+   ],
+   "beleg": "Kross u. a. 2014, sieben Studien",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/24467424/"
+  },
+  {
+   "id": "b-alltag",
+   "bereich": "alltag",
+   "titel": "Wenn, dann",
+   "symbol": "haken",
+   "karten": [
+    "Ein Vorsatz sagt, was du willst. Ein Wenn-dann-Satz sagt, wann und wo: „Wenn ich die Jacke aufhänge, dann stelle ich Wasser auf.“",
+    "Eine Auswertung vieler Studien fand: Mit solchen Sätzen erreichen Menschen ihre Vorhaben deutlich öfter.",
+    "Die Studien drehten sich um alle möglichen Ziele, nicht nur ums Essen."
+   ],
+   "frage": "Welcher Satz ist ein Wenn-dann?",
+   "optionen": [
+    "Ich will mehr für mich tun",
+    "Wenn der Wecker klingelt, strecke ich mich",
+    "Nächste Woche wird alles anders"
+   ],
+   "richtig": 1,
+   "erklaerung": "Er nennt einen Auslöser und eine Handlung.",
+   "quellen": [
+    "E6"
+   ],
+   "beleg": "Gollwitzer und Sheeran 2006, Auswertung vieler Studien",
+   "beleg_url": "https://doi.org/10.1016/S0065-2601(06)38002-1"
+  },
+  {
+   "id": "b-kueche",
+   "bereich": "kueche",
+   "titel": "Mehr auf dem Teller",
+   "symbol": "teller",
+   "karten": [
+    "Obst und Gemüse enthalten viel Wasser. Sie füllen den Teller, ohne viel Energie mitzubringen.",
+    "In einer Studie über ein Jahr aßen Frauen, die mehr davon dazunahmen, der Menge nach mehr als eine Vergleichsgruppe und hatten trotzdem seltener Hunger.",
+    "Beide Gruppen aßen außerdem weniger Fett, und es waren nur Frauen. Für dich heißt das vor allem: dazulegen statt wegstreichen."
+   ],
+   "frage": "Was berichteten die Frauen mit mehr Obst und Gemüse?",
+   "optionen": [
+    "Weniger Hunger",
+    "Mehr Hunger",
+    "Keinen Appetit mehr"
+   ],
+   "richtig": 0,
+   "erklaerung": "Sie aßen mehr Menge und waren seltener hungrig.",
+   "quellen": [
+    "E1"
+   ],
+   "beleg": "Ello-Martin u. a. 2007, Studie über ein Jahr",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/17556681/"
+  },
+  {
+   "id": "b-bewegung",
+   "bereich": "bewegung",
+   "titel": "Bewegung bei Schmerzen",
+   "symbol": "berg",
+   "karten": [
+    "Wenn etwas wehtut, liegt Stillhalten nahe.",
+    "Eine große Übersicht über Studien mit Menschen, die lange Schmerzen haben, fand: Bewegung kann die Beweglichkeit im Alltag verbessern, manchmal auch die Schmerzen. Schäden kamen kaum vor, am ehesten vorübergehender Muskelkater.",
+    "Die Studien waren klein und die Belege schwach. Welche Bewegung zu dir passt, weiß deine Ärztin oder Physio besser als diese App."
+   ],
+   "frage": "Wie sicher sind die Ergebnisse?",
+   "optionen": [
+    "Völlig sicher",
+    "Eher schwach, aber mit wenig Risiko",
+    "Bewegung schadet bei Schmerzen"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Forschenden nennen die Belege schwach und die Nebenwirkungen selten.",
+   "quellen": [
+    "E22"
+   ],
+   "beleg": "Geneen u. a. 2017, Cochrane-Übersicht",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/28436583/"
+  },
+  {
+   "id": "b-menschen",
+   "bereich": "menschen",
+   "titel": "Warum Bemerkungen nicht anspornen",
+   "symbol": "schild",
+   "karten": [
+    "Manche glauben, eine Bemerkung über den Körper sei ein Ansporn.",
+    "Eine Übersicht über die Forschung sagt etwas anderes: Abwertung wegen der Figur hängt mit Essanfällen und ausgelassenen Mahlzeiten zusammen. In Versuchen aßen Menschen danach mehr.",
+    "Wie gut die Versuche das echte Leben treffen, ist offen. Klar ist: Wenn dich so ein Satz aus der Bahn wirft, liegt das nicht an mangelndem Charakter."
+   ],
+   "frage": "Was bewirken abwertende Bemerkungen laut der Übersicht eher?",
+   "optionen": [
+    "Sie spornen an",
+    "Sie machen das Essen schwieriger",
+    "Sie haben keine Folgen"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Befunde zeigen mehr Probleme beim Essen, nicht weniger.",
+   "quellen": [
+    "E23"
+   ],
+   "beleg": "Vartanian und Porter 2016, Forschungsübersicht",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/26829371/"
+  },
+  {
+   "id": "b-wichtig",
+   "bereich": "wichtig",
+   "titel": "Was dich dranbleiben lässt",
+   "symbol": "stern",
+   "karten": [
+    "Man kann etwas tun, weil man muss, oder weil es einem etwas gibt.",
+    "Eine Übersicht über 66 Studien zu Bewegung fand: Wer aus eigenem Antrieb dabei ist, bewegt sich eher. Auf lange Sicht zählt besonders, ob es Freude macht.",
+    "Untersucht war Sport, und viele Studien waren nur Momentaufnahmen. Die Frage „Was daran gefällt mir?“ lohnt sich trotzdem."
+   ],
+   "frage": "Was half beim langfristigen Dranbleiben besonders?",
+   "optionen": [
+    "Druck",
+    "Freude an der Sache",
+    "Ein strenger Plan"
+   ],
+   "richtig": 1,
+   "erklaerung": "Freude hing am stärksten mit dem Dranbleiben zusammen.",
+   "quellen": [
+    "E24"
+   ],
+   "beleg": "Teixeira u. a. 2012, Übersicht über 66 Studien",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/22726453/"
   }
  ]
 }

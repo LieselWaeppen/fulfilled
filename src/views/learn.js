@@ -24,7 +24,7 @@ export function renderModal({ inhalte, ui }) {
   } else {
     body = `<h3>${esc(l.frage)}</h3>` + l.optionen.map((o, i) =>
       `<button class="opt ${m.antwort == null ? '' : i === l.richtig ? 'ok' : i === m.antwort ? 'bad' : ''}" data-act="learn:antwort" data-i="${i}" ${m.antwort != null ? 'disabled' : ''}>${esc(o)}</button>`).join('') +
-      (m.antwort != null ? `<div class="quote">${esc(l.erklaerung)}</div><button class="block" data-act="learn:fertig">${t('learn.fertig')}</button>` : '');
+      (m.antwort != null ? `<div class="quote">${esc(l.erklaerung)}</div>${l.beleg ? `<p class="mute">${t('learn.beleg')} <a href="${esc(l.beleg_url)}" target="_blank" rel="noopener noreferrer">${esc(l.beleg)}</a></p>` : ''}<button class="block" data-act="learn:fertig">${t('learn.fertig')}</button>` : '');
   }
   return sheet(`${icon(l.symbol, { groesse: 22 })} ${esc(l.titel)}`, `<div style="margin-top:12px">${body}</div>`, 'learn:schliessen');
 }
