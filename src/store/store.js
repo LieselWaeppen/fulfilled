@@ -47,6 +47,7 @@ export function defaultState() {
     },
     standort: [],                // frühere Standortbestimmung (bis Version 2), wird nur noch aufbewahrt
     lernpfad: leererLernpfad(),
+    einschub: null,              // angehefteter Einschub: { id, seit }
     strategien: [],              // siehe docs/09, ST-1
     begleitung: [],              // gemerkte "Gerade jetzt"-Momente (optional)
     hinweise: { letzterHinweis: null },

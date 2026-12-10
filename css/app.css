@@ -135,3 +135,7 @@ h3 .ic{padding:4px}
 .beet .ic .f{fill:none}
 .beet .ic.da{color:var(--brand-d)}.beet .ic.da .f{fill:var(--brand);fill-opacity:.35}
 .beet .ic.mehr{color:var(--brand-d)}.beet .ic.mehr .f{fill:var(--brand-d);fill-opacity:.5}
+/* Einschübe: angeheftete Karte, Schritte im Dialog, wartende Aufgabe */
+.card.einschub{border:2px solid var(--brand)}
+.einschub-teil{border-top:1px solid var(--line);padding:12px 0}
+.task.wartet{opacity:.6}

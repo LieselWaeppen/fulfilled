@@ -1,5 +1,5 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v56';
+const CACHE = 'fulfilled-v57';
 const DATEIEN = [
   './', 'index.html', 'favicon.ico', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
@@ -8,7 +8,7 @@ const DATEIEN = [
   'src/rules/zufall.js', 'src/rules/eintrag.js', 'src/rules/gewichtsindex.js', 'src/rules/naehrstoffe.js', 'src/rules/hunger.js', 'src/rules/planer.js', 'src/rules/einkauf.js', 'src/rules/saison.js', 'src/rules/offsuche.js', 'src/rules/lektion.js', 'src/rules/challenge.js', 'src/rules/lernpfad.js', 'src/rules/kochen.js', 'src/rules/wg.js', 'src/rules/haeufig.js', 'src/rules/darm.js', 'src/rules/wochenblick.js',
   'src/store/store.js',
   'src/views/home.js', 'src/views/diary.js', 'src/views/now.js', 'src/views/learn.js', 'src/views/me.js', 'src/views/plan.js', 'src/views/kochen.js', 'src/views/start.js', 'src/views/weg.js', 'src/views/rituale.js', 'src/views/entdecken.js', 'src/views/sperre.js',
-  'content/lessons.json', 'content/situations.json', 'content/strategies-start.json', 'content/challenges.json', 'content/einstieg.json', 'content/buehne.json', 'content/rueckblick.json', 'content/lernpfad.json', 'content/bausteine.json', 'content/gerichte.json', 'content/wg.json', 'content/tasks/phase-1.json',
+  'content/lessons.json', 'content/situations.json', 'content/strategies-start.json', 'content/challenges.json', 'content/einstieg.json', 'content/buehne.json', 'content/rueckblick.json', 'content/lernpfad.json', 'content/bausteine.json', 'content/gerichte.json', 'content/wg.json', 'content/einschuebe.json', 'content/tasks/phase-1.json',
   'data/foods.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)).then(() => self.skipWaiting())));

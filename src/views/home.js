@@ -80,6 +80,29 @@ function challengeDialog({ c, s }) {
   return sheet(esc(c.titel), `${punkte(s)}<div class="mute">${t('home.challenge_stand', { n: s.geschafft, m: s.anzahl })}</div><ol class="schritte">${zeilen}</ol>${ende}`, 'home:challengeSchliessen');
 }
 
+// Einschübe (docs/13): selbst gezogen über den Link unter der Tagesaufgabe; angeheftet stehen sie oben auf „Heute“.
+const einschubVon = (inhalte, id) => inhalte.einschuebe?.find((e) => e.id === id);
+
+function einschubKarte(state, inhalte) {
+  const e = einschubVon(inhalte, state.einschub?.id);
+  if (!e) return '';
+  return `<div class="card einschub"><span class="tag">${t('einschub.titel', { name: esc(e.name) })}</span><p style="margin:6px 0">${t('einschub.wartet')}</p>
+    <div class="row wrap"><button class="ghost" data-act="home:einschubOeffnen" data-id="${esc(e.id)}">${t('einschub.oeffnen')}</button><button class="link" data-act="home:einschubBeenden">${t('einschub.beenden')}</button></div></div>`;
+}
+
+function einschubWahl(inhalte) {
+  const knoepfe = inhalte.einschuebe.map((e) => `<button class="opt" data-act="home:einschubOeffnen" data-id="${esc(e.id)}"><b>${esc(e.name)}</b><br><span class="mute">${esc(e.unter)}</span></button>`).join('');
+  return sheet(t('einschub.wahl'), knoepfe, 'home:einschubSchliessen');
+}
+
+function einschubDialog(state, e) {
+  const teile = e.teile.map((x) => `<div class="einschub-teil"><span class="tag">${esc(x.wann)}</span><div>${esc(x.text)}</div></div>`).join('');
+  const knopf = state.einschub?.id === e.id
+    ? `<button class="block ghost" data-act="home:einschubBeenden">${t('einschub.beenden')}</button>`
+    : `<button class="block" data-act="home:einschubAnheften" data-id="${esc(e.id)}">${t('einschub.anheften')}</button>`;
+  return sheet(esc(e.name), `<p class="mute">${esc(e.unter)} ${t('einschub.nimm')}</p>${teile}${knopf}`, 'home:einschubSchliessen');
+}
+
 function kochBlock(state) {
   const w = wahlHeute(state);
   return `<div class="card">${w ? wahlInhalt(w) : ''}<button class="block btn-icon" style="margin-top:0" data-act="main:nav" data-v="kochen">${icon('kochmuetze', { groesse: 20 })} ${t('kochen.titel')}</button></div>`;
@@ -144,16 +167,22 @@ export function render({ state, inhalte }) {
   const stunde = new Date().getHours();
   const gruss = stunde < 11 ? t('home.morgen') : stunde < 18 ? t('home.tag') : t('home.abend');
 
+  const angeheftet = einschubVon(inhalte, state.einschub?.id);
+  const einschubLink = !angeheftet && inhalte.einschuebe?.length
+    ? `<button class="link" style="padding-left:0" data-act="home:einschubWahl">${t('einschub.link')}</button>` : '';
+
   const aufgabe = a.aufgabe
-    ? `<div class="task"><button class="tick ${a.erledigt ? 'on' : ''}" data-act="home:aufgabe" aria-label="${t('home.erledigt_markieren')}" aria-pressed="${a.erledigt}">${a.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
+    ? `<div class="task ${angeheftet ? 'wartet' : ''}"><button class="tick ${a.erledigt ? 'on' : ''}" data-act="home:aufgabe" aria-label="${t('home.erledigt_markieren')}" aria-pressed="${a.erledigt}">${a.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
         <div class="grow"><span class="tag">${t('typ.' + a.aufgabe.typ)} · ${t('home.tag_nr', { n: a.aufgabe.position })}</span>
         ${a.aufgabe.baustein ? `<div class="mute">${esc(bereichName(inhalte, a.aufgabe.baustein.bereich))} · ${esc(inhalte.einstieg.stufen[a.aufgabe.baustein.stufe - 1].name)}</div>` : ''}
         <h3>${esc(a.aufgabe.text)}</h3>
         ${a.aufgabe.frage ? `<label for="notiz">${esc(a.aufgabe.frage)}</label><textarea id="notiz" data-input="home:notiz" placeholder="${t('home.notiz_platzhalter')}">${esc(state.notizen[t0] || '')}</textarea>` : ''}
+        ${einschubLink}
         </div></div>`
     : `<div class="mute">${t('home.programm_ende')}</div>`;
 
   return `${hinweisKarte(state)}
+  ${einschubKarte(state, inhalte)}
   <div class="card"><div class="row"><div class="ring">${ring(kcal, state.settings.budget)}<div class="mid"><b>${Math.abs(rest)}</b><span class="mute">${rest >= 0 ? t('home.uebrig') : t('home.drueber')}</span></div></div>
     <div class="grow"><h2>${gruss}</h2><div class="mute">${t('home.neuanfang')}${liste.length ? '' : ' ' + t('home.noch_nichts')}</div>
     <div style="margin-top:10px">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
@@ -183,6 +212,11 @@ export function renderModal({ state, inhalte, ui }) {
   if (m.typ === 'challenge') {
     const x = aktiveChallenge(state, inhalte);
     return x ? challengeDialog(x) : '';
+  }
+  if (m.typ === 'einschubWahl') return einschubWahl(inhalte);
+  if (m.typ === 'einschub') {
+    const e = einschubVon(inhalte, m.id);
+    return e ? einschubDialog(state, e) : '';
   }
   if (m.typ === 'willkommen') {
     return `<div class="sheet"><div class="box" role="dialog" aria-modal="true"><h2>${t('willkommen.titel')}</h2>
@@ -239,6 +273,18 @@ export const actions = {
   challengeAbbrechen: ({ store, setUi }) => {
     setUi({ modal: null });
     store.update((s) => { s.fortschritt.challenges.aktiv = null; });
+  },
+  einschubWahl: ({ setUi }) => setUi({ modal: { von: 'home', typ: 'einschubWahl' } }),
+  einschubOeffnen: ({ setUi }, el) => setUi({ modal: { von: 'home', typ: 'einschub', id: el.dataset.id } }),
+  einschubSchliessen: ({ setUi }) => setUi({ modal: null }),
+  einschubAnheften: ({ store, setUi }, el) => {
+    setUi({ modal: null });
+    store.update((s) => { s.einschub = { id: el.dataset.id, seit: heute() }; });
+    window.scrollTo(0, 0);
+  },
+  einschubBeenden: ({ store, setUi }) => {
+    setUi({ modal: null });
+    store.update((s) => { s.einschub = null; });
   },
   quiz: ({ state, setUi }) => { setUi({ ansicht: 'start', start: neuerStart(state) }); window.scrollTo(0, 0); },
   quizSpaeter: ({ store }) => store.update((s) => { s.lernpfad.spaeter = heute(); }),

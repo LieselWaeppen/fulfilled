@@ -1,0 +1,35 @@
+{
+ "_hinweis": "Einschübe (docs/13): selbst gezogen, wenn gerade etwas anderes los ist. Je drei kurze Schritte.",
+ "einschuebe": [
+  {
+   "id": "rueckschlag",
+   "name": "Rückschlag",
+   "unter": "Etwas ist schiefgelaufen.",
+   "teile": [
+    { "wann": "Jetzt", "text": "Mach das Fenster auf und trink ein paar Schlucke. Mehr muss gerade nicht passieren." },
+    { "wann": "Die nächste Mahlzeit", "text": "Sie findet normal statt. Nachzuholen oder einzusparen gibt es nichts." },
+    { "wann": "Später, wenn du magst", "text": "Was war vorher los? Ein Stichwort, wie im Wetterbericht, ohne Schuldige." }
+   ]
+  },
+  {
+   "id": "reise",
+   "name": "Reise",
+   "unter": "Du bist bald weg oder schon unterwegs.",
+   "teile": [
+    { "wann": "Davor", "text": "Pack eine Sache zu essen ein, die du wirklich magst." },
+    { "wann": "Unterwegs", "text": "Such dir eine einzige Gewohnheit aus, die mitreist. Die anderen haben Urlaub." },
+    { "wann": "Wieder zu Hause", "text": "Erst ankommen, Schuhe aus. Morgen geht es da weiter, wo du warst." }
+   ]
+  },
+  {
+   "id": "feier",
+   "name": "Feier",
+   "unter": "Viele Leute, viel Essen, vielleicht Kommentare.",
+   "teile": [
+    { "wann": "Davor", "text": "Wer sitzt auf deiner Seite? Und wie kommst du ohne Worte raus: Wasser holen, Balkon, Handy?" },
+    { "wann": "Dabei", "text": "Such dir das Beste vom Buffet aus und setz dich damit hin." },
+    { "wann": "Danach", "text": "Bequeme Hose, etwas Warmes. Auswerten ist nicht nötig." }
+   ]
+  }
+ ]
+}

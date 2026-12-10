@@ -6,6 +6,9 @@ const DE = {
   'nav.heute': 'Heute', 'nav.tagebuch': 'Tagebuch', 'nav.jetzt': 'Jetzt', 'nav.lernen': 'Lernen', 'nav.ich': 'Ich',
   'fehler.inhalte': 'Die Inhalte konnten nicht geladen werden.',
 
+  'einschub.link': 'Gerade ist was anderes los', 'einschub.wahl': 'Was ist los?', 'einschub.nimm': 'Nimm, was gerade passt.',
+  'einschub.anheften': 'Bis auf Weiteres anheften', 'einschub.titel': 'Einschub: {name}', 'einschub.wartet': 'Deine Aufgabe wartet. Nichts verfällt.',
+  'einschub.oeffnen': 'Öffnen', 'einschub.beenden': 'Einschub beenden',
   'home.morgen': 'Guten Morgen', 'home.tag': 'Hallo', 'home.abend': 'Guten Abend',
   'home.uebrig': 'kcal übrig', 'home.drueber': 'kcal drüber',
   'home.noch_nichts': 'Noch nichts eingetragen. Fang einfach mit dem nächsten Bissen an.',
