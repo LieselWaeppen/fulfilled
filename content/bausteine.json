@@ -1512,6 +1512,222 @@
    "Plan ein Essen mit deinen Lieblingsmenschen.",
    "Schreib auf, was du anderen nicht mehr erklären wirst.",
    "Wie bist du jetzt unter Leuten?"
+  ],
+  "wichtig-1-1": [
+   "Was hat heute gut gerochen?",
+   "Merk dir eine Kleinigkeit, die du angeschaut hast, länger als nötig.",
+   "Welches Geräusch war heute angenehm? Stille zählt als Geräusch.",
+   "Was hast du heute angefasst, das sich gut anfühlt: Stoff, Holz, Fell, warme Tasse?",
+   "Welcher Bissen oder Schluck war der beste des Tages?",
+   "Hast du heute gelächelt, ohne dass es jemand verlangt hat? Wobei?",
+   "Was Angenehmes passiert bei dir öfter, als du dachtest?"
+  ],
+  "wichtig-1-2": [
+   "Wo ist die letzte freie Stunde geblieben? Eine Vermutung.",
+   "Was tust du, wenn niemand etwas von dir will? Beobachten, nicht verbessern.",
+   "Bei welcher Sache hast du zuletzt die Uhr vergessen?",
+   "Was machst du in freien Momenten, das hinterher schal schmeckt?",
+   "Was hinterlässt dich satt, ohne Essen zu sein?",
+   "Worauf freust du dich in dieser Woche, und sei es die frische Bettwäsche?",
+   "Welche Art freier Zeit tut dir tatsächlich gut?"
+  ],
+  "wichtig-1-3": [
+   "Worüber hast du dich heute aufgeregt? Dahinter steckt oft etwas, das dir wichtig ist.",
+   "Wen hast du in letzter Zeit bewundert, und wofür?",
+   "Was würdest du verteidigen, auch wenn alle anderer Meinung wären?",
+   "Welche Sache machst du gründlich, obwohl niemand kontrolliert?",
+   "Was hast du als Kind stundenlang getan?",
+   "Wofür hättest du gern mehr Platz: Ruhe, Unsinn, Natur, Können, Nähe, etwas anderes?",
+   "Nenn ein Wort für das, was dir wichtig ist."
+  ],
+  "wichtig-1-4": [
+   "Welches Essen magst du wirklich, ganz unabhängig davon, was man davon halten soll?",
+   "Was isst du nur, weil es da ist, ohne es besonders zu mögen?",
+   "Wann hat eine Mahlzeit zuletzt so geschmeckt, dass du kurz still warst?",
+   "Welche Zutat darf bei dir nie fehlen?",
+   "Gibt es ein Essen mit Geschichte, bei dem du an jemanden denkst?",
+   "Knusprig oder weich, heiß oder kalt: Was ist heute dein Lager?",
+   "Was schmeckt dir so richtig?"
+  ],
+  "wichtig-1-5": [
+   "Wenn sich bei dir etwas ändert: Was davon wäre schade zu verlieren? Eine Sache.",
+   "Welche Gemütlichkeit willst du unbedingt behalten?",
+   "Was kostet dich gerade am meisten Kraft, ohne dir etwas zu geben?",
+   "Wer in deinem Leben fände eine Veränderung an dir unbequem?",
+   "Welche Ausrede magst du am liebsten? Die gute darf in die Vitrine.",
+   "Was gibt dir der Abend auf dem Sofa, ehrlich betrachtet?",
+   "Was an deinem jetzigen Leben soll bleiben?"
+  ],
+  "wichtig-1-6": [
+   "Leg drei Dinge nebeneinander, die dir Freude machen, als Gegenstände oder Zettel.",
+   "Welches davon kam in den letzten Tagen vor?",
+   "Welches wartet schon länger?",
+   "Mach ein Foto von etwas, das für „wichtig“ steht.",
+   "Erzähl jemandem von einer Freude, die ein bisschen schrullig ist.",
+   "Frag die andere Hälfte, wobei du ihrer Meinung nach aufblühst.",
+   "Was weißt du jetzt darüber, was dir guttut?"
+  ],
+  "wichtig-2-1": [
+   "Iss ein Stück von etwas, das du liebst, im Sitzen und ohne Bildschirm. Nur dieses eine Stück lang.",
+   "Nimm für ein gewöhnliches Getränk das schönste Glas.",
+   "Leg dich in eine Sonnenstelle oder unter eine Lampe, wie eine Katze, zwei Minuten.",
+   "Hör ein Lied ganz, ohne nebenbei etwas zu tun.",
+   "Zieh etwas an, das sich auf der Haut gut anfühlt, auch wenn niemand es sieht.",
+   "Bring etwas Blühendes, Grünes oder Buntes an deinen Platz.",
+   "Welcher kleine Genuss hat sich am meisten gelohnt?"
+  ],
+  "wichtig-2-2": [
+   "Reservier zwei Minuten für eine Sache, die zu nichts nütze ist.",
+   "Blätter in etwas, das lange im Regal stand.",
+   "Kritzel, summ oder knete, bis der Wecker klingelt, und wirf das Ergebnis ruhig weg.",
+   "Schau zwei Minuten in den Himmel.",
+   "Probier etwas, das du mit zehn toll fandest.",
+   "Räum einen winzigen Platz frei, der nur für Vergnügen da ist.",
+   "Was Nutzloses war erstaunlich gut?"
+  ],
+  "wichtig-2-3": [
+   "Sag heute zu einer Sache Ja, auf die du nur aus Bequemlichkeit verzichtet hättest.",
+   "Sag zu einer Nein, die du nur aus Höflichkeit tun würdest.",
+   "Gib deinem wichtigen Wort eine Handlung, zwei Minuten lang.",
+   "Kauf, pflück oder borg dir etwas Kleines, das nur dir gefällt.",
+   "Zeig an einer Stelle eine Meinung, die du sonst schluckst.",
+   "Mach etwas absichtlich mittelmäßig und genieß die gesparte Mühe.",
+   "Wo hast du nach deinem eigenen Geschmack gehandelt?"
+  ],
+  "wichtig-2-4": [
+   "Ruf jemanden an, nur weil du Lust auf die Stimme hast.",
+   "Teil heute etwas Leckeres und schau der anderen Person beim Kosten zu.",
+   "Schlag ein Mini-Ritual vor, etwa Tee auf dem Balkon.",
+   "Spielt etwas, zwei Minuten reichen für Schere-Stein-Papier um den Abwasch.",
+   "Sag jemandem, welchen Moment mit ihm oder ihr du gern hattest.",
+   "Mach gemeinsam etwas Albernes.",
+   "Welche Freude war zu zweit größer?"
+  ],
+  "wichtig-2-5": [
+   "Probier einen Tausch: Zwei Minuten Handy gegen zwei Minuten von etwas auf deiner Freudenliste.",
+   "Lass eine Pflicht um zehn Minuten warten und schau, ob die Welt es merkt.",
+   "Lass etwas auf dem Teller liegen, das dir nicht schmeckt, und nimm dir mehr vom Guten.",
+   "Geh zwei Minuten früher aus etwas raus, das dich langweilt.",
+   "Leg Geld, Zeit oder Platz für eine Freude beiseite, in kleiner Menge.",
+   "Stell dir vor, was die Veränderung dich kostet, und such einen Trostpreis dafür.",
+   "Was hast du eingetauscht, und war es ein guter Handel?"
+  ],
+  "wichtig-2-6": [
+   "Wiederhol den Genuss, an den du noch denkst.",
+   "Gib ihm eine Zutat mehr: Kissen, Kerze, Gesellschaft.",
+   "Streich einen Versuch, der sich nach Hausaufgabe angefühlt hat.",
+   "Schreib eine Freudenkarte mit fünf Einträgen.",
+   "Häng sie dorthin, wo freie Zeit sonst versickert.",
+   "Zieh mit geschlossenen Augen einen Eintrag und mach ihn.",
+   "Was bleibt auf deiner Karte stehen?"
+  ],
+  "wichtig-3-1": [
+   "Leg für diese Woche eine halbe Stunde fest, die dir gehört, mit Wochentag und Uhrzeit.",
+   "Schreib sie in den Kalender, mit einem Namen, der wichtig klingt.",
+   "Bereite vor, was du dafür brauchst.",
+   "Heute zwei Minuten Vorschuss auf diese halbe Stunde.",
+   "Hat jemand danach gegriffen? Übe den Satz „Da kann ich nicht“.",
+   "Falls sie ausfällt, trag sofort eine neue ein.",
+   "Hat die Zeit überlebt?"
+  ],
+  "wichtig-3-2": [
+   "Such eine Mahlzeit aus, die in dieser Woche die schöne wird.",
+   "Besorg dafür eine Sache, die du besonders magst.",
+   "Deck eine Minute lang mit Liebe.",
+   "Die ersten Bissen ohne Unterbrechung. Das Telefon kann warten.",
+   "Sag am Tisch, was dir gerade schmeckt.",
+   "Bei einer eiligen Mahlzeit: nimm dir einen einzigen schönen Bissen heraus.",
+   "Wie war die schöne Mahlzeit?"
+  ],
+  "wichtig-3-3": [
+   "Such an einem vollen Tag die kleinste Freude, die noch reinpasst.",
+   "Mach sie, bevor die To-do-Liste fertig ist. Die wird es ohnehin nie.",
+   "Verbinde eine Pflicht mit etwas Schönem, Hörbuch beim Abwasch.",
+   "Nimm den längeren, schöneren Weg, wenn er nur zwei Minuten kostet.",
+   "Halte am Abend kurz inne: Was war heute meins?",
+   "Leg die Freude für morgen schon bereit.",
+   "Was ging selbst an einem engen Tag?"
+  ],
+  "wichtig-3-4": [
+   "Welche Zusage steht an, die du nur aus Gewohnheit gibst?",
+   "Antworte mit „Ich überleg es mir“ und überleg wirklich.",
+   "Sag eine Kleinigkeit ab, kurz und freundlich.",
+   "Trag in die frei gewordene Lücke sofort etwas ein, das dir gefällt.",
+   "Könnte jemand enttäuscht sein? Hol dir etwas Warmes und lass es so stehen.",
+   "Sag zu etwas Verlockendem begeistert Ja.",
+   "Was hat dein Nein möglich gemacht?"
+  ],
+  "wichtig-3-5": [
+   "Was kostet dich das Neue gerade: Zeit, Bequemlichkeit, Gewohnheit? Nenn den Preis laut.",
+   "Lohnt er sich heute? Nein ist eine zulässige Antwort.",
+   "Such für etwas Verlorenes einen Ersatz, der ähnlich guttut.",
+   "Gönn dir bewusst eine alte Gewohnheit, mit Vergnügen und ohne Nachspiel.",
+   "Frag jemanden, was ihn oder sie eine Veränderung gekostet hat.",
+   "Mach eine Sache leichter, die zu teuer geworden ist.",
+   "Welcher Preis ist in Ordnung, welcher zu hoch?"
+  ],
+  "wichtig-3-6": [
+   "Welche Freude passiert jetzt, ohne dass du sie planst?",
+   "Welche braucht noch einen Termin? Gib ihr einen.",
+   "Schau auf deine Freudenkarte und ersetze, was verblasst ist.",
+   "Verteidige heute deine Zeit gegen eine nette, aber unwichtige Anfrage.",
+   "Verlänger einen Genuss um eine Minute.",
+   "Lade jemanden in eine deiner Freuden ein.",
+   "Wofür hältst du inzwischen selbstverständlich Platz frei?"
+  ],
+  "wichtig-4-1": [
+   "Schreib drei Wörter auf, nach denen du gern leben würdest.",
+   "Streich eins. Die zwei anderen haben jetzt mehr Luft.",
+   "Woran würde man in deiner Küche das erste erkennen?",
+   "Woran an einem Dienstagabend das zweite?",
+   "Tu heute etwas, das zu einem davon passt.",
+   "Erklär einem Menschen eins deiner Wörter.",
+   "Welche zwei Wörter sind es geworden?"
+  ],
+  "wichtig-4-2": [
+   "Plan deinen freien Nachmittag, wie du ihn gern hättest, in drei Stationen.",
+   "Welche Station geht schon diese Woche?",
+   "Mach eine Kostprobe von zwei Minuten.",
+   "Wer darf mit, wer muss draußen bleiben?",
+   "Trag den Nachmittag ein.",
+   "Bau eine Lücke ein, in der gar nichts stattfindet.",
+   "Wie war dein Nachmittag, oder wie wird er?"
+  ],
+  "wichtig-4-3": [
+   "Was wolltest du immer schon können, ganz ohne Nutzen?",
+   "Sieh nach, was der erste Schritt wäre.",
+   "Mach ihn, auch stümperhaft.",
+   "Zeig jemandem das stümperhafte Ergebnis mit Stolz.",
+   "Entscheide, ob es weitergeht oder ob das Ausprobieren schon die Freude war.",
+   "Merk dir die nächste Neugier, die vorbeikommt.",
+   "Was hast du angefangen?"
+  ],
+  "wichtig-4-4": [
+   "Erfinde ein eigenes Ritual für den Wochenbeginn oder das Wochenende.",
+   "Gib ihm einen Gegenstand: eine bestimmte Tasse, ein Lied, ein Licht.",
+   "Probier es heute in klein.",
+   "Ändere, was sich gestellt anfühlt.",
+   "Weih jemanden ein oder halte es geheim.",
+   "Leg fest, was passiert, wenn es ausfällt: nichts Schlimmes, nämlich was?",
+   "Wie geht dein Ritual?"
+  ],
+  "wichtig-4-5": [
+   "Wofür würdest du in diesem Jahr anderes absagen?",
+   "Was müsste dafür konkret weichen?",
+   "Sag einem Menschen, dass dir das ernst ist.",
+   "Sag eine Sache ab, um Platz zu machen.",
+   "Nutz den Platz sofort, wenigstens zwei Minuten.",
+   "Rechne mit Widerstand und leg bereit, was dich dann stärkt.",
+   "Wofür hast du Platz erkämpft?"
+  ],
+  "wichtig-4-6": [
+   "Ein freier Nachmittag, einfach so, wie in der Frage vom Anfang. Was machst du damit?",
+   "Welche Freude aus den letzten Monaten möchtest du nicht mehr hergeben?",
+   "Schreib dir eine Postkarte mit einem Vorschlag für schlechte Wochen und leg sie weg.",
+   "Bedank dich bei jemandem, der dir Platz gelassen hat.",
+   "Tu heute das, was dir am meisten Spaß macht, ohne Begründung.",
+   "Such dir aus, worauf du als Nächstes neugierig bist.",
+   "Was ist dir wichtig geworden?"
   ]
  }
 }
