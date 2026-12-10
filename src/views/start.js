@@ -45,8 +45,10 @@ export function render({ state, inhalte, ui }) {
   const ab = abBlock(state.fortschritt.programm);
   const entwurf = { ...state.lernpfad, quiz: [...state.lernpfad.quiz, { abBlock: ab, stufen: m.stufen, fokus: m.fokus }] };
   const { folge } = simuliere(entwurf, bereicheVon(inhalte), ab + 8);
+  // Wo ein Bereich beim Start dieses Ergebnisses steht (gilt für „Weiß ich nicht“)
+  const { stand } = simuliere(state.lernpfad, bereicheVon(inhalte), ab);
   return `<div class="card"><h2>${t('start.hier')}</h2><p class="mute">${t('start.hier_text')}</p>
-    ${E.fragen.map((f) => { const s = E.stufen[(m.stufen[f.bereich] || 1) - 1]; return `<div class="entry"><div class="grow"><b>${esc(f.name)}</b><div class="mute">${esc(s.name)}: ${esc(s.bedeutet)}</div></div><button class="link" data-act="start:aendern" data-b="${esc(f.bereich)}" aria-label="${t('start.aendern_fuer', { name: esc(f.name) })}">${t('start.aendern')}</button></div>`; }).join('')}</div>
+    ${E.fragen.map((f) => { const s = E.stufen[(m.stufen[f.bereich] || stand[f.bereich].stufe) - 1]; return `<div class="entry"><div class="grow"><b>${esc(f.name)}</b><div class="mute">${esc(s.name)}: ${esc(s.bedeutet)}</div></div><button class="link" data-act="start:aendern" data-b="${esc(f.bereich)}" aria-label="${t('start.aendern_fuer', { name: esc(f.name) })}">${t('start.aendern')}</button></div>`; }).join('')}</div>
     <div class="card"><h2>${t('start.themen')}</h2><p class="mute">${t('start.themen_text')}</p>${folge.slice(ab).map((b) => `<div class="entry"><span class="mute">${t('start.woche', { n: b.i + 5 })}</span><span class="grow">${esc(bereichName(inhalte, b.bereich))}${b.vorne ? ' · ' + t('start.vorrang') : ''}</span></div>`).join('')}
     ${knoepfe(true, t('start.los'))}</div>`;
 }
@@ -87,7 +89,7 @@ export const actions = {
   },
   antwort: (ctx, el) => {
     const m = aktuell(ctx), E = ctx.inhalte.einstieg, w = Number(el.dataset.w);
-    const stufen = { ...m.stufen, [E.fragen[m.i].bereich]: w || 1 };
+    const stufen = { ...m.stufen, [E.fragen[m.i].bereich]: w }; // 0 = „Weiß ich nicht“
     setze(ctx, m.i < E.fragen.length - 1 ? { stufen, i: m.i + 1 } : { stufen, teil: 'fokus' });
     nachOben();
   },
@@ -97,7 +99,7 @@ export const actions = {
   },
   aendern: (ctx, el) => {
     const m = aktuell(ctx), b = el.dataset.b;
-    setze(ctx, { stufen: { ...m.stufen, [b]: ((m.stufen[b] || 1) % 4) + 1 } });
+    setze(ctx, { stufen: { ...m.stufen, [b]: ((m.stufen[b] || simuliere(ctx.state.lernpfad, bereicheVon(ctx.inhalte), abBlock(ctx.state.fortschritt.programm)).stand[b].stufe) % 4) + 1 } });
   },
   spaeter: ({ store, setUi }) => {
     store.update((s) => { s.lernpfad.spaeter = heute(); }, { silent: true });

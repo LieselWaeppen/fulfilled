@@ -37,6 +37,7 @@ export function fertigeBausteine(programm) {
  */
 export function simuliere(lernpfad, bereiche, anzahl) {
   const stand = Object.fromEntries(bereiche.map((id) => [id, { stufe: 1, schritte: 0, wochen: 0 }]));
+  const gesehen = {}; // je Bereich und Stufe der letzte Teil, damit beim Zurückgehen nichts wiederkommt
   let vorne = [], andere = [], v = 0, a = 0;
   const ordne = (fokus) => {
     const nachStufe = [...bereiche].sort((x, y) => stand[x].stufe - stand[y].stufe);
@@ -45,7 +46,7 @@ export function simuliere(lernpfad, bereiche, anzahl) {
   };
   const wende = (q) => {
     for (const id of bereiche) {
-      const s = q.stufen[id] || 1;
+      const s = q.stufen[id] || stand[id].stufe; // „Weiß ich nicht“ lässt den Bereich, wo er ist
       if (s !== stand[id].stufe) Object.assign(stand[id], { stufe: s, schritte: 0 });
     }
     ordne(q.fokus.filter((id) => bereiche.includes(id)));
@@ -60,7 +61,9 @@ export function simuliere(lernpfad, bereiche, anzahl) {
     const bereich = fest && stand[fest.bereich] ? fest.bereich : geplant;
     const z = stand[bereich];
     const stufe = fest?.stufe ?? z.stufe;
-    folge.push({ i, bereich, stufe, teil: z.schritte + 1, vorne: vorne.includes(bereich) });
+    const teil = (gesehen[`${bereich}-${stufe}`] || 0) + 1;
+    gesehen[`${bereich}-${stufe}`] = teil;
+    folge.push({ i, bereich, stufe, teil, vorne: vorne.includes(bereich) });
     // Stand nach diesem Baustein, abhängig von der Rückmeldung (ohne Antwort gilt „passt“)
     const r = lernpfad.rueckmeldung[i];
     z.wochen++;
@@ -80,8 +83,9 @@ export function lernAufgaben(lernpfad, inhalte) {
   const L = inhalte.lernpfad;
   return folge.flatMap((b) => tageVon(b.i).map((tag, k) => {
     const rueck = k === BAUSTEIN_TAGE - 1;
-    // Ausgeschriebener Baustein, sonst der vorläufige Wochenauftrag
-    const eigen = inhalte.bausteine?.[`${b.bereich}-${b.stufe}-${b.teil}`]?.[k];
+    // Ausgeschriebener Baustein; sind alle Teile der Stufe gesehen, beginnen sie von vorn. Sonst der vorläufige Wochenauftrag.
+    const teil = ((b.teil - 1) % SCHWELLE) + 1;
+    const eigen = inhalte.bausteine?.[`${b.bereich}-${b.stufe}-${teil}`]?.[k];
     return {
       id: aufgabenId(tag), tag, position: tag, woche: 1 + (b.i % 4), typ: rueck ? 'rueckblick' : 'ausprobieren',
       text: eigen ?? (rueck ? L.rueckblick : L.auftraege[b.bereich][b.stufe - 1]),
