@@ -147,3 +147,4 @@ button.pflanze[aria-expanded=true]{border-color:var(--brand);background:var(--ti
 .pflanze.klein svg{width:16px;height:16px;opacity:.4}
 .pflanze.mittel svg{width:25px;height:25px;opacity:.7}
 .pflanze.voll svg{width:36px;height:36px}
+.scanner video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#000}

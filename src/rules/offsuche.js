@@ -1,5 +1,5 @@
 // Online-Suche in Open Food Facts (Datenbank unter ODbL, Quellenangabe nötig; Wunsch der Nutzerin, 2026-12-06).
-// Nur der Suchbegriff geht ins Netz, keine Daten aus der App. Hier steht die reine Logik (URL bauen, Treffer
+// Nur der Suchbegriff oder die Barcode-Zahl geht ins Netz, keine Daten aus der App. Hier steht die reine Logik (URL bauen, Treffer
 // in unser Lebensmittel-Format umrechnen und auf Plausibilität prüfen); der Abruf selbst steckt in views/diary.js.
 // Die Daten bei Open Food Facts stammen von Freiwilligen und können falsch sein; offensichtlich unstimmige Treffer fliegen raus.
 
@@ -8,6 +8,37 @@ const FELDER = 'code,product_name,product_name_de,brands,nutriments,serving_quan
 
 export const offUrl = (q, anzahl = 30) =>
   `https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=${anzahl}&langs=de&fields=${FELDER}`;
+
+/** Die Zahl unter den Strichen: 8, 12, 13 oder 14 Ziffern, Leerzeichen erlaubt. Sonst null (dann ist es ein Suchwort). */
+export function alsBarcode(q) {
+  const z = String(q ?? '').replace(/\s+/g, '');
+  return /^(\d{8}|\d{12,14})$/.test(z) ? z : null;
+}
+
+/** Prüfziffer (GTIN): fängt vertippte oder falsch eingelesene Zahlen ab, bevor etwas ins Netz geht. */
+export function pruefzifferStimmt(code) {
+  const z = [...code].map(Number), letzte = z.pop();
+  const summe = z.reverse().reduce((s, x, i) => s + x * (i % 2 ? 1 : 3), 0);
+  return (10 - (summe % 10)) % 10 === letzte;
+}
+
+/** Aus den Treffern der Kamera die erste Zahl mit gültiger Prüfziffer; sonst null. */
+export function codeAusTreffern(treffer) {
+  for (const x of treffer || []) {
+    const code = alsBarcode(x?.text);
+    if (code && pruefzifferStimmt(code)) return code;
+  }
+  return null;
+}
+
+// Version 2 der Schnittstelle: Version 3.6 liefert die Nährwerte in anderer Form (leeres "nutriments"), geprüft 2026-12-10.
+// Open Food Facts erlaubt 15 Abrufe je Minute; abgerufen wird nur auf Knopfdruck.
+export const barcodeUrl = (code) => `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${FELDER}`;
+
+/** Antwort zum Barcode als Lebensmittel; null, wenn unbekannt oder ohne brauchbare Werte. */
+export function produktAusAntwort(antwort) {
+  return antwort?.product ? produktZuLebensmittel({ ...antwort.product, code: antwort.product.code || antwort.code }) : null;
+}
 
 const zahl = (x) => (Number.isFinite(Number(x)) && x !== null && x !== '' ? Number(x) : null);
 const rund = (x, stellen = 1) => (x === null ? null : Math.round(x * 10 ** stellen) / 10 ** stellen);

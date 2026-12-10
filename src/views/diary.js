@@ -6,7 +6,8 @@ import { ampel, verteilung } from '../rules/ampel.js';
 import { addTage, heute, langesDatum } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { frage } from '../util/frage.js';
-import { offUrl, trefferAusAntwort, quelleKurz } from '../rules/offsuche.js';
+import { scanne } from '../util/scanner.js';
+import { offUrl, trefferAusAntwort, quelleKurz, alsBarcode, pruefzifferStimmt, barcodeUrl, produktAusAntwort } from '../rules/offsuche.js';
 import { haeufigkeit, istOft, sortiere, planIds } from '../rules/haeufig.js';
 import { aendere, mengenText, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
 
@@ -17,7 +18,7 @@ const NAEHRSTOFFE = [['ballaststoffe', 'g'], ['eiweiss', 'g'], ['kalzium', 'mg']
 
 // Suche ohne Groß-/Kleinschreibung und ohne Umlaute: "kase" findet "Käse"
 export const normal = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
-const passt = (f, q) => normal(f.name).includes(q) || (f.synonyme || []).some((s) => normal(s).includes(q));
+const passt = (f, q) => normal(f.name).includes(q) || (f.synonyme || []).some((s) => normal(s).includes(q)) || (!!f.quelle?.code && f.quelle.code === alsBarcode(q));
 
 function naehrstoffZeile(f, gramm) {
   if (!f.naehrstoffe) return `<div class="mute">${t('naehr.keine')}</div>`;
@@ -48,10 +49,12 @@ function alleLebensmittel(state, inhalte, online = []) {
   return [...state.eigeneLebensmittel, ...inhalte.lebensmittel, ...online.filter((o) => !state.eigeneLebensmittel.some((e) => e.id === o.id))];
 }
 
+const lizenzLink = () => `<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">${t('quelle.lizenz')}</a>`;
+
 /** Quellenzeile unter dem Lebensmittel: woher die Werte stammen. */
 function quellenZeile(f) {
   const q = f.quelle;
-  if (q?.typ === 'off') return `${t('quelle.off')} <a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${t('quelle.produkt')}</a>`;
+  if (q?.typ === 'off') return `${t('quelle.off')} <a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${t('quelle.produkt')}</a> · ${lizenzLink()}`;
   if (q?.typ === 'usda') return t('quelle.usda');
   if (f.eigen) return t('quelle.eigen');
   return t('quelle.schaetzung');
@@ -116,15 +119,18 @@ export function renderModal({ state, inhalte, ui }) {
       { q, zaehler, plan, praefix: (f) => normal(f.name).startsWith(q) });
     const ids = new Set(alle.map((f) => f.id));
     const online = o.q === (m.q || '').trim() ? o.treffer.filter((f) => !ids.has(f.id)) : []; // nur Treffer zur aktuellen Eingabe
-    const offStatus = { laedt: t('off.laedt'), fehler: t('off.fehler'), offline: t('off.offline'), leer: '' }[o.status] || '';
-    body = `<label for="suche" class="mute">${t('diary.suchen')}</label><input id="suche" data-input="diary:suche" value="${esc(m.q || '')}" autocomplete="off">
+    const code = alsBarcode(m.q);
+    const passend = o.q === (m.q || '').trim(); // Meldungen gehören nur zur aktuellen Eingabe
+    const offStatus = passend ? { laedt: t('off.laedt'), fehler: t('off.fehler'), offline: t('off.offline'), unbekannt: t('off.unbekannt'), zahl: t('off.zahl') }[o.status] || '' : '';
+    body = `<button class="ghost block btn-icon" style="margin-bottom:10px" data-act="diary:scannen">${t('scan.knopf')}</button>
+      <label for="suche" class="mute">${t('diary.suchen')}</label><input id="suche" data-input="diary:suche" value="${esc(m.q || '')}" autocomplete="off">
       <div class="mute">${q ? t('diary.treffer', { n: liste.length }) : t('diary.such_hinweis', { n: alle.length })}</div>
       <div class="row wrap" style="margin:8px 0"><button class="link" data-act="diary:eigenes">${t('diary.eigenes')}</button>
-        <button class="ghost" data-act="diary:online" ${q && o.status !== 'laedt' ? '' : 'disabled'}>${t('off.knopf')}</button></div>
-      <div class="mute" style="margin-bottom:6px">${t('off.datenschutz')}</div>
+        <button class="ghost" data-act="diary:online" ${q && o.status !== 'laedt' ? '' : 'disabled'}>${t(code ? 'off.knopf_barcode' : 'off.knopf')}</button></div>
+      <div class="mute" style="margin-bottom:6px">${t('off.barcode_tipp')} ${t('off.datenschutz')}</div>
       ${offStatus ? `<div class="mute" role="status">${offStatus}</div>` : ''}
       ${liste.map(foodZeile).join('') || (online.length ? '' : `<div class="mute">${t('diary.nichts_gefunden')}</div>`)}
-      ${online.length ? `<h3 style="margin-top:12px">${t('off.titel', { n: online.length })}</h3>${online.map(foodZeile).join('')}<div class="mute" style="margin-top:6px">${t('off.quelle')}</div>` : ''}${legende()}`;
+      ${online.length ? `<h3 style="margin-top:12px">${t('off.titel', { n: online.length })}</h3>${online.map(foodZeile).join('')}<div class="mute" style="margin-top:6px">${t('off.quelle')} ${lizenzLink()}</div>` : ''}${legende()}`;
   }
   return sheet(titel, body, 'diary:schliessen');
 }
@@ -140,18 +146,39 @@ export const actions = {
     const f = alleLebensmittel(state, inhalte, ui.modal.online?.treffer).find((x) => x.id === el.dataset.id);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, warum: null } });
   },
+  scannen: async (ctx) => {
+    const code = await scanne();
+    const { ui, setUi, state, inhalte } = ctx;
+    if (!code || ui.modal?.typ !== 'add') return;
+    // Schon einmal gewählt: aus dem Gerät, auch ohne Netz
+    const bekannt = alleLebensmittel(state, inhalte).find((f) => f.quelle?.code === code);
+    if (bekannt) { setUi({ modal: { ...ui.modal, q: code, pick: bekannt, portionIdx: 0, mul: 1, warum: null } }); return; }
+    setUi({ modal: { ...ui.modal, q: code, pick: null, eigenes: false } });
+    await actions.online(ctx);
+  },
   online: async ({ ui, setUi }) => {
     const q = (ui.modal.q || '').trim();
     if (!q) return;
-    if (navigator.onLine === false) { setUi({ modal: { ...ui.modal, online: { status: 'offline', q, treffer: [] } } }); return; }
-    setUi({ modal: { ...ui.modal, online: { status: 'laedt', q, treffer: [] } } });
-    let neu;
+    const melde = (status) => setUi({ modal: { ...ui.modal, online: { status, q, treffer: [] } } });
+    const code = alsBarcode(q);
+    if (code && !pruefzifferStimmt(code)) { melde('zahl'); return; }
+    if (navigator.onLine === false) { melde('offline'); return; }
+    melde('laedt');
+    let neu, produkt = null;
     try {
-      const r = await fetch(offUrl(q), { signal: AbortSignal.timeout(12000) });
-      if (!r.ok) throw new Error('http ' + r.status);
-      neu = { status: 'fertig', q, treffer: trefferAusAntwort(await r.json()) };
+      const r = await fetch(code ? barcodeUrl(code) : offUrl(q), { signal: AbortSignal.timeout(12000) });
+      if (code && r.status === 404) neu = { status: 'unbekannt', q, treffer: [] };
+      else {
+        if (!r.ok) throw new Error('http ' + r.status);
+        if (code) {
+          produkt = produktAusAntwort(await r.json());
+          neu = { status: produkt ? 'fertig' : 'unbekannt', q, treffer: produkt ? [produkt] : [] };
+        } else neu = { status: 'fertig', q, treffer: trefferAusAntwort(await r.json()) };
+      }
     } catch { neu = { status: 'fehler', q, treffer: [] }; }
-    if (ui.modal && ui.modal.typ === 'add' && !ui.modal.pick) setUi({ modal: { ...ui.modal, online: neu } });
+    if (!ui.modal || ui.modal.typ !== 'add' || ui.modal.pick || (ui.modal.q || '').trim() !== q) return;
+    // Ein Barcode meint genau ein Produkt: direkt zur Portion
+    setUi({ modal: { ...ui.modal, online: neu, ...(produkt ? { pick: produkt, portionIdx: 0, mul: 1, warum: null } : {}) } });
   },
   portion: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, portionIdx: +el.dataset.i } }),
   mul: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mul: +el.dataset.m } }),
