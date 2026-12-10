@@ -9,8 +9,6 @@ import { frage } from '../util/frage.js';
 import { offUrl, trefferAusAntwort, quelleKurz } from '../rules/offsuche.js';
 import { haeufigkeit, istOft, sortiere, planIds } from '../rules/haeufig.js';
 import { aendere, mengenText, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
-import { naehrBeet, anregungen, AB_TAGEN } from '../rules/naehrbeet.js';
-import { monatVon } from '../rules/saison.js';
 
 const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
 const WARUM = ['hunger', 'appetit', 'stress', 'langeweile', 'gesellschaft', 'belohnung', 'gewohnheit'];
@@ -30,25 +28,7 @@ function naehrstoffZeile(f, gramm) {
   return `<div class="mute">${t('naehr.pro_menge', { g: Math.round(gramm) })}: ${teile.join(' · ')}</div>`;
 }
 
-/** Die letzten sieben Tage: eine Pflanze je Nährstoff; antippen zeigt, wo mehr davon steckt. Unabhängig vom gewählten Tag. */
-function beetKarte(state, inhalte, ui) {
-  const { tage, pflanzen: beet } = naehrBeet(state.eintraege, heute(), [...inhalte.lebensmittel, ...state.eigeneLebensmittel]);
-  const rahmen = (inhalt) => `<div class="card naehrkarte"><h2>${t('naehrbeet.titel')}</h2>${inhalt}</div>`;
-  if (!beet.length) return rahmen(`<p class="mute" style="margin-bottom:0">${t('naehrbeet.waechst_noch', { n: AB_TAGEN, m: tage })}</p>`);
-  const offen = beet.find((x) => x.id === ui.naehrOffen);
-  const pflanzen = beet.map((x) => `<button class="pflanze ${x.groesse}" data-act="diary:pflanze" data-id="${x.id}" aria-expanded="${offen === x}" aria-label="${x.name}: ${t('naehrbeet.' + x.groesse)}">${icon('spross', { klasse: 'nackt' })}<span>${x.name}</span></button>`).join('');
-  let info = `<p class="mute">${t('naehrbeet.tipp')}</p>`;
-  if (offen) {
-    const P = state.planer;
-    const tipps = offen.groesse === 'voll' ? [] : anregungen(offen.id, inhalte.lebensmittel, { form: P.form, ausgeschlossen: P.ausgeschlossen, monat: P.saison !== false ? monatVon(heute()) : undefined });
-    const satz = offen.groesse === 'voll' ? t('naehrbeet.genug') : tipps.length ? t('naehrbeet.mehr', { liste: tipps.map((n) => `<b>${esc(n)}</b>`).join(` ${t('naehrbeet.oder')} `) }) : '';
-    info = `<div class="quote" role="status"><b>${offen.name}: ${t('naehrbeet.' + offen.groesse)}.</b> ${satz}</div>`;
-  }
-  return rahmen(`<div class="naehrbeet">${pflanzen}</div>${info}
-    <p class="mute" style="margin-bottom:0">${t('naehrbeet.grob')}</p>`);
-}
-
-export function render({ state, inhalte, ui }) {
+export function render({ state, ui }) {
   const liste = state.eintraege[ui.tag] || [];
   const kcal = liste.reduce((s, e) => s + e.kcal, 0);
   const istHeute = ui.tag === heute();
@@ -61,7 +41,7 @@ export function render({ state, inhalte, ui }) {
   }).join('');
   return `<div class="row sp" style="margin:6px 0"><button class="ghost" data-act="diary:tag" data-n="-1" aria-label="${t('diary.zurueck')}">${icon('links', { groesse: 20 })}</button><b>${istHeute ? t('diary.heute') : esc(langesDatum(ui.tag))}</b><button class="ghost" data-act="diary:tag" data-n="1" ${istHeute ? 'disabled' : ''} aria-label="${t('diary.vor')}">${icon('rechts', { groesse: 20 })}</button></div>
   <div class="card"><div class="row sp"><b>${kcal} / ${state.settings.budget} kcal</b><span class="mute">${Math.max(0, state.settings.budget - kcal)} ${t('home.uebrig')}</span></div>
-  <div style="margin-top:8px">${ampelBalken(verteilung(liste))}</div>${legende()}</div>${meals}${beetKarte(state, inhalte, ui)}`;
+  <div style="margin-top:8px">${ampelBalken(verteilung(liste))}</div>${legende()}</div>${meals}`;
 }
 
 function alleLebensmittel(state, inhalte, online = []) {
@@ -156,7 +136,6 @@ export const actions = {
   },
   neu: ({ setUi }, el) => setUi({ modal: { von: 'diary', typ: 'add', mahlzeit: el.dataset.m, q: '', pick: null } }),
   schliessen: ({ setUi }) => setUi({ modal: null }),
-  pflanze: ({ ui, setUi }, el) => setUi({ naehrOffen: ui.naehrOffen === el.dataset.id ? null : el.dataset.id }),
   waehle: ({ state, inhalte, ui, setUi }, el) => {
     const f = alleLebensmittel(state, inhalte, ui.modal.online?.treffer).find((x) => x.id === el.dataset.id);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, warum: null } });

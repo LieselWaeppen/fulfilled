@@ -1,11 +1,12 @@
-// Seite "Was kochen wir?": drei Ideen, "Was ist da?", eigene Klassiker. Aufgerufen von "Heute".
+// Seite "Was kochen wir?": Nährstoff-Beet mit Gerichten, "Was ist da?", eigene Klassiker. Aufgerufen von "Heute".
 
 import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
 import { icon } from '../util/icons.js';
 import { heute } from '../util/date.js';
 import { monatVon } from '../rules/saison.js';
-import { beilagenImMonat, beilageFuer, dreiIdeen, passend, mitKlassiker, MAX_NAME } from '../rules/kochen.js';
+import { beilagenImMonat, beilageFuer, passend, mitKlassiker, MAX_NAME } from '../rules/kochen.js';
+import { naehrBeet, gerichteFuer, AB_TAGEN } from '../rules/naehrbeet.js';
 
 const REITER = ['ideen', 'vorrat', 'klassiker'];
 
@@ -19,6 +20,25 @@ export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? sta
 
 export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}`;
 
+/** Das Beet der letzten sieben Tage; angetippte Pflanze zeigt darunter drei Gerichte. */
+function beetAnsicht(state, inhalte, ui, beilageZu) {
+  const K = inhalte.kochen;
+  const { tage, pflanzen } = naehrBeet(state.eintraege, heute(), [...(inhalte.lebensmittel || []), ...(state.eigeneLebensmittel || [])]);
+  const offen = pflanzen.find((x) => x.id === ui.naehrOffen);
+  const knoepfe = pflanzen.map((x) => `<button class="pflanze ${x.groesse || 'mittel'}" data-act="kochen:pflanze" data-id="${x.id}" aria-expanded="${offen === x}" aria-label="${x.name}${x.groesse ? ': ' + t('naehrbeet.' + x.groesse) : ''}">${icon('spross', { klasse: 'nackt' })}<span>${x.name}</span></button>`).join('');
+  const hinweis = tage < AB_TAGEN ? t('naehrbeet.waechst_noch', { n: AB_TAGEN, m: tage }) : t('naehrbeet.grob');
+  const karte = `<div class="card naehrkarte"><h2>${t('naehrbeet.titel')}</h2><div class="naehrbeet">${knoepfe}</div>
+    <p class="mute" style="margin-bottom:0">${offen ? '' : t('naehrbeet.tipp') + ' '}${hinweis}</p></div>`;
+  if (!offen) return karte;
+  // Rückmeldung zu den letzten sieben Tagen, wie früher im Tagebuch
+  const stand = offen.groesse
+    ? `<b>${offen.name}: ${t('naehrbeet.' + offen.groesse)}.</b> ${t('naehrbeet.satz.' + offen.groesse)}`
+    : `<b>${offen.name}:</b> ${t('naehrbeet.satz.offen')}`;
+  const ueberschrift = `<div class="quote" role="status">${stand}</div><h2>${t('naehrbeet.gerichte', { name: offen.name })}</h2>`;
+  return karte + ueberschrift + gerichteFuer(offen.id, K.gerichte, K.zutaten_ids, inhalte.lebensmittel)
+    .map((x) => gericht(x.g, beilageZu(x.g), ' · ' + t('naehrbeet.durch', { zutat: esc(x.aus) }))).join('');
+}
+
 export function render({ state, inhalte, ui }) {
   const K = inhalte.kochen, tab = ui.kochTab || 'ideen', t0 = heute();
   const beilagen = beilagenImMonat(K.beilagen, monatVon(t0));
@@ -28,15 +48,12 @@ export function render({ state, inhalte, ui }) {
     <div class="mute">${t('kochen.text.' + tab)}</div></div>`;
 
   const w = wahlHeute(state);
+  // Das Beet bleibt auch mit gewähltem Gericht sichtbar; die Wahl steht dann darüber
+  if (tab === 'ideen') {
+    return kopf + (w ? `<div class="card">${wahlInhalt(w)}</div>` : '') + beetAnsicht(state, inhalte, ui, (g) => beilageFuer(beilagen, versatz + K.gerichte.indexOf(g)));
+  }
   if (w && !ui.kochNeu) {
     return `${kopf}<div class="card">${wahlInhalt(w)}<button class="link" data-act="kochen:anders">${t('kochen.anders')}</button></div>`;
-  }
-
-  if (tab === 'ideen') {
-    const seite = ui.kochSeite || 0;
-    const karten = dreiIdeen(K.gerichte, { seed: state.settings.seed, tag: t0, seite })
-      .map((g, i) => gericht(g, beilageFuer(beilagen, versatz + seite * 3 + i))).join('');
-    return `${kopf}${karten}<button class="block" data-act="kochen:weitere">${t('kochen.weitere')}</button>`;
   }
 
   if (tab === 'vorrat') {
@@ -66,13 +83,14 @@ export function renderModal() { return ''; }
 
 export const actions = {
   reiter: ({ setUi }, el) => setUi({ kochTab: el.dataset.r, kochNeu: true }),
-  weitere: ({ ui, setUi }) => { setUi({ kochSeite: (ui.kochSeite || 0) + 1 }); window.scrollTo(0, 0); },
+  pflanze: ({ ui, setUi }, el) => setUi({ naehrOffen: ui.naehrOffen === el.dataset.id ? null : el.dataset.id }),
   zutat: ({ ui, setUi }, el) => {
     const da = ui.kochDa || [], z = el.dataset.z;
     setUi({ kochDa: da.includes(z) ? da.filter((x) => x !== z) : [...da, z] });
   },
   nehmen: ({ store, ui, setUi }, el) => {
     ui.kochNeu = false;
+    ui.naehrOffen = null;
     store.update((s) => { s.kochen.heute = { datum: heute(), name: el.dataset.name, beilage: el.dataset.beilage }; }, { silent: true });
     setUi({ ansicht: 'kochen' });
     window.scrollTo(0, 0);

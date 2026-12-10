@@ -2279,13 +2279,13 @@
     "zucker": 5.7,
     "ballaststoffe": 2.7,
     "kalzium": 144,
-    "eisen": 3.6,
+    "eisen": null,
     "magnesium": 23,
     "kalium": 126,
     "natrium": 490,
     "zink": 0.7,
     "vitamin_c": 0,
-    "folat": 111
+    "folat": null
    },
    "quelle": {
     "typ": "usda",
@@ -2493,19 +2493,19 @@
     "zucker": 0.1,
     "ballaststoffe": 0.4,
     "kalzium": 10,
-    "eisen": 1.2,
+    "eisen": 0.2,
     "magnesium": 12,
     "kalium": 35,
     "natrium": 1,
     "zink": 0.5,
     "vitamin_c": 0,
-    "folat": 58
+    "folat": 3
    },
    "quelle": {
     "typ": "usda",
     "datensatz": "SR Legacy 2018-04",
-    "fdc_id": 168878,
-    "beschreibung": "Rice, white, long-grain, regular, enriched, cooked"
+    "fdc_id": 169757,
+    "beschreibung": "Rice, white, long-grain, regular, unenriched, cooked without salt"
    }
   },
   {
@@ -2566,19 +2566,19 @@
     "zucker": 0.6,
     "ballaststoffe": 1.8,
     "kalzium": 7,
-    "eisen": 1.3,
+    "eisen": 0.5,
     "magnesium": 18,
     "kalium": 44,
     "natrium": 1,
     "zink": 0.5,
     "vitamin_c": 0,
-    "folat": 73
+    "folat": 7
    },
    "quelle": {
     "typ": "usda",
     "datensatz": "SR Legacy 2018-04",
-    "fdc_id": 169737,
-    "beschreibung": "Pasta, cooked, enriched, without added salt"
+    "fdc_id": 168928,
+    "beschreibung": "Pasta, cooked, unenriched, without added salt"
    }
   },
   {
@@ -2838,19 +2838,19 @@
     "zucker": 0.3,
     "ballaststoffe": 2.7,
     "kalzium": 15,
-    "eisen": 4.6,
+    "eisen": 1.2,
     "magnesium": 22,
     "kalium": 107,
     "natrium": 2,
     "zink": 0.7,
     "vitamin_c": 0,
-    "folat": 183
+    "folat": 26
    },
    "quelle": {
     "typ": "usda",
     "datensatz": "SR Legacy 2018-04",
-    "fdc_id": 168894,
-    "beschreibung": "Wheat flour, white, all-purpose, enriched, bleached"
+    "fdc_id": 169761,
+    "beschreibung": "Wheat flour, white, all-purpose, unenriched"
    }
   },
   {
@@ -5380,13 +5380,13 @@
     "zucker": 20.2,
     "ballaststoffe": 0.8,
     "kalzium": 29,
-    "eisen": 2.2,
+    "eisen": null,
     "magnesium": 12,
     "kalium": 111,
     "natrium": 282,
     "zink": 0.4,
     "vitamin_c": 0,
-    "folat": 76
+    "folat": null
    },
    "quelle": {
     "typ": "usda",
@@ -9279,13 +9279,13 @@
     "zucker": 8.4,
     "ballaststoffe": 1.6,
     "kalzium": 219,
-    "eisen": 3.6,
+    "eisen": null,
     "magnesium": 29,
     "kalium": 107,
     "natrium": 422,
     "zink": 0.8,
     "vitamin_c": 0,
-    "folat": 106
+    "folat": null
    },
    "quelle": {
     "typ": "usda",

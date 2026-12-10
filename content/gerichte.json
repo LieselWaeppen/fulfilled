@@ -1,5 +1,6 @@
 {
  "_hinweis": "Kochideen für „Was kochen wir?“: vegan, Zeiten und Beilagen sind Annahmen und nicht nachgekocht. Beilagen erscheinen nur, wenn alle genannten Kennungen Saison haben.",
+ "zutaten_ids": {"Nudeln":"nudeln","Reis":"reis_weiss","Kartoffeln":"kartoffel_gekocht","Linsen":"linsen","Kichererbsen":"kichererbsen","Bohnen":"kidneybohnen","Tofu":"tofu","Dosentomaten":"tomaten_dose","Möhren":"karotte","Zwiebel":"zwiebel","TK-Gemüse":"erbsen","Brot":"vollkornbrot","Hummus":"hummus"},
  "vorrat": [
   "Nudeln",
   "Reis",
