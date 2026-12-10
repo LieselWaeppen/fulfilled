@@ -139,3 +139,11 @@ h3 .ic{padding:4px}
 .card.einschub{border:2px solid var(--brand)}
 .einschub-teil{border-top:1px solid var(--line);padding:12px 0}
 .task.wartet{opacity:.6}
+/* Nährstoff-Beet im Tagebuch: drei Pflanzengrößen */
+.naehrbeet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button.pflanze{background:none;color:var(--ink);padding:8px 2px;border:1.5px solid transparent;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:78px}
+button.pflanze[aria-expanded=true]{border-color:var(--brand);background:var(--tint)}
+.pflanze svg{color:var(--brand-d)}
+.pflanze.klein svg{width:16px;height:16px;opacity:.4}
+.pflanze.mittel svg{width:25px;height:25px;opacity:.7}
+.pflanze.voll svg{width:36px;height:36px}
