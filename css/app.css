@@ -148,3 +148,13 @@ button.pflanze[aria-expanded=true]{border-color:var(--brand);background:var(--ti
 .pflanze.mittel svg{width:25px;height:25px;opacity:.7}
 .pflanze.voll svg{width:36px;height:36px}
 .scanner video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#000}
+/* Stattfinden: grüne Icons auch in Auswahlknöpfen (D-144), Chaos-Karte, Fundstücke */
+.statt-kopf .pill .ic,.mute .ic,.entry b .ic{background:var(--tint);color:var(--brand-d);border-radius:50%;padding:4px}
+.statt-kopf .pill{padding-left:6px}
+.statt-kopf .pill.on .ic{background:var(--card)}
+.card.verdeckt{text-align:center;border:2px dashed var(--brand);padding:26px 16px}
+.card.geheim{border:2px solid var(--brand)}
+img.fund{width:100%;border-radius:12px;margin-top:8px;display:block}
+audio{width:100%;margin-top:8px}
+label.knopfdatei{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--tint);color:var(--brand-d);border-radius:12px;padding:12px;font-weight:600;font-size:16px;cursor:pointer}
+label.knopfdatei:focus-within{outline:3px solid var(--brand);outline-offset:2px}

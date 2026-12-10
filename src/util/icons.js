@@ -38,6 +38,13 @@ export const PFADE = {
   kochmuetze: '<path class="f" d="M7 15a4 4 0 1 1 1-7.900 4.500 4.500 0 0 1 8 0A4 4 0 1 1 17 15v5H7z"/><path d="M7 17h10"/>',
   korb: '<path class="f" d="M4 9h16l-1.500 10a2 2 0 0 1-2 1.700H7.500a2 2 0 0 1-2-1.700z"/><path d="M8 9l3-5M16 9l-3-5"/>',
   hilfe: '<circle class="f" cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 1-1 1.700M12 17v.1"/>',
+  foto: '<path class="f" d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+  mikrofon: '<rect class="f" x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>',
+  lachen: '<circle class="f" cx="12" cy="12" r="9"/><path d="M7.5 13.5a4.5 4.5 0 0 0 9 0zM8.5 9.5v.1M15.500 9.5v.1"/>',
+  sprechblase: '<path class="f" d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/>',
+  spur: '<ellipse class="f" cx="8" cy="8" rx="2.8" ry="4"/><path d="M6.5 15h3"/><ellipse class="f" cx="16" cy="13" rx="2.8" ry="4"/><path d="M14.5 20h3"/>',
+  stopp: '<rect class="f" x="6" y="6" width="12" height="12" rx="2"/>',
+  karten: '<rect x="4" y="6" width="11" height="15" rx="2" transform="rotate(-9 9.5 13.5)"/><rect class="f" x="9.5" y="4" width="11" height="15" rx="2" transform="rotate(8 15 11.5)"/>',
 };
 
 /** Liefert ein <svg> als Zeichenkette. Farbe kommt aus currentColor, Stil aus der Elternklasse. */

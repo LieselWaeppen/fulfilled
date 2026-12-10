@@ -105,7 +105,8 @@ function einschubDialog(state, e) {
 
 function kochBlock(state) {
   const w = wahlHeute(state);
-  return `<div class="card">${w ? wahlInhalt(w) : ''}<button class="block btn-icon" style="margin-top:0" data-act="main:nav" data-v="kochen">${icon('kochmuetze', { groesse: 20 })} ${t('kochen.titel')}</button></div>`;
+  return `<div class="card">${w ? wahlInhalt(w) : ''}<button class="block btn-icon" style="margin-top:0" data-act="main:nav" data-v="kochen">${icon('kochmuetze', { groesse: 20 })} ${t('kochen.titel')}</button>
+    <button class="block btn-icon" style="margin-top:10px" data-act="main:nav" data-v="stattfinden">${icon('stern', { groesse: 20 })} ${t('statt.titel')}</button></div>`;
 }
 
 const karte = (titel, text, knoepfe) => `<div class="task"><div class="grow"><span class="tag">${titel}</span>

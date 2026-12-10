@@ -48,6 +48,7 @@ export function defaultState() {
     standort: [],                // frühere Standortbestimmung (bis Version 2), wird nur noch aufbewahrt
     lernpfad: leererLernpfad(),
     einschub: null,              // angehefteter Einschub: { id, seit }
+    stattfinden: { funde: [] },  // „Hier warst du“: [ { id, datum, rubrik, titel, text, medium: 'bild' | 'ton' | null } ]; Medien in IndexedDB
     strategien: [],              // siehe docs/09, ST-1
     begleitung: [],              // gemerkte "Gerade jetzt"-Momente (optional)
     hinweise: { letzterHinweis: null },
@@ -90,6 +91,7 @@ export function migrate(daten) {
       heute: daten.kochen?.heute ?? null,
     },
     wg: { einzug: { ...(daten.wg?.einzug || {}) }, stimmen: { ...(daten.wg?.stimmen || {}) }, heute: daten.wg?.heute ?? null },
+    stattfinden: { funde: Array.isArray(daten.stattfinden?.funde) ? daten.stattfinden.funde : [] },
     hinweise: { ...basis.hinweise, ...(daten.hinweise || {}) },
     schemaVersion: SCHEMA_VERSION,
   };

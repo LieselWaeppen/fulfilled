@@ -6,6 +6,7 @@ import { esc, sheet, pille } from '../util/html.js';
 import { pruefeBudget } from '../rules/budget.js';
 import { ohneUntergrenze, gewichtsindex } from '../rules/gewichtsindex.js';
 import { exportiere, importiere, ImportFehler, mitStartwerten } from '../store/store.js';
+import { loescheAlleMedien } from '../util/medien.js';
 import { heute, kurzesDatum, addTage } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { frage } from '../util/frage.js';
@@ -165,6 +166,7 @@ export const actions = {
     if (!(await frage(t('me.loeschen_1'), { ja: t('frage.weiter') }))) return;
     if (!(await frage(t('me.loeschen_2'), { ja: t('frage.loeschen'), gefahr: true }))) return;
     store.zuruecksetzen();
+    loescheAlleMedien().catch(() => {});
     store.ersetze(mitStartwerten(store.get(), heute()));
     toast(t('me.geloescht'));
   },
