@@ -24,3 +24,25 @@ export function zieheKarte(ideen, vorher = null, zufall = Math.random) {
 export function mitFund(funde, fund) {
   return [{ ...fund, text: String(fund.text || '').trim().slice(0, MAX_TEXT) }, ...funde].slice(0, MAX_FUNDE);
 }
+
+// Mit der Zeit offener (D-148): Nichts baut aufeinander auf, die Vorschläge überlassen nur nach und nach mehr dir.
+// Stufe 1: die konkreten Ideen. 2: Inhalt wählst du. 3: auch die Form. 4: du erfindest den Auftrag.
+export const STUFE_AB = [0, 5, 12, 24]; // Einträge unter „Hier warst du“; wird nirgends angezeigt
+
+export const stufeFuer = (anzahl) => STUFE_AB.filter((ab) => anzahl >= ab).length;
+
+/** „Überrasch mich“: etwas zum Machen, etwas mit jemandem und eine dritte Idee, passend zur Stufe. */
+export function bunteSeite(ideen, offene, anzahl, { seed, tag, seite = 0 }) {
+  const stufe = stufeFuer(anzahl);
+  const passend = offene.filter((g) => g.s === stufe);
+  const topf = (art) => (passend.length
+    ? passend.filter((g) => g.art === art)
+    : ideen.filter((g) => (art === 'machen' ? g.r === 0 && ['foto', 'ton', 'wort', 'spur'].includes(g.a) : g.r === 1 && g.a !== 'chaos')));
+  const [machen, mensch] = ['machen', 'mensch'].map((art) => {
+    const folge = mische(topf(art), seed + hashText(`statt-${art}-${tag}`));
+    return folge[seite % folge.length];
+  });
+  const rest = mische(passend.length ? passend : ideen.filter((g) => g.a !== 'chaos'), seed + hashText(`statt-frei-${tag}`))
+    .filter((g) => g !== machen && g !== mensch);
+  return { machen, mensch, frei: rest[seite % rest.length] };
+}

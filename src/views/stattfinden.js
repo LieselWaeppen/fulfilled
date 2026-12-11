@@ -6,7 +6,7 @@ import { esc, pille } from '../util/html.js';
 import { icon } from '../util/icons.js';
 import { heute, kurzesDatum } from '../util/date.js';
 import { frage } from '../util/frage.js';
-import { RUBRIKEN, MAX_TEXT, dreiVorschlaege, zieheKarte, mitFund } from '../rules/stattfinden.js';
+import { RUBRIKEN, MAX_TEXT, dreiVorschlaege, zieheKarte, mitFund, bunteSeite } from '../rules/stattfinden.js';
 import { speichereMedium, ladeMedium, loescheMedium, verkleinere } from '../util/medien.js';
 
 const ZEICHEN = { alles: 'stern', rueckzug: 'sofa', foto: 'foto', ton: 'mikrofon', lachen: 'lachen', wort: 'sprechblase', spur: 'spur', chaos: 'karten' };
@@ -29,6 +29,10 @@ function fangen(g, ui) {
   return '';
 }
 
+const karte = (g, marke = '') =>
+  `<div class="card">${marke ? `<span class="tag">${marke}</span>` : ''}<h3>${esc(g.t)}</h3>${unterzeile(g)}<p style="margin:8px 0">${esc(g.x)}</p><button class="ghost" data-act="stattfinden:probieren" data-t="${esc(g.t)}">${t('statt.probieren')}</button></div>`;
+const findeIdee = (inhalte, titel) => [...inhalte.stattfinden, ...(inhalte.stattfindenOffen || [])].find((g) => g.t === titel);
+
 function auswahl(state, inhalte, ui, rubrik) {
   if (rubrik === 'chaos') {
     const k = ui.stattKarte;
@@ -36,8 +40,14 @@ function auswahl(state, inhalte, ui, rubrik) {
       ? `<div class="card geheim"><span class="tag">${t('statt.geheim')}</span><h2 style="margin-top:6px">${esc(k.t)}</h2><p>${esc(k.x)}</p><button class="block" data-act="stattfinden:erfuellt">${t('statt.erfuellt')}</button><button class="link block" data-act="stattfinden:ziehen">${t('statt.andere_karte')}</button></div>`
       : `<div class="card verdeckt">${icon('karten', { groesse: 56 })}<h3>${t('statt.auftrag')}</h3><p class="mute">${t('statt.auftrag_text')}</p><button class="block" data-act="stattfinden:ziehen">${t('statt.ziehen')}</button></div>`;
   }
-  const karten = dreiVorschlaege(inhalte.stattfinden, rubrik, { seed: state.settings.seed, tag: heute(), seite: ui.stattSeite || 0 })
-    .map((g) => `<div class="card"><h3>${esc(g.t)}</h3>${unterzeile(g)}<p style="margin:8px 0">${esc(g.x)}</p><button class="ghost" data-act="stattfinden:probieren" data-t="${esc(g.t)}">${t('statt.probieren')}</button></div>`).join('');
+  const wahl = { seed: state.settings.seed, tag: heute(), seite: ui.stattSeite || 0 };
+  let karten;
+  if (rubrik === 'alles') {
+    const { machen, mensch, frei } = bunteSeite(inhalte.stattfinden, inhalte.stattfindenOffen || [], state.stattfinden.funde.length, wahl);
+    karten = karte(machen, t('statt.machen')) + karte(mensch, t('statt.mensch')) + karte(frei, t('statt.frei'));
+  } else {
+    karten = dreiVorschlaege(inhalte.stattfinden, rubrik, wahl).map((g) => karte(g)).join('');
+  }
   return `${karten}<button class="block" data-act="stattfinden:weitere">${t('statt.weitere')}</button>`;
 }
 
@@ -52,7 +62,7 @@ function gesammelt(state) {
 
 export function render({ state, inhalte, ui }) {
   const rubrik = ui.stattRubrik || 'alles';
-  const offen = inhalte.stattfinden.find((g) => g.t === ui.stattOffen);
+  const offen = findeIdee(inhalte, ui.stattOffen);
   const reiter = offen ? '' : `<div class="reiter">${RUBRIKEN.map((r) => pille('stattfinden:rubrik', { r }, `${icon(ZEICHEN[r], { groesse: 18 })} ${name(r)}`, rubrik === r)).join('')}</div>
     <div class="mute">${t(rubrik === 'chaos' ? 'statt.text_chaos' : 'statt.text')}</div>`;
   const kopf = `<div class="card statt-kopf"><div class="row sp"><h2 style="margin:0">${icon('stern', { groesse: 22 })} ${t('statt.titel')}</h2><button class="link" data-act="main:nav" data-v="home">${t('plan.zurueck')}</button></div>${reiter}</div>`;
@@ -110,7 +120,7 @@ export const actions = {
   ziehen: ({ ui, setUi, inhalte }) => setUi({ stattKarte: zieheKarte(inhalte.stattfinden, ui.stattKarte?.t) }),
   erfuellt: (ctx) => { if (ctx.ui.stattKarte) merke(ctx, ctx.ui.stattKarte, ctx.ui); },
   dawar: (ctx) => {
-    const idee = ctx.inhalte.stattfinden.find((g) => g.t === ctx.ui.stattOffen);
+    const idee = findeIdee(ctx.inhalte, ctx.ui.stattOffen);
     if (!idee) return;
     if (aufnahme) { ctx.toast(t('statt.erst_stopp')); return; }
     merke(ctx, idee, ctx.ui);

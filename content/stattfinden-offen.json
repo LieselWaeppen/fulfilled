@@ -1,0 +1,485 @@
+{
+ "_hinweis": "Offenere Ideen zu „Stattfinden“ (D-148). s: 2 Inhalt wählst du, 3 auch die Form, 4 du erfindest den Auftrag. Stufe 1 sind die Ideen in stattfinden.json.",
+ "ideen": [
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Etwas, das nach dir aussieht",
+   "x": "Ein Ding, eine Ecke, ein Fleck. Du erkennst dich darin, das reicht."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Dein heutiger Zustand als Gegenstand",
+   "x": "Welches Ding ist gerade so drauf wie du? Porträtier es."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Etwas, das nur dir auffällt",
+   "x": "Andere laufen dran vorbei. Du nicht."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "ton",
+   "r": 0,
+   "t": "Ein Geräusch, das zu dir passt",
+   "x": "Such es oder mach es selbst."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "ton",
+   "r": 0,
+   "t": "Dein Tag in einem Laut",
+   "x": "Welcher, weißt nur du."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Ein Wort, das du für dich beanspruchst",
+   "x": "Und ein Satz, warum es jetzt deins ist."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Etwas, das du anders siehst als die meisten",
+   "x": "Zwei Zeilen. Recht haben musst du nicht."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "spur",
+   "r": 0,
+   "t": "Mach eine Ecke zu deiner",
+   "x": "Eine Handbreit genügt. Man soll sehen, dass du da warst."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "spur",
+   "r": 0,
+   "t": "Verändere etwas nach deinem Geschmack",
+   "x": "Rücken, umdrehen, bekleben. Was dich schon länger stört."
+  },
+  {
+   "s": 2,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Deine Art, etwas zu tun",
+   "x": "Wie du faltest, schneidest, sitzt. Die Version, die nur du hast."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "foto",
+   "r": 1,
+   "t": "Schick etwas, das nach dir aussieht",
+   "x": "Ohne Erklärung. Mal sehen, ob die Person dich erkennt."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Erzähl etwas, das nur du so erzählst",
+   "x": "Eine Kleinigkeit von heute, mit deinen Übertreibungen."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Frag, was dich wirklich interessiert",
+   "x": "Nicht das Übliche. Das, was du wissen willst."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "ton",
+   "r": 1,
+   "t": "Teil ein Geräusch, das du magst",
+   "x": "Und sag dazu einen Satz, warum."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Sag jemandem, was dir an euch gefällt",
+   "x": "Etwas Bestimmtes, in deinen Worten."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Sag deine Meinung zuerst",
+   "x": "Bei etwas, das dir nicht egal ist."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "spur",
+   "r": 1,
+   "t": "Hinterlass jemandem etwas Typisches",
+   "x": "So, dass man ohne Namen weiß, von wem."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Bitte um etwas, das dir guttut",
+   "x": "Genau das, nicht die bequemere Variante."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "foto",
+   "r": 1,
+   "t": "Zeig jemandem, womit du dich gerade beschäftigst",
+   "x": "Auch wenn es halb fertig oder seltsam ist."
+  },
+  {
+   "s": 2,
+   "art": "mensch",
+   "a": "ton",
+   "r": 1,
+   "t": "Empfiehl etwas mit Begeisterung",
+   "x": "Ein Lied, ein Buch, eine Seife. Ohne dich zu entschuldigen."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Such dir selbst ein Motiv",
+   "x": "Gib ihm einen Titel."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Schreib irgendetwas und gib ihm eine Form",
+   "x": "Liste, Urkunde, Wetterbericht. Du wählst."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "ton",
+   "r": 0,
+   "t": "Mach etwas Hörbares",
+   "x": "Womit und wie lang, entscheidest du. Dann bekommt es einen Namen."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "spur",
+   "r": 0,
+   "t": "Bau etwas, das es vorher nicht gab",
+   "x": "Aus dem, was in Reichweite liegt."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Stell dir selbst eine Regel für heute",
+   "x": "Eine, die dir Spaß macht. Schreib sie auf."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Zeig, was heute deins war",
+   "x": "Welcher Moment, bestimmst du."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Benenn etwas neu",
+   "x": "Ein Zimmer, eine Uhrzeit, eine Gewohnheit."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "spur",
+   "r": 0,
+   "t": "Gestalte einen Übergang",
+   "x": "Zwischen zwei Teilen deines Tages. So, wie du ihn gern hättest."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Fang an, was du dir schon länger vorstellst",
+   "x": "Zwei Minuten, die erste sichtbare Kleinigkeit."
+  },
+  {
+   "s": 3,
+   "art": "machen",
+   "a": "ton",
+   "r": 0,
+   "t": "Sag etwas so, wie du es noch nie gesagt hast",
+   "x": "Was und wie, ist deins."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Such dir jemanden aus und gib etwas von dir",
+   "x": "Was und wie, entscheidest du."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Schlag etwas Gemeinsames vor, wie du es willst",
+   "x": "Ort, Dauer, Stimmung: deine Fassung zuerst."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "spur",
+   "r": 1,
+   "t": "Mach jemandem etwas, das nur von dir kommen kann",
+   "x": "Klein darf es sein."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Erfinde ein Zeichen zwischen euch",
+   "x": "Ein Wort, ein Bild, ein Klopfen."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Erzähl, woran du gerade herumdenkst",
+   "x": "Auch ohne Ergebnis."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "foto",
+   "r": 1,
+   "t": "Bitte jemanden, mit dir etwas auszuprobieren",
+   "x": "Etwas, worauf du neugierig bist."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Sag, wie du dir Nähe heute vorstellst",
+   "x": "Reden, still sitzen, gar nichts. Wie du magst."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "ton",
+   "r": 1,
+   "t": "Nimm etwas für jemanden auf",
+   "x": "Inhalt, Länge und Tonfall sind deine."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Setz eine Grenze auf deine Art",
+   "x": "Kurz, freundlich oder trocken. So, wie es nach dir klingt."
+  },
+  {
+   "s": 3,
+   "art": "mensch",
+   "a": "spur",
+   "r": 1,
+   "t": "Richte jemandem einen Platz ein",
+   "x": "So, wie du jemanden willkommen heißt."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Erfinde deinen Auftrag für heute",
+   "x": "Schreib ihn hin. Dann mach ihn, oder heb ihn auf."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Was willst du heute in die Welt setzen?",
+   "x": "Ein Satz genügt als Plan."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "spur",
+   "r": 0,
+   "t": "Heute ohne Vorschlag",
+   "x": "Du weißt selbst, wo du stattfinden willst."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Schreib eine Karte für dein eigenes Spiel",
+   "x": "Auftrag, eine Regel, ein Gewinn."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Dein Thema",
+   "x": "Was kehrt bei dir immer wieder? Mach das nächste Stück dazu."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "ton",
+   "r": 0,
+   "t": "Deine eigene Rubrik",
+   "x": "Gib ihr einen Namen und nimm die erste Folge auf."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Was hast du neulich erfunden, ohne es zu merken?",
+   "x": "Schreib es auf, dann gilt es."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "spur",
+   "r": 0,
+   "t": "Mach etwas, wofür es keine Anleitung gibt",
+   "x": "Und lass es eine Weile stehen."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "wort",
+   "r": 0,
+   "t": "Wofür willst du Platz haben?",
+   "x": "Schreib es hin und räum dafür eine Kleinigkeit weg."
+  },
+  {
+   "s": 4,
+   "art": "machen",
+   "a": "foto",
+   "r": 0,
+   "t": "Zeig, wie du es machst",
+   "x": "Was „es“ ist, legst du fest."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Erfinde einen Auftrag für euch zwei",
+   "x": "Und lad die Person dazu ein."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Gib jemandem eine Karte aus deinem Spiel",
+   "x": "Selbst geschrieben."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Lad ein, wozu du Lust hast",
+   "x": "Auch wenn es das noch nicht gibt."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Fang eine Tradition an",
+   "x": "Du sagst, wann und wie. Wer will, macht mit."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "spur",
+   "r": 1,
+   "t": "Wen willst du heute erreichen, und womit?",
+   "x": "Beides entscheidest du."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Zeig jemandem etwas, das du dir ausgedacht hast",
+   "x": "Ohne vorher zu fragen, ob es gut ist."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "ton",
+   "r": 1,
+   "t": "Starte etwas, das die andere Person fortsetzt",
+   "x": "Eine Geschichte, ein Lied, eine Liste."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Sag, was du brauchst, bevor jemand fragt",
+   "x": "In deinem Wortlaut."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Bring jemandem bei, was nur du kannst",
+   "x": "Zwei Minuten Unterricht."
+  },
+  {
+   "s": 4,
+   "art": "mensch",
+   "a": "wort",
+   "r": 1,
+   "t": "Heute ohne Vorschlag, zu zweit",
+   "x": "Du weißt, bei wem du vorkommen willst, und wie."
+  }
+ ]
+}

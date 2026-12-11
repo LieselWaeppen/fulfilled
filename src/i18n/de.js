@@ -6,6 +6,7 @@ const DE = {
   'nav.heute': 'Heute', 'nav.tagebuch': 'Tagebuch', 'nav.jetzt': 'Jetzt', 'nav.lernen': 'Lernen', 'nav.ich': 'Ich',
   'fehler.inhalte': 'Die Inhalte konnten nicht geladen werden.',
 
+  'statt.machen': 'Etwas machen', 'statt.mensch': 'Mit jemandem', 'statt.frei': 'Einfach so',
   'statt.titel': 'Wo möchte ich heute stattfinden?', 'statt.text': 'Drei Ideen. Nimm eine, oder lass dir andere zeigen.', 'statt.text_chaos': 'Eine Karte, ein geheimer Auftrag.',
   'statt.rubrik.alles': 'Überrasch mich', 'statt.rubrik.rueckzug': 'Bei mir', 'statt.rubrik.foto': 'Foto', 'statt.rubrik.ton': 'Ton', 'statt.rubrik.lachen': 'Lachen', 'statt.rubrik.wort': 'Wort', 'statt.rubrik.spur': 'Spur', 'statt.rubrik.chaos': 'Chaos',
   'statt.weit.0': 'nur für dich', 'statt.weit.1': 'eine Person bekommt es mit', 'statt.weit.2': 'draußen, vor Leuten', 'statt.weit.3': 'vor Leuten, aber nur du weißt warum',
