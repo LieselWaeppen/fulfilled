@@ -9,16 +9,28 @@ import { beilagenImMonat, beilageFuer, passend, mitKlassiker, MAX_NAME } from '.
 import { naehrBeet, gerichteFuer, AB_TAGEN } from '../rules/naehrbeet.js';
 
 const REITER = ['ideen', 'vorrat', 'klassiker'];
+const AUSWAHL = 9; // so viele passende Gerichte lassen sich in Dreiergruppen durchblättern
+
+/** Drei aus der Liste; „seite“ blättert weiter und fängt am Ende wieder vorn an. */
+const drei = (liste, seite = 0) => {
+  const seiten = Math.ceil(liste.length / 3) || 1;
+  return liste.slice((seite % seiten) * 3, (seite % seiten) * 3 + 3);
+};
+const weitere = (liste) => (liste.length > 3 ? `<button class="block" data-act="kochen:weitere">${t('kochen.weitere')}</button>` : '');
 
 const frisches = (text) => `<div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(text)}</div>`;
+// Nur der Gerichtname geht an die Suchmaschine, und erst beim Antippen
+export const rezeptAdresse = (name, zusatz = '') => 'https://duckduckgo.com/?q=' + encodeURIComponent(['Rezept', name, zusatz].filter(Boolean).join(' '));
+const rezept = (name, zusatz) =>
+  `<a class="rezept" href="${esc(rezeptAdresse(name, zusatz))}" target="_blank" rel="noopener noreferrer">${t('kochen.rezept')}</a>`;
 const nehmen = (name, beilage) => `<button class="ghost" data-act="kochen:nehmen" data-name="${esc(name)}" data-beilage="${esc(beilage)}">${t('kochen.nehmen')}</button>`;
 const gericht = (g, beilage, zusatz = '') =>
-  `<div class="card"><h3>${esc(g.name)}</h3><div class="mute">${t('kochen.dauer', { n: g.minuten })}${zusatz}</div>${frisches(beilage)}${nehmen(g.name, beilage)}</div>`;
+  `<div class="card"><h3>${esc(g.name)}</h3><div class="mute">${t('kochen.dauer', { n: g.minuten })}${zusatz}</div>${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage)}${rezept(g.name, 'vegan')}</div></div>`;
 
 /** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
 export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);
 
-export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}`;
+export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}<div>${rezept(w.name)}</div>`;
 
 /** Das Beet der letzten sieben Tage; angetippte Pflanze zeigt darunter drei Gerichte. */
 function beetAnsicht(state, inhalte, ui, beilageZu) {
@@ -37,8 +49,9 @@ function beetAnsicht(state, inhalte, ui, beilageZu) {
     ? `<b>${offen.name}: ${t('naehrbeet.' + offen.groesse)}.</b> ${t('naehrbeet.satz.' + offen.groesse)}`
     : `<b>${offen.name}:</b> ${t('naehrbeet.satz.offen')}`;
   const ueberschrift = `<div class="quote" role="status">${stand}</div><h2>${t('naehrbeet.gerichte', { name: offen.name })}</h2>`;
-  return karte + ueberschrift + gerichteFuer(offen.id, K.gerichte, K.zutaten_ids, inhalte.lebensmittel)
-    .map((x) => gericht(x.g, beilageZu(x.g), ' · ' + t('naehrbeet.durch', { zutat: esc(x.aus) }))).join('');
+  const alle = gerichteFuer(offen.id, K.gerichte, K.zutaten_ids, inhalte.lebensmittel, AUSWAHL);
+  return karte + ueberschrift + drei(alle, ui.kochSeite)
+    .map((x) => gericht(x.g, beilageZu(x.g), ' · ' + t('naehrbeet.durch', { zutat: esc(x.aus) }))).join('') + weitere(alle);
 }
 
 export function render({ state, inhalte, ui }) {
@@ -60,11 +73,11 @@ export function render({ state, inhalte, ui }) {
 
   if (tab === 'vorrat') {
     const da = ui.kochDa || [];
-    const treffer = passend(K.gerichte, da);
+    const treffer = passend(K.gerichte, da, AUSWAHL);
     return `${kopf}<div class="card">${K.vorrat.map((z) => pille('kochen:zutat', { z }, esc(z), da.includes(z))).join('')}</div>` +
       (treffer.length
-        ? treffer.map((x) => gericht(x.g, beilageFuer(beilagen, versatz + K.gerichte.indexOf(x.g)),
-          ' · ' + (x.fehlt.length ? t('kochen.fehlt', { liste: esc(x.fehlt.join(', ')) }) : t('kochen.alles_da')))).join('')
+        ? drei(treffer, ui.kochSeite).map((x) => gericht(x.g, beilageFuer(beilagen, versatz + K.gerichte.indexOf(x.g)),
+          ' · ' + (x.fehlt.length ? t('kochen.fehlt', { liste: esc(x.fehlt.join(', ')) }) : t('kochen.alles_da')))).join('') + weitere(treffer)
         : `<p class="mute">${t('kochen.antippen')}</p>`);
   }
 
@@ -74,7 +87,7 @@ export function render({ state, inhalte, ui }) {
     const offen = ui.kochAnders === k.id;
     return `<div class="card"><div class="row sp"><h3 class="grow">${esc(k.name)}</h3><button class="link" data-act="kochen:entfernen" data-id="${esc(k.id)}" aria-label="${t('kochen.entfernen', { name: esc(k.name) })}">${icon('kreuz', { groesse: 18 })}</button></div>
       ${frisches(beilage)}${offen ? `<p><b>${t('kochen.mal_anders')}</b> ${esc(K.abwandlungen[(i + (dreh[k.id] || 0)) % K.abwandlungen.length])}</p>` : ''}
-      <div class="row wrap">${nehmen(k.name, beilage)}<button class="link" data-act="kochen:beilage" data-id="${esc(k.id)}">${t('kochen.andere_beilage')}</button><button class="link" data-act="kochen:abwandeln" data-id="${esc(k.id)}" aria-expanded="${offen}">${offen ? t('kochen.wie_immer') : t('kochen.abwandeln')}</button></div></div>`;
+      <div class="row wrap">${nehmen(k.name, beilage)}${rezept(k.name)}<button class="link" data-act="kochen:beilage" data-id="${esc(k.id)}">${t('kochen.andere_beilage')}</button><button class="link" data-act="kochen:abwandeln" data-id="${esc(k.id)}" aria-expanded="${offen}">${offen ? t('kochen.wie_immer') : t('kochen.abwandeln')}</button></div></div>`;
   }).join('');
   return `${kopf}${karten}<div class="card"><label for="klassikerNeu">${t(state.kochen.klassiker.length ? 'kochen.neu_weitere' : 'kochen.neu_erstes')}</label>
     <input id="klassikerNeu" maxlength="${MAX_NAME}" autocomplete="off" data-input="kochen:entwurf" value="${esc(ui.kochEntwurf || '')}">
@@ -84,11 +97,12 @@ export function render({ state, inhalte, ui }) {
 export function renderModal() { return ''; }
 
 export const actions = {
-  reiter: ({ setUi }, el) => setUi({ kochTab: el.dataset.r, kochNeu: true }),
-  pflanze: ({ ui, setUi }, el) => setUi({ naehrOffen: ui.naehrOffen === el.dataset.id ? null : el.dataset.id }),
+  reiter: ({ setUi }, el) => setUi({ kochTab: el.dataset.r, kochNeu: true, kochSeite: 0 }),
+  weitere: ({ ui, setUi }) => setUi({ kochSeite: (ui.kochSeite || 0) + 1 }),
+  pflanze: ({ ui, setUi }, el) => setUi({ naehrOffen: ui.naehrOffen === el.dataset.id ? null : el.dataset.id, kochSeite: 0 }),
   zutat: ({ ui, setUi }, el) => {
     const da = ui.kochDa || [], z = el.dataset.z;
-    setUi({ kochDa: da.includes(z) ? da.filter((x) => x !== z) : [...da, z] });
+    setUi({ kochDa: da.includes(z) ? da.filter((x) => x !== z) : [...da, z], kochSeite: 0 });
   },
   nehmen: ({ store, ui, setUi }, el) => {
     ui.kochNeu = false;

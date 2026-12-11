@@ -137,7 +137,7 @@ const DE = {
   'woche.mehr': 'Was ginge noch?', 'woche.mehr_text': 'Drei Anregungen, die diese Woche noch fehlen. Zutaten vom WG-Gast kommen zuerst.',
   'woche.tag.wg': 'WG-Gast', 'woche.tag.fermentiert': 'fermentiert', 'woche.tag.praebiotisch': 'Ballaststoff-Futter',
   'wg.b12': 'Bei veganer Ernährung gehört ein B12-Präparat dazu (DGE 2024).',
-  'kochen.titel': 'Was kochen wir?',
+  'kochen.titel': 'Was kochen wir?', 'kochen.weitere': 'Andere drei', 'kochen.rezept': 'Rezept suchen',
   'kochen.reiter.ideen': 'Aus dem Beet', 'kochen.reiter.vorrat': 'Was ist da?', 'kochen.reiter.klassiker': 'Klassiker',
   'kochen.text.ideen': 'Tippt eine Pflanze an: drei Gerichte, in denen viel davon steckt.', 'kochen.text.vorrat': 'Tippt an, was vorne im Kühlschrank oder im Vorrat steht.',
   'kochen.text.klassiker': 'Eure eigenen Gerichte, dazu eine Beilage aus der Saison.',

@@ -118,6 +118,7 @@ h3 .ic{padding:4px}
 /* Was kochen wir? */
 .reiter{margin:12px 0 2px}
 .frisch{background:var(--tint);border-radius:12px;padding:8px 10px;margin:8px 0}
+a.rezept{display:inline-block;color:var(--brand-d);font-weight:600;padding:10px 6px}
 /* Mein Weg: Karte der laufenden Woche */
 .wochenkarte{padding:0;overflow:hidden}
 .wochenkarte svg{display:block;width:100%;height:auto;background:var(--tint)}
