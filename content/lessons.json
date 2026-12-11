@@ -208,20 +208,23 @@
     3
    ],
    "karten": [
-    "In einer kleinen Studie mit jungen Männern war nach kurzen Nächten der Hunger größer, besonders der Appetit auf energiedichte Speisen (Spiegel und Kollegen, 2004).",
-    "Das heißt nicht, dass du dich nicht im Griff hast. Müdigkeit verschiebt, wonach dein Körper verlangt. Etwas mehr Schlaf oder ein ruhigerer Abend kann deshalb mehr bewirken als jeder Vorsatz."
+    "In einem Versuch mit 80 Menschen, die wenig schliefen, wurde ausgelost: Die einen schliefen gut eine Stunde länger, die anderen wie gewohnt. Wer länger schlief, aß rund 270 Kilokalorien am Tag weniger, ohne dass es jemand verlangt hatte.",
+    "Wenn du müde mehr isst, heißt das nicht, dass du dich nicht im Griff hast. Zu wenig Schlaf macht mehr Appetit."
    ],
-   "frage": "Nach kurzem Schlaf ist der Appetit auf energiedichte Speisen oft …",
+   "frage": "Was passierte, als Menschen, die wenig schliefen, länger schliefen?",
    "optionen": [
-    "geringer",
-    "größer",
-    "gleich"
+    "Sie aßen mehr",
+    "Sie aßen weniger",
+    "Es änderte sich nichts"
    ],
    "richtig": 1,
-   "erklaerung": "Müdigkeit macht Appetit auf schnelle Energie wahrscheinlicher.",
+   "erklaerung": "Sie aßen weniger, ohne sich das vorzunehmen.",
    "quellen": [
-    "E8"
-   ]
+    "E27",
+    "E28"
+   ],
+   "beleg": "Tasali u. a. 2022, Versuch mit 80 Teilnehmenden",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/35129580/"
   },
   {
    "id": "l11",
