@@ -23,12 +23,14 @@ export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><
 /** Das Beet der letzten sieben Tage; angetippte Pflanze zeigt darunter drei Gerichte. */
 function beetAnsicht(state, inhalte, ui, beilageZu) {
   const K = inhalte.kochen;
-  const { tage, pflanzen } = naehrBeet(state.eintraege, heute(), [...(inhalte.lebensmittel || []), ...(state.eigeneLebensmittel || [])]);
+  const { tage, pflanzen, geschaetzt } = naehrBeet(state.eintraege, heute(), [...(inhalte.lebensmittel || []), ...(state.eigeneLebensmittel || [])]);
   const offen = pflanzen.find((x) => x.id === ui.naehrOffen);
   const knoepfe = pflanzen.map((x) => `<button class="pflanze ${x.groesse || 'mittel'}" data-act="kochen:pflanze" data-id="${x.id}" aria-expanded="${offen === x}" aria-label="${x.name}${x.groesse ? ': ' + t('naehrbeet.' + x.groesse) : ''}">${icon('spross', { klasse: 'nackt' })}<span>${x.name}</span></button>`).join('');
   const hinweis = tage < AB_TAGEN ? t('naehrbeet.waechst_noch', { n: AB_TAGEN, m: tage }) : t('naehrbeet.grob');
+  const schaetzung = geschaetzt.length
+    ? `<p class="mute" style="margin-bottom:0">${t('naehrbeet.geschaetzt', { liste: geschaetzt.map((x) => t('naehrbeet.geschaetzt_wie', { name: esc(x.name), wie: esc(x.wie) })).join('; ') })}</p>` : '';
   const karte = `<div class="card naehrkarte"><h2>${t('naehrbeet.titel')}</h2><div class="naehrbeet">${knoepfe}</div>
-    <p class="mute" style="margin-bottom:0">${offen ? '' : t('naehrbeet.tipp') + ' '}${hinweis}</p></div>`;
+    <p class="mute" style="margin-bottom:0">${offen ? '' : t('naehrbeet.tipp') + ' '}${hinweis}</p>${schaetzung}</div>`;
   if (!offen) return karte;
   // Rückmeldung zu den letzten sieben Tagen, wie früher im Tagebuch
   const stand = offen.groesse

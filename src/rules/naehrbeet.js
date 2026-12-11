@@ -1,10 +1,11 @@
 // Nährstoff-Beet auf „Was kochen wir?“: eine Pflanze je Nährstoff (drei Größen, keine Zahlen), über die letzten sieben Tage.
 // Bewusst keine Tagesansicht (Nutzerin: „täglich finde ich triggernd“). Gleitendes Fenster, damit montags nichts auf null
-// springt. Gezählt wird der Schnitt über die Tage mit Einträgen; ein vergessener Tag gilt nicht als Mangel.
+// springt. Heute zählt erst ab morgen, sonst zieht ein halb eingetragener Tag den Schnitt nach unten. Gezählt wird der Schnitt über die Tage mit Einträgen; ein vergessener Tag gilt nicht als Mangel.
 // Antippen einer Pflanze zeigt drei Gerichte, in denen viel vom Nährstoff steckt.
 
 import { CONFIG } from '../config.js';
 import { NAEHR_IDS, naehrMenge, tagesSumme, abdeckung, foodsNachId } from './naehrstoffe.js';
+import { schaetzeFehlende } from './schaetzung.js';
 import { addTage } from '../util/date.js';
 
 export const VOLL_AB = 0.9;
@@ -15,18 +16,21 @@ export const AB_TAGEN = 3; // vorher haben alle Pflanzen dieselbe Größe, sonst
 export const groesse = (anteil) => (anteil >= VOLL_AB ? 'voll' : anteil >= MITTEL_AB ? 'mittel' : 'klein');
 
 /**
- * @param {Record<string, object[]>} eintraege  je Datum  @param {string} bis  letzter Tag des Fensters (heute)
- * @returns {{tage: number, pflanzen: Array<{id: string, name: string, groesse: 'voll'|'mittel'|'klein'|null}>}}
+ * @param {Record<string, object[]>} eintraege  je Datum  @param {string} heute  zählt selbst nicht mit; das Fenster endet gestern
+ * @returns {{tage: number, pflanzen: Array<{id: string, name: string, groesse: 'voll'|'mittel'|'klein'|null}>, geschaetzt: Array<{name: string, wie: string}>}}
  *   groesse ist null, solange weniger als AB_TAGEN Tage etwas Zählbares haben.
+ *   geschaetzt: gescannte Produkte im Fenster, deren fehlende Werte vom Grundlebensmittel stammen.
  */
-export function naehrBeet(eintraege, bis, lebensmittel) {
-  const nach = foodsNachId(lebensmittel);
-  const summen = Array.from({ length: FENSTER_TAGE }, (_, i) => eintraege[addTage(bis, -i)] || [])
-    .filter((liste) => liste.some((e) => nach.get(e.foodId)?.naehrstoffe))
-    .map((liste) => tagesSumme(liste, nach));
+export function naehrBeet(eintraege, heute, lebensmittel) {
+  const nach = foodsNachId(schaetzeFehlende(lebensmittel));
+  const fenster = Array.from({ length: FENSTER_TAGE }, (_, i) => eintraege[addTage(heute, -(i + 1))] || [])
+    .filter((liste) => liste.some((e) => nach.get(e.foodId)?.naehrstoffe));
+  const summen = fenster.map((liste) => tagesSumme(liste, nach));
+  const geschaetzt = [...new Set(fenster.flat().map((e) => nach.get(e.foodId)).filter((f) => f?.geschaetztWie))]
+    .map((f) => ({ name: f.name, wie: f.geschaetztWie }));
   const tage = summen.length;
   const a = tage < AB_TAGEN ? null : abdeckung(Object.fromEntries(NAEHR_IDS.map((n) => [n, summen.reduce((s, x) => s + x[n], 0) / tage])));
-  return { tage, pflanzen: NAEHR_IDS.map((id) => ({ id, name: CONFIG.naehrstoffziele[id].label, groesse: a ? groesse(a[id]) : null })) };
+  return { tage, geschaetzt, pflanzen: NAEHR_IDS.map((id) => ({ id, name: CONFIG.naehrstoffziele[id].label, groesse: a ? groesse(a[id]) : null })) };
 }
 
 /**

@@ -35,7 +35,7 @@ const GERICHT = new Set(['mit', 'und', 'suppe', 'eintopf', 'curry', 'salat', 'bo
 const klein = (x) => String(x || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
 const mehrzahl = (w, b) => w === b || w === b + 'n' || w === b + 'en' || w === b + 's' || w === b + 'e';
 
-function nameZuLebensmittel(name, kandidaten) {
+export function nameZuLebensmittel(name, kandidaten) {
   const worte = klein(name).split(' ').filter(Boolean);
   if (!worte.length || worte.some((w) => GERICHT.has(w))) return null;
   const treffer = new Map(); // pflanzenId -> Lebensmittel mit dem längsten passenden Namen
@@ -60,7 +60,7 @@ function loeseAuf(e, nach, kandidaten) {
   const f = e.foodId ? nach.get(e.foodId) : null;
   return f || nameZuLebensmittel(e.name, kandidaten);
 }
-const kandidatenAus = (lebensmittel) => lebensmittel.filter((f) => (PFLANZLICH.has(f.kategorie) && !MISCHUNGEN.has(f.id)) || FERMENTIERT.has(f.id) || PRAEBIOTISCH.has(f.id));
+export const kandidatenAus = (lebensmittel) => lebensmittel.filter((f) => (PFLANZLICH.has(f.kategorie) && !MISCHUNGEN.has(f.id)) || FERMENTIERT.has(f.id) || PRAEBIOTISCH.has(f.id));
 
 /**
  * @param {Object<string, Array>} eintraege  { 'JJJJ-MM-TT': [ { foodId, name } ] }
