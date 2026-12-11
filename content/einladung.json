@@ -1,0 +1,200 @@
+{
+ "_hinweis": "Einladung unter „Jetzt“ (D-155): nur Angebote, keine Nachfrage, Essen gleichberechtigt.",
+ "arten": [
+  {
+   "id": "ruhe",
+   "titel": "Ruhe",
+   "kurz": "Decke, Tür zu",
+   "ideen": [
+    {
+     "t": "Tür zu",
+     "x": "Zehn Minuten, in denen niemand etwas von dir will."
+    },
+    {
+     "t": "Unter die Decke",
+     "x": "Ganz. Auch der Kopf, wenn es passt."
+    },
+    {
+     "t": "Auf den Boden legen",
+     "x": "Beine hoch aufs Sofa. Die Zimmerdecke hat nichts vor mit dir."
+    },
+    {
+     "t": "Handy ins andere Zimmer",
+     "x": "Es kommt zurecht."
+    },
+    {
+     "t": "Fenster auf, Augen zu",
+     "x": "Ein paar Atemzüge lang nur hören."
+    },
+    {
+     "t": "Nichts, offiziell",
+     "x": "Fünf Minuten. Falls jemand fragt: Du bist beschäftigt."
+    },
+    {
+     "t": "Licht runter",
+     "x": "Eine kleine Lampe reicht. Der Rest darf im Dunkeln bleiben."
+    },
+    {
+     "t": "Sehr langsam hinsetzen",
+     "x": "Mit Seufzer. Laut ist erlaubt."
+    }
+   ]
+  },
+  {
+   "id": "trost",
+   "titel": "Trost",
+   "kurz": "Wärmflasche, Lieblingslied",
+   "ideen": [
+    {
+     "t": "Wärmflasche",
+     "x": "Auf den Bauch oder in den Rücken, wo du sie haben willst."
+    },
+    {
+     "t": "Das eine Lied",
+     "x": "Das, das dich kennt. Gern zweimal."
+    },
+    {
+     "t": "Warm duschen",
+     "x": "Länger als nötig."
+    },
+    {
+     "t": "Die dicksten Socken",
+     "x": "Oder der Pulli, der schon alles gesehen hat."
+    },
+    {
+     "t": "Das alte Lieblingsbuch",
+     "x": "Eine Stelle, bei der du weißt, dass sie gut ausgeht."
+    },
+    {
+     "t": "Warme Hände um eine Tasse",
+     "x": "Erst halten, dann trinken."
+    },
+    {
+     "t": "Das Video, bei dem du immer lachst",
+     "x": "Eins. Vielleicht zwei."
+    },
+    {
+     "t": "Hand aufs Brustbein",
+     "x": "Kurz liegen lassen. Sieht niemand."
+    }
+   ]
+  },
+  {
+   "id": "gesellschaft",
+   "titel": "Gesellschaft",
+   "kurz": "jemandem schreiben",
+   "ideen": [
+    {
+     "t": "Schick deine Aussicht",
+     "x": "Was du gerade siehst, ohne Text. Die Person weiß dann, wo du bist."
+    },
+    {
+     "t": "„Ich brauch nichts, wollte nur kurz da sein.“",
+     "x": "Der Satz ist fertig. Du musst nur noch aussuchen, an wen."
+    },
+    {
+     "t": "Anrufen und eine Sache erzählen",
+     "x": "Eine, die dich freut oder nervt. Dann darfst du auflegen."
+    },
+    {
+     "t": "Setz dich dazu",
+     "x": "Wenn jemand da ist: derselbe Raum reicht, reden ist freiwillig."
+    },
+    {
+     "t": "Frag nach dem Gegenstück",
+     "x": "„Worüber hast du zuletzt gelacht?“"
+    },
+    {
+     "t": "Schick ein Rätselfoto",
+     "x": "Extrem nah. Was ist das?"
+    },
+    {
+     "t": "Sprachnachricht ohne Anlass",
+     "x": "Dreißig Sekunden, mit allen Versprechern."
+    },
+    {
+     "t": "Unter Leute, ohne Auftrag",
+     "x": "Fenster, Balkon, Bank vor der Tür. Mehr muss nicht."
+    }
+   ]
+  },
+  {
+   "id": "machen",
+   "titel": "Was zum Machen",
+   "kurz": "zwei Minuten mit den Händen",
+   "ideen": [
+    {
+     "t": "Wolle oder Stoff in die Hand",
+     "x": "Zwei Minuten. Fertig werden muss nichts."
+    },
+    {
+     "t": "Kritzeln",
+     "x": "Ein Blatt, ein Stift, kein Plan."
+    },
+    {
+     "t": "Ein Foto von etwas Rotem",
+     "x": "Das erste, das dir begegnet. Mach es zum Star."
+    },
+    {
+     "t": "Pflanzen gießen",
+     "x": "Und kurz mit der schwierigsten reden."
+    },
+    {
+     "t": "Ein Lied, laut und falsch",
+     "x": "Küche eignet sich."
+    },
+    {
+     "t": "Eine Schublade, nur eine",
+     "x": "Raus, was eindeutig Müll ist. Dann Schluss."
+    },
+    {
+     "t": "Vier Wörter dichten",
+     "x": "Über das, was gerade vor dir steht."
+    },
+    {
+     "t": "Einen Turm bauen",
+     "x": "Aus allem, was in Reichweite liegt."
+    }
+   ]
+  },
+  {
+   "id": "leckeres",
+   "titel": "Was Leckeres",
+   "kurz": "mit Teller und Zeit",
+   "ideen": [
+    {
+     "t": "Das Beste, was da ist",
+     "x": "Such es aus, nimm einen schönen Teller und setz dich."
+    },
+    {
+     "t": "Etwas Warmes",
+     "x": "Suppe, Toast, Kakao. Was jetzt guttut."
+    },
+    {
+     "t": "Obst, aufgeschnitten",
+     "x": "Wie für Besuch. Der Besuch bist du."
+    },
+    {
+     "t": "Tee mit Beiwerk",
+     "x": "Die gute Tasse und etwas daneben."
+    },
+    {
+     "t": "Knabbern mit Ansage",
+     "x": "In eine Schale, mit aufs Sofa, in Ruhe."
+    },
+    {
+     "t": "Etwas, das du lange nicht hattest",
+     "x": "Nachsehen, was hinten im Schrank wartet."
+    },
+    {
+     "t": "Brot, richtig belegt",
+     "x": "Mit allem, was dazugehört, und etwas Frischem obendrauf."
+    },
+    {
+     "t": "Der erste Bissen in Ruhe",
+     "x": "Was es ist, ist deine Sache. Nimm dir den Anfang."
+    }
+   ]
+  }
+ ]
+}

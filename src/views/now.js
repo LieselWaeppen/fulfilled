@@ -9,6 +9,7 @@ import { heute, diffTage } from '../util/date.js';
 import { stufe1, stufe2, stufe3 } from '../rules/hunger.js';
 import { tagesSumme, luecken, foodsNachId } from '../rules/naehrstoffe.js';
 import { icon } from '../util/icons.js';
+import { hashText } from '../rules/zufall.js';
 
 let timerId = null;
 
@@ -32,11 +33,31 @@ function hungerBand(h) {
   return h <= 3 ? 'niedrig' : h <= 6 ? 'mittel' : 'hoch';
 }
 
+// „Du bist eingeladen“: nur Angebote. Keine Frage nach dem Grund, keine Nachfrage hinterher, nichts wird gespeichert.
+const ZEICHEN = { ruhe: 'sofa', trost: 'mond', gesellschaft: 'sprechblase', machen: 'stern', leckeres: 'teller' };
+
+function einladung(arten) {
+  return `<div class="card"><h2>${t('einladung.titel')}</h2><div class="mute">${t('einladung.text')}</div>
+    ${arten.map((a) => `<button class="opt" data-act="now:einladen" data-id="${a.id}">${icon(ZEICHEN[a.id], { groesse: 24 })} <span><b>${esc(a.titel)}</b><br><span class="mute">${esc(a.kurz)}</span></span></button>`).join('')}</div>`;
+}
+
+function angebot(art, nr, seed) {
+  const start = ((hashText(`einladung-${art.id}-${heute()}`) + (seed || 0)) >>> 0) % art.ideen.length; // hashText kann negativ sein
+  const idee = art.ideen[(start + nr) % art.ideen.length];
+  return `<div class="card"><span class="tag">${esc(art.titel)}</span><h2 style="margin-top:6px">${esc(idee.t)}</h2><p>${esc(idee.x)}</p>
+    <button class="block" data-act="now:annehmen">${t('einladung.mach_ich')}</button>
+    <button class="block ghost" style="margin-top:8px" data-act="now:anderes_angebot">${t('einladung.anderes')}</button>
+    <button class="link block" data-act="now:ablehnen">${t('einladung.zurueck')}</button></div>`;
+}
+
 export function render({ state, inhalte, ui }) {
   const n = (ui.now = ui.now || neu());
   const S = inhalte.situationen;
   const sit = S.situationen.find((x) => x.id === n.situation);
   const kopf = (nr, titel) => `<div class="step">${nr ? t('now.schritt', { n: nr }) : ''}</div><h2>${titel}</h2>`;
+  const arten = inhalte.einladung || [];
+  const eingeladen = n.schritt === 'start' && arten.find((a) => a.id === n.einladung);
+  if (eingeladen) return angebot(eingeladen, n.angebot || 0, state.settings.seed);
   let inhalt = '';
 
   if (n.schritt === 'start') {
@@ -100,10 +121,14 @@ export function render({ state, inhalte, ui }) {
     inhalt = `<h2>${esc(text)}</h2>${n.wirkung === 'gleich' || n.wirkung === 'staerker' ? `<div class="quote">${t('now.nochmal_text')}</div><button class="ghost block" data-act="now:nochmal">${t('now.nochmal')}</button>` : ''}
       <div class="row wrap" style="margin-top:12px"><button class="grow" data-act="now:merken">${t('now.merken')}</button><button class="ghost grow" data-act="now:fertig">${t('now.schliessen')}</button></div>`;
   }
-  return `<div class="card">${inhalt}</div>`;
+  return (n.schritt === 'start' && arten.length ? einladung(arten) : '') + `<div class="card">${inhalt}</div>`;
 }
 
 export const actions = {
+  einladen: ({ ui, setUi }, el) => { setUi({ now: { ...(ui.now || neu()), einladung: el.dataset.id, angebot: 0 } }); window.scrollTo(0, 0); },
+  anderes_angebot: ({ ui, setUi }) => setUi({ now: { ...ui.now, angebot: (ui.now.angebot || 0) + 1 } }),
+  ablehnen: ({ ui, setUi }) => setUi({ now: { ...ui.now, einladung: null } }),
+  annehmen: ({ setUi, toast }) => { toast(t('einladung.viel_freude')); setUi({ ansicht: 'home', now: null }); window.scrollTo(0, 0); },
   situation: ({ ui, setUi }, el) => {
     const id = el.dataset.id;
     setUi({ now: { ...(ui.now || neu()), situation: id, schritt: id === 'ausrutscher' ? 'ausrutscher' : id === 'kommentar' ? 'kommentar' : 'erleben' } });

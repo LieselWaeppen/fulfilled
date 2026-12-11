@@ -230,6 +230,8 @@ const DE = {
   'learn.stand': '{n} von {m} gelesen.', 'learn.gelesen': 'gelesen', 'learn.dauer': '2 Min',
   'learn.wiederholen': 'Wiederholen', 'learn.start': 'Start', 'learn.zurueck': 'Zurück', 'learn.weiter': 'Weiter', 'learn.fertig': 'Fertig',
 
+  'einladung.titel': 'Du bist eingeladen.', 'einladung.text': 'Such dir was aus. Oder mehreres.',
+  'einladung.mach_ich': 'Mach ich', 'einladung.anderes': 'Zeig mir was anderes', 'einladung.zurueck': 'Zurück', 'einladung.viel_freude': 'Viel Vergnügen.',
   'now.titel': 'Gerade jetzt', 'now.einleitung': 'Nimm dir einen Moment. Was passt am ehesten?',
   'now.ohne_situation': 'Keine davon, ich möchte einfach hinschauen',
   'now.schritt': 'Schritt {n} von 3',
