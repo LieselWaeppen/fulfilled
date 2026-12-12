@@ -1,6 +1,7 @@
 // "Mein Weg": Karte der laufenden Woche (docs/13).
 
 import { t } from '../i18n/de.js';
+import { seitenkopf } from '../util/ui.js';
 import { esc } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { simuliere, programmtag, bereicheVon, bereichName, ANKOMMEN, BAUSTEIN_TAGE, bausteinVon } from '../rules/lernpfad.js';
@@ -84,7 +85,7 @@ export function render({ state, inhalte }) {
     ${bereichsKarte(motive[1], 'wirkung', 'weg.wirksamkeit')}`;
   })();
 
-  return `<div class="card"><div class="row sp"><h2 style="margin:0">${t('weg.titel')}</h2><button class="link" data-act="main:nav" data-v="home">${t('plan.zurueck')}</button></div></div>
+  return `${seitenkopf(t('weg.titel'))}
     ${woche}
     <button class="block ghost" data-act="weg:quiz">${t('weg.quiz_nochmal')}</button>`;
 }

@@ -4,6 +4,7 @@
 
 import { t } from '../i18n/de.js';
 import { esc, sheet, pille } from '../util/html.js';
+import { seitenkopf } from '../util/ui.js';
 import { icon } from '../util/icons.js';
 import { plane, FORMEN } from '../rules/planer.js';
 import { handelsmenge, grammText } from '../rules/einkauf.js';
@@ -46,7 +47,7 @@ export function render({ state, inhalte, ui }) {
   const P = state.planer, A = P.aktuell, nach = new Map(inhalte.lebensmittel.map((f) => [f.id, f]));
   const q = ui.planSuche || '';
   const treffer = suchTreffer(state, inhalte, q);
-  const kopf = `<div class="card"><div class="row sp"><h2 style="margin:0">${icon('korb', { groesse: 22 })} ${t('plan.titel')}</h2><button class="link" data-act="main:nav" data-v="home">${t('plan.zurueck')}</button></div>
+  const kopf = seitenkopf(t('plan.titel'), { symbol: 'korb', inhalt: `
     <p class="mute" style="margin:8px 0">${t('plan.text', { kcal: state.settings.budget })}</p>
     <label>${t('plan.form')}</label><div>${FORMEN.map((f) => pille('plan:form', { f }, t('plan.form.' + f), P.form === f)).join('')}</div>
     <label>${t('plan.saison')}</label><div>${pille('plan:saison', {}, t('plan.saison.an', { monat: MONATE[monatVon(heute()) - 1] }), P.saison !== false)}</div>
@@ -55,7 +56,7 @@ export function render({ state, inhalte, ui }) {
     <div style="margin-top:6px">${treffer.map((f) => pille('plan:aus', { id: f.id }, '+ ' + esc(f.name), false)).join('')}</div>
     ${P.ausgeschlossen.length ? `<div class="mute" style="margin-top:6px">${t('plan.ausgeschlossen')}</div><div>${P.ausgeschlossen.map((id) => pille('plan:wieder', { id }, esc(nach.get(id)?.name ?? id) + ' ' + icon('kreuz', { groesse: 14, klasse: 'nackt' }), true)).join('')}</div>` : ''}
     <button class="block" style="margin-top:12px" data-act="plan:planen">${A ? t('plan.neu') : t('plan.planen')}</button>
-    <div class="mute" style="margin-top:8px">${t('plan.hinweis')}</div></div>`;
+    <div class="mute" style="margin-top:8px">${t('plan.hinweis')}</div>` });
   const gruppenListe = liste(state, nach);
   const listenKarte = gruppenListe.length ? listeKarte(nach, A, ui, gruppenListe) : '';
   return kopf + listenKarte; // Ergebnis (Nährstoffe) und Tagesansicht sind ausgeblendet (D-120); der Plan rechnet sie weiter mit

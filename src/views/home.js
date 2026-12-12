@@ -15,6 +15,7 @@ import { musterHinweis } from '../rules/hinweise.js';
 import { heute } from '../util/date.js';
 import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { icon } from '../util/icons.js';
+import { karte, satz, knopf } from '../util/ui.js';
 import { wahlHeute, wahlInhalt } from './kochen.js';
 import { entdeckenKarte } from './entdecken.js';
 import { wochenblick, vorschlaege, stufe, RICHTWERT } from '../rules/wochenblick.js';
@@ -54,14 +55,14 @@ const punkte = (s) => `<div class="punkte" role="img" aria-label="${t('home.chal
 function challengeKarte(state, inhalte) {
   const x = aktiveChallenge(state, inhalte);
   if (!x) {
-    return `<div class="card challenge"><span class="tag">${t('home.challenge_titel')}</span><h3>${t('home.challenge_kurz')}</h3><p style="margin:8px 0">${t('home.challenge_text')}</p>
-      <button class="ghost" data-act="home:challengeZiehen">${t('home.challenge_ziehen')}</button></div>`;
+    return karte({ art: 'challenge', marke: t('home.challenge_titel'), titel: t('home.challenge_kurz'), inhalt: `${satz(t('home.challenge_text'))}
+      ${knopf('home:challengeZiehen', t('home.challenge_ziehen'), { art: 'ghost' })}` });
   }
   const { c, s } = x;
-  const knopf = s.fertig ? t('home.challenge_ansehen') : s.geschafft ? t('home.challenge_weiter') : t('home.challenge_anfangen');
-  return `<div class="card challenge"><span class="tag">${t('home.challenge_titel')}</span><h3>${esc(c.titel)}</h3>
+  const beschriftung = s.fertig ? t('home.challenge_ansehen') : s.geschafft ? t('home.challenge_weiter') : t('home.challenge_anfangen');
+  return karte({ art: 'challenge', marke: t('home.challenge_titel'), titel: esc(c.titel), inhalt: `
     ${punkte(s)}<div class="mute">${t('home.challenge_stand', { n: s.geschafft, m: s.anzahl })}</div>
-    <button class="ghost" style="margin-top:8px" data-act="home:challengeOeffnen">${knopf}</button></div>`;
+    ${knopf('home:challengeOeffnen', beschriftung, { art: 'ghost', stil: 'margin-top:8px' })}` });
 }
 
 // Alle Schritte untereinander: Erledigtes bleibt mit Haken stehen, nur der aktuelle Schritt hat den Knopf.
@@ -86,8 +87,8 @@ const einschubVon = (inhalte, id) => inhalte.einschuebe?.find((e) => e.id === id
 function einschubKarte(state, inhalte) {
   const e = einschubVon(inhalte, state.einschub?.id);
   if (!e) return '';
-  return `<div class="card einschub"><span class="tag">${t('einschub.titel', { name: esc(e.name) })}</span><p style="margin:6px 0">${t('einschub.wartet')}</p>
-    <div class="row wrap"><button class="ghost" data-act="home:einschubOeffnen" data-id="${esc(e.id)}">${t('einschub.oeffnen')}</button><button class="link" data-act="home:einschubBeenden">${t('einschub.beenden')}</button></div></div>`;
+  return karte({ art: 'einschub', marke: t('einschub.titel', { name: esc(e.name) }), inhalt: `<p style="margin:6px 0">${t('einschub.wartet')}</p>
+    <div class="row wrap">${knopf('home:einschubOeffnen', t('einschub.oeffnen'), { art: 'ghost', daten: { id: e.id } })}${knopf('home:einschubBeenden', t('einschub.beenden'), { art: 'link' })}</div>` });
 }
 
 function einschubDialog(state, e) {
@@ -100,8 +101,8 @@ function einschubDialog(state, e) {
 
 function kochBlock(state) {
   const w = wahlHeute(state);
-  return `<div class="card">${w ? wahlInhalt(w) : ''}<button class="block btn-icon" style="margin-top:0" data-act="main:nav" data-v="kochen">${icon('kochmuetze', { groesse: 20 })} ${t('kochen.titel')}</button>
-    <button class="block ghost btn-icon" style="margin-top:10px" data-act="main:nav" data-v="plan">${icon('korb', { groesse: 18 })} ${t('home.plan')}</button></div>`;
+  return karte({ inhalt: `${w ? wahlInhalt(w) : ''}${knopf('main:nav', `${icon('kochmuetze', { groesse: 20 })} ${t('kochen.titel')}`, { art: 'block btn-icon', daten: { v: 'kochen' }, stil: 'margin-top:0' })}
+    ${knopf('main:nav', `${icon('korb', { groesse: 18 })} ${t('home.plan')}`, { art: 'block ghost btn-icon', daten: { v: 'plan' }, stil: 'margin-top:10px' })}` });
 }
 
 // Zugeklappt steht nur die Zahl da, das Beet selbst erst auf Antippen
@@ -112,7 +113,7 @@ function beetFalte(state, inhalte) {
 
 const abschnitt = (name) => `<h2 class="abschnitt">${t('home.abschnitt.' + name)}</h2>`;
 
-const karte = (titel, text, knoepfe) => `<div class="task"><div class="grow"><span class="tag">${titel}</span>
+const wegZeile = (titel, text, knoepfe) => `<div class="task"><div class="grow"><span class="tag">${titel}</span>
   <div class="mute">${text}</div><div class="row wrap" style="margin-top:8px">${knoepfe}</div></div></div>`;
 
 // Quiz, Rückmeldung zur Woche, Sätze, Bühne und Rückblick: nur, was gerade offen ist
@@ -123,17 +124,17 @@ function wegKarten(state, t0) {
   const teile = [];
   if (quizFaellig(L, tag) && L.spaeter !== t0) {
     const neu = !L.quiz.length;
-    teile.push(karte(t(neu ? 'karte.start_titel' : 'karte.quiz_titel'), t(neu ? 'karte.start_text' : 'karte.quiz_text'),
+    teile.push(wegZeile(t(neu ? 'karte.start_titel' : 'karte.quiz_titel'), t(neu ? 'karte.start_text' : 'karte.quiz_text'),
       knopf('quiz', t('home.start')) + `<button class="link" data-act="home:quizSpaeter">${t('standort.nicht_heute')}</button>`));
   }
   const block = rueckmeldungOffen(L, state.fortschritt.programm);
   if (block !== null) {
-    teile.push(karte(t('karte.woche_titel'), t('karte.woche_text'),
+    teile.push(wegZeile(t('karte.woche_titel'), t('karte.woche_text'),
       ['leicht', 'passt', 'viel'].map((r) => knopf('rueckmeldung', t('karte.woche.' + r), `data-b="${block}" data-r="${r}"`)).join('')));
   }
-  if (f.saetze) teile.push(karte(t('saetze.titel'), t('karte.saetze_text'), knopf('ritual', t('home.start'), `data-typ="saetze" data-nr="${f.saetze}"`)));
-  if (f.buehne) teile.push(karte(t('buehne.titel'), t('karte.buehne_text'), knopf('ritual', t('karte.buehne_knopf'), `data-typ="buehne" data-nr="${f.buehne}"`)));
-  if (f.rueckblick) teile.push(karte(t('rueckblick.titel'), t('karte.rueckblick_text'), knopf('ritual', t('home.start'), `data-typ="rueckblick" data-nr="${f.rueckblick}"`)));
+  if (f.saetze) teile.push(wegZeile(t('saetze.titel'), t('karte.saetze_text'), knopf('ritual', t('home.start'), `data-typ="saetze" data-nr="${f.saetze}"`)));
+  if (f.buehne) teile.push(wegZeile(t('buehne.titel'), t('karte.buehne_text'), knopf('ritual', t('karte.buehne_knopf'), `data-typ="buehne" data-nr="${f.buehne}"`)));
+  if (f.rueckblick) teile.push(wegZeile(t('rueckblick.titel'), t('karte.rueckblick_text'), knopf('ritual', t('home.start'), `data-typ="rueckblick" data-nr="${f.rueckblick}"`)));
   return teile.join('');
 }
 
@@ -166,7 +167,7 @@ const gemacht = (text) => `<b class="gemacht">${icon('haken', { groesse: 18, kla
 
 // Tagesaufgabe wie die Karten bei „Stattfinden“: ansehen, „Das probier ich“, dann „Da war ich“
 function aufgabeKarte(state, inhalte, ui, a, t0, wartet) {
-  if (!a.aufgabe) return `<div class="card mute">${t('home.programm_ende')}</div>`;
+  if (!a.aufgabe) return karte({ art: 'mute', inhalt: t('home.programm_ende') });
   const x = a.aufgabe, b = x.baustein;
   const offen = !a.erledigt && ui.aufgabeOffen === x.id;
   const notizDa = !!state.notizen[t0];
@@ -177,9 +178,9 @@ function aufgabeKarte(state, inhalte, ui, a, t0, wartet) {
     : offen
       ? `<button class="block" style="margin-top:12px" data-act="home:aufgabe">${t('statt.da_war_ich')}</button><button class="link block" data-act="home:aufgabeZu">${t('home.spaeter')}</button>`
       : `<button class="ghost" data-act="home:aufgabeOffen" data-id="${esc(x.id)}">${t('statt.probieren')}</button>`;
-  return `<div class="card aufgabe${wartet ? ' wartet' : ''}"><span class="tag">${t('home.tag_nr', { n: x.position })}</span><h3>${t('typ.' + x.typ)}</h3>
+  return karte({ art: wartet ? 'aufgabe wartet' : 'aufgabe', marke: t('home.tag_nr', { n: x.position }), titel: t('typ.' + x.typ), inhalt: `
     ${b ? `<div class="mute">${esc(bereichName(inhalte, b.bereich))} · ${esc(inhalte.einstieg.stufen[b.stufe - 1].name)}</div>` : ''}
-    <p style="margin:8px 0">${esc(x.text)}</p>${a.erledigt ? fuss + notiz : notiz + fuss}</div>`;
+    ${satz(esc(x.text))}${a.erledigt ? fuss + notiz : notiz + fuss}` });
 }
 
 export function render({ state, inhalte, ui = {} }) {
@@ -199,16 +200,16 @@ export function render({ state, inhalte, ui = {} }) {
 
   return `${hinweisKarte(state)}
   ${einschubKarte(state, inhalte)}
-  <div class="card"><div class="row"><div class="ring">${ring(kcal, state.settings.budget)}<div class="mid"><b>${Math.abs(rest)}</b><span class="mute">${rest >= 0 ? t('home.uebrig') : t('home.drueber')}</span></div></div>
+  ${karte({ inhalt: `<div class="row"><div class="ring">${ring(kcal, state.settings.budget)}<div class="mid"><b>${Math.abs(rest)}</b><span class="mute">${rest >= 0 ? t('home.uebrig') : t('home.drueber')}</span></div></div>
     <div class="grow"><h2>${gruss}</h2><div class="mute">${t('home.neuanfang')}${liste.length ? '' : ' ' + t('home.noch_nichts')}</div>
     <div style="margin-top:10px">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
-    <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button></div>
+    <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button>` })}
 
   ${abschnitt('tun')}
   ${aufgabeKarte(state, inhalte, ui, a, t0, !!angeheftet)}
   ${challengeKarte(state, inhalte)}
-  <div class="card"><span class="tag">${t('home.statt_marke')}</span><h3>${t('statt.titel')}</h3><p style="margin:8px 0">${t('home.statt_text')}</p>
-    <button class="block btn-icon" style="margin-top:4px" data-act="main:nav" data-v="stattfinden">${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}</button></div>
+  ${karte({ marke: t('home.statt_marke'), titel: t('statt.titel'), inhalt: `${satz(t('home.statt_text'))}
+    ${knopf('main:nav', `${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}`, { art: 'block btn-icon', daten: { v: 'stattfinden' }, stil: 'margin-top:4px' })}` })}
 
   ${abschnitt('essen')}
   ${kochBlock(state)}
@@ -216,9 +217,9 @@ export function render({ state, inhalte, ui = {} }) {
   ${beetFalte(state, inhalte)}
 
   ${abschnitt('lernen')}
-  <div class="card lektion"><span class="tag">${t('home.lektion')}</span><h3>${icon(L.symbol, { groesse: 24 })} ${esc(L.titel)}</h3>
-    <div class="row sp wrap" style="margin-top:8px">${lektionHeute ? gemacht(t('home.lektion_erledigt')) : ''}<button class="${lektionHeute ? 'link' : 'ghost'}" data-act="home:lektion" data-id="${esc(L.id)}">${state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start')}</button></div></div>
-  ${weg ? `<div class="card">${weg}</div>` : ''}
+  ${karte({ art: 'lektion', marke: t('home.lektion'), titel: `${icon(L.symbol, { groesse: 24 })} ${esc(L.titel)}`, inhalt: `
+    <div class="row sp wrap" style="margin-top:8px">${lektionHeute ? gemacht(t('home.lektion_erledigt')) : ''}${knopf('home:lektion', state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start'), { art: lektionHeute ? 'link' : 'ghost', daten: { id: L.id } })}</div>` })}
+  ${weg ? karte({ inhalt: weg }) : ''}
   <button class="block ghost" data-act="main:nav" data-v="weg">${t('weg.titel')}</button>`;
 }
 

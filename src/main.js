@@ -2,6 +2,7 @@
 // Jede Ansicht (src/views/*.js) exportiert render(ctx), optional renderModal(ctx), actions, inputs.
 // Elemente mit data-act="ansicht:aktion" lösen beim Klick actions[aktion] aus,
 // data-input="ansicht:aktion" bei Eingabe oder Änderung inputs[aktion].
+// Optional: beimOeffnen(ui) vor dem Öffnen über die Navigation, beimNavigieren(ui) bei jedem Wechsel.
 
 import { createStore, localStorageAdapter, persistenzAnfragen, mitStartwerten, LadeFehler } from './store/store.js';
 import { ladeInhalte } from './content.js';
@@ -75,11 +76,9 @@ function ausfuehren(attr, el, ereignis) {
     if (aktion === 'nav') {
       ui.modal = null;
       ui.ansicht = el.dataset.v;
-      ui.start = null;
-      if (el.dataset.v === 'now') ui.now = null;
-      if (el.dataset.v === 'kochen') ui.kochNeu = false; // beim Öffnen zuerst die heutige Wahl zeigen
-      if (el.dataset.v === 'entdecken') ui.wgSeite = 0;
-      if (el.dataset.v === 'stattfinden') Object.assign(ui, { stattOffen: null, stattKarte: null });
+      // Jede Ansicht räumt ihren Zustand selbst auf
+      for (const a of Object.values(ansichten)) a.beimNavigieren?.(ui);
+      ansichten[ui.ansicht].beimOeffnen?.(ui);
       zeichne();
       window.scrollTo(0, 0);
     }

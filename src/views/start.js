@@ -63,6 +63,9 @@ const setze = (ctx, patch) => {
 const aktuell = ({ ui, state }) => ui.start || neuerStart(state);
 const nachOben = () => window.scrollTo(0, 0);
 
+/** Ein angefangener Durchlauf verfällt, sobald man woanders hin navigiert. */
+export const beimNavigieren = (ui) => { ui.start = null; };
+
 export const actions = {
   weiter: (ctx) => {
     const m = aktuell(ctx), E = ctx.inhalte.einstieg;

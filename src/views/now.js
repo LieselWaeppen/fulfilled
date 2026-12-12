@@ -134,6 +134,9 @@ export function render({ state, inhalte, ui }) {
     + (start && inhalte.einschuebe?.length ? einschubAngebot(inhalte.einschuebe, state.einschub?.id) : '');
 }
 
+/** Über die Navigation geöffnet beginnt „Jetzt“ von vorn. */
+export const beimOeffnen = (ui) => { ui.now = null; };
+
 export const actions = {
   einladen: ({ ui, setUi }, el) => { setUi({ now: { ...(ui.now || neu()), einladung: el.dataset.id, angebot: 0 } }); window.scrollTo(0, 0); },
   anderes_angebot: ({ ui, setUi }) => setUi({ now: { ...ui.now, angebot: (ui.now.angebot || 0) + 1 } }),

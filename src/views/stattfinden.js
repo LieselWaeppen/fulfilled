@@ -2,6 +2,7 @@
 // Fotos und Aufnahmen liegen nur auf dem Gerät (util/medien.js).
 
 import { t } from '../i18n/de.js';
+import { seitenkopf } from '../util/ui.js';
 import { esc, pille } from '../util/html.js';
 import { icon } from '../util/icons.js';
 import { heute, kurzesDatum } from '../util/date.js';
@@ -65,7 +66,7 @@ export function render({ state, inhalte, ui }) {
   const offen = findeIdee(inhalte, ui.stattOffen);
   const reiter = offen ? '' : `<div class="reiter">${RUBRIKEN.map((r) => pille('stattfinden:rubrik', { r }, `${icon(ZEICHEN[r], { groesse: 18 })} ${name(r)}`, rubrik === r)).join('')}</div>
     <div class="mute">${t(rubrik === 'chaos' ? 'statt.text_chaos' : rubrik === 'albern' ? 'statt.text_albern' : 'statt.text')}</div>`;
-  const kopf = `<div class="card statt-kopf"><div class="row sp"><h2 style="margin:0">${icon('stern', { groesse: 22 })} ${t('statt.titel')}</h2><button class="link" data-act="main:nav" data-v="home">${t('plan.zurueck')}</button></div>${reiter}</div>`;
+  const kopf = seitenkopf(t('statt.titel'), { symbol: 'stern', art: 'statt-kopf', inhalt: reiter });
   if (offen) {
     return `${kopf}<div class="card">${unterzeile(offen)}<h2 style="margin-top:6px">${esc(offen.t)}</h2><p>${esc(offen.x)}</p>${fangen(offen, ui)}${vorschau(ui.stattMedium)}
       <button class="block" style="margin-top:12px" data-act="stattfinden:dawar">${t('statt.da_war_ich')}</button><button class="link block" data-act="stattfinden:anders">${t('statt.anders')}</button></div>`;
@@ -111,6 +112,8 @@ function setzeMedium(ui, blob, typ) {
   if (ui.stattMedium) URL.revokeObjectURL(ui.stattMedium.url);
   ui.stattMedium = { blob, typ, url: URL.createObjectURL(blob) };
 }
+
+export const beimOeffnen = (ui) => { Object.assign(ui, { stattOffen: null, stattKarte: null }); };
 
 export const actions = {
   rubrik: ({ setUi }, el) => setUi({ stattRubrik: el.dataset.r, stattSeite: 0 }),

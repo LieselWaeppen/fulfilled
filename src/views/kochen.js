@@ -4,6 +4,7 @@ import { t } from '../i18n/de.js';
 import { esc, pille, sheet, ampelZeichen } from '../util/html.js';
 import { ampelPortion } from '../rules/ampel.js';
 import { icon } from '../util/icons.js';
+import { karte, knopf, seitenkopf } from '../util/ui.js';
 import { heute } from '../util/date.js';
 import { monatVon } from '../rules/saison.js';
 import { beilagenImMonat, beilageFuer, passend, mitKlassiker, MAX_NAME } from '../rules/kochen.js';
@@ -26,15 +27,19 @@ const weitere = (liste) => (liste.length > 3 ? `<button class="block" data-act="
 // Farbe und kcal je Portion bei den eigenen Kurzrezepten
 const energie = (kcal) => (kcal ? `<div class="energie">${ampelZeichen(ampelPortion(kcal))} <span class="mute">${t('rezepte.je_portion', { n: kcal })}</span></div>` : '');
 const frisches = (text) => `<div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(text)}</div>`;
-const nehmen = (name, beilage, rezeptId = '') => `<button class="ghost" data-act="kochen:nehmen" data-name="${esc(name)}" data-beilage="${esc(beilage)}"${rezeptId ? ` data-rezept="${esc(rezeptId)}"` : ''}>${t('kochen.nehmen')}</button>`;
-const gericht = (g, beilage, zusatz = '') =>
-  `<div class="card"><span class="tag">${t('kochen.marke', { n: g.minuten })}</span><h3>${esc(g.name)}</h3>${zusatz ? `<div class="mute">${zusatz}</div>` : ''}${energie(g.kcal)}${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage, g.schritte ? g.id : '')}<button class="link" data-act="kochen:rezept" data-id="${esc(g.id)}">${t('rezepte.ansehen')}</button></div></div>`;
+const nehmen = (name, beilage, rezeptId = '') => knopf('kochen:nehmen', t('kochen.nehmen'), { art: 'ghost', daten: { name, beilage, ...(rezeptId ? { rezept: rezeptId } : {}) } });
+const rezeptLink = (id) => knopf('kochen:rezept', t('rezepte.ansehen'), { art: 'link', daten: { id } });
+const gericht = (g, beilage, zusatz = '') => karte({
+  marke: t('kochen.marke', { n: g.minuten }),
+  titel: esc(g.name),
+  inhalt: `${zusatz ? `<div class="mute">${zusatz}</div>` : ''}${energie(g.kcal)}${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage, g.schritte ? g.id : '')}${rezeptLink(g.id)}</div>`,
+});
 
 /** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
 export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);
 
 export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${/^[gw]\d+$/.test(w.rezeptId || '')
-  ? `<div><button class="link" data-act="kochen:rezept" data-id="${esc(w.rezeptId)}">${t('rezepte.ansehen')}</button></div>` : ''}`;
+  ? `<div>${rezeptLink(w.rezeptId)}</div>` : ''}`;
 
 const angaben = (r) => [r.p && t('rezepte.portionen', { n: esc(r.p) }), r.d && esc(r.d)].filter(Boolean).join(' · ');
 
@@ -72,23 +77,23 @@ export function render({ state, inhalte, ui }) {
   const K = inhalte.kochen, reiter = reiterFuer(monatVon(heute())), tab = reiter.includes(ui.kochTab) ? ui.kochTab : 'ideen', t0 = heute();
   const beilagen = beilagenImMonat(K.beilagen, monatVon(t0));
   const versatz = state.settings.seed % beilagen.length;
-  const kopf = `<div class="card"><div class="row sp"><h2 style="margin:0">${icon('kochmuetze', { groesse: 22 })} ${t('kochen.titel')}</h2><button class="link" data-act="main:nav" data-v="home">${t('plan.zurueck')}</button></div>
+  const kopf = seitenkopf(t('kochen.titel'), { symbol: 'kochmuetze', inhalt: `
     <div class="reiter">${reiter.map((r) => pille('kochen:reiter', { r }, t('kochen.reiter.' + r), tab === r)).join('')}</div>
-    <div class="mute">${t('kochen.text.' + tab)}</div></div>`;
+    <div class="mute">${t('kochen.text.' + tab)}</div>` });
 
   const w = wahlHeute(state);
   // Das Beet bleibt auch mit gewähltem Gericht sichtbar; die Wahl steht dann darüber
   if (tab === 'ideen') {
-    return kopf + (w ? `<div class="card">${wahlInhalt(w)}</div>` : '') + beetAnsicht(state, inhalte, ui, (g) => beilageFuer(beilagen, versatz + K.gerichte.indexOf(g)));
+    return kopf + (w ? karte({ inhalt: wahlInhalt(w) }) : '') + beetAnsicht(state, inhalte, ui, (g) => beilageFuer(beilagen, versatz + K.gerichte.indexOf(g)));
   }
   if (w && !ui.kochNeu) {
-    return `${kopf}<div class="card">${wahlInhalt(w)}<button class="link" data-act="kochen:anders">${t('kochen.anders')}</button></div>`;
+    return kopf + karte({ inhalt: wahlInhalt(w) + knopf('kochen:anders', t('kochen.anders'), { art: 'link' }) });
   }
 
   if (tab === 'vorrat') {
     const da = ui.kochDa || [];
     const treffer = passend(K.gerichte, da, AUSWAHL);
-    return `${kopf}<div class="card">${K.vorrat.map((z) => pille('kochen:zutat', { z }, esc(z), da.includes(z))).join('')}</div>` +
+    return kopf + karte({ inhalt: K.vorrat.map((z) => pille('kochen:zutat', { z }, esc(z), da.includes(z))).join('') }) +
       (treffer.length
         ? drei(treffer, ui.kochSeite).map((x) => gericht(x.g, beilageFuer(beilagen, versatz + K.gerichte.indexOf(x.g)),
           x.fehlt.length ? t('kochen.fehlt', { liste: esc(x.fehlt.join(', ')) }) : t('kochen.alles_da'))).join('') + weitere(treffer)
@@ -103,13 +108,13 @@ export function render({ state, inhalte, ui }) {
   const karten = state.kochen.klassiker.map((k, i) => {
     const beilage = beilageFuer(beilagen, versatz + i, dreh[k.id] || 0);
     const offen = ui.kochAnders === k.id;
-    return `<div class="card"><div class="row sp"><h3 class="grow">${esc(k.name)}</h3><button class="link" data-act="kochen:entfernen" data-id="${esc(k.id)}" aria-label="${t('kochen.entfernen', { name: esc(k.name) })}">${icon('kreuz', { groesse: 18 })}</button></div>
+    return karte({ inhalt: `<div class="row sp"><h3 class="grow">${esc(k.name)}</h3><button class="link" data-act="kochen:entfernen" data-id="${esc(k.id)}" aria-label="${t('kochen.entfernen', { name: esc(k.name) })}">${icon('kreuz', { groesse: 18 })}</button></div>
       ${frisches(beilage)}${offen ? `<p><b>${t('kochen.mal_anders')}</b> ${esc(K.abwandlungen[(i + (dreh[k.id] || 0)) % K.abwandlungen.length])}</p>` : ''}
-      <div class="row wrap">${nehmen(k.name, beilage)}<button class="link" data-act="kochen:beilage" data-id="${esc(k.id)}">${t('kochen.andere_beilage')}</button><button class="link" data-act="kochen:abwandeln" data-id="${esc(k.id)}" aria-expanded="${offen}">${offen ? t('kochen.wie_immer') : t('kochen.abwandeln')}</button></div></div>`;
+      <div class="row wrap">${nehmen(k.name, beilage)}<button class="link" data-act="kochen:beilage" data-id="${esc(k.id)}">${t('kochen.andere_beilage')}</button><button class="link" data-act="kochen:abwandeln" data-id="${esc(k.id)}" aria-expanded="${offen}">${offen ? t('kochen.wie_immer') : t('kochen.abwandeln')}</button></div>` });
   }).join('');
-  return `${kopf}${karten}<div class="card"><label for="klassikerNeu">${t(state.kochen.klassiker.length ? 'kochen.neu_weitere' : 'kochen.neu_erstes')}</label>
+  return kopf + karten + karte({ inhalt: `<label for="klassikerNeu">${t(state.kochen.klassiker.length ? 'kochen.neu_weitere' : 'kochen.neu_erstes')}</label>
     <input id="klassikerNeu" maxlength="${MAX_NAME}" autocomplete="off" data-input="kochen:entwurf" value="${esc(ui.kochEntwurf || '')}">
-    <button class="ghost" style="margin-top:8px" data-act="kochen:dazu">${t('kochen.dazu')}</button></div>`;
+    <button class="ghost" style="margin-top:8px" data-act="kochen:dazu">${t('kochen.dazu')}</button>` });
 }
 
 // Zu den eigenen Gerichten (content/gerichte.json) gehört ein Kurzrezept ohne fremde Quelle
@@ -120,6 +125,9 @@ export function renderModal({ inhalte, ui }) {
   const r = eigenesRezept(alleGerichte(inhalte.kochen).find((x) => x.id === ui.modal.id));
   return r ? rezeptDialog(r) : '';
 }
+
+/** Beim Öffnen zuerst die heutige Wahl zeigen. */
+export const beimOeffnen = (ui) => { ui.kochNeu = false; };
 
 export const actions = {
   reiter: ({ setUi }, el) => setUi({ kochTab: el.dataset.r, kochNeu: true, kochSeite: 0 }),

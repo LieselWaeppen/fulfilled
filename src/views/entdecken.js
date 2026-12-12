@@ -2,6 +2,7 @@
 // Aufgerufen von "Heute". ui.wgTag überschreibt das Datum nur für Tests; in der Oberfläche gibt es keine Zeitreise.
 
 import { t } from '../i18n/de.js';
+import { seitenkopf } from '../util/ui.js';
 import { esc, pille } from '../util/html.js';
 import { icon } from '../util/icons.js';
 import { heute, kurzesDatum } from '../util/date.js';
@@ -55,8 +56,8 @@ export function render({ state, inhalte, ui }) {
   const g = gastDer(wg, r, state.wg.einzug);
   const bewohner = Object.entries(state.wg.stimmen).filter(([, s]) => STIMMEN.includes(s))
     .map(([name, s]) => `<div class="row sp"><span>${esc(name)}</span><b>${t('wg.stimme.' + s)}</b></div>`).join('');
-  return `<div class="card"><div class="row sp"><h2 style="margin:0">${icon('sofa', { groesse: 22 })} ${t(offen ? 'wg.titel_offen' : 'wg.titel')}</h2><button class="link" data-act="main:nav" data-v="home">${t('plan.zurueck')}</button></div>
-      <p class="mute">${t(offen ? 'wg.text_offen' : 'wg.text')}</p><div class="mute">${t('wg.bis', { datum: kurzesDatum(rundeBis(wg, r)) })}</div></div>
+  return `${seitenkopf(t(offen ? 'wg.titel_offen' : 'wg.titel'), { symbol: 'sofa', inhalt: `
+      <p class="mute">${t(offen ? 'wg.text_offen' : 'wg.text')}</p><div class="mute">${t('wg.bis', { datum: kurzesDatum(rundeBis(wg, r)) })}</div>` })}
     ${offen ? bewerbungsKarte(wg, r, state, ui) : ''}
     ${g ? gastKarten(g, state) : ''}
     <div class="card"><h2>${t('wg.wer_wohnt')}</h2>${bewohner || `<div class="mute">${t('wg.noch_niemand')}</div>`}</div>
@@ -64,6 +65,8 @@ export function render({ state, inhalte, ui }) {
 }
 
 export function renderModal() { return ''; }
+
+export const beimOeffnen = (ui) => { ui.wgSeite = 0; };
 
 export const actions = {
   einziehen: ({ store }, el) => store.update((s) => { s.wg.einzug[el.dataset.r] = el.dataset.name; }),

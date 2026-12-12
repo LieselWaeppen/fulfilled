@@ -4,16 +4,20 @@ import { t } from '../i18n/de.js';
 import { esc, sheet } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
+import { karte, knopf } from '../util/ui.js';
 
 export function render({ state, inhalte }) {
   const fertig = inhalte.lektionen.filter((l) => state.fortschritt.lektionen[l.id]).length;
-  return `<div class="card"><h2>${icon('gluehbirne', { groesse: 22 })} ${t('learn.titel')}</h2><div class="mute">${t('learn.einleitung')} ${t('learn.stand', { n: fertig, m: inhalte.lektionen.length })}</div>
+  const kopf = karte({ inhalt: `<h2>${icon('gluehbirne', { groesse: 22 })} ${t('learn.titel')}</h2><div class="mute">${t('learn.einleitung')} ${t('learn.stand', { n: fertig, m: inhalte.lektionen.length })}</div>
     <div class="prog" style="margin-top:10px"><i style="width:${(fertig / inhalte.lektionen.length) * 100}%"></i></div>
-    <button class="ghost" style="margin-top:10px" data-act="main:nav" data-v="weg">${t('weg.titel')}</button></div>` +
-    inhalte.lektionen.map((l) => `<div class="card"><div class="row">${icon(l.symbol, { groesse: 30 })}
-      <div class="grow"><h3>${esc(l.titel)}</h3><div class="mute">${state.fortschritt.lektionen[l.id] ? icon('haken', { groesse: 14, klasse: 'nackt' }) + ' ' + t('learn.gelesen') : t('learn.dauer')}</div></div>
-      <button class="ghost" data-act="learn:oeffne" data-id="${esc(l.id)}">${state.fortschritt.lektionen[l.id] ? t('learn.wiederholen') : t('learn.start')}</button></div></div>`).join('');
+    ${knopf('main:nav', t('weg.titel'), { art: 'ghost', daten: { v: 'weg' }, stil: 'margin-top:10px' })}` });
+  return kopf + inhalte.lektionen.map((l) => lektionsZeile(l, state.fortschritt.lektionen[l.id])).join('');
 }
+
+// Kompakte Zeile statt Standardaufbau: 22 Lektionen sollen überfliegbar bleiben
+const lektionsZeile = (l, gelesen) => karte({ inhalt: `<div class="row umbruch">${icon(l.symbol, { groesse: 30 })}
+      <div class="grow"><h3>${esc(l.titel)}</h3><div class="mute">${gelesen ? icon('haken', { groesse: 14, klasse: 'nackt' }) + ' ' + t('learn.gelesen') : t('learn.dauer')}</div></div>
+      ${knopf('learn:oeffne', gelesen ? t('learn.wiederholen') : t('learn.start'), { art: 'ghost', daten: { id: l.id } })}</div>` });
 
 export function renderModal({ inhalte, ui }) {
   const m = ui.modal, l = inhalte.lektionen.find((x) => x.id === m.id), n = l.karten.length;
