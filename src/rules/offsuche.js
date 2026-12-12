@@ -98,6 +98,7 @@ export function trefferAusAntwort(antwort) {
 export function quelleKurz(f) {
   if (f.quelle?.typ === 'off') return 'Open Food Facts';
   if (f.quelle?.typ === 'usda') return 'USDA';
+  if (f.quelle?.typ === 'bls') return 'BLS';
   if (f.eigen) return 'Eigenes';
   return 'Schätzung';
 }

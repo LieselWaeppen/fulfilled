@@ -1,14 +1,15 @@
 // Seite "Was kochen wir?": Nährstoff-Beet mit Gerichten, "Was ist da?", eigene Klassiker. Aufgerufen von "Heute".
 
 import { t } from '../i18n/de.js';
-import { esc, pille } from '../util/html.js';
+import { esc, pille, sheet } from '../util/html.js';
+import { KATEGORIEN, SCHRITTWEISE, findeRezepte, quellAdresse } from '../rules/rezepte.js';
 import { icon } from '../util/icons.js';
 import { heute } from '../util/date.js';
 import { monatVon } from '../rules/saison.js';
 import { beilagenImMonat, beilageFuer, passend, mitKlassiker, MAX_NAME } from '../rules/kochen.js';
 import { naehrBeet, gerichteFuer, AB_TAGEN } from '../rules/naehrbeet.js';
 
-const REITER = ['ideen', 'vorrat', 'klassiker'];
+const REITER = ['ideen', 'vorrat', 'klassiker', 'rezepte'];
 const AUSWAHL = 9; // so viele passende Gerichte lassen sich in Dreiergruppen durchblättern
 
 /** Drei aus der Liste; „seite“ blättert weiter und fängt am Ende wieder vorn an. */
@@ -19,18 +20,39 @@ const drei = (liste, seite = 0) => {
 const weitere = (liste) => (liste.length > 3 ? `<button class="block" data-act="kochen:weitere">${t('kochen.weitere')}</button>` : '');
 
 const frisches = (text) => `<div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(text)}</div>`;
-// Nur der Gerichtname geht an die Suchmaschine, und erst beim Antippen
-export const rezeptAdresse = (name, zusatz = '') => 'https://duckduckgo.com/?q=' + encodeURIComponent(['Rezept', name, zusatz].filter(Boolean).join(' '));
-const rezept = (name, zusatz) =>
-  `<a class="rezept" href="${esc(rezeptAdresse(name, zusatz))}" target="_blank" rel="noopener noreferrer">${t('kochen.rezept')}</a>`;
-const nehmen = (name, beilage) => `<button class="ghost" data-act="kochen:nehmen" data-name="${esc(name)}" data-beilage="${esc(beilage)}">${t('kochen.nehmen')}</button>`;
+const nehmen = (name, beilage, rezeptId = '') => `<button class="ghost" data-act="kochen:nehmen" data-name="${esc(name)}" data-beilage="${esc(beilage)}"${rezeptId ? ` data-rezept="${esc(rezeptId)}"` : ''}>${t('kochen.nehmen')}</button>`;
 const gericht = (g, beilage, zusatz = '') =>
-  `<div class="card"><h3>${esc(g.name)}</h3><div class="mute">${t('kochen.dauer', { n: g.minuten })}${zusatz}</div>${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage)}${rezept(g.name, 'vegan')}</div></div>`;
+  `<div class="card"><h3>${esc(g.name)}</h3><div class="mute">${t('kochen.dauer', { n: g.minuten })}${zusatz}</div>${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage, g.schritte ? g.id : '')}<button class="link" data-act="kochen:rezept" data-id="${esc(g.id)}">${t('rezepte.ansehen')}</button></div></div>`;
 
 /** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
 export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);
 
-export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}<div>${rezept(w.name)}</div>`;
+export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${w.rezeptId
+  ? `<div><button class="link" data-act="kochen:rezept" data-id="${esc(w.rezeptId)}">${t('rezepte.ansehen')}</button></div>` : ''}`;
+
+const angaben = (r) => [r.p && t('rezepte.portionen', { n: esc(r.p) }), r.d && esc(r.d)].filter(Boolean).join(' · ');
+
+function rezepteListe(inhalte, ui) {
+  const q = ui.rezeptSuche || '', kategorie = ui.rezeptKat || 'H';
+  const treffer = findeRezepte(inhalte.rezepte || [], { kategorie, q });
+  const zeigen = SCHRITTWEISE * ((ui.rezeptSeite || 0) + 1);
+  return `<div class="card"><label for="rsuche" class="mute">${t('rezepte.suchen')}</label><input id="rsuche" autocomplete="off" data-input="kochen:suche" value="${esc(q)}">
+    ${q.trim() ? '' : `<div class="such-hinweis">${KATEGORIEN.map((k) => pille('kochen:kategorie', { k }, t('rezepte.kat.' + k), kategorie === k)).join('')}</div>`}
+    <div class="mute such-hinweis">${t('rezepte.anzahl', { n: treffer.length })}</div></div>`
+    + treffer.slice(0, zeigen).map((r) => `<button class="opt" data-act="kochen:rezept" data-id="${esc(r.id)}"><b>${esc(r.t)}</b>${angaben(r) ? `<br><span class="mute">${angaben(r)}</span>` : ''}</button>`).join('')
+    + (treffer.length > zeigen ? `<button class="block ghost" data-act="kochen:mehr">${t('rezepte.mehr')}</button>` : '');
+}
+
+function rezeptDialog(r) {
+  const nehmenKnopf = ['H', 'S', 'Z'].includes(r.k) ? `<button class="block" style="margin-top:12px" data-act="kochen:rezeptNehmen" data-id="${esc(r.id)}">${t('kochen.nehmen')}</button>` : '';
+  const herkunft = r.q ? `<p class="mute">${t(r.q[0] === 'de' ? 'rezepte.quelle_de' : 'rezepte.quelle_en')} <a href="${esc(quellAdresse(r.q))}" target="_blank" rel="noopener noreferrer">${esc(r.q[1].replace(/^(Cookbook:|Kochbuch\/ )/, ''))}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>`
+    : `<p class="mute">${t('rezepte.eigen')}</p>`;
+  return sheet(esc(r.t), `${angaben(r) ? `<p class="mute">${angaben(r)}</p>` : ''}
+    <h3>${t('rezepte.zutaten')}</h3><ul>${r.z.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>${t('rezepte.schritte')}</h3><ol>${r.s.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+    ${r.h ? `<div class="quote">${esc(r.h)}</div>` : ''}${nehmenKnopf}
+    ${herkunft}`, 'kochen:schliessen');
+}
 
 /** Das Beet der letzten sieben Tage; angetippte Pflanze zeigt darunter drei Gerichte. */
 function beetAnsicht(state, inhalte, ui, beilageZu) {
@@ -63,6 +85,7 @@ export function render({ state, inhalte, ui }) {
     <div class="mute">${t('kochen.text.' + tab)}</div></div>`;
 
   const w = wahlHeute(state);
+  if (tab === 'rezepte') return kopf + (w ? `<div class="card">${wahlInhalt(w)}</div>` : '') + rezepteListe(inhalte, ui);
   // Das Beet bleibt auch mit gewähltem Gericht sichtbar; die Wahl steht dann darüber
   if (tab === 'ideen') {
     return kopf + (w ? `<div class="card">${wahlInhalt(w)}</div>` : '') + beetAnsicht(state, inhalte, ui, (g) => beilageFuer(beilagen, versatz + K.gerichte.indexOf(g)));
@@ -87,18 +110,37 @@ export function render({ state, inhalte, ui }) {
     const offen = ui.kochAnders === k.id;
     return `<div class="card"><div class="row sp"><h3 class="grow">${esc(k.name)}</h3><button class="link" data-act="kochen:entfernen" data-id="${esc(k.id)}" aria-label="${t('kochen.entfernen', { name: esc(k.name) })}">${icon('kreuz', { groesse: 18 })}</button></div>
       ${frisches(beilage)}${offen ? `<p><b>${t('kochen.mal_anders')}</b> ${esc(K.abwandlungen[(i + (dreh[k.id] || 0)) % K.abwandlungen.length])}</p>` : ''}
-      <div class="row wrap">${nehmen(k.name, beilage)}${rezept(k.name)}<button class="link" data-act="kochen:beilage" data-id="${esc(k.id)}">${t('kochen.andere_beilage')}</button><button class="link" data-act="kochen:abwandeln" data-id="${esc(k.id)}" aria-expanded="${offen}">${offen ? t('kochen.wie_immer') : t('kochen.abwandeln')}</button></div></div>`;
+      <div class="row wrap">${nehmen(k.name, beilage)}<button class="link" data-act="kochen:beilage" data-id="${esc(k.id)}">${t('kochen.andere_beilage')}</button><button class="link" data-act="kochen:abwandeln" data-id="${esc(k.id)}" aria-expanded="${offen}">${offen ? t('kochen.wie_immer') : t('kochen.abwandeln')}</button></div></div>`;
   }).join('');
   return `${kopf}${karten}<div class="card"><label for="klassikerNeu">${t(state.kochen.klassiker.length ? 'kochen.neu_weitere' : 'kochen.neu_erstes')}</label>
     <input id="klassikerNeu" maxlength="${MAX_NAME}" autocomplete="off" data-input="kochen:entwurf" value="${esc(ui.kochEntwurf || '')}">
     <button class="ghost" style="margin-top:8px" data-act="kochen:dazu">${t('kochen.dazu')}</button></div>`;
 }
 
-export function renderModal() { return ''; }
+// Zu den eigenen Gerichten (content/gerichte.json) gehört ein Kurzrezept ohne fremde Quelle
+const eigenesRezept = (g) => g && g.schritte && { id: g.id, t: g.name, k: '', p: '2', d: t('kochen.dauer', { n: g.minuten }), z: g.mengen, s: g.schritte };
+
+export function renderModal({ inhalte, ui }) {
+  if (ui.modal?.typ !== 'rezept') return '';
+  const r = (inhalte.rezepte || []).find((x) => x.id === ui.modal.id) || eigenesRezept(inhalte.kochen?.gerichte.find((x) => x.id === ui.modal.id));
+  return r ? rezeptDialog(r) : '';
+}
 
 export const actions = {
   reiter: ({ setUi }, el) => setUi({ kochTab: el.dataset.r, kochNeu: true, kochSeite: 0 }),
   weitere: ({ ui, setUi }) => setUi({ kochSeite: (ui.kochSeite || 0) + 1 }),
+  kategorie: ({ setUi }, el) => setUi({ rezeptKat: el.dataset.k, rezeptSeite: 0 }),
+  mehr: ({ ui, setUi }) => setUi({ rezeptSeite: (ui.rezeptSeite || 0) + 1 }),
+  rezept: ({ setUi }, el) => setUi({ modal: { von: 'kochen', typ: 'rezept', id: el.dataset.id } }),
+  schliessen: ({ setUi }) => setUi({ modal: null }),
+  rezeptNehmen: ({ store, state, inhalte, ui, setUi }, el) => {
+    const r = inhalte.rezepte.find((x) => x.id === el.dataset.id);
+    const beilagen = beilagenImMonat(inhalte.kochen.beilagen, monatVon(heute()));
+    ui.kochNeu = false;
+    store.update((s) => { s.kochen.heute = { datum: heute(), name: r.t, beilage: beilageFuer(beilagen, state.settings.seed % beilagen.length), rezeptId: r.id }; }, { silent: true });
+    setUi({ ansicht: 'kochen', modal: null });
+    window.scrollTo(0, 0);
+  },
   pflanze: ({ ui, setUi }, el) => setUi({ naehrOffen: ui.naehrOffen === el.dataset.id ? null : el.dataset.id, kochSeite: 0 }),
   zutat: ({ ui, setUi }, el) => {
     const da = ui.kochDa || [], z = el.dataset.z;
@@ -107,7 +149,7 @@ export const actions = {
   nehmen: ({ store, ui, setUi }, el) => {
     ui.kochNeu = false;
     ui.naehrOffen = null;
-    store.update((s) => { s.kochen.heute = { datum: heute(), name: el.dataset.name, beilage: el.dataset.beilage }; }, { silent: true });
+    store.update((s) => { s.kochen.heute = { datum: heute(), name: el.dataset.name, beilage: el.dataset.beilage, ...(el.dataset.rezept ? { rezeptId: el.dataset.rezept } : {}) }; }, { silent: true });
     setUi({ ansicht: 'kochen' });
     window.scrollTo(0, 0);
   },
@@ -125,4 +167,5 @@ export const actions = {
 
 export const inputs = {
   entwurf: ({ ui }, el) => { ui.kochEntwurf = el.value; },
+  suche: ({ setUi }, el) => setUi({ rezeptSuche: el.value, rezeptSeite: 0 }),
 };

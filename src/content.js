@@ -10,11 +10,13 @@ async function json(pfad) {
 }
 
 export async function ladeInhalte() {
-  const [lektionen, situationen, ideen, lebensmittel, challenges, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, einschuebe, stattfinden, stattfindenOffen, einladung, ...taskDateien] = await Promise.all([
+  const [lektionen, situationen, ideen, lebensmittel, bls, rezepte, challenges, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, einschuebe, stattfinden, stattfindenOffen, einladung, ...taskDateien] = await Promise.all([
     json('content/lessons.json'),
     json('content/situations.json'),
     json('content/strategies-start.json'),
     json('data/foods.json'),
+    json('data/bls.json'),
+    json('data/rezepte.json'),
     json('content/challenges.json'),
     json('content/einstieg.json'),
     json('content/buehne.json'),
@@ -36,6 +38,8 @@ export async function ladeInhalte() {
     situationen,
     ideen: ideen.ideen,
     lebensmittel: lebensmittel.lebensmittel,
+    bls,
+    rezepte: rezepte.rezepte,
     challenges: challenges.challenges,
     einstieg,
     buehne,

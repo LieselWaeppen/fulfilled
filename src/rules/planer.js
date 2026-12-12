@@ -43,6 +43,9 @@ function planeRoh({ lebensmittel, form = 'alles', ausgeschlossen = [], tage = CO
   for (let t = 0; t < tage; t++) {
     const summe = nullen(), heute = new Map(), proKat = new Map();
     let kcal = 0;
+    // Platz für das Abendbrot frei halten, sonst füllen die Hauptposten das Tagesziel allein
+    const brotPlatz = c.brot.mindestensProTag * Math.max(0, ...c.brot.ids.map((id) => kandidaten.find((f) => f.id === id)).filter(Boolean).map(kcalP));
+    const grenzeHaupt = Math.min(kcalMax, kcalZiel > 0 && brotPlatz > 0 ? kcalZiel + 60 - brotPlatz : Infinity);
     for (let schritt = 0; schritt < 60; schritt++) {
       const fehlt = NAEHR_IDS.map((n) => Math.max(0, c.abdeckungZiel - summe[n] / ziele[n].ziel));
       if (fehlt.every((x) => x <= 0.001)) break;
@@ -63,7 +66,7 @@ function planeRoh({ lebensmittel, form = 'alles', ausgeschlossen = [], tage = CO
       }
       if (!bester) break;
       const f = bester.f, p = portion(f);
-      if (kcal + kcalP(f) > kcalMax) break;
+      if (kcal + kcalP(f) > grenzeHaupt) break;
       kcal += kcalP(f);
       heute.set(f.id, (heute.get(f.id) || 0) + 1);
       proKat.set(f.kategorie, (proKat.get(f.kategorie) || 0) + 1);

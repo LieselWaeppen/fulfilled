@@ -112,7 +112,7 @@ export function render({ state, inhalte, ui }) {
       <button class="opt" data-act="now:wahl" data-w="anderes"><b>${esc(S.optionen.anderes.titel)}</b><div class="mute">${esc(S.optionen.anderes.text)}</div></button>`;
   } else if (n.schritt === 'essen') {
     const foods = inhalte.lebensmittel, stufe = n.stufe || 1;
-    const liste = stufe === 1 ? stufe1(foods, luecken(tagesSumme(state.eintraege[heute()] || [], foodsNachId(foods)))) : stufe === 2 ? stufe2(foods) : stufe3(foods);
+    const liste = stufe === 1 ? stufe1(foods, luecken(tagesSumme(state.eintraege[heute()] || [], foodsNachId([...foods, ...state.eigeneLebensmittel])))) : stufe === 2 ? stufe2(foods) : stufe3(foods);
     inhalt = `${kopf(0, t('hunger.stufe' + stufe))}<div class="mute">${t('hunger.stufe' + stufe + '_text')}</div>
       ${liste.map((x) => `<div class="entry"><div class="grow"><b>${esc(x.name)}</b><div class="mute">${esc(x.portion)} · ${x.kcal} kcal${x.grund ? ' · ' + t('hunger.grund', { n: x.grund.join(', ') }) : ''}</div></div><button class="ghost" data-act="now:essenWaehlen" data-id="${esc(x.id)}">${t('hunger.eintragen')}</button></div>`).join('')}
       <div class="mute" style="margin-top:8px">${t('hunger.hinweis')}</div>

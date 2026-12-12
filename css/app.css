@@ -118,7 +118,6 @@ h3 .ic{padding:4px}
 /* Was kochen wir? */
 .reiter{margin:12px 0 2px}
 .frisch{background:var(--tint);border-radius:12px;padding:8px 10px;margin:8px 0}
-a.rezept{display:inline-block;color:var(--brand-d);font-weight:600;padding:10px 6px}
 /* Mein Weg: Karte der laufenden Woche */
 .wochenkarte{padding:0;overflow:hidden}
 .wochenkarte svg{display:block;width:100%;height:auto;background:var(--tint)}
@@ -142,6 +141,7 @@ a.rezept{display:inline-block;color:var(--brand-d);font-weight:600;padding:10px 
 .aufgabe.wartet{opacity:.6}
 .gemacht{color:var(--brand-d);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .lektion button{white-space:nowrap}
+.such-hinweis{margin-top:12px}
 /* Nährstoff-Beet im Tagebuch: drei Pflanzengrößen */
 .naehrbeet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 button.pflanze{background:none;color:var(--ink);padding:8px 2px;border:1.5px solid transparent;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:78px}

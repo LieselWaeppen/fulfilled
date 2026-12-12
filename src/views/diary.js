@@ -9,6 +9,7 @@ import { frage } from '../util/frage.js';
 import { scanne } from '../util/scanner.js';
 import { offUrl, trefferAusAntwort, quelleKurz, alsBarcode, pruefzifferStimmt, barcodeUrl, produktAusAntwort } from '../rules/offsuche.js';
 import { haeufigkeit, istOft, sortiere, planIds } from '../rules/haeufig.js';
+import { blsLebensmittel, sucheBls } from '../rules/bls.js';
 import { aendere, mengenText, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
 
 const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
@@ -18,7 +19,8 @@ const NAEHRSTOFFE = [['ballaststoffe', 'g'], ['eiweiss', 'g'], ['kalzium', 'mg']
 
 // Suche ohne Groß-/Kleinschreibung und ohne Umlaute: "kase" findet "Käse"
 export const normal = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
-const passt = (f, q) => normal(f.name).includes(q) || (f.synonyme || []).some((s) => normal(s).includes(q)) || (!!f.quelle?.code && f.quelle.code === alsBarcode(q));
+const passt = (f, q) => normal(f.name).includes(q) || (f.synonyme || []).some((s) => normal(s).includes(q))
+  || (f.quelle?.typ === 'bls' && !!f.quelle.beschreibung && normal(f.quelle.beschreibung).includes(q)) || (!!f.quelle?.code && f.quelle.code === alsBarcode(q));
 
 function naehrstoffZeile(f, gramm) {
   if (!f.naehrstoffe) return `<div class="mute">${t('naehr.keine')}</div>`;
@@ -45,9 +47,20 @@ export function render({ state, ui }) {
   <div style="margin-top:8px">${ampelBalken(verteilung(liste))}</div>${legende()}</div>${meals}`;
 }
 
+// Die BLS-Zeilen werden erst beim ersten Gebrauch ausgepackt und dann behalten
+const blsSpeicher = new WeakMap();
+function bls(inhalte) {
+  if (!inhalte.bls) return [];
+  if (!blsSpeicher.has(inhalte.bls)) blsSpeicher.set(inhalte.bls, blsLebensmittel(inhalte.bls, normal));
+  return blsSpeicher.get(inhalte.bls);
+}
+
 function alleLebensmittel(state, inhalte, online = []) {
   return [...state.eigeneLebensmittel, ...inhalte.lebensmittel, ...online.filter((o) => !state.eigeneLebensmittel.some((e) => e.id === o.id))];
 }
+
+// Zum Nachschlagen einer Id: auch BLS-Einträge
+const findeLebensmittel = (state, inhalte, id, online) => alleLebensmittel(state, inhalte, online).find((x) => x.id === id) || bls(inhalte).find((x) => x.id === id);
 
 const lizenzLink = () => `<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">${t('quelle.lizenz')}</a>`;
 
@@ -56,6 +69,7 @@ function quellenZeile(f) {
   const q = f.quelle;
   if (q?.typ === 'off') return `${t('quelle.off')} <a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${t('quelle.produkt')}</a> · ${lizenzLink()}`;
   if (q?.typ === 'usda') return t('quelle.usda');
+  if (q?.typ === 'bls') return `${t('quelle.bls')} <a href="https://doi.org/10.25826/Data20251217-134202-0" target="_blank" rel="noopener noreferrer">${t('quelle.bls_daten')}</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>`;
   if (f.eigen) return t('quelle.eigen');
   return t('quelle.schaetzung');
 }
@@ -118,18 +132,22 @@ export function renderModal({ state, inhalte, ui }) {
     const liste = sortiere(q ? alle.filter((f) => passt(f, q)) : alle.filter((f) => f.haeufig || f.eigen || istOft(zaehler, f.id) || plan.has(f.id)),
       { q, zaehler, plan, praefix: (f) => normal(f.name).startsWith(q) });
     const ids = new Set(alle.map((f) => f.id));
+    // Nichts doppelt: Gewähltes steht schon oben, ebenso was die gewohnte Liste aus dem BLS hat
+    for (const f of inhalte.lebensmittel) if (f.quelle?.bls_code) ids.add('bls-' + f.quelle.bls_code);
+    const mehr = sucheBls(bls(inhalte).filter((f) => !ids.has(f.id)), q);
     const online = o.q === (m.q || '').trim() ? o.treffer.filter((f) => !ids.has(f.id)) : []; // nur Treffer zur aktuellen Eingabe
     const code = alsBarcode(m.q);
     const passend = o.q === (m.q || '').trim(); // Meldungen gehören nur zur aktuellen Eingabe
     const offStatus = passend ? { laedt: t('off.laedt'), fehler: t('off.fehler'), offline: t('off.offline'), unbekannt: t('off.unbekannt'), zahl: t('off.zahl') }[o.status] || '' : '';
     body = `<button class="ghost block btn-icon" style="margin-bottom:10px" data-act="diary:scannen">${t('scan.knopf')}</button>
       <label for="suche" class="mute">${t('diary.suchen')}</label><input id="suche" data-input="diary:suche" value="${esc(m.q || '')}" autocomplete="off">
-      <div class="mute">${q ? t('diary.treffer', { n: liste.length }) : t('diary.such_hinweis', { n: alle.length })}</div>
+      <div class="mute such-hinweis">${q ? t('diary.treffer', { n: liste.length + mehr.treffer.length + mehr.weitere }) : t('diary.such_hinweis', { n: (alle.length + bls(inhalte).filter((f) => !ids.has(f.id)).length).toLocaleString('de-DE') })}</div>
       <div class="row wrap" style="margin:8px 0"><button class="link" data-act="diary:eigenes">${t('diary.eigenes')}</button>
         <button class="ghost" data-act="diary:online" ${q && o.status !== 'laedt' ? '' : 'disabled'}>${t(code ? 'off.knopf_barcode' : 'off.knopf')}</button></div>
       <div class="mute" style="margin-bottom:6px">${t('off.barcode_tipp')} ${t('off.datenschutz')}</div>
       ${offStatus ? `<div class="mute" role="status">${offStatus}</div>` : ''}
-      ${liste.map(foodZeile).join('') || (online.length ? '' : `<div class="mute">${t('diary.nichts_gefunden')}</div>`)}
+      ${liste.map(foodZeile).join('') || (online.length || mehr.treffer.length ? '' : `<div class="mute">${t('diary.nichts_gefunden')}</div>`)}
+      ${mehr.treffer.length ? `<h3 style="margin-top:12px">${t('bls.titel', { n: mehr.treffer.length + mehr.weitere })}</h3>${mehr.treffer.map(foodZeile).join('')}${mehr.weitere ? `<div class="mute">${t('bls.weitere', { n: mehr.weitere })}</div>` : ''}<div class="mute" style="margin-top:6px">${t('quelle.bls')}</div>` : ''}
       ${online.length ? `<h3 style="margin-top:12px">${t('off.titel', { n: online.length })}</h3>${online.map(foodZeile).join('')}<div class="mute" style="margin-top:6px">${t('off.quelle')} ${lizenzLink()}</div>` : ''}${legende()}`;
   }
   return sheet(titel, body, 'diary:schliessen');
@@ -143,7 +161,7 @@ export const actions = {
   neu: ({ setUi }, el) => setUi({ modal: { von: 'diary', typ: 'add', mahlzeit: el.dataset.m, q: '', pick: null } }),
   schliessen: ({ setUi }) => setUi({ modal: null }),
   waehle: ({ state, inhalte, ui, setUi }, el) => {
-    const f = alleLebensmittel(state, inhalte, ui.modal.online?.treffer).find((x) => x.id === el.dataset.id);
+    const f = findeLebensmittel(state, inhalte, el.dataset.id, ui.modal.online?.treffer);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, warum: null } });
   },
   scannen: async (ctx) => {
@@ -209,7 +227,8 @@ export const actions = {
     store.update((s) => {
       (s.eintraege[ui.tag] = s.eintraege[ui.tag] || []).push(eintrag);
       // Aus Open Food Facts gewählt: lokal merken, damit es künftig auch offline in der Suche steht
-      if (f.quelle?.typ === 'off' && !s.eigeneLebensmittel.some((x) => x.id === f.id)) s.eigeneLebensmittel.unshift({ ...f, eigen: true });
+      // Aus Netz oder BLS Gewähltes bleibt auf dem Gerät: steht danach oben und zählt bei den Nährstoffen
+      if ((f.quelle?.typ === 'off' || f.id.startsWith('bls-')) && !s.eigeneLebensmittel.some((x) => x.id === f.id)) { const { such, ...rest } = f; s.eigeneLebensmittel.unshift({ ...rest, eigen: true }); }
     }, { silent: true });
     setUi({ modal: null });
     toast(t('diary.eingetragen'));
@@ -217,7 +236,7 @@ export const actions = {
   bearbeiten: ({ state, inhalte, ui, setUi }, el) => {
     const e = (state.eintraege[ui.tag] || []).find((x) => x.id === el.dataset.id);
     if (!e) return;
-    const f = e.foodId ? alleLebensmittel(state, inhalte).find((x) => x.id === e.foodId) : null;
+    const f = e.foodId ? findeLebensmittel(state, inhalte, e.foodId) : null;
     // passende Portion und Vielfaches vorauswählen, falls die Menge einer Portion entspricht
     let portionIdx = null, mul = null;
     (f?.portionen || []).forEach((p, i) => [0.5, 1, 1.5, 2, 3].forEach((x) => { if (Math.abs(p.menge * x - e.gramm) < 0.01 && portionIdx === null) { portionIdx = i; mul = x; } }));
