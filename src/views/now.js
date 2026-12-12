@@ -41,6 +41,14 @@ function einladung(arten) {
     ${arten.map((a) => `<button class="opt" data-act="now:einladen" data-id="${a.id}">${icon(ZEICHEN[a.id], { groesse: 24 })} <span><b>${esc(a.titel)}</b><br><span class="mute">${esc(a.kurz)}</span></span></button>`).join('')}</div>`;
 }
 
+// Einschübe (docs/13): Rückschlag, Reise, Feier. Der Dialog selbst gehört zu „Heute“ (home.js).
+const EINSCHUB_ZEICHEN = { rueckschlag: 'regen', reise: 'landkarte', feier: 'konfetti' };
+
+function einschubAngebot(einschuebe, aktiv) {
+  return `<div class="card"><h2>${t('einschub.wahl')}</h2><div class="mute">${t('einschub.wartet_wahl')}</div>
+    ${einschuebe.map((e) => `<button class="opt" data-act="home:einschubOeffnen" data-id="${esc(e.id)}">${icon(EINSCHUB_ZEICHEN[e.id], { groesse: 24 })} <span><b>${esc(e.name)}</b><br><span class="mute">${esc(aktiv === e.id ? t('einschub.angeheftet') : e.unter)}</span></span></button>`).join('')}</div>`;
+}
+
 function angebot(art, nr, seed) {
   const start = ((hashText(`einladung-${art.id}-${heute()}`) + (seed || 0)) >>> 0) % art.ideen.length; // hashText kann negativ sein
   const idee = art.ideen[(start + nr) % art.ideen.length];
@@ -121,7 +129,9 @@ export function render({ state, inhalte, ui }) {
     inhalt = `<h2>${esc(text)}</h2>${n.wirkung === 'gleich' || n.wirkung === 'staerker' ? `<div class="quote">${t('now.nochmal_text')}</div><button class="ghost block" data-act="now:nochmal">${t('now.nochmal')}</button>` : ''}
       <div class="row wrap" style="margin-top:12px"><button class="grow" data-act="now:merken">${t('now.merken')}</button><button class="ghost grow" data-act="now:fertig">${t('now.schliessen')}</button></div>`;
   }
-  return (n.schritt === 'start' && arten.length ? einladung(arten) : '') + `<div class="card">${inhalt}</div>`;
+  const start = n.schritt === 'start';
+  return (start && arten.length ? einladung(arten) : '') + `<div class="card">${inhalt}</div>`
+    + (start && inhalte.einschuebe?.length ? einschubAngebot(inhalte.einschuebe, state.einschub?.id) : '');
 }
 
 export const actions = {

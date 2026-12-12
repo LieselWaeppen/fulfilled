@@ -80,7 +80,7 @@ function challengeDialog({ c, s }) {
   return sheet(esc(c.titel), `${punkte(s)}<div class="mute">${t('home.challenge_stand', { n: s.geschafft, m: s.anzahl })}</div><ol class="schritte">${zeilen}</ol>${ende}`, 'home:challengeSchliessen');
 }
 
-// Einschübe (docs/13): der Einstieg unter der Tagesaufgabe ist seit 2026-12-12 entfernt; angeheftet stehen sie oben auf „Heute“.
+// Einschübe (docs/13): Einstieg unter „Jetzt“ (now.js); angeheftet stehen sie oben auf „Heute“.
 const einschubVon = (inhalte, id) => inhalte.einschuebe?.find((e) => e.id === id);
 
 function einschubKarte(state, inhalte) {
@@ -88,11 +88,6 @@ function einschubKarte(state, inhalte) {
   if (!e) return '';
   return `<div class="card einschub"><span class="tag">${t('einschub.titel', { name: esc(e.name) })}</span><p style="margin:6px 0">${t('einschub.wartet')}</p>
     <div class="row wrap"><button class="ghost" data-act="home:einschubOeffnen" data-id="${esc(e.id)}">${t('einschub.oeffnen')}</button><button class="link" data-act="home:einschubBeenden">${t('einschub.beenden')}</button></div></div>`;
-}
-
-function einschubWahl(inhalte) {
-  const knoepfe = inhalte.einschuebe.map((e) => `<button class="opt" data-act="home:einschubOeffnen" data-id="${esc(e.id)}"><b>${esc(e.name)}</b><br><span class="mute">${esc(e.unter)}</span></button>`).join('');
-  return sheet(t('einschub.wahl'), knoepfe, 'home:einschubSchliessen');
 }
 
 function einschubDialog(state, e) {
@@ -232,7 +227,6 @@ export function renderModal({ state, inhalte, ui }) {
     const x = aktiveChallenge(state, inhalte);
     return x ? challengeDialog(x) : '';
   }
-  if (m.typ === 'einschubWahl') return einschubWahl(inhalte);
   if (m.typ === 'einschub') {
     const e = einschubVon(inhalte, m.id);
     return e ? einschubDialog(state, e) : '';
@@ -297,7 +291,6 @@ export const actions = {
     setUi({ modal: null });
     store.update((s) => { s.fortschritt.challenges.aktiv = null; });
   },
-  einschubWahl: ({ setUi }) => setUi({ modal: { von: 'home', typ: 'einschubWahl' } }),
   einschubOeffnen: ({ setUi }, el) => setUi({ modal: { von: 'home', typ: 'einschub', id: el.dataset.id } }),
   einschubSchliessen: ({ setUi }) => setUi({ modal: null }),
   einschubAnheften: ({ store, setUi }, el) => {

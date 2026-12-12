@@ -15,7 +15,7 @@ const DE = {
   'statt.kein_mikro': 'Kein Zugriff auf das Mikrofon. Du kannst eine Datei wählen oder es einfach so machen.', 'statt.dein_wort': 'Wenn du magst: was du gesagt hast', 'statt.dein_foto': 'Dein Foto',
   'statt.geheim': 'Geheim', 'statt.auftrag': 'Dein geheimer Auftrag', 'statt.auftrag_text': 'Nur du liest ihn.', 'statt.ziehen': 'Karte ziehen', 'statt.erfuellt': 'Auftrag erfüllt', 'statt.andere_karte': 'Andere Karte',
   'statt.hier_warst_du': 'Hier warst du', 'statt.entfernen': '{name} entfernen', 'statt.entfernen_frage': 'Diesen Eintrag mit Foto oder Aufnahme löschen?', 'statt.nicht_gespeichert': 'Foto oder Aufnahme ließ sich nicht speichern.',
-  'einschub.link': 'Gerade ist was anderes los', 'einschub.wahl': 'Was ist los?', 'einschub.nimm': 'Nimm, was gerade passt.',
+  'einschub.wahl': 'Außer der Reihe?', 'einschub.wartet_wahl': 'Deine Aufgabe wartet so lange. Nichts verfällt.', 'einschub.angeheftet': 'Läuft gerade und steht auf „Heute“.', 'einschub.nimm': 'Nimm, was gerade passt.',
   'einschub.anheften': 'Bis auf Weiteres anheften', 'einschub.titel': 'Einschub: {name}', 'einschub.wartet': 'Deine Aufgabe wartet. Nichts verfällt.',
   'einschub.oeffnen': 'Öffnen', 'einschub.beenden': 'Einschub beenden',
   'home.morgen': 'Guten Morgen', 'home.tag': 'Hallo', 'home.abend': 'Guten Abend',
