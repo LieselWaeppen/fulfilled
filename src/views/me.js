@@ -5,12 +5,12 @@ import { CONFIG } from '../config.js';
 import { esc, sheet, pille } from '../util/html.js';
 import { pruefeBudget } from '../rules/budget.js';
 import { ohneUntergrenze } from '../rules/gewichtsindex.js';
-import { exportiere, importiere, mitStartwerten } from '../store/store.js';
+import { mitStartwerten } from '../store/store.js';
 import { loescheAlleMedien } from '../util/medien.js';
 import { heute, kurzesDatum, addTage } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { frage } from '../util/frage.js';
-import { ImportFehler } from '../store/schema.js';
+import { sicherungsAktionen, sicherungsEingaben } from '../teile/sicherung.js';
 
 const TYPEN = ['glueck', 'fokus', 'beruhigen', 'energie', 'ersatzhandlung', 'ventil', 'wichtig', 'satz'];
 const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', 'unterwegs', 'kommentar'];
@@ -154,15 +154,7 @@ export const actions = {
     setUi({ modal: null });
   },
   schliessen: ({ setUi }) => setUi({ modal: null }),
-  export: ({ state, toast }) => {
-    const blob = new Blob([exportiere(state)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `fulfilled-${heute()}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-    toast(t('me.exportiert'));
-  },
+  ...sicherungsAktionen,
   loeschen: async ({ store, toast }) => {
     if (!(await frage(t('me.loeschen_1'), { ja: t('frage.weiter') }))) return;
     if (!(await frage(t('me.loeschen_2'), { ja: t('frage.loeschen'), gefahr: true }))) return;
@@ -180,18 +172,5 @@ export const inputs = {
     store.update((s) => { s.settings.koerpergroesse = v; });
   },
   ziel: ({ store }, el) => store.update((s) => { s.settings.zielgewicht = el.value ? +el.value.replace(',', '.') : null; }, { silent: true }),
-  import: ({ store, toast }, el) => {
-    const datei = el.files?.[0];
-    if (!datei) return;
-    datei.text().then(async (text) => {
-      try {
-        const neu = importiere(text);
-        if (!(await frage(t('me.import_frage'), { ja: t('frage.ersetzen') }))) return;
-        store.ersetze(mitStartwerten(neu, heute()));
-        toast(t('me.importiert'));
-      } catch (e) {
-        toast(e instanceof ImportFehler ? t('import.fehler.' + e.code) : t('import.fehler.unbekannt'));
-      }
-    });
-  },
+  ...sicherungsEingaben,
 };

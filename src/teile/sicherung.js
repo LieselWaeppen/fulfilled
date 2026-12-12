@@ -1,0 +1,53 @@
+// Sicherung unter „Ich → Daten“: Export und Import samt Fotos und Aufnahmen.
+
+import { t } from '../i18n/de.js';
+import { heute } from '../util/date.js';
+import { frage } from '../util/frage.js';
+import { ladeMedium, speichereMedium } from '../util/medien.js';
+import { exportiere, importiere, ImportFehler, mitStartwerten } from '../store/store.js';
+import { packe, entpacke } from '../store/medien-sicherung.js';
+
+function herunterladen(text, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+export const sicherungsAktionen = {
+  // Vor jedem Export warnen: die Datei ist unverschlüsselt. Gibt es Fotos oder Aufnahmen, lassen sie sich weglassen.
+  export: async ({ state, toast }) => {
+    const hatMedien = state.stattfinden.funde.some((f) => f.medium);
+    const wahl = await frage(t(hatMedien ? 'me.export_warnung_medien' : 'me.export_warnung'), hatMedien
+      ? { ja: t('me.export_mit'), dritte: t('me.export_ohne') }
+      : { ja: t('me.export') });
+    if (!wahl) return;
+    const ohne = wahl === 'dritte';
+    const { medien, fehlt } = ohne ? { medien: {}, fehlt: 0 } : await packe(state, ladeMedium);
+    const n = Object.keys(medien).length;
+    herunterladen(exportiere(state, new Date(), medien), `fulfilled-${heute()}.json`);
+    toast(ohne ? t('me.exportiert_ohne') : fehlt ? t('me.exportiert_luecke', { n: fehlt }) : n ? t('me.exportiert_medien', { n }) : t('me.exportiert'));
+  },
+};
+
+export const sicherungsEingaben = {
+  import: ({ store, toast }, el) => {
+    const datei = el.files?.[0];
+    if (!datei) return;
+    datei.text().then(async (text) => {
+      try {
+        const neu = importiere(text);
+        const { liste, fehlt } = entpacke(text, neu);
+        if (!(await frage(t('me.import_frage'), { ja: t('frage.ersetzen') }))) return;
+        // Erst die Medien, dann der Stand: so sind sie da, wenn die Seite neu gezeichnet wird
+        let ohne = fehlt;
+        for (const [id, blob] of liste) await speichereMedium(id, blob).catch(() => { ohne++; });
+        store.ersetze(mitStartwerten(neu, heute()));
+        toast(ohne ? t('me.importiert_luecke', { n: ohne }) : t('me.importiert'));
+      } catch (e) {
+        toast(e instanceof ImportFehler ? t('import.fehler.' + e.code) : t('import.fehler.unbekannt'));
+      }
+    });
+  },
+};

@@ -1,5 +1,5 @@
 // Fotos und Aufnahmen bleiben auf dem Gerät, in IndexedDB (der normale Speicher ist dafür zu klein).
-// Sie sind nicht Teil von Export und Import.
+// In die Sicherungsdatei kommen sie über store/medien-sicherung.js.
 
 const DB = 'fulfilled-medien', LAGER = 'medien';
 

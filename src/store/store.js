@@ -21,8 +21,9 @@ export function mitStartwerten(state, heute, zufall = Math.random) {
 }
 
 /** Export als JSON-Text (QS-3). */
-export function exportiere(state, jetzt = new Date()) {
-  return JSON.stringify({ app: APP_ID, exportiertAm: jetzt.toISOString(), daten: state }, null, 2);
+export function exportiere(state, jetzt = new Date(), medien = {}) {
+  const mit = Object.keys(medien).length ? { medien } : {};
+  return JSON.stringify({ app: APP_ID, exportiertAm: jetzt.toISOString(), daten: state, ...mit }, null, 2);
 }
 
 /** Import: prüft, migriert und liefert den neuen Stand. Wirft ImportFehler. */
