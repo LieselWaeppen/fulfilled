@@ -139,7 +139,8 @@ a.rezept{display:inline-block;color:var(--brand-d);font-weight:600;padding:10px 
 /* Einschübe: angeheftete Karte, Schritte im Dialog, wartende Aufgabe */
 .card.einschub{border:2px solid var(--brand)}
 .einschub-teil{border-top:1px solid var(--line);padding:12px 0}
-.task.wartet{opacity:.6}
+.aufgabe.wartet{opacity:.6}
+.gemacht{color:var(--brand-d);display:inline-flex;align-items:center;gap:6px}
 /* Nährstoff-Beet im Tagebuch: drei Pflanzengrößen */
 .naehrbeet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 button.pflanze{background:none;color:var(--ink);padding:8px 2px;border:1.5px solid transparent;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:78px}
@@ -159,3 +160,22 @@ img.fund{width:100%;border-radius:12px;margin-top:8px;display:block}
 audio{width:100%;margin-top:8px}
 label.knopfdatei{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--tint);color:var(--brand-d);border-radius:12px;padding:12px;font-weight:600;font-size:16px;cursor:pointer}
 label.knopfdatei:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+
+.abschnitt{margin:18px 4px 8px}
+.falte summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.falte summary::-webkit-details-marker{display:none}
+.falte .kopf{flex:1;min-width:0}
+.falte .kopf .mute{display:block}
+.falte summary::after{content:"";flex:none;box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:var(--tint)}
+.falte summary{position:relative}
+.falte summary::before{content:"";position:absolute;right:12px;top:50%;width:10px;height:10px;border:solid var(--brand-d);border-width:0 3px 3px 0;transform:translateY(-75%) rotate(45deg);z-index:1}
+.falte[open] summary::before{transform:translateY(-25%) rotate(225deg)}
+.falte[open] summary .mute{display:none}
+/* Ein Maß für runde Zeichen: wie in der Leiste unten (24 + 6 = 36) */
+h2 .ic,h3 .ic,.falte summary .ic{width:24px;height:24px;padding:6px;border-radius:50%}
+/* Ergonomie: alles zum Antippen mindestens 44 hoch */
+button,.pill,.knopfdatei,summary,select,input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}
+button.link{min-width:44px}
+/* Haken-Kreis bleibt rund, die Tippfläche ist trotzdem 44 groß */
+button.tick{min-height:28px;min-width:28px;position:relative}
+button.tick::after{content:"";position:absolute;inset:-8px}

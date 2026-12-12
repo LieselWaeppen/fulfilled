@@ -30,7 +30,7 @@ function fangen(g, ui) {
 }
 
 const karte = (g, marke = '') =>
-  `<div class="card">${marke ? `<span class="tag">${marke}</span>` : ''}<h3>${esc(g.t)}</h3>${unterzeile(g)}<p style="margin:8px 0">${esc(g.x)}</p><button class="ghost" data-act="stattfinden:probieren" data-t="${esc(g.t)}">${t('statt.probieren')}</button></div>`;
+  `<div class="card"><span class="tag">${marke || name(g.a)}</span><h3>${esc(g.t)}</h3><div class="mute">${t('statt.weit.' + g.r)}</div><p style="margin:8px 0">${esc(g.x)}</p><button class="ghost" data-act="stattfinden:probieren" data-t="${esc(g.t)}">${t('statt.probieren')}</button></div>`;
 const findeIdee = (inhalte, titel) => [...inhalte.stattfinden, ...(inhalte.stattfindenOffen || [])].find((g) => g.t === titel);
 
 function auswahl(state, inhalte, ui, rubrik) {
