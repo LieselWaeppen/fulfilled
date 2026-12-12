@@ -42,3 +42,9 @@ export function verteilung(eintraege) {
   }
   return r;
 }
+
+/** Ampel für ein Rezept nach kcal je Portion (D-166); dieselben Formen und Wörter wie beim Lebensmittel. */
+export function ampelPortion(kcal, cfg = CONFIG.rezeptAmpel) {
+  if (!Number.isFinite(kcal) || kcal < 0) throw new RangeError('kcal muss eine Zahl ≥ 0 sein');
+  return kcal < cfg.leichtUnter ? 'g' : kcal <= cfg.solideBis ? 'y' : 'r';
+}

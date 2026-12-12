@@ -1,11 +1,9 @@
 // Alle Texte der Oberfläche (QS-6). Kein Fließtext im Code. Eine zweite Sprache wäre eine zweite Datei.
 // Sprache: gewöhnlich, ohne Schuldwörter, ohne Fachjargon. Siehe docs/07 (Prinzipien).
-
 const DE = {
   'app.name': 'Fulfilled',
   'nav.heute': 'Heute', 'nav.tagebuch': 'Tagebuch', 'nav.jetzt': 'Jetzt', 'nav.lernen': 'Lernen', 'nav.ich': 'Ich',
   'fehler.inhalte': 'Die Inhalte konnten nicht geladen werden.',
-
   'statt.machen': 'Etwas machen', 'statt.mensch': 'Mit jemandem', 'statt.frei': 'Einfach so',
   'statt.titel': 'Wo möchte ich heute stattfinden?', 'statt.text': 'Drei Ideen. Nimm eine, oder lass dir andere zeigen.', 'statt.text_albern': 'Mit allem, was wabbelt, knorpelt und absteht.', 'statt.text_chaos': 'Eine Karte, ein geheimer Auftrag.',
   'statt.rubrik.alles': 'Überrasch mich', 'statt.rubrik.rueckzug': 'Bei mir', 'statt.rubrik.foto': 'Foto', 'statt.rubrik.ton': 'Ton', 'statt.rubrik.lachen': 'Lachen', 'statt.rubrik.albern': 'Albernes', 'statt.rubrik.wort': 'Wort', 'statt.rubrik.spur': 'Spur', 'statt.rubrik.chaos': 'Chaos',
@@ -28,6 +26,7 @@ const DE = {
   'home.programm_ende': 'Du hast alle vorhandenen Aufgaben durch. Neue Aufgaben folgen.',
   'home.lektion': 'Lektion · 2 Min', 'home.nochmal': 'Nochmal lesen', 'home.start': 'Starten',
   'home.lektion_erledigt': 'Heute gelesen', 'home.lektion_offen': 'Lektion noch nicht gelesen',
+  'home.statt_marke': 'Spielraum', 'home.statt_text': 'Du bestimmst, wie du heute vorkommst: ganz für dich, mit einer Spur oder vor anderen.', 'home.statt_knopf': 'Ideen ansehen',
   'home.challenge_titel': 'Mini-Challenge', 'home.challenge_kurz': 'Eine kurze Serie', 'home.challenge_text': 'Jeder Schritt höchstens zwei Minuten. Du bestimmst das Tempo.', 'home.challenge_zurueck': 'Doch nicht gemacht',
   'home.challenge_ziehen': 'Eine Challenge ziehen', 'home.challenge_stand': '{n} von {m} erledigt', 'home.challenge_abbrechen': 'Challenge abbrechen',
   'home.challenge_gemacht': 'Gemacht', 'home.challenge_erledigt': 'Erledigt', 'home.challenge_fertig': 'Challenge geschafft',
@@ -53,7 +52,6 @@ const DE = {
   'saetze.titel': 'Sätze zu Ende schreiben', 'saetze.text': 'Schreib, was zuerst kommt. Es gibt kein richtig oder falsch.',
   'saetze.erste': 'Gemerkt. Beim nächsten Mal siehst du beide Fassungen untereinander.', 'saetze.damals': 'am {datum}', 'saetze.heute': 'heute',
   'weg.titel': 'Mein Weg',
- 
   'weg.bereich.spueren.text': 'Hunger, Durst, Müdigkeit: Je früher du ein Signal bemerkst, desto mehr Möglichkeiten hast du noch.',
   'weg.bereich.spueren.akzeptanz.titel': 'Bemerken', 'weg.bereich.spueren.akzeptanz.frage': 'Was meldet sich?',
   'weg.bereich.spueren.akzeptanz.text': 'Die Impulse auf „Heute“ laden dich ein, auf Signale deines Körpers zu achten. Auch „nichts“ ist eine Antwort.',
@@ -119,7 +117,6 @@ const DE = {
   'weg.w4.akzeptanz.text': 'Die Impulse auf „Heute“ laden dich ein, beides nebeneinander zu sehen. Was du bisher tust, hat Gründe.',
   'weg.w4.wirkung.titel': 'Zeigen', 'weg.w4.wirkung.frage': 'Wo trittst du hervor?',
   'weg.w4.wirkung.text': 'Die Impulse auf „Heute“ laden dich ein, dich in kleinen Momenten zu zeigen oder eine Grenze zu proben.',
- 
   'weg.quiz_nochmal': 'Fragen neu beantworten',
   'home.plan': 'Wocheneinkauf planen',
   'wg.entdecken': 'Entdecken', 'wg.zur_wg': 'Zur WG', 'wg.eingezogen': 'Neu eingezogen: {gast}', 'wg.zimmer_frei': 'Zimmer frei: vier Bewerbungen',
@@ -140,12 +137,11 @@ const DE = {
   'kochen.titel': 'Was kochen wir?', 'kochen.weitere': 'Andere drei',
   'kochen.reiter.ideen': 'Aus dem Beet', 'kochen.reiter.vorrat': 'Was ist da?', 'kochen.reiter.klassiker': 'Klassiker',
   'kochen.text.ideen': 'Tippt eine Pflanze an: drei Gerichte, in denen viel davon steckt.', 'kochen.text.vorrat': 'Tippt an, was vorne im Kühlschrank oder im Vorrat steht.',
-  'kochen.reiter.rezepte': 'Rezepte', 'kochen.text.rezepte': 'Vegane Rezepte aus Wikibooks, übersetzt und offline. Nachgekocht haben wir sie nicht.',
-  'rezepte.suchen': 'Suchen nach Gericht oder Zutat', 'rezepte.anzahl': '{n} Rezepte', 'rezepte.mehr': 'Mehr anzeigen', 'rezepte.ansehen': 'Rezept ansehen',
+  'rezepte.ansehen': 'Rezept ansehen',
   'rezepte.portionen': 'Menge: {n}', 'rezepte.zutaten': 'Zutaten', 'rezepte.schritte': 'So geht’s',
+  'rezepte.je_portion': '{n} kcal je Portion', 
   'rezepte.eigen': 'Eigenes Kurzrezept, noch nicht nachgekocht. Die Mengen sind für zwei gedacht.',
-  'rezepte.quelle_en': 'Übersetzt, umgerechnet und gekürzt aus dem Wikibooks Cookbook:', 'rezepte.quelle_de': 'Gekürzt aus dem Wikibooks-Kochbuch:',
-  'rezepte.kat.H': 'Hauptgericht', 'rezepte.kat.S': 'Suppe', 'rezepte.kat.Z': 'Salat', 'rezepte.kat.B': 'Beilage', 'rezepte.kat.A': 'Dip & Sauce', 'rezepte.kat.W': 'Brot & Teig', 'rezepte.kat.D': 'Süßes', 'rezepte.kat.G': 'Getränk', 'rezepte.kat.V': 'Vorrat', 'rezepte.kat.alle': 'Alle',
+  'kochen.reiter.weihnachten': 'Weihnachten', 'kochen.text.weihnachten': 'Für die Tage rund ums Fest: warm, vegan, für zwei. Nachgekocht haben wir noch nichts.',
   'kochen.text.klassiker': 'Eure eigenen Gerichte, dazu eine Beilage aus der Saison.',
   'kochen.frisch': 'Frisches dazu:', 'kochen.nehmen': 'Das machen wir', 'kochen.dauer': 'etwa {n} Minuten', 'kochen.heute': 'Heute',
   'kochen.anders': 'Doch was anderes', 'kochen.fehlt': 'es fehlt: {liste}', 'kochen.alles_da': 'alles da',
@@ -182,27 +178,22 @@ const DE = {
   'hunger.grund': 'liefert {n}', 'hunger.eintragen': 'Eintragen', 'hunger.noch': 'Ich habe noch Hunger', 'hunger.reicht': 'Das reicht mir',
   'hunger.ende': 'Das war die letzte Stufe. Wenn du noch Hunger hast, ist Essen weiterhin deine Wahl.',
   'hunger.hinweis': 'Sättigung und Genuss sind Näherungen aus den Daten und meiner Einschätzung, keine Messwerte.',
-
-
   'typ.wahrnehmen': 'Wahrnehmen', 'typ.ausprobieren': 'Ausprobieren', 'typ.nachdenken': 'Nachdenken',
   'typ.selbstmitgefuehl': 'Freundlich sein', 'typ.wichtig': 'Wichtig', 'typ.genuss': 'Genuss', 'typ.rueckblick': 'Rückblick',
   'typ.s.glueck': 'Macht mich glücklich', 'typ.s.fokus': 'Darauf kann ich mich fokussieren', 'typ.s.beruhigen': 'Beruhigt mich',
   'typ.s.energie': 'Gibt mir Energie', 'typ.s.ersatzhandlung': 'Statt Essen', 'typ.s.ventil': 'Dampf ablassen', 'typ.s.wichtig': 'Ist mir wichtig', 'typ.s.satz': 'Ein Satz an mich',
   'sit.abends': 'Abends', 'sit.muede': 'Müde', 'sit.stress': 'Stress', 'sit.langeweile': 'Langeweile', 'sit.heisshunger': 'Heißhunger', 'sit.unterwegs': 'Unterwegs', 'sit.kommentar': 'Kommentar zum Körper',
-
   'hinweis.titel': 'Ein ehrlicher Hinweis',
   'hinweis.grund.energie': 'Du hast an mehreren Tagen hintereinander sehr wenig Energie eingetragen',
   'hinweis.grund.gewicht': 'Dein Gewicht ist zuletzt um etwa {kg} kg pro Woche gesunken',
   'hinweis.und': 'und',
   'hinweis.text': 'Wenn dich das Essen gerade belastet oder es dir schwerfällt, kann ein Gespräch helfen.',
   'hinweis.ok': 'Danke, ausblenden', 'hinweis.keine_diagnose': 'Das ist keine Diagnose und kein Urteil.',
-
   'willkommen.titel': 'Willkommen bei Fulfilled',
   'willkommen.text1': 'Fulfilled ist ein Begleiter zum Hinschauen: Was esse ich, warum, und was tut mir gut? Es ist ein Lernwerkzeug, kein medizinischer Rat.',
   'willkommen.text2': 'Die Ampel zeigt Energiedichte, nicht gut oder schlecht. Rot heißt: viel Energie auf wenig Raum.',
   'willkommen.text3': 'Deine Daten bleiben auf diesem Gerät. Sichere sie regelmäßig unter „Ich“ mit „Exportieren“, denn der Browser kann Daten löschen.',
   'willkommen.ok': 'Verstanden',
-
   'diary.heute': 'Heute', 'diary.loeschen': 'Eintrag löschen', 'diary.hinzufuegen': '+ Hinzufügen',
   'diary.zurueck': 'Zurück', 'diary.vor': 'Weiter', 'diary.portion': 'Portion', 'diary.anzahl': 'Anzahl',
   'diary.warum': 'Warum isst du gerade? (optional)', 'diary.eintragen': 'Eintragen', 'diary.weiter': 'Weiter',
@@ -232,12 +223,10 @@ const DE = {
   'eigen.art': 'Art', 'eigen.art_essen': 'Lebensmittel', 'eigen.art_trinken': 'Getränk',
   'eigen.ampel_berechnet': 'Die Ampel wird aus Menge und Kalorien berechnet.',
   'eigen.unvollstaendig': 'Bitte Name, Menge und Kalorien angeben.',
-
   'learn.beleg': 'Grundlage:', 'learn.titel': 'Mikro-Lektionen',
   'learn.einleitung': 'Kurze Lerneinheiten zu Verhalten, Denken und Freundlichkeit mit dir selbst.',
   'learn.stand': '{n} von {m} gelesen.', 'learn.gelesen': 'gelesen', 'learn.dauer': '2 Min',
   'learn.wiederholen': 'Wiederholen', 'learn.start': 'Start', 'learn.zurueck': 'Zurück', 'learn.weiter': 'Weiter', 'learn.fertig': 'Fertig',
-
   'einladung.titel': 'Du bist eingeladen.', 'einladung.text': 'Such dir was aus. Oder mehreres.',
   'einladung.mach_ich': 'Mach ich', 'einladung.anderes': 'Zeig mir was anderes', 'einladung.zurueck': 'Zurück', 'einladung.viel_freude': 'Viel Vergnügen.',
   'now.titel': 'Gerade jetzt', 'now.einleitung': 'Nimm dir einen Moment. Was passt am ehesten?',
@@ -253,7 +242,6 @@ const DE = {
   'now.nochmal_text': 'Der Impuls ist noch da. Das ist in Ordnung. Du darfst neu wählen, auch Essen.', 'now.nochmal': 'Neu wählen',
   'now.kommentar_danach': 'Danach auffangen', 'now.hunger_nichts': 'Spüre ich gerade nicht', 'now.hunger_doch': 'Doch, ich schätze es ein',
   'now.merken': 'Für mich merken', 'now.schliessen': 'Schließen', 'now.gemerkt': 'Gemerkt', 'now.fertig': 'Fertig',
-
   'me.gewicht': 'Gewicht', 'me.gewicht_aus': 'Die Gewichtsanzeige ist ausgeblendet.', 'me.gewicht_einblenden': 'Einblenden',
   'me.gewicht_ausblenden': 'Ausblenden', 'me.verlauf': 'Gewichtsverlauf', 'me.kg_heute': 'kg heute', 'me.speichern': 'Speichern',
   'me.start': 'Start', 'me.aktuell': 'Aktuell', 'me.ziel': 'Ziel', 'me.differenz': 'Differenz',
@@ -298,12 +286,10 @@ const DE = {
   'import.fehler.kein_objekt': 'Die Datei hat ein unerwartetes Format.',
   'import.fehler.unbekannt': 'Die Sicherung konnte nicht gelesen werden.',
 };
-
 /** Text holen; {name} in der Vorlage wird durch vars.name ersetzt. Fehlt ein Schlüssel, erscheint er selbst. */
 export function t(key, vars = {}) {
   const text = DE[key] ?? key;
   return text.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
 }
-
 export const SCHLUESSEL = Object.keys(DE);
 export const TEXTE = DE;

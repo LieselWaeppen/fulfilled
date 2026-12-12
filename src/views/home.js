@@ -207,7 +207,8 @@ export function render({ state, inhalte, ui = {} }) {
   ${abschnitt('tun')}
   ${aufgabeKarte(state, inhalte, ui, a, t0, !!angeheftet)}
   ${challengeKarte(state, inhalte)}
-  <button class="block btn-icon" data-act="main:nav" data-v="stattfinden">${icon('stern', { groesse: 20 })} ${t('statt.titel')}</button>
+  <div class="card"><span class="tag">${t('home.statt_marke')}</span><h3>${t('statt.titel')}</h3><p style="margin:8px 0">${t('home.statt_text')}</p>
+    <button class="block btn-icon" style="margin-top:4px" data-act="main:nav" data-v="stattfinden">${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}</button></div>
 
   ${abschnitt('essen')}
   ${kochBlock(state)}

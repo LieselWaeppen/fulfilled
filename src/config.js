@@ -9,6 +9,8 @@ export const CONFIG = {
     getraenkGruenBis: 10,   // kcal pro 100 ml
     getraenkGelbBis: 40,
   },
+  // Ampel für Rezepte: nach kcal je Portion, nicht nach Energiedichte (D-166)
+  rezeptAmpel: { leichtUnter: 450, solideBis: 650 },
   budget: {
     standard: 1800,
     warnschwelle: 1200,     // Warnschwelle, keine medizinische Grenze (SI-2)
