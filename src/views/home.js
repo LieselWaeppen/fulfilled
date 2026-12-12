@@ -221,7 +221,7 @@ export function render({ state, inhalte, ui = {} }) {
 
   ${abschnitt('lernen')}
   <div class="card lektion"><span class="tag">${t('home.lektion')}</span><h3>${icon(L.symbol, { groesse: 24 })} ${esc(L.titel)}</h3>
-    <div class="row sp" style="margin-top:8px"><button class="ghost" data-act="home:lektion" data-id="${esc(L.id)}">${state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start')}</button>${lektionHeute ? gemacht(t('home.lektion_erledigt')) : ''}</div></div>
+    <div class="row sp wrap" style="margin-top:8px">${lektionHeute ? gemacht(t('home.lektion_erledigt')) : ''}<button class="${lektionHeute ? 'link' : 'ghost'}" data-act="home:lektion" data-id="${esc(L.id)}">${state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start')}</button></div></div>
   ${weg ? `<div class="card">${weg}</div>` : ''}
   <button class="block ghost" data-act="main:nav" data-v="weg">${t('weg.titel')}</button>`;
 }

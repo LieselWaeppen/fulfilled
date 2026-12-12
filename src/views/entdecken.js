@@ -18,7 +18,7 @@ export function entdeckenKarte(state, inhalte) {
   const wg = inhalte.wg, r = rundeVon(wg, heute());
   const g = gastDer(wg, r, state.wg.einzug);
   return `<div class="card"><span class="tag">${t('wg.entdecken')}</span><h3>${g ? t('wg.eingezogen', { gast: esc(g.gast) }) : t('wg.zimmer_frei')}</h3>
-    <button class="block ghost btn-icon" data-act="main:nav" data-v="entdecken">${icon('spross', { groesse: 18 })} ${t('wg.zur_wg')}</button></div>`;
+    <button class="block ghost btn-icon" data-act="main:nav" data-v="entdecken">${icon('sofa', { groesse: 18 })} ${t('wg.zur_wg')}</button></div>`;
 }
 
 function bewerbungsKarte(wg, r, state, ui) {
@@ -55,7 +55,7 @@ export function render({ state, inhalte, ui }) {
   const g = gastDer(wg, r, state.wg.einzug);
   const bewohner = Object.entries(state.wg.stimmen).filter(([, s]) => STIMMEN.includes(s))
     .map(([name, s]) => `<div class="row sp"><span>${esc(name)}</span><b>${t('wg.stimme.' + s)}</b></div>`).join('');
-  return `<div class="card"><div class="row sp"><h2 style="margin:0">${icon('spross', { groesse: 22 })} ${t(offen ? 'wg.titel_offen' : 'wg.titel')}</h2><button class="link" data-act="main:nav" data-v="home">${t('plan.zurueck')}</button></div>
+  return `<div class="card"><div class="row sp"><h2 style="margin:0">${icon('sofa', { groesse: 22 })} ${t(offen ? 'wg.titel_offen' : 'wg.titel')}</h2><button class="link" data-act="main:nav" data-v="home">${t('plan.zurueck')}</button></div>
       <p class="mute">${t(offen ? 'wg.text_offen' : 'wg.text')}</p><div class="mute">${t('wg.bis', { datum: kurzesDatum(rundeBis(wg, r)) })}</div></div>
     ${offen ? bewerbungsKarte(wg, r, state, ui) : ''}
     ${g ? gastKarten(g, state) : ''}

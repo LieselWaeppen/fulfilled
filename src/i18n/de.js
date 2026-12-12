@@ -27,7 +27,7 @@ const DE = {
   'home.notiz_platzhalter': 'Optional: Gedanken notieren …',
   'home.programm_ende': 'Du hast alle vorhandenen Aufgaben durch. Neue Aufgaben folgen.',
   'home.lektion': 'Lektion · 2 Min', 'home.nochmal': 'Nochmal lesen', 'home.start': 'Starten',
-  'home.lektion_erledigt': 'Lektion heute gelesen', 'home.lektion_offen': 'Lektion noch nicht gelesen',
+  'home.lektion_erledigt': 'Heute gelesen', 'home.lektion_offen': 'Lektion noch nicht gelesen',
   'home.challenge_titel': 'Mini-Challenge', 'home.challenge_kurz': 'Eine kurze Serie', 'home.challenge_text': 'Jeder Schritt höchstens zwei Minuten. Du bestimmst das Tempo.', 'home.challenge_zurueck': 'Doch nicht gemacht',
   'home.challenge_ziehen': 'Eine Challenge ziehen', 'home.challenge_stand': '{n} von {m} erledigt', 'home.challenge_abbrechen': 'Challenge abbrechen',
   'home.challenge_gemacht': 'Gemacht', 'home.challenge_erledigt': 'Erledigt', 'home.challenge_fertig': 'Challenge geschafft',

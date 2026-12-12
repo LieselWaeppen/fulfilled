@@ -140,7 +140,8 @@ a.rezept{display:inline-block;color:var(--brand-d);font-weight:600;padding:10px 
 .card.einschub{border:2px solid var(--brand)}
 .einschub-teil{border-top:1px solid var(--line);padding:12px 0}
 .aufgabe.wartet{opacity:.6}
-.gemacht{color:var(--brand-d);display:inline-flex;align-items:center;gap:6px}
+.gemacht{color:var(--brand-d);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lektion button{white-space:nowrap}
 /* Nährstoff-Beet im Tagebuch: drei Pflanzengrößen */
 .naehrbeet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 button.pflanze{background:none;color:var(--ink);padding:8px 2px;border:1.5px solid transparent;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:78px}
