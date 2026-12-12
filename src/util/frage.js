@@ -17,8 +17,8 @@ export function frage(text, { ja = t('frage.ja'), nein = t('frage.nein'), gefahr
     const el = document.createElement('div');
     el.className = 'sheet frage';
     el.innerHTML = `<div class="box" role="alertdialog" aria-modal="true" aria-describedby="frage-text">
-      <p id="frage-text" style="margin:0 0 14px">${esc(text)}</p>
-      <div class="row wrap" style="justify-content:flex-end">
+      <p id="frage-text" class="mu14">${esc(text)}</p>
+      <div class="row wrap s-rechts">
         ${nein === null ? '' : `<button type="button" class="ghost frage-nein">${esc(nein)}</button>`}
         <button type="button" class="${gefahr ? 'danger ' : ''}frage-ja">${esc(ja)}</button></div></div>`;
     const zu = (antwort) => {

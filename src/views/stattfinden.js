@@ -31,14 +31,14 @@ function fangen(g, ui) {
 }
 
 const karte = (g, marke = '') =>
-  `<div class="card"><span class="tag">${marke || name(g.a)}</span><h3>${esc(g.t)}</h3><div class="mute">${t('statt.weit.' + g.r)}</div><p style="margin:8px 0">${esc(g.x)}</p><button class="ghost" data-act="stattfinden:probieren" data-t="${esc(g.t)}">${t('statt.probieren')}</button></div>`;
+  `<div class="card"><span class="tag">${marke || name(g.a)}</span><h3>${esc(g.t)}</h3><div class="mute">${t('statt.weit.' + g.r)}</div><p class="mv8">${esc(g.x)}</p><button class="ghost" data-act="stattfinden:probieren" data-t="${esc(g.t)}">${t('statt.probieren')}</button></div>`;
 const findeIdee = (inhalte, titel) => [...inhalte.stattfinden, ...(inhalte.stattfindenOffen || [])].find((g) => g.t === titel);
 
 function auswahl(state, inhalte, ui, rubrik) {
   if (rubrik === 'chaos') {
     const k = ui.stattKarte;
     return k
-      ? `<div class="card geheim"><span class="tag">${t('statt.geheim')}</span><h2 style="margin-top:6px">${esc(k.t)}</h2><p>${esc(k.x)}</p><button class="block" data-act="stattfinden:erfuellt">${t('statt.erfuellt')}</button><button class="link block" data-act="stattfinden:ziehen">${t('statt.andere_karte')}</button></div>`
+      ? `<div class="card geheim"><span class="tag">${t('statt.geheim')}</span><h2 class="mt6">${esc(k.t)}</h2><p>${esc(k.x)}</p><button class="block" data-act="stattfinden:erfuellt">${t('statt.erfuellt')}</button><button class="link block" data-act="stattfinden:ziehen">${t('statt.andere_karte')}</button></div>`
       : `<div class="card verdeckt">${icon('karten', { groesse: 56 })}<h3>${t('statt.auftrag')}</h3><p class="mute">${t('statt.auftrag_text')}</p><button class="block" data-act="stattfinden:ziehen">${t('statt.ziehen')}</button></div>`;
   }
   const wahl = { seed: state.settings.seed, tag: heute(), seite: ui.stattSeite || 0 };
@@ -55,7 +55,7 @@ function auswahl(state, inhalte, ui, rubrik) {
 function gesammelt(state) {
   const funde = state.stattfinden.funde;
   if (!funde.length) return '';
-  return `<div class="card"><h2>${t('statt.hier_warst_du')}</h2>${funde.slice(0, 20).map((f) => `<div class="entry" style="display:block">
+  return `<div class="card"><h2>${t('statt.hier_warst_du')}</h2>${funde.slice(0, 20).map((f) => `<div class="s-block entry">
     <div class="row sp"><b class="grow">${icon(ZEICHEN[f.rubrik] || 'stern', { groesse: 18 })} ${esc(f.titel)}</b><button class="link" data-act="stattfinden:entfernen" data-id="${esc(f.id)}" aria-label="${t('statt.entfernen', { name: esc(f.titel) })}">${icon('kreuz', { groesse: 18 })}</button></div>
     <div class="mute">${esc(kurzesDatum(f.datum))}</div>${f.text ? `<div>${esc(f.text)}</div>` : ''}
     ${f.medium ? `<div data-medium="${esc(f.id)}" data-typ="${f.medium === 'bild' ? 'bild' : 'ton'}"></div>` : ''}</div>`).join('')}</div>`;
@@ -68,8 +68,8 @@ export function render({ state, inhalte, ui }) {
     <div class="mute">${t(rubrik === 'chaos' ? 'statt.text_chaos' : rubrik === 'albern' ? 'statt.text_albern' : 'statt.text')}</div>`;
   const kopf = seitenkopf(t('statt.titel'), { symbol: 'stern', art: 'statt-kopf', inhalt: reiter });
   if (offen) {
-    return `${kopf}<div class="card">${unterzeile(offen)}<h2 style="margin-top:6px">${esc(offen.t)}</h2><p>${esc(offen.x)}</p>${fangen(offen, ui)}${vorschau(ui.stattMedium)}
-      <button class="block" style="margin-top:12px" data-act="stattfinden:dawar">${t('statt.da_war_ich')}</button><button class="link block" data-act="stattfinden:anders">${t('statt.anders')}</button></div>`;
+    return `${kopf}<div class="card">${unterzeile(offen)}<h2 class="mt6">${esc(offen.t)}</h2><p>${esc(offen.x)}</p>${fangen(offen, ui)}${vorschau(ui.stattMedium)}
+      <button class="mt12 block" data-act="stattfinden:dawar">${t('statt.da_war_ich')}</button><button class="link block" data-act="stattfinden:anders">${t('statt.anders')}</button></div>`;
   }
   return kopf + auswahl(state, inhalte, ui, rubrik) + gesammelt(state);
 }

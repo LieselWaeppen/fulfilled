@@ -4,15 +4,9 @@
 import { t } from '../i18n/de.js';
 import { esc } from '../util/html.js';
 import { heute } from '../util/date.js';
+import { programmtag, bereichName, fertigeBausteine, bausteinBegonnen, simuliere, bereicheVon } from '../rules/lernpfad.js';
+import { neuerStart } from '../rules/neuer-start.js';
 import { mische } from '../rules/zufall.js';
-import { programmtag, fertigeBausteine, bausteinBegonnen, simuliere, bereicheVon, bereichName } from '../rules/lernpfad.js';
-
-/** Angefangenes fortsetzen, sonst neuer Ablauf; ohne Einführung, wenn schon einmal ausgefüllt wurde. */
-export function neuerStart(state) {
-  if (state.lernpfad.entwurf) return structuredClone(state.lernpfad.entwurf);
-  const letztes = state.lernpfad.quiz.at(-1);
-  return { teil: letztes ? 'quiz' : 'intro', i: 0, stufen: { ...(letztes?.stufen || {}) }, fokus: [...(letztes?.fokus || [])] };
-}
 
 /** Ab welchem Baustein das Ergebnis gilt: dem ersten noch nicht begonnenen. */
 function abBlock(programm) {
@@ -20,7 +14,7 @@ function abBlock(programm) {
   return bausteinBegonnen(programm, n) ? n + 1 : n;
 }
 
-const knoepfe = (zurueck, weiter) => `<div class="row" style="margin-top:12px">${zurueck ? `<button class="ghost" data-act="start:zurueck">${t('start.zurueck')}</button>` : ''}${weiter ? `<button class="grow" data-act="start:weiter">${weiter}</button>` : ''}</div>`;
+const knoepfe = (zurueck, weiter) => `<div class="mt12 row">${zurueck ? `<button class="ghost" data-act="start:zurueck">${t('start.zurueck')}</button>` : ''}${weiter ? `<button class="grow" data-act="start:weiter">${weiter}</button>` : ''}</div>`;
 
 export function render({ state, inhalte, ui }) {
   const E = inhalte.einstieg, m = ui.start || neuerStart(state);
@@ -60,7 +54,9 @@ const setze = (ctx, patch) => {
   ctx.store.update((s) => { s.lernpfad.entwurf = start; }, { silent: true });
   ctx.setUi({ start });
 };
+
 const aktuell = ({ ui, state }) => ui.start || neuerStart(state);
+
 const nachOben = () => window.scrollTo(0, 0);
 
 /** Ein angefangener Durchlauf verfällt, sobald man woanders hin navigiert. */

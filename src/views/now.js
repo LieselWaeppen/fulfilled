@@ -2,61 +2,19 @@
 // Dreischritt: Was erlebst du gerade? – Was ist dir jetzt wichtig? – Was wählst du?
 // Immer ein Ausweg ohne Schuld; Essen ist eine gleichwertige Option (SB-11).
 
-import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
+import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
-import { heute, diffTage } from '../util/date.js';
+import { heute } from '../util/date.js';
+import { icon } from '../util/icons.js';
+import { stufe } from '../rules/wochenblick.js';
 import { stufe1, stufe2, stufe3 } from '../rules/hunger.js';
 import { tagesSumme, luecken, foodsNachId } from '../rules/naehrstoffe.js';
-import { icon } from '../util/icons.js';
-import { hashText } from '../rules/zufall.js';
+import { einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBand } from '../teile/einladung.js';
 
 let timerId = null;
 
 const neu = () => ({ schritt: 'start', situation: null, hunger: 5, gefuehl: null, energie: null, wichtig: null, wichtigText: '', wahl: null, strategieId: null, timerEnde: null, wirkung: null, ausrutscherText: '' });
-
-function passende(state, sit) {
-  const alle = state.strategien;
-  const trifft = (s) => !sit || s.situationen?.includes(sit) || ((sit === 'heisshunger' || sit === 'hunger') && s.situationen?.includes('stress'));
-  const liste = alle.filter(trifft);
-  return (liste.length ? liste : alle).sort((a, b) => (b.favorit ? 1 : 0) - (a.favorit ? 1 : 0)).slice(0, 3);
-}
-
-function kommentarStufe(state) {
-  const tage = state.settings.startdatum ? diffTage(state.settings.startdatum, heute()) : 0;
-  let stufe = 0;
-  CONFIG.kommentarStufen.forEach((ab, i) => { if (tage >= ab) stufe = i; });
-  return stufe;
-}
-
-function hungerBand(h) {
-  return h <= 3 ? 'niedrig' : h <= 6 ? 'mittel' : 'hoch';
-}
-
-// „Du bist eingeladen“: nur Angebote. Keine Frage nach dem Grund, keine Nachfrage hinterher, nichts wird gespeichert.
-const ZEICHEN = { ruhe: 'sofa', trost: 'mond', gesellschaft: 'sprechblase', machen: 'stern', leckeres: 'teller' };
-
-function einladung(arten) {
-  return `<div class="card"><h2>${t('einladung.titel')}</h2><div class="mute">${t('einladung.text')}</div>
-    ${arten.map((a) => `<button class="opt" data-act="now:einladen" data-id="${a.id}">${icon(ZEICHEN[a.id], { groesse: 24 })} <span><b>${esc(a.titel)}</b><br><span class="mute">${esc(a.kurz)}</span></span></button>`).join('')}</div>`;
-}
-
-// Einschübe (docs/13): Rückschlag, Reise, Feier. Der Dialog selbst gehört zu „Heute“ (home.js).
-const EINSCHUB_ZEICHEN = { rueckschlag: 'regen', reise: 'landkarte', feier: 'konfetti' };
-
-function einschubAngebot(einschuebe, aktiv) {
-  return `<div class="card"><h2>${t('einschub.wahl')}</h2><div class="mute">${t('einschub.wartet_wahl')}</div>
-    ${einschuebe.map((e) => `<button class="opt" data-act="home:einschubOeffnen" data-id="${esc(e.id)}">${icon(EINSCHUB_ZEICHEN[e.id], { groesse: 24 })} <span><b>${esc(e.name)}</b><br><span class="mute">${esc(aktiv === e.id ? t('einschub.angeheftet') : e.unter)}</span></span></button>`).join('')}</div>`;
-}
-
-function angebot(art, nr, seed) {
-  const start = ((hashText(`einladung-${art.id}-${heute()}`) + (seed || 0)) >>> 0) % art.ideen.length; // hashText kann negativ sein
-  const idee = art.ideen[(start + nr) % art.ideen.length];
-  return `<div class="card"><span class="tag">${esc(art.titel)}</span><h2 style="margin-top:6px">${esc(idee.t)}</h2><p>${esc(idee.x)}</p>
-    <button class="block" data-act="now:annehmen">${t('einladung.mach_ich')}</button>
-    <button class="block ghost" style="margin-top:8px" data-act="now:anderes_angebot">${t('einladung.anderes')}</button>
-    <button class="link block" data-act="now:ablehnen">${t('einladung.zurueck')}</button></div>`;
-}
 
 export function render({ state, inhalte, ui }) {
   const n = (ui.now = ui.now || neu());
@@ -77,14 +35,14 @@ export function render({ state, inhalte, ui }) {
     const eigene = state.strategien.filter((s) => s.situationen?.includes('kommentar') || ['ventil', 'energie', 'beruhigen'].includes(s.typ)).slice(0, 3);
     const ideen = !eigene.length ? inhalte.ideen.filter((i) => i.situationen.includes('kommentar')).slice(0, 3) : [];
     inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="quote"><b>${esc(st.titel)}</b><br>${esc(st.text)}</div>
-      <h3 style="margin-top:14px">${t('now.kommentar_danach')}</h3><div class="mute">${esc(K.auffangen)}</div>
+      <h3 class="mt14">${t('now.kommentar_danach')}</h3><div class="mute">${esc(K.auffangen)}</div>
       ${eigene.map((s) => `<div class="entry"><div class="grow"><b>${esc(s.titel)}</b><div class="mute">${t('typ.s.' + s.typ)}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></div></div>`).join('')}
       ${ideen.map((i) => `<div class="entry"><div class="grow"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></div></div>`).join('')}
-      <button class="block" style="margin-top:12px" data-act="now:ende">${t('now.fertig')}</button>`;
+      <button class="mt12 block" data-act="now:ende">${t('now.fertig')}</button>`;
   } else if (n.schritt === 'ausrutscher') {
     inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="quote">${esc(S.ausrutscher.satz)}</div>
       <label for="at">${esc(S.ausrutscher.frage)}</label><textarea id="at" data-input="now:ausrutscherText" placeholder="${t('home.notiz_platzhalter')}">${esc(n.ausrutscherText)}</textarea>
-      <button class="block" style="margin-top:12px" data-act="now:ende">${t('now.fertig')}</button>`;
+      <button class="mt12 block" data-act="now:ende">${t('now.fertig')}</button>`;
   } else if (n.schritt === 'erleben') {
     inhalt = `${sit ? `<div class="mute">${esc(sit.einstieg)}</div>` : ''}${kopf(1, t('now.erleben'))}
       ${n.hunger === null
@@ -95,11 +53,11 @@ export function render({ state, inhalte, ui }) {
       <button class="ghost" data-act="now:hungerNichts">${t('now.hunger_nichts')}</button>`}
       <label>${t('now.gefuehl')}</label><div>${S.gefuehle.map((g) => pille('now:gefuehl', { g }, esc(g), n.gefuehl === g)).join('')}</div>
       <label>${t('now.energie')}</label><div>${S.energie.map((g) => pille('now:energie', { g }, esc(g), n.energie === g)).join('')}</div>
-      <button class="block" style="margin-top:12px" data-act="now:weiter" data-s="wichtig">${t('now.weiter')}</button>`;
+      <button class="mt12 block" data-act="now:weiter" data-s="wichtig">${t('now.weiter')}</button>`;
   } else if (n.schritt === 'wichtig') {
     inhalt = `${kopf(2, t('now.wichtig'))}<div>${S.wichtig.map((g) => pille('now:wichtig', { g }, esc(g), n.wichtig === g)).join('')}</div>
       <label for="wt">${t('now.eigenes_wort')}</label><input id="wt" value="${esc(n.wichtigText)}" data-input="now:wichtigText">
-      <button class="block" style="margin-top:12px" data-act="now:weiter" data-s="waehlen">${t('now.weiter')}</button>`;
+      <button class="mt12 block" data-act="now:weiter" data-s="waehlen">${t('now.weiter')}</button>`;
   } else if (n.schritt === 'waehlen') {
     const eigene = passende(state, n.situation);
     const ideen = !state.strategien.length ? inhalte.ideen.filter((i) => !n.situation || i.situationen.includes(n.situation) || i.situationen.includes('stress')).slice(0, 3) : [];
@@ -115,19 +73,19 @@ export function render({ state, inhalte, ui }) {
     const liste = stufe === 1 ? stufe1(foods, luecken(tagesSumme(state.eintraege[heute()] || [], foodsNachId([...foods, ...state.eigeneLebensmittel])))) : stufe === 2 ? stufe2(foods) : stufe3(foods);
     inhalt = `${kopf(0, t('hunger.stufe' + stufe))}<div class="mute">${t('hunger.stufe' + stufe + '_text')}</div>
       ${liste.map((x) => `<div class="entry"><div class="grow"><b>${esc(x.name)}</b><div class="mute">${esc(x.portion)} · ${x.kcal} kcal${x.grund ? ' · ' + t('hunger.grund', { n: x.grund.join(', ') }) : ''}</div></div><button class="ghost" data-act="now:essenWaehlen" data-id="${esc(x.id)}">${t('hunger.eintragen')}</button></div>`).join('')}
-      <div class="mute" style="margin-top:8px">${t('hunger.hinweis')}</div>
-      <div class="row wrap" style="margin-top:12px">${stufe < 3 ? `<button class="grow" data-act="now:stufeWeiter">${t('hunger.noch')}</button>` : `<div class="mute grow">${t('hunger.ende')}</div>`}<button class="ghost" data-act="now:essenFertig">${t('hunger.reicht')}</button></div>`;
+      <div class="mt8 mute">${t('hunger.hinweis')}</div>
+      <div class="mt12 row wrap">${stufe < 3 ? `<button class="grow" data-act="now:stufeWeiter">${t('hunger.noch')}</button>` : `<div class="mute grow">${t('hunger.ende')}</div>`}<button class="ghost" data-act="now:essenFertig">${t('hunger.reicht')}</button></div>`;
   } else if (n.schritt === 'timer') {
     inhalt = `${kopf(0, t('now.timer_titel'))}<div class="timer" id="timer" role="timer">10:00</div>
-      <div class="mute" style="text-align:center">${t('now.timer_text')}</div>
-      <button class="block ghost" style="margin-top:12px" data-act="now:timerFertig">${t('now.timer_vorbei')}</button>`;
+      <div class="s-mitte mute">${t('now.timer_text')}</div>
+      <button class="mt12 block ghost" data-act="now:timerFertig">${t('now.timer_vorbei')}</button>`;
   } else if (n.schritt === 'danach') {
-    const w = n.wahl === 'essen' ? `<button class="ghost block" data-act="now:essenEintragen" style="margin-bottom:8px">${t('now.essen_eintragen')}</button>` : '';
+    const w = n.wahl === 'essen' ? `<button class="mb8 ghost block" data-act="now:essenEintragen">${t('now.essen_eintragen')}</button>` : '';
     inhalt = `${kopf(0, esc(S.danach.frage))}${w}${S.danach.antworten.map(([k, l]) => `<button class="opt" data-act="now:wirkung" data-k="${k}">${esc(l)}</button>`).join('')}`;
   } else if (n.schritt === 'ende') {
     const text = S.abschluss[(new Date().getDate()) % S.abschluss.length];
     inhalt = `<h2>${esc(text)}</h2>${n.wirkung === 'gleich' || n.wirkung === 'staerker' ? `<div class="quote">${t('now.nochmal_text')}</div><button class="ghost block" data-act="now:nochmal">${t('now.nochmal')}</button>` : ''}
-      <div class="row wrap" style="margin-top:12px"><button class="grow" data-act="now:merken">${t('now.merken')}</button><button class="ghost grow" data-act="now:fertig">${t('now.schliessen')}</button></div>`;
+      <div class="mt12 row wrap"><button class="grow" data-act="now:merken">${t('now.merken')}</button><button class="ghost grow" data-act="now:fertig">${t('now.schliessen')}</button></div>`;
   }
   const start = n.schritt === 'start';
   return (start && arten.length ? einladung(arten) : '') + `<div class="card">${inhalt}</div>`

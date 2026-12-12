@@ -3,14 +3,14 @@
 // Die Nährstoffziele sind Annahmen (config.js). Das ist eine Berechnung, keine Ernährungsberatung.
 
 import { t } from '../i18n/de.js';
-import { esc, sheet, pille } from '../util/html.js';
+import { esc, pille } from '../util/html.js';
 import { seitenkopf } from '../util/ui.js';
 import { icon } from '../util/icons.js';
 import { plane, FORMEN } from '../rules/planer.js';
 import { handelsmenge, grammText } from '../rules/einkauf.js';
 import { MONATE, hatSaisonJetzt, monatVon } from '../rules/saison.js';
-import { normal } from './diary.js';
 import { heute } from '../util/date.js';
+import { normal } from '../util/text.js';
 
 const REIHENFOLGE = ['gemuese', 'obst', 'getreide', 'huelsen', 'fleisch', 'fisch', 'ei', 'milch', 'nuesse', 'getraenke', 'fette', 'suesses', 'fertig'];
 
@@ -30,17 +30,17 @@ function zeile(x, nach, A) {
   const f = nach.get(x.e.id), p = f.portionen[0], geplant = x.e.portionen * p.menge, h = handelsmenge(f, geplant);
   const saison = A.saison !== false && hatSaisonJetzt(x.e.id, A.monat);
   return `<div class="entry"><button class="tick ${x.e.erledigt ? 'on' : ''}" data-act="plan:haken" data-id="${esc(x.e.id)}" aria-pressed="${!!x.e.erledigt}" aria-label="${esc(f.name)}">${x.e.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
-    <div class="grow" style="${x.e.erledigt ? 'opacity:.5;text-decoration:line-through' : ''}"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="tag" style="margin:0">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: x.e.portionen, portion: esc(p.label) })}</div></div></div>`;
+    <div class="grow" style="${x.e.erledigt ? 'opacity:.5;text-decoration:line-through' : ''}"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="m0 tag">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: x.e.portionen, portion: esc(p.label) })}</div></div></div>`;
 }
 
 function listeKarte(nach, A, ui, gruppen) {
   const zu = new Set(ui.planZu || []);
   const html = gruppen.map(({ kat, posten }) => {
     const offen = !zu.has(kat), erledigt = posten.filter((x) => x.e.erledigt).length;
-    return `<button class="ghost block row sp" style="margin-top:12px;text-align:left" data-act="plan:gruppe" data-k="${kat}" aria-expanded="${offen}"><b>${t('kat.' + kat)}</b><span class="mute">${erledigt} / ${posten.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A)).join('') : ''}`;
+    return `<button class="mt12 s-links ghost block row sp" data-act="plan:gruppe" data-k="${kat}" aria-expanded="${offen}"><b>${t('kat.' + kat)}</b><span class="mute">${erledigt} / ${posten.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A)).join('') : ''}`;
   }).join('');
-  return `<div class="card"><div class="row sp"><h2 style="margin:0">${t('plan.liste')}</h2><button class="ghost" data-act="plan:kopieren">${t('plan.kopieren')}</button></div>
-    <div class="row wrap" style="margin-top:6px"><button class="link" data-act="plan:alle" data-v="auf">${t('plan.alle_auf')}</button><button class="link" data-act="plan:alle" data-v="zu">${t('plan.alle_zu')}</button></div>${html}</div>`;
+  return `<div class="card"><div class="row sp"><h2 class="m0">${t('plan.liste')}</h2><button class="ghost" data-act="plan:kopieren">${t('plan.kopieren')}</button></div>
+    <div class="mt6 row wrap"><button class="link" data-act="plan:alle" data-v="auf">${t('plan.alle_auf')}</button><button class="link" data-act="plan:alle" data-v="zu">${t('plan.alle_zu')}</button></div>${html}</div>`;
 }
 
 export function render({ state, inhalte, ui }) {
@@ -48,15 +48,15 @@ export function render({ state, inhalte, ui }) {
   const q = ui.planSuche || '';
   const treffer = suchTreffer(state, inhalte, q);
   const kopf = seitenkopf(t('plan.titel'), { symbol: 'korb', inhalt: `
-    <p class="mute" style="margin:8px 0">${t('plan.text', { kcal: state.settings.budget })}</p>
+    <p class="mv8 mute">${t('plan.text', { kcal: state.settings.budget })}</p>
     <label>${t('plan.form')}</label><div>${FORMEN.map((f) => pille('plan:form', { f }, t('plan.form.' + f), P.form === f)).join('')}</div>
     <label>${t('plan.saison')}</label><div>${pille('plan:saison', {}, t('plan.saison.an', { monat: MONATE[monatVon(heute()) - 1] }), P.saison !== false)}</div>
-    <div class="mute" style="margin-top:4px">${t('plan.saison.text')}</div>
+    <div class="mt4 mute">${t('plan.saison.text')}</div>
     <label for="psuche">${t('plan.ausschliessen')}</label><input id="psuche" data-input="plan:suche" value="${esc(q)}" autocomplete="off" placeholder="${t('plan.suche_platzhalter')}">
-    <div style="margin-top:6px">${treffer.map((f) => pille('plan:aus', { id: f.id }, '+ ' + esc(f.name), false)).join('')}</div>
-    ${P.ausgeschlossen.length ? `<div class="mute" style="margin-top:6px">${t('plan.ausgeschlossen')}</div><div>${P.ausgeschlossen.map((id) => pille('plan:wieder', { id }, esc(nach.get(id)?.name ?? id) + ' ' + icon('kreuz', { groesse: 14, klasse: 'nackt' }), true)).join('')}</div>` : ''}
-    <button class="block" style="margin-top:12px" data-act="plan:planen">${A ? t('plan.neu') : t('plan.planen')}</button>
-    <div class="mute" style="margin-top:8px">${t('plan.hinweis')}</div>` });
+    <div class="mt6">${treffer.map((f) => pille('plan:aus', { id: f.id }, '+ ' + esc(f.name), false)).join('')}</div>
+    ${P.ausgeschlossen.length ? `<div class="mt6 mute">${t('plan.ausgeschlossen')}</div><div>${P.ausgeschlossen.map((id) => pille('plan:wieder', { id }, esc(nach.get(id)?.name ?? id) + ' ' + icon('kreuz', { groesse: 14, klasse: 'nackt' }), true)).join('')}</div>` : ''}
+    <button class="mt12 block" data-act="plan:planen">${A ? t('plan.neu') : t('plan.planen')}</button>
+    <div class="mt8 mute">${t('plan.hinweis')}</div>` });
   const gruppenListe = liste(state, nach);
   const listenKarte = gruppenListe.length ? listeKarte(nach, A, ui, gruppenListe) : '';
   return kopf + listenKarte; // Ergebnis (Nährstoffe) und Tagesansicht sind ausgeblendet (D-120); der Plan rechnet sie weiter mit

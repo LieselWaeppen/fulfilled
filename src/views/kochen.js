@@ -1,20 +1,25 @@
 // Seite "Was kochen wir?": Nährstoff-Beet mit Gerichten, "Was ist da?", eigene Klassiker. Aufgerufen von "Heute".
 
 import { t } from '../i18n/de.js';
-import { esc, pille, sheet, ampelZeichen } from '../util/html.js';
-import { ampelPortion } from '../rules/ampel.js';
-import { icon } from '../util/icons.js';
-import { karte, knopf, seitenkopf } from '../util/ui.js';
+import { esc, ampelZeichen, sheet, pille } from '../util/html.js';
 import { heute } from '../util/date.js';
+import { icon } from '../util/icons.js';
+import { seitenkopf, karte, knopf } from '../util/ui.js';
+import { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME } from '../rules/kochen.js';
+import { wahlHeute, wahlInhalt, frisches, rezeptLink } from '../teile/kochwahl.js';
 import { monatVon } from '../rules/saison.js';
-import { beilagenImMonat, beilageFuer, passend, mitKlassiker, MAX_NAME } from '../rules/kochen.js';
+import { ampelPortion } from '../rules/ampel.js';
 import { naehrBeet, gerichteFuer, AB_TAGEN } from '../rules/naehrbeet.js';
 
 const REITER = ['ideen', 'vorrat', 'klassiker'];
+
 // Saisonale Reiter: Name in gerichte.json und die Monate, in denen er erscheint
 const SAISON = { weihnachten: [12] };
+
 export const reiterFuer = (monat) => [...REITER, ...Object.keys(SAISON).filter((r) => SAISON[r].includes(monat))];
+
 const alleGerichte = (K) => [...(K?.gerichte || []), ...Object.keys(SAISON).flatMap((r) => K?.[r] || [])];
+
 const AUSWAHL = 9; // so viele passende Gerichte lassen sich in Dreiergruppen durchblättern
 
 /** Drei aus der Liste; „seite“ blättert weiter und fängt am Ende wieder vorn an. */
@@ -22,24 +27,19 @@ const drei = (liste, seite = 0) => {
   const seiten = Math.ceil(liste.length / 3) || 1;
   return liste.slice((seite % seiten) * 3, (seite % seiten) * 3 + 3);
 };
+
 const weitere = (liste) => (liste.length > 3 ? `<button class="block" data-act="kochen:weitere">${t('kochen.weitere')}</button>` : '');
 
 // Farbe und kcal je Portion bei den eigenen Kurzrezepten
 const energie = (kcal) => (kcal ? `<div class="energie">${ampelZeichen(ampelPortion(kcal))} <span class="mute">${t('rezepte.je_portion', { n: kcal })}</span></div>` : '');
-const frisches = (text) => `<div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(text)}</div>`;
+
 const nehmen = (name, beilage, rezeptId = '') => knopf('kochen:nehmen', t('kochen.nehmen'), { art: 'ghost', daten: { name, beilage, ...(rezeptId ? { rezept: rezeptId } : {}) } });
-const rezeptLink = (id) => knopf('kochen:rezept', t('rezepte.ansehen'), { art: 'link', daten: { id } });
+
 const gericht = (g, beilage, zusatz = '') => karte({
   marke: t('kochen.marke', { n: g.minuten }),
   titel: esc(g.name),
   inhalt: `${zusatz ? `<div class="mute">${zusatz}</div>` : ''}${energie(g.kcal)}${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage, g.schritte ? g.id : '')}${rezeptLink(g.id)}</div>`,
 });
-
-/** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
-export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);
-
-export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${/^[gw]\d+$/.test(w.rezeptId || '')
-  ? `<div>${rezeptLink(w.rezeptId)}</div>` : ''}`;
 
 const angaben = (r) => [r.p && t('rezepte.portionen', { n: esc(r.p) }), r.d && esc(r.d)].filter(Boolean).join(' · ');
 
@@ -47,7 +47,7 @@ function rezeptDialog(r) {
   return sheet(esc(r.t), `<p class="mute">${angaben(r)}</p>${energie(r.kcal)}
     <h3>${t('rezepte.zutaten')}</h3><ul>${r.z.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>${t('rezepte.schritte')}</h3><ol>${r.s.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
-    <button class="block" style="margin-top:12px" data-act="kochen:rezeptNehmen" data-id="${esc(r.id)}">${t('kochen.nehmen')}</button>
+    <button class="mt12 block" data-act="kochen:rezeptNehmen" data-id="${esc(r.id)}">${t('kochen.nehmen')}</button>
     <p class="mute">${t('rezepte.eigen')}</p>`, 'kochen:schliessen');
 }
 
@@ -59,9 +59,9 @@ function beetAnsicht(state, inhalte, ui, beilageZu) {
   const knoepfe = pflanzen.map((x) => `<button class="pflanze ${x.groesse || 'mittel'}" data-act="kochen:pflanze" data-id="${x.id}" aria-expanded="${offen === x}" aria-label="${x.name}${x.groesse ? ': ' + t('naehrbeet.' + x.groesse) : ''}">${icon('spross', { klasse: 'nackt' })}<span>${x.name}</span></button>`).join('');
   const hinweis = tage < AB_TAGEN ? t('naehrbeet.waechst_noch', { n: AB_TAGEN, m: tage }) : t('naehrbeet.grob');
   const schaetzung = geschaetzt.length
-    ? `<p class="mute" style="margin-bottom:0">${t('naehrbeet.geschaetzt', { liste: geschaetzt.map((x) => t('naehrbeet.geschaetzt_wie', { name: esc(x.name), wie: esc(x.wie) })).join('; ') })}</p>` : '';
+    ? `<p class="mb0 mute">${t('naehrbeet.geschaetzt', { liste: geschaetzt.map((x) => t('naehrbeet.geschaetzt_wie', { name: esc(x.name), wie: esc(x.wie) })).join('; ') })}</p>` : '';
   const karte = `<div class="card naehrkarte"><h2>${t('naehrbeet.titel')}</h2><div class="naehrbeet">${knoepfe}</div>
-    <p class="mute" style="margin-bottom:0">${offen ? '' : t('naehrbeet.tipp') + ' '}${hinweis}</p>${schaetzung}</div>`;
+    <p class="mb0 mute">${offen ? '' : t('naehrbeet.tipp') + ' '}${hinweis}</p>${schaetzung}</div>`;
   if (!offen) return karte;
   // Rückmeldung zu den letzten sieben Tagen, wie früher im Tagebuch
   const stand = offen.groesse
@@ -114,7 +114,7 @@ export function render({ state, inhalte, ui }) {
   }).join('');
   return kopf + karten + karte({ inhalt: `<label for="klassikerNeu">${t(state.kochen.klassiker.length ? 'kochen.neu_weitere' : 'kochen.neu_erstes')}</label>
     <input id="klassikerNeu" maxlength="${MAX_NAME}" autocomplete="off" data-input="kochen:entwurf" value="${esc(ui.kochEntwurf || '')}">
-    <button class="ghost" style="margin-top:8px" data-act="kochen:dazu">${t('kochen.dazu')}</button>` });
+    <button class="mt8 ghost" data-act="kochen:dazu">${t('kochen.dazu')}</button>` });
 }
 
 // Zu den eigenen Gerichten (content/gerichte.json) gehört ein Kurzrezept ohne fremde Quelle

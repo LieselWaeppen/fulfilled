@@ -5,7 +5,7 @@ import { seitenkopf } from '../util/ui.js';
 import { esc } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { simuliere, programmtag, bereicheVon, bereichName, ANKOMMEN, BAUSTEIN_TAGE, bausteinVon } from '../rules/lernpfad.js';
-import { neuerStart } from './start.js';
+import { neuerStart } from '../rules/neuer-start.js';
 
 // Je Woche der ersten vier Wochen ein Motiv. Nur Schmuck, der Text trägt die Aussage.
 const MOTIVE = [

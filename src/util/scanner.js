@@ -30,7 +30,7 @@ export function scanne() {
     const el = document.createElement('div');
     el.className = 'sheet frage scanner';
     el.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${t('scan.titel')}">
-      <h2 style="margin-top:0">${t('scan.titel')}</h2><video playsinline muted autoplay></video>
+      <h2 class="mt0">${t('scan.titel')}</h2><video playsinline muted autoplay></video>
       <p class="mute" role="status">${t('scan.start')}</p><button type="button" class="ghost block">${t('scan.abbrechen')}</button></div>`;
     const video = el.querySelector('video'), meldung = el.querySelector('[role=status]');
     let stream = null, offen = true, uhr = null;

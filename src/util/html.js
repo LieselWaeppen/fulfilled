@@ -21,11 +21,11 @@ export const legende = () =>
 
 export function ring(kcal, ziel) {
   const p = Math.min(1, kcal / ziel), r = 56, C = 2 * Math.PI * r;
-  return `<svg viewBox="0 0 132 132" width="132" height="132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" style="stroke:${kcal > ziel ? 'var(--y)' : 'var(--brand)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 66 66)"/></svg>`;
+  return `<svg viewBox="0 0 132 132" width="132" height="132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" fill="none" class="s-spur" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" style="stroke:${kcal > ziel ? 'var(--y)' : 'var(--brand)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 66 66)"/></svg>`;
 }
 
 export const sheet = (titel, inhalt, schliessen) =>
-  `<div class="sheet" data-act="${schliessen}"><div class="box" role="dialog" aria-modal="true"><div class="row sp"><h2 style="margin:0">${titel}</h2><button class="link" data-act="${schliessen}" aria-label="Schließen">${icon('kreuz', { groesse: 20 })}</button></div>${inhalt}</div></div>`;
+  `<div class="sheet" data-act="${schliessen}"><div class="box" role="dialog" aria-modal="true"><div class="row sp"><h2 class="m0">${titel}</h2><button class="link" data-act="${schliessen}" aria-label="Schließen">${icon('kreuz', { groesse: 20 })}</button></div>${inhalt}</div></div>`;
 
 export const pille = (act, daten, text, an) =>
   `<button class="pill ${an ? 'on' : ''}" data-act="${act}" ${Object.entries(daten).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')} aria-pressed="${!!an}">${text}</button>`;

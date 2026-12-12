@@ -2,30 +2,24 @@
 // Aufgerufen von "Heute". ui.wgTag überschreibt das Datum nur für Tests; in der Oberfläche gibt es keine Zeitreise.
 
 import { t } from '../i18n/de.js';
-import { seitenkopf } from '../util/ui.js';
 import { esc, pille } from '../util/html.js';
-import { icon } from '../util/icons.js';
 import { heute, kurzesDatum } from '../util/date.js';
+import { icon } from '../util/icons.js';
+import { seitenkopf } from '../util/ui.js';
 import { rundeVon, rundeBis, istOffen, bewerbungen, gastDer, STIMMEN } from '../rules/wg.js';
 import { mitKlassiker } from '../rules/kochen.js';
 
 const jetzt = (ui) => ui.wgTag || heute();
+
 // Eigene Tageswahl der WG: „Was kochen wir?“ bleibt davon unberührt
 const wahlHeute = (state) => (state.wg.heute?.datum === heute() ? state.wg.heute : null);
-const stimmeVon = (state, name) => (STIMMEN.includes(state.wg.stimmen[name]) ? state.wg.stimmen[name] : null);
 
-/** Karte auf "Heute": nur wer eingezogen ist, kein Gericht. Die zwei Möglichkeiten stehen auf der Seite. */
-export function entdeckenKarte(state, inhalte) {
-  const wg = inhalte.wg, r = rundeVon(wg, heute());
-  const g = gastDer(wg, r, state.wg.einzug);
-  return `<div class="card"><span class="tag">${t('wg.entdecken')}</span><h3>${g ? t('wg.eingezogen', { gast: esc(g.gast) }) : t('wg.zimmer_frei')}</h3>
-    <button class="block ghost btn-icon" data-act="main:nav" data-v="entdecken">${icon('sofa', { groesse: 18 })} ${t('wg.zur_wg')}</button></div>`;
-}
+const stimmeVon = (state, name) => (STIMMEN.includes(state.wg.stimmen[name]) ? state.wg.stimmen[name] : null);
 
 function bewerbungsKarte(wg, r, state, ui) {
   const zeilen = bewerbungen(wg, r, ui.wgSeite || 0).map((b) => {
     const stimme = stimmeVon(state, b.name);
-    return `<div class="row sp" style="margin-bottom:8px"><div class="grow"><b>${esc(b.name)}</b><div class="mute">${esc(b.bereich)}${stimme ? ' · ' + t('wg.war_da', { stimme: t('wg.stimme.' + stimme) }) : ''}</div></div>
+    return `<div class="mb8 row sp"><div class="grow"><b>${esc(b.name)}</b><div class="mute">${esc(b.bereich)}${stimme ? ' · ' + t('wg.war_da', { stimme: t('wg.stimme.' + stimme) }) : ''}</div></div>
       ${pille('entdecken:einziehen', { r, name: b.name }, t('wg.einziehen'), state.wg.einzug[r] === b.name)}</div>`;
   }).join('');
   return `<div class="card"><h2>${t('wg.beworben')}</h2>${zeilen}<button class="link" data-act="entdecken:weitere">${t('wg.weitere')}</button></div>`;

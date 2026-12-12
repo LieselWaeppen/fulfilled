@@ -4,12 +4,13 @@
 
 import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
-import { icon } from '../util/icons.js';
 import { heute, kurzesDatum } from '../util/date.js';
+import { icon } from '../util/icons.js';
+import { satz } from '../util/ui.js';
 import { drehbuch, schritte, mikroAntwort, nachklangFuer } from '../rules/lernpfad.js';
 
 const dialog = (titel, inhalt, klasse = '') =>
-  `<div class="sheet"><div class="box ${klasse}" role="dialog" aria-modal="true"><div class="row sp"><h2 style="margin:0">${titel}</h2><button class="link" data-act="rituale:schliessen" aria-label="${t('standort.schliessen')}">${icon('kreuz', { groesse: 20 })}</button></div>${inhalt}</div></div>`;
+  `<div class="sheet"><div class="box ${klasse}" role="dialog" aria-modal="true"><div class="row sp"><h2 class="m0">${titel}</h2><button class="link" data-act="rituale:schliessen" aria-label="${t('standort.schliessen')}">${icon('kreuz', { groesse: 20 })}</button></div>${inhalt}</div></div>`;
 
 const feld = (id, label, wert) =>
   `<label for="r-${id}">${esc(label)}</label><input id="r-${id}" maxlength="160" autocomplete="off" data-input="rituale:feld" data-k="${id}" value="${esc(wert || '')}">`;
@@ -27,7 +28,7 @@ function buehneDialog({ state, inhalte, ui }) {
   if (m.mikro) verlauf.push({ wer: m.mikro, satz: mikroAntwort(B, m.mikro, m.nr) });
   if (m.ende) verlauf.push({ wer: 'Regie', satz: `${m.ende}.` }, ...nachklang.slice(0, m.nach));
   const weiter = `<button class="block" data-act="rituale:weiter">${t('buehne.weiter')}</button>`;
-  const vorhang = `<button class="block ghost" style="margin-top:10px" data-act="rituale:vorhang">${t('buehne.vorhang')}</button>`;
+  const vorhang = `<button class="mt10 block ghost" data-act="rituale:vorhang">${t('buehne.vorhang')}</button>`;
   let unten;
   if (m.schritt < streit.length) unten = weiter + vorhang;
   else if (!m.mikro) unten = `<h3>${t('buehne.mikro')}</h3><div>${Object.keys(B.mikro).map((s) => pille('rituale:mikro', { s }, esc(s), false)).join('')}</div>${vorhang}`;
@@ -44,9 +45,9 @@ function rueckblickDialog({ inhalte, ui }) {
   const haken = R.haken.find((h) => h.id === m.haken);
   return dialog(t('rueckblick.titel'), `<p class="mute">${t('rueckblick.text')}</p>
     ${R.felder.map((f) => feld(f.id, `${f.name}: ${f.fragen[n % f.fragen.length]}`, m.felder[f.id])).join('')}
-    <h3 style="margin-top:14px">${t('rueckblick.haken')}</h3><div>${R.haken.map((h) => pille('rituale:haken', { h: h.id }, esc(h.wahl), m.haken === h.id)).join('')}</div>
+    <h3 class="mt14">${t('rueckblick.haken')}</h3><div>${R.haken.map((h) => pille('rituale:haken', { h: h.id }, esc(h.wahl), m.haken === h.id)).join('')}</div>
     ${haken ? feld('folge', haken.folge[n % haken.folge.length], m.felder.folge) : ''}
-    <button class="block" style="margin-top:12px" data-act="rituale:rueckblickMerken">${t('me.speichern')}</button>`);
+    <button class="mt12 block" data-act="rituale:rueckblickMerken">${t('me.speichern')}</button>`);
 }
 
 function saetzeDialog({ state, inhalte, ui }) {
@@ -55,11 +56,11 @@ function saetzeDialog({ state, inhalte, ui }) {
   if (m.gespeichert) {
     const jetzt = state.lernpfad.saetze.find((x) => x.nr === m.nr);
     return dialog(t('saetze.titel'), (damals ? '' : `<p>${t('saetze.erste')}</p>`) + R.satzanfaenge.map((s, i) =>
-      `<p style="margin:12px 0 4px"><b>${esc(s)}</b></p>${damals ? `<div class="mute">${t('saetze.damals', { datum: kurzesDatum(damals.datum) })}</div><div>${esc(damals.antworten[i] || '–')}</div><div class="mute">${t('saetze.heute')}</div>` : ''}<div>${esc(jetzt?.antworten[i] || '–')}</div>`).join('') +
-      `<button class="block" style="margin-top:12px" data-act="rituale:schliessen">${t('learn.fertig')}</button>`);
+      `<p class="mo12-4"><b>${esc(s)}</b></p>${damals ? `<div class="mute">${t('saetze.damals', { datum: kurzesDatum(damals.datum) })}</div><div>${esc(damals.antworten[i] || '–')}</div><div class="mute">${t('saetze.heute')}</div>` : ''}<div>${esc(jetzt?.antworten[i] || '–')}</div>`).join('') +
+      `<button class="mt12 block" data-act="rituale:schliessen">${t('learn.fertig')}</button>`);
   }
   return dialog(t('saetze.titel'), `<p class="mute">${t('saetze.text')}</p>${R.satzanfaenge.map((s, i) => feld('s' + i, s, m.felder['s' + i])).join('')}
-    <button class="block" style="margin-top:12px" data-act="rituale:saetzeMerken">${t('me.speichern')}</button>`);
+    <button class="mt12 block" data-act="rituale:saetzeMerken">${t('me.speichern')}</button>`);
 }
 
 export function renderModal(ctx) {
@@ -68,8 +69,6 @@ export function renderModal(ctx) {
   if (typ === 'rueckblick') return rueckblickDialog(ctx);
   return saetzeDialog(ctx);
 }
-
-export const oeffne = (typ, nr) => ({ von: 'rituale', typ, nr, felder: {}, schritt: 1, nach: 0, mikro: null, ende: null, haken: null, gespeichert: false });
 
 const aendere = (ui, setUi, patch) => setUi({ modal: { ...ui.modal, ...patch } });
 
@@ -80,6 +79,7 @@ const ansEnde = () => {
   v.scrollTop = v.scrollHeight;
   globalThis.document.querySelector('[data-act="rituale:weiter"]')?.focus();
 };
+
 const buehne = (ui, setUi, patch) => { aendere(ui, setUi, patch); ansEnde(); };
 
 export const actions = {

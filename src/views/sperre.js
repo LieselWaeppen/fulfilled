@@ -15,8 +15,8 @@ export function sicherung(roh) {
 
 export function render(code) {
   return `<div class="card" role="alert"><h2>${t('sperre.titel')}</h2><p>${t('sperre.grund.' + code)}</p><p>${t('sperre.sicher')}</p>
-    <div class="row wrap" style="margin-top:12px"><button id="sperre-laden">${t('sperre.neu_laden')}</button><button class="ghost" id="sperre-sichern">${t('sperre.sichern')}</button></div>
-    ${code === 'unlesbar' ? `<div style="margin-top:16px"><button class="danger" id="sperre-neu">${t('sperre.neu_beginnen')}</button></div>` : ''}</div>`;
+    <div class="mt12 row wrap"><button id="sperre-laden">${t('sperre.neu_laden')}</button><button class="ghost" id="sperre-sichern">${t('sperre.sichern')}</button></div>
+    ${code === 'unlesbar' ? `<div class="mt16"><button class="danger" id="sperre-neu">${t('sperre.neu_beginnen')}</button></div>` : ''}</div>`;
 }
 
 export function zeige(fehler, adapter) {

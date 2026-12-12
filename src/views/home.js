@@ -1,32 +1,26 @@
 // Ansicht "Heute": Ring, Ampel, Tagesaufgabe, Lektion, Mini-Challenge, Lernpfad (Bühne, Rückblick, Sätze),
 // Muster-Hinweis (SI-5), Willkommenshinweis (SI-1).
 
-import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
-import { esc, ring, ampelBalken, legende, sheet } from '../util/html.js';
+import { t } from '../i18n/de.js';
+import { esc, ampelBalken, legende, ring } from '../util/html.js';
 import { verteilung } from '../rules/ampel.js';
-import { reihenfolge, aufgabeHeute, erledige, macheRueckgaengig } from '../rules/programm.js';
-import { lektionHeute as waehleLektion } from '../rules/lektion.js';
-import { ziehe, challengeDerWoche, starte, naechsterSchritt, istFertig, schrittZurueck } from '../rules/challenge.js';
-import { programmtag, lernAufgaben, bausteinVon, bereichName, faellig, quizFaellig, rueckmeldungOffen } from '../rules/lernpfad.js';
-import { oeffne } from './rituale.js';
-import { neuerStart } from './start.js';
-import { musterHinweis } from '../rules/hinweise.js';
 import { heute } from '../util/date.js';
-import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { icon } from '../util/icons.js';
+import { aufgabeHeute } from '../rules/programm.js';
+import { lektionHeute as waehleLektion } from '../rules/lektion.js';
+import { programmtag, faellig, quizFaellig, rueckmeldungOffen } from '../rules/lernpfad.js';
+import { oeffne } from '../teile/ritual.js';
+import { neuerStart } from '../rules/neuer-start.js';
+import { musterHinweis } from '../rules/hinweise.js';
+import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { karte, satz, knopf } from '../util/ui.js';
-import { wahlHeute, wahlInhalt } from './kochen.js';
-import { entdeckenKarte } from './entdecken.js';
-import { wochenblick, vorschlaege, stufe, RICHTWERT } from '../rules/wochenblick.js';
-import { rundeVon, gastDer, zutatenDer } from '../rules/wg.js';
-import { monatVon } from '../rules/saison.js';
-
-// Ankommen (Tage 1 bis 28), danach die Bausteine des Lernpfads
-const folgeVon = (state, inhalte) => [
-  ...reihenfolge(inhalte.aufgaben, { seed: state.settings.seed, modus: state.settings.reihenfolge }),
-  ...lernAufgaben(state.lernpfad, inhalte),
-];
+import { wahlHeute, wahlInhalt } from '../teile/kochwahl.js';
+import { entdeckenKarte } from '../teile/entdecken-karte.js';
+import { aktiveChallenge, challengeKarte, challengeDialog, challengeAktionen } from '../teile/challenge.js';
+import { einschubVon, einschubKarte, einschubDialog, einschubAktionen } from '../teile/einschub.js';
+import { folgeVon, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben } from '../teile/tagesaufgabe.js';
+import { beetFalte } from '../teile/beet.js';
 
 function hinweisKarte(state) {
   const h = musterHinweis({
@@ -37,84 +31,22 @@ function hinweisKarte(state) {
   if (!h.zeigen) return '';
   const gruende = h.gruende.map((g) => (g === 'gewicht' ? t('hinweis.grund.gewicht', { kg: String(h.kgProWoche).replace('.', ',') }) : t('hinweis.grund.energie'))).join(' ' + t('hinweis.und') + ' ');
   const hi = CONFIG.hilfe;
-  return `<div class="hinweis" role="note"><b>${t('hinweis.titel')}</b><p style="margin:6px 0">${gruende}. ${t('hinweis.text')}</p>
-    <p style="margin:6px 0"><b>${esc(hi.name)}</b><br>${esc(hi.telefon)} · ${esc(hi.zeiten)}<br><span class="mute">${esc(hi.kosten)}</span></p>
+  return `<div class="hinweis" role="note"><b>${t('hinweis.titel')}</b><p class="mv6">${gruende}. ${t('hinweis.text')}</p>
+    <p class="mv6"><b>${esc(hi.name)}</b><br>${esc(hi.telefon)} · ${esc(hi.zeiten)}<br><span class="mute">${esc(hi.kosten)}</span></p>
     <div class="row wrap"><button class="ghost" data-act="home:hinweisOk">${t('hinweis.ok')}</button></div>
-    <div class="mute" style="margin-top:6px">${t('hinweis.keine_diagnose')}</div></div>`;
-}
-
-const aktiveChallenge = (state, inhalte) => {
-  const aktiv = state.fortschritt.challenges.aktiv;
-  const c = aktiv && inhalte.challenges.find((x) => x.id === aktiv.id);
-  return c ? { aktiv, c, s: naechsterSchritt(aktiv, c) } : null;
-};
-
-const punkte = (s) => `<div class="punkte" role="img" aria-label="${t('home.challenge_stand', { n: s.geschafft, m: s.anzahl })}">${Array.from({ length: s.anzahl }, (_, i) => `<i class="${i < s.geschafft ? 'f' : ''}"></i>`).join('')}</div>`;
-
-// Auf "Heute" eingeklappt: nur Titel, Fortschritt und ein Knopf. Die Schritte stehen im Dialog.
-function challengeKarte(state, inhalte) {
-  const x = aktiveChallenge(state, inhalte);
-  if (!x) {
-    return karte({ art: 'challenge', marke: t('home.challenge_titel'), titel: t('home.challenge_kurz'), inhalt: `${satz(t('home.challenge_text'))}
-      ${knopf('home:challengeZiehen', t('home.challenge_ziehen'), { art: 'ghost' })}` });
-  }
-  const { c, s } = x;
-  const beschriftung = s.fertig ? t('home.challenge_ansehen') : s.geschafft ? t('home.challenge_weiter') : t('home.challenge_anfangen');
-  return karte({ art: 'challenge', marke: t('home.challenge_titel'), titel: esc(c.titel), inhalt: `
-    ${punkte(s)}<div class="mute">${t('home.challenge_stand', { n: s.geschafft, m: s.anzahl })}</div>
-    ${knopf('home:challengeOeffnen', beschriftung, { art: 'ghost', stil: 'margin-top:8px' })}` });
-}
-
-// Alle Schritte untereinander: Erledigtes bleibt mit Haken stehen, nur der aktuelle Schritt hat den Knopf.
-function challengeDialog({ c, s }) {
-  const zeilen = c.schritte.map((text, i) => {
-    const erledigt = s.fertig || i < s.index;
-    const art = erledigt ? 'fertig' : i === s.index ? 'jetzt' : 'spaeter';
-    return `<li class="${art}"><span class="num">${erledigt ? icon('haken', { groesse: 14 }) : i + 1}</span><div class="grow">
-      ${erledigt ? `<span class="nur-sr">${t('home.challenge_erledigt')}: </span>` : ''}${esc(text)}
-      ${art === 'jetzt' ? `<div style="margin-top:8px"><button data-act="home:challengeSchritt">${t('home.challenge_gemacht')}</button></div>` : ''}
-      ${i === s.geschafft - 1 ? `<div><button class="link" data-act="home:challengeZurueck">${t('home.challenge_zurueck')}</button></div>` : ''}</div></li>`;
-  }).join('');
-  const ende = s.fertig
-    ? `<p><b>${t('home.challenge_fertig')}.</b></p><button class="block" data-act="home:challengeAbschliessen">${t('home.challenge_abschliessen')}</button>`
-    : `<button class="link" data-act="home:challengeAbbrechen">${t('home.challenge_abbrechen')}</button>`;
-  return sheet(esc(c.titel), `${punkte(s)}<div class="mute">${t('home.challenge_stand', { n: s.geschafft, m: s.anzahl })}</div><ol class="schritte">${zeilen}</ol>${ende}`, 'home:challengeSchliessen');
-}
-
-// Einschübe (docs/13): Einstieg unter „Jetzt“ (now.js); angeheftet stehen sie oben auf „Heute“.
-const einschubVon = (inhalte, id) => inhalte.einschuebe?.find((e) => e.id === id);
-
-function einschubKarte(state, inhalte) {
-  const e = einschubVon(inhalte, state.einschub?.id);
-  if (!e) return '';
-  return karte({ art: 'einschub', marke: t('einschub.titel', { name: esc(e.name) }), inhalt: `<p style="margin:6px 0">${t('einschub.wartet')}</p>
-    <div class="row wrap">${knopf('home:einschubOeffnen', t('einschub.oeffnen'), { art: 'ghost', daten: { id: e.id } })}${knopf('home:einschubBeenden', t('einschub.beenden'), { art: 'link' })}</div>` });
-}
-
-function einschubDialog(state, e) {
-  const teile = e.teile.map((x) => `<div class="einschub-teil"><span class="tag">${esc(x.wann)}</span><div>${esc(x.text)}</div></div>`).join('');
-  const knopf = state.einschub?.id === e.id
-    ? `<button class="block ghost" data-act="home:einschubBeenden">${t('einschub.beenden')}</button>`
-    : `<button class="block" data-act="home:einschubAnheften" data-id="${esc(e.id)}">${t('einschub.anheften')}</button>`;
-  return sheet(esc(e.name), `<p class="mute">${esc(e.unter)} ${t('einschub.nimm')}</p>${teile}${knopf}`, 'home:einschubSchliessen');
+    <div class="mt6 mute">${t('hinweis.keine_diagnose')}</div></div>`;
 }
 
 function kochBlock(state) {
   const w = wahlHeute(state);
-  return karte({ inhalt: `${w ? wahlInhalt(w) : ''}${knopf('main:nav', `${icon('kochmuetze', { groesse: 20 })} ${t('kochen.titel')}`, { art: 'block btn-icon', daten: { v: 'kochen' }, stil: 'margin-top:0' })}
-    ${knopf('main:nav', `${icon('korb', { groesse: 18 })} ${t('home.plan')}`, { art: 'block ghost btn-icon', daten: { v: 'plan' }, stil: 'margin-top:10px' })}` });
-}
-
-// Zugeklappt steht nur die Zahl da, das Beet selbst erst auf Antippen
-function beetFalte(state, inhalte) {
-  const n = wochenblick(state.eintraege, heute(), inhalte.lebensmittel || []).anzahl;
-  return `<details class="card falte"><summary>${icon('spross', { groesse: 20 })} <span class="kopf"><b>${t('woche.titel')}</b><span class="mute">${n} ${n === 1 ? t('woche.eins') : t('woche.viele')}</span></span></summary>${beetInhalt(state, inhalte)}</details>`;
+  return karte({ inhalt: `${w ? wahlInhalt(w) : ''}${knopf('main:nav', `${icon('kochmuetze', { groesse: 20 })} ${t('kochen.titel')}`, { art: 'block btn-icon mt0', daten: { v: 'kochen' } })}
+    ${knopf('main:nav', `${icon('korb', { groesse: 18 })} ${t('home.plan')}`, { art: 'block ghost btn-icon mt10', daten: { v: 'plan' } })}` });
 }
 
 const abschnitt = (name) => `<h2 class="abschnitt">${t('home.abschnitt.' + name)}</h2>`;
 
 const wegZeile = (titel, text, knoepfe) => `<div class="task"><div class="grow"><span class="tag">${titel}</span>
-  <div class="mute">${text}</div><div class="row wrap" style="margin-top:8px">${knoepfe}</div></div></div>`;
+  <div class="mute">${text}</div><div class="mt8 row wrap">${knoepfe}</div></div></div>`;
 
 // Quiz, Rückmeldung zur Woche, Sätze, Bühne und Rückblick: nur, was gerade offen ist
 function wegKarten(state, t0) {
@@ -138,51 +70,6 @@ function wegKarten(state, t0) {
   return teile.join('');
 }
 
-/** „Was ginge noch?“: drei Anregungen, passend zur Form des Wocheneinkaufs (vegan: kein Joghurt). Nur Anzeige, kein Knopf. */
-function mehrBlock(state, inhalte) {
-  const lebensmittel = inhalte.lebensmittel || [];
-  const gast = inhalte.wg ? gastDer(inhalte.wg, rundeVon(inhalte.wg, heute()), state.wg.einzug) : null;
-  const gastIds = zutatenDer(gast, lebensmittel).map((p) => p.id).filter(Boolean);
-  const v = vorschlaege({ eintraege: state.eintraege, heute: heute(), lebensmittel, gastIds, monat: monatVon(heute()), form: state.planer.form });
-  if (!v.length) return '';
-  return `<h3 style="margin-top:14px">${t('woche.mehr')}</h3><p class="mute" style="margin:0 0 4px">${t('woche.mehr_text')}</p>`
-    + v.map((x) => `<div style="padding:6px 0;border-top:1px solid var(--track)"><b>${esc(x.name)}</b>${x.tags.map((g) => ` <span class="tag" style="margin:0">${t('woche.tag.' + g)}</span>`).join('')}</div>`).join('');
-}
-
-/** Wochenblick im Beet: ein Spross-Icon (aus dem Icon-Satz der App) je Pflanze, grün auf Weiß, ab dem 31. dunkelgrün; darunter Fermentiertes und Ballaststoff-Futter. */
-export function beetKarte(state, inhalte) {
-  return `<div class="card"><h2 style="display:flex;align-items:center;gap:8px">${icon('spross', { groesse: 20 })} ${t('woche.titel')}</h2>${beetInhalt(state, inhalte)}</div>`;
-}
-
-function beetInhalt(state, inhalte) {
-  const w = wochenblick(state.eintraege, heute(), inhalte.lebensmittel || []);
-  const punkte = Array.from({ length: Math.max(RICHTWERT, w.anzahl) }, (_, i) => icon('spross', { klasse: `nackt bp${i < w.anzahl ? (i >= RICHTWERT ? ' mehr' : ' da') : ''}` })).join('');
-  return `<div class="zahl-gross" role="status">${w.anzahl}</div><div>${w.anzahl === 1 ? t('woche.eins') : t('woche.viele')}</div>
-    <div class="beet" aria-hidden="true">${punkte}</div>
-    <p>${t('woche.satz.' + stufe(w.anzahl))}</p>
-    ${mehrBlock(state, inhalte)}`;
-}
-
-const gemacht = (text) => `<b class="gemacht">${icon('haken', { groesse: 18, klasse: 'nackt' })} ${text}</b>`;
-
-// Tagesaufgabe wie die Karten bei „Stattfinden“: ansehen, „Das probier ich“, dann „Da war ich“
-function aufgabeKarte(state, inhalte, ui, a, t0, wartet) {
-  if (!a.aufgabe) return karte({ art: 'mute', inhalt: t('home.programm_ende') });
-  const x = a.aufgabe, b = x.baustein;
-  const offen = !a.erledigt && ui.aufgabeOffen === x.id;
-  const notizDa = !!state.notizen[t0];
-  const notiz = x.frage && (offen || (a.erledigt && ui.notizOffen))
-    ? `<label for="notiz">${esc(x.frage)}</label><textarea id="notiz" data-input="home:notiz" placeholder="${t('home.notiz_platzhalter')}">${esc(state.notizen[t0] || '')}</textarea>` : '';
-  const fuss = a.erledigt
-    ? `<div class="row sp" style="margin-top:8px">${gemacht(t('home.gemacht'))}${x.frage ? `<button class="link" data-act="home:notizFalte" aria-expanded="${!!ui.notizOffen}">${t(ui.notizOffen ? 'home.notiz_zu' : notizDa ? 'home.notiz_aendern' : 'home.notiz_neu')}</button>` : ''}</div>`
-    : offen
-      ? `<button class="block" style="margin-top:12px" data-act="home:aufgabe">${t('statt.da_war_ich')}</button><button class="link block" data-act="home:aufgabeZu">${t('home.spaeter')}</button>`
-      : `<button class="ghost" data-act="home:aufgabeOffen" data-id="${esc(x.id)}">${t('statt.probieren')}</button>`;
-  return karte({ art: wartet ? 'aufgabe wartet' : 'aufgabe', marke: t('home.tag_nr', { n: x.position }), titel: t('typ.' + x.typ), inhalt: `
-    ${b ? `<div class="mute">${esc(bereichName(inhalte, b.bereich))} · ${esc(inhalte.einstieg.stufen[b.stufe - 1].name)}</div>` : ''}
-    ${satz(esc(x.text))}${a.erledigt ? fuss + notiz : notiz + fuss}` });
-}
-
 export function render({ state, inhalte, ui = {} }) {
   const t0 = heute();
   const liste = state.eintraege[t0] || [];
@@ -202,14 +89,14 @@ export function render({ state, inhalte, ui = {} }) {
   ${einschubKarte(state, inhalte)}
   ${karte({ inhalt: `<div class="row"><div class="ring">${ring(kcal, state.settings.budget)}<div class="mid"><b>${Math.abs(rest)}</b><span class="mute">${rest >= 0 ? t('home.uebrig') : t('home.drueber')}</span></div></div>
     <div class="grow"><h2>${gruss}</h2><div class="mute">${t('home.neuanfang')}${liste.length ? '' : ' ' + t('home.noch_nichts')}</div>
-    <div style="margin-top:10px">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
+    <div class="mt10">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
     <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button>` })}
 
   ${abschnitt('tun')}
   ${aufgabeKarte(state, inhalte, ui, a, t0, !!angeheftet)}
   ${challengeKarte(state, inhalte)}
   ${karte({ marke: t('home.statt_marke'), titel: t('statt.titel'), inhalt: `${satz(t('home.statt_text'))}
-    ${knopf('main:nav', `${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}`, { art: 'block btn-icon', daten: { v: 'stattfinden' }, stil: 'margin-top:4px' })}` })}
+    ${knopf('main:nav', `${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}`, { art: 'block btn-icon mt4', daten: { v: 'stattfinden' } })}` })}
 
   ${abschnitt('essen')}
   ${kochBlock(state)}
@@ -218,7 +105,7 @@ export function render({ state, inhalte, ui = {} }) {
 
   ${abschnitt('lernen')}
   ${karte({ art: 'lektion', marke: t('home.lektion'), titel: `${icon(L.symbol, { groesse: 24 })} ${esc(L.titel)}`, inhalt: `
-    <div class="row sp wrap" style="margin-top:8px">${lektionHeute ? gemacht(t('home.lektion_erledigt')) : ''}${knopf('home:lektion', state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start'), { art: lektionHeute ? 'link' : 'ghost', daten: { id: L.id } })}</div>` })}
+    <div class="mt8 row sp wrap">${lektionHeute ? gemacht(t('home.lektion_erledigt')) : ''}${knopf('home:lektion', state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start'), { art: lektionHeute ? 'link' : 'ghost', daten: { id: L.id } })}</div>` })}
   ${weg ? karte({ inhalt: weg }) : ''}
   <button class="block ghost" data-act="main:nav" data-v="weg">${t('weg.titel')}</button>`;
 }
@@ -242,67 +129,18 @@ export function renderModal({ state, inhalte, ui }) {
 }
 
 export const actions = {
+  ...challengeAktionen,
+  ...einschubAktionen,
+  ...aufgabenAktionen,
   eintragen: ({ setUi }) => {
     const h = new Date().getHours();
     setUi({ ansicht: 'diary', tag: heute(), modal: { von: 'diary', typ: 'add', mahlzeit: h < 10 ? 'fr' : h < 15 ? 'mi' : h < 20 ? 'ab' : 'sn', q: '', pick: null } });
-  },
-  aufgabeOffen: ({ setUi }, el) => setUi({ aufgabeOffen: el.dataset.id }),
-  notizFalte: ({ ui, setUi }) => setUi({ notizOffen: !ui.notizOffen }),
-  aufgabeZu: ({ setUi }) => setUi({ aufgabeOffen: null }),
-  aufgabe: ({ store, state, inhalte, ui }) => {
-    if (ui) Object.assign(ui, { aufgabeOffen: null, notizOffen: false });
-    const t0 = heute();
-    const a = aufgabeHeute(state.fortschritt.programm, folgeVon(state, inhalte), t0);
-    if (!a.aufgabe) return;
-    store.update((s) => {
-      s.fortschritt.programm = a.erledigt ? macheRueckgaengig(s.fortschritt.programm, a.aufgabe.id) : erledige(s.fortschritt.programm, a.aufgabe.id, t0);
-      // Ein begonnener Baustein bleibt, wie er ist, auch wenn sich Quiz oder Rückmeldung ändern
-      const b = a.aufgabe.baustein;
-      if (b && !a.erledigt) s.lernpfad.bloecke[bausteinVon(a.aufgabe.tag)] ??= { bereich: b.bereich, stufe: b.stufe };
-    });
   },
   hinweisOk: ({ store }) => store.update((s) => { s.hinweise.letzterHinweis = heute(); }),
   lektion: ({ setUi }, el) => setUi({ modal: { von: 'learn', typ: 'lektion', id: el.dataset.id, i: 0, antwort: null } }),
   willkommenOk: ({ store, setUi }) => {
     store.update((s) => { s.settings.hinweisGelesen = true; }, { silent: true });
     setUi({ modal: null });
-  },
-  challengeZiehen: ({ store, state, inhalte, setUi }) => {
-    const t0 = heute();
-    const c = ziehe(inhalte.challenges, state.fortschritt.challenges.abgeschlossen, t0, state.settings.seed,
-      challengeDerWoche(programmtag(state.fortschritt.programm, t0)));
-    store.update((s) => { s.fortschritt.challenges.aktiv = starte(c.id, t0); });
-    setUi({ modal: { von: 'home', typ: 'challenge' } });
-  },
-  challengeOeffnen: ({ setUi }) => setUi({ modal: { von: 'home', typ: 'challenge' } }),
-  challengeSchliessen: ({ setUi }) => setUi({ modal: null }),
-  challengeSchritt: ({ store, state, inhalte }) => {
-    const x = aktiveChallenge(state, inhalte);
-    if (!x || x.s.fertig) return;
-    store.update((st) => { st.fortschritt.challenges.aktiv.done[x.s.index] = heute(); });
-  },
-  challengeZurueck: ({ store }) => store.update((s) => { s.fortschritt.challenges.aktiv = schrittZurueck(s.fortschritt.challenges.aktiv); }),
-  // Erst auf Knopfdruck abschließen, damit der letzte Haken sichtbar bleibt und zurückgenommen werden kann
-  challengeAbschliessen: ({ store, state, inhalte, setUi }) => {
-    const x = aktiveChallenge(state, inhalte);
-    if (!x || !istFertig(x.aktiv, x.c)) return;
-    setUi({ modal: null });
-    store.update((s) => { s.fortschritt.challenges.abgeschlossen.push(x.c.id); s.fortschritt.challenges.aktiv = null; });
-  },
-  challengeAbbrechen: ({ store, setUi }) => {
-    setUi({ modal: null });
-    store.update((s) => { s.fortschritt.challenges.aktiv = null; });
-  },
-  einschubOeffnen: ({ setUi }, el) => setUi({ modal: { von: 'home', typ: 'einschub', id: el.dataset.id } }),
-  einschubSchliessen: ({ setUi }) => setUi({ modal: null }),
-  einschubAnheften: ({ store, setUi }, el) => {
-    setUi({ modal: null });
-    store.update((s) => { s.einschub = { id: el.dataset.id, seit: heute() }; });
-    window.scrollTo(0, 0);
-  },
-  einschubBeenden: ({ store, setUi }) => {
-    setUi({ modal: null });
-    store.update((s) => { s.einschub = null; });
   },
   quiz: ({ state, setUi }) => { setUi({ ansicht: 'start', start: neuerStart(state) }); window.scrollTo(0, 0); },
   quizSpaeter: ({ store }) => store.update((s) => { s.lernpfad.spaeter = heute(); }),
@@ -314,7 +152,7 @@ export const actions = {
 };
 
 export const inputs = {
-  notiz: ({ store }, el) => store.update((s) => { s.notizen[heute()] = el.value; }, { silent: true }),
+  ...aufgabenEingaben,
 };
 
 export function nachRender({ state, ui, setUi }) {

@@ -194,3 +194,39 @@ button.link{min-width:44px}
 /* Haken-Kreis bleibt rund, die Tippfläche ist trotzdem 44 groß */
 button.tick{min-height:28px;min-width:28px;position:relative}
 button.tick::after{content:"";position:absolute;inset:-8px}
+
+/* Abstände und kleine Ausnahmen. !important, weil sie wie früher style="…" immer gelten sollen. */
+.mt0{margin-top:0!important}
+.mt4{margin-top:4px!important}
+.mt6{margin-top:6px!important}
+.mt8{margin-top:8px!important}
+.mt10{margin-top:10px!important}
+.mt12{margin-top:12px!important}
+.mt14{margin-top:14px!important}
+.mt16{margin-top:16px!important}
+.mb0{margin-bottom:0!important}
+.mb6{margin-bottom:6px!important}
+.mb8{margin-bottom:8px!important}
+.mb10{margin-bottom:10px!important}
+.m0{margin:0!important}
+.mv6{margin:6px 0!important}
+.mv8{margin:8px 0!important}
+.mv12{margin:12px 0!important}
+.mo12-4{margin:12px 0 4px!important}
+.mu4{margin:0 0 4px!important}
+.mu14{margin:0 0 14px!important}
+.s-flach{box-shadow:none!important;border:1px solid var(--line)!important}
+.s-auto{width:auto!important}
+.s-links{text-align:left!important}
+.s-mitte{text-align:center!important}
+.s-tinte{color:var(--ink)!important}
+.s-innen{padding:0 6px!important}
+.s-listenzeile{padding:6px 0!important;border-top:1px solid var(--track)!important}
+.s-rechts{justify-content:flex-end!important}
+.s-normal{font-weight:400!important}
+.s-titelzeile{display:flex!important;align-items:center!important;gap:8px!important}
+.s-block{display:block!important}
+.s-weg{display:none!important}
+.s-spur{stroke:var(--track)!important}
+.s-bogen{stroke:var(--brand)!important}
+.s-fuellung{fill:var(--brand)!important}
