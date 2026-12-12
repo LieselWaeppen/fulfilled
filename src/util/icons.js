@@ -41,6 +41,7 @@ export const PFADE = {
   foto: '<path class="f" d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
   mikrofon: '<rect class="f" x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>',
   lachen: '<circle class="f" cx="12" cy="12" r="9"/><path d="M7.5 13.5a4.5 4.5 0 0 0 9 0zM8.5 9.5v.1M15.500 9.5v.1"/>',
+  albern: '<circle class="f" cx="12" cy="12" r="9"/><path d="M8.500 9.500v.1M15.500 9.500v.1M7.500 14h9M11 14v2.5a2 2 0 0 0 4 0V14"/>',
   sprechblase: '<path class="f" d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/>',
   spur: '<ellipse class="f" cx="8" cy="8" rx="2.8" ry="4"/><path d="M6.5 15h3"/><ellipse class="f" cx="16" cy="13" rx="2.8" ry="4"/><path d="M14.5 20h3"/>',
   stopp: '<rect class="f" x="6" y="6" width="12" height="12" rx="2"/>',

@@ -3,7 +3,7 @@
 
 import { mische, hashText } from './zufall.js';
 
-export const RUBRIKEN = ['alles', 'rueckzug', 'foto', 'ton', 'lachen', 'wort', 'spur', 'chaos'];
+export const RUBRIKEN = ['alles', 'rueckzug', 'foto', 'ton', 'lachen', 'albern', 'wort', 'spur', 'chaos'];
 export const MAX_FUNDE = 200;
 export const MAX_TEXT = 500;
 

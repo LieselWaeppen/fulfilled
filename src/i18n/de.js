@@ -7,8 +7,8 @@ const DE = {
   'fehler.inhalte': 'Die Inhalte konnten nicht geladen werden.',
 
   'statt.machen': 'Etwas machen', 'statt.mensch': 'Mit jemandem', 'statt.frei': 'Einfach so',
-  'statt.titel': 'Wo möchte ich heute stattfinden?', 'statt.text': 'Drei Ideen. Nimm eine, oder lass dir andere zeigen.', 'statt.text_chaos': 'Eine Karte, ein geheimer Auftrag.',
-  'statt.rubrik.alles': 'Überrasch mich', 'statt.rubrik.rueckzug': 'Bei mir', 'statt.rubrik.foto': 'Foto', 'statt.rubrik.ton': 'Ton', 'statt.rubrik.lachen': 'Lachen', 'statt.rubrik.wort': 'Wort', 'statt.rubrik.spur': 'Spur', 'statt.rubrik.chaos': 'Chaos',
+  'statt.titel': 'Wo möchte ich heute stattfinden?', 'statt.text': 'Drei Ideen. Nimm eine, oder lass dir andere zeigen.', 'statt.text_albern': 'Mit allem, was wabbelt, knorpelt und absteht.', 'statt.text_chaos': 'Eine Karte, ein geheimer Auftrag.',
+  'statt.rubrik.alles': 'Überrasch mich', 'statt.rubrik.rueckzug': 'Bei mir', 'statt.rubrik.foto': 'Foto', 'statt.rubrik.ton': 'Ton', 'statt.rubrik.lachen': 'Lachen', 'statt.rubrik.albern': 'Albernes', 'statt.rubrik.wort': 'Wort', 'statt.rubrik.spur': 'Spur', 'statt.rubrik.chaos': 'Chaos',
   'statt.weit.0': 'nur für dich', 'statt.weit.1': 'eine Person bekommt es mit', 'statt.weit.2': 'draußen, vor Leuten', 'statt.weit.3': 'vor Leuten, aber nur du weißt warum',
   'statt.probieren': 'Das probier ich', 'statt.weitere': 'Andere drei', 'statt.da_war_ich': 'Da war ich', 'statt.anders': 'Doch was anderes',
   'statt.foto_machen': 'Foto machen', 'statt.aufnehmen': 'Aufnehmen', 'statt.stopp': 'Stopp', 'statt.erst_stopp': 'Erst die Aufnahme stoppen.', 'statt.datei': 'Datei wählen',
