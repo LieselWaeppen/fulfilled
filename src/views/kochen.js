@@ -28,7 +28,7 @@ const energie = (kcal) => (kcal ? `<div class="energie">${ampelZeichen(ampelPort
 const frisches = (text) => `<div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(text)}</div>`;
 const nehmen = (name, beilage, rezeptId = '') => `<button class="ghost" data-act="kochen:nehmen" data-name="${esc(name)}" data-beilage="${esc(beilage)}"${rezeptId ? ` data-rezept="${esc(rezeptId)}"` : ''}>${t('kochen.nehmen')}</button>`;
 const gericht = (g, beilage, zusatz = '') =>
-  `<div class="card"><h3>${esc(g.name)}</h3><div class="mute">${t('kochen.dauer', { n: g.minuten })}${zusatz}</div>${energie(g.kcal)}${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage, g.schritte ? g.id : '')}<button class="link" data-act="kochen:rezept" data-id="${esc(g.id)}">${t('rezepte.ansehen')}</button></div></div>`;
+  `<div class="card"><span class="tag">${t('kochen.marke', { n: g.minuten })}</span><h3>${esc(g.name)}</h3>${zusatz ? `<div class="mute">${zusatz}</div>` : ''}${energie(g.kcal)}${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage, g.schritte ? g.id : '')}<button class="link" data-act="kochen:rezept" data-id="${esc(g.id)}">${t('rezepte.ansehen')}</button></div></div>`;
 
 /** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
 export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);
@@ -65,7 +65,7 @@ function beetAnsicht(state, inhalte, ui, beilageZu) {
   const ueberschrift = `<div class="quote" role="status">${stand}</div><h2>${t('naehrbeet.gerichte', { name: offen.name })}</h2>`;
   const alle = gerichteFuer(offen.id, K.gerichte, K.zutaten_ids, inhalte.lebensmittel, AUSWAHL);
   return karte + ueberschrift + drei(alle, ui.kochSeite)
-    .map((x) => gericht(x.g, beilageZu(x.g), ' · ' + t('naehrbeet.durch', { zutat: esc(x.aus) }))).join('') + weitere(alle);
+    .map((x) => gericht(x.g, beilageZu(x.g), t('naehrbeet.durch', { zutat: esc(x.aus) }))).join('') + weitere(alle);
 }
 
 export function render({ state, inhalte, ui }) {
@@ -91,7 +91,7 @@ export function render({ state, inhalte, ui }) {
     return `${kopf}<div class="card">${K.vorrat.map((z) => pille('kochen:zutat', { z }, esc(z), da.includes(z))).join('')}</div>` +
       (treffer.length
         ? drei(treffer, ui.kochSeite).map((x) => gericht(x.g, beilageFuer(beilagen, versatz + K.gerichte.indexOf(x.g)),
-          ' · ' + (x.fehlt.length ? t('kochen.fehlt', { liste: esc(x.fehlt.join(', ')) }) : t('kochen.alles_da')))).join('') + weitere(treffer)
+          x.fehlt.length ? t('kochen.fehlt', { liste: esc(x.fehlt.join(', ')) }) : t('kochen.alles_da'))).join('') + weitere(treffer)
         : `<p class="mute">${t('kochen.antippen')}</p>`);
   }
 

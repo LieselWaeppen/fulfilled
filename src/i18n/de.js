@@ -143,7 +143,7 @@ const DE = {
   'rezepte.eigen': 'Eigenes Kurzrezept, noch nicht nachgekocht. Die Mengen sind für zwei gedacht.',
   'kochen.reiter.weihnachten': 'Weihnachten', 'kochen.text.weihnachten': 'Für die Tage rund ums Fest: warm, vegan, für zwei. Nachgekocht haben wir noch nichts.',
   'kochen.text.klassiker': 'Eure eigenen Gerichte, dazu eine Beilage aus der Saison.',
-  'kochen.frisch': 'Frisches dazu:', 'kochen.nehmen': 'Das machen wir', 'kochen.dauer': 'etwa {n} Minuten', 'kochen.heute': 'Heute',
+  'kochen.frisch': 'Frisches dazu:', 'kochen.nehmen': 'Das machen wir', 'kochen.marke': '{n} Min', 'kochen.dauer': 'etwa {n} Minuten', 'kochen.heute': 'Heute',
   'kochen.anders': 'Doch was anderes', 'kochen.fehlt': 'es fehlt: {liste}', 'kochen.alles_da': 'alles da',
   'kochen.antippen': 'Tippt ein, zwei Sachen an.', 'kochen.andere_beilage': 'Andere Beilage', 'kochen.abwandeln': 'Mal anders?',
   'kochen.wie_immer': 'Wie immer', 'kochen.mal_anders': 'Mal anders:', 'kochen.entfernen': '{name} entfernen',
