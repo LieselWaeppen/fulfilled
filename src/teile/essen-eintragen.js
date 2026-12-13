@@ -75,15 +75,16 @@ export const eintragenAktionen = {
     const f = findeLebensmittel(state, inhalte, el.dataset.id, ui.modal.online?.treffer);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, warum: null } });
   },
-  scannen: async (ctx) => {
-    const code = await scanne();
+  // `lies` ist nur für den Test da: ohne Kamera
+  scannen: async (ctx, el, ereignis, lies = scanne) => {
+    const code = await lies();
     const { ui, setUi, state, inhalte } = ctx;
     if (!code || ui.modal?.typ !== 'add') return;
     // Schon einmal gewählt: aus dem Gerät, auch ohne Netz
     const bekannt = alleLebensmittel(state, inhalte).find((f) => f.quelle?.code === code);
     if (bekannt) { setUi({ modal: { ...ui.modal, q: code, pick: bekannt, portionIdx: 0, mul: 1, warum: null } }); return; }
     setUi({ modal: { ...ui.modal, q: code, pick: null, eigenes: false } });
-    await actions.online(ctx);
+    await eintragenAktionen.online(ctx);
   },
   online: async ({ ui, setUi }) => {
     const q = (ui.modal.q || '').trim();
