@@ -55,9 +55,9 @@ function auswahl(state, inhalte, ui, rubrik) {
 function gesammelt(state) {
   const funde = state.stattfinden.funde;
   if (!funde.length) return '';
-  return `<div class="card"><h2>${t('statt.hier_warst_du')}</h2>${funde.slice(0, 20).map((f) => `<div class="s-block entry">
+  return `<div class="card"><h2>${t('statt.hier_warst_du')}</h2>${[...funde].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 20).map((f) => `<div class="s-block entry">
     <div class="row sp"><b class="grow">${icon(ZEICHEN[f.rubrik] || 'stern', { groesse: 18 })} ${esc(f.titel)}</b><button class="link" data-act="stattfinden:entfernen" data-id="${esc(f.id)}" aria-label="${t('statt.entfernen', { name: esc(f.titel) })}">${icon('kreuz', { groesse: 18 })}</button></div>
-    <div class="mute">${esc(kurzesDatum(f.datum))}</div>${f.text ? `<div>${esc(f.text)}</div>` : ''}
+    <div class="mute">${esc(kurzesDatum(f.datum))}${f.nachgetragen ? ' · ' + t('nachtragen.markiert') : ''}</div>${f.text ? `<div>${esc(f.text)}</div>` : ''}
     ${f.bewegt || f.datum === heute() ? wirkung(f.bewegt, 'stattfinden:bewegt', { daten: { id: f.id } }) : ''}
     ${f.medium ? `<div data-medium="${esc(f.id)}" data-typ="${f.medium === 'bild' ? 'bild' : 'ton'}"></div>` : ''}</div>`).join('')}</div>`;
 }

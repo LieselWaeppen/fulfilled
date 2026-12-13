@@ -269,6 +269,7 @@ const DE = {
   'tag.frage': 'Wie geht es dir heute?', 'tag.offen': 'Was liegt in der Luft?', 'tag.los': 'Heute war was los', 'tag.los_platzhalter': 'Ein paar Worte, wenn du magst',
   'tag.stufe.1': 'schwer', 'tag.stufe.2': 'eher schwer', 'tag.stufe.3': 'mittel', 'tag.stufe.4': 'eher gut', 'tag.stufe.5': 'gut',
   'tag.frage_frueher': 'Wie ging es dir?', 'tag.los_frueher': 'Da war was los', 'me.kg_tag': 'kg an diesem Tag', 'me.liste_auf': 'Letzte Einträge zeigen ({n})', 'me.liste_zu': 'Einträge ausblenden',
+  'nachtragen.stattfinden': 'Wo hast du an dem Tag stattgefunden?', 'nachtragen.stattfinden_knopf': 'Nachtragen', 'nachtragen.markiert': 'nachgetragen', 'nachtragen.leer': 'Schreib kurz, wo du warst.',
   'nachtragen.hinweis': 'Du trägst für einen früheren Tag nach.', 'nachtragen.essen': '{n} kcal eingetragen',
   'verlauf.titel': 'Dein Verlauf', 'verlauf.hinweis': 'Jede Kurve ist auf ihre eigene Spanne gestreckt: Vergleiche die Form, nicht die Höhe. Tippe auf einen Tag.',
   'verlauf.stimmung': 'Stimmung', 'verlauf.kcal': 'Kalorien', 'verlauf.wirkung': 'Wirkung', 'verlauf.gewicht': 'Gewicht', 'verlauf.glatt.14': '2-Wochen-Schnitt', 'verlauf.budget': 'Budget {n}', 'verlauf.zurueck': 'Früherer Zeitraum', 'verlauf.vor': 'Späterer Zeitraum', 'verlauf.glatt.28': '4-Wochen-Schnitt', 'verlauf.zeit.woche': 'Woche', 'verlauf.zeit.monat': 'Monat', 'verlauf.zeit.quartal': 'Quartal', 'verlauf.zeit.jahr': 'Jahr', 'verlauf.zeit.alles': 'Alles', 'verlauf.einzeln': 'Einzeln',
