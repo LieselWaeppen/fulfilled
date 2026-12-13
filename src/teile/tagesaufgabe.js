@@ -4,7 +4,7 @@ import { reihenfolge, aufgabeHeute, erledige, macheRueckgaengig } from '../rules
 import { lernAufgaben, bausteinVon, bereichName } from '../rules/lernpfad.js';
 import { t } from '../i18n/de.js';
 import { esc } from '../util/html.js';
-import { heute } from '../util/date.js';
+import { gewaehlt } from '../util/tageswechsel.js';
 import { icon } from '../util/icons.js';
 import { karte, satz, wirkung } from '../util/ui.js';
 
@@ -37,16 +37,16 @@ export function aufgabeKarte(state, inhalte, ui, a, t0, wartet) {
 }
 
 export const aufgabenAktionen = {
-  aufgabeOffen: ({ store, setUi }, el) => {
-    store.update((s) => { s.aufgabenSpur.vorgenommen[el.dataset.id] ??= heute(); }, { silent: true });
+  aufgabeOffen: ({ store, setUi, ui }, el) => {
+    store.update((s) => { s.aufgabenSpur.vorgenommen[el.dataset.id] ??= gewaehlt(ui); }, { silent: true });
     setUi({ aufgabeOffen: el.dataset.id });
   },
-  bewegt: ({ store }, el) => store.update((s) => { s.aufgabenSpur.bewegt[el.dataset.id] = heute(); }),
+  bewegt: ({ store, ui }, el) => store.update((s) => { s.aufgabenSpur.bewegt[el.dataset.id] = gewaehlt(ui); }),
   notizFalte: ({ ui, setUi }) => setUi({ notizOffen: !ui.notizOffen }),
   aufgabeZu: ({ setUi }) => setUi({ aufgabeOffen: null }),
   aufgabe: ({ store, state, inhalte, ui }) => {
     if (ui) Object.assign(ui, { aufgabeOffen: null, notizOffen: false });
-    const t0 = heute();
+    const t0 = gewaehlt(ui);
     const a = aufgabeHeute(state.fortschritt.programm, folgeVon(state, inhalte), t0);
     if (!a.aufgabe) return;
     store.update((s) => {
@@ -60,5 +60,5 @@ export const aufgabenAktionen = {
 };
 
 export const aufgabenEingaben = {
-  notiz: ({ store }, el) => store.update((s) => { s.notizen[heute()] = el.value; }, { silent: true }),
+  notiz: ({ store, ui }, el) => store.update((s) => { s.notizen[gewaehlt(ui)] = el.value; }, { silent: true }),
 };

@@ -3,6 +3,7 @@
 import { t } from '../i18n/de.js';
 import { esc, sheet } from '../util/html.js';
 import { heute } from '../util/date.js';
+import { gewaehlt } from '../util/tageswechsel.js';
 import { icon } from '../util/icons.js';
 import { ziehe, challengeDerWoche, starte, naechsterSchritt, fertigAm, schrittZurueck } from '../rules/challenge.js';
 import { programmtag } from '../rules/lernpfad.js';
@@ -10,20 +11,20 @@ import { karte, satz, knopf, wirkung } from '../util/ui.js';
 import { gemacht } from './tagesaufgabe.js';
 
 // Eine geschaffte Serie bleibt bis zum Ende des Tages stehen, danach ist der Platz frei
-export const aktiveChallenge = (state, inhalte) => {
+export const aktiveChallenge = (state, inhalte, tag = heute()) => {
   const aktiv = state.fortschritt.challenges.aktiv;
   const c = aktiv && inhalte.challenges.find((x) => x.id === aktiv.id);
   if (!c) return null;
   const fertig = fertigAm(aktiv, c);
-  if (fertig && fertig < heute()) return null;
+  if (fertig && fertig < tag) return null;
   return { aktiv, c, s: naechsterSchritt(aktiv, c) };
 };
 
 export const punkte = (s) => `<div class="punkte" role="img" aria-label="${t('home.challenge_stand', { n: s.geschafft, m: s.anzahl })}">${Array.from({ length: s.anzahl }, (_, i) => `<i class="${i < s.geschafft ? 'f' : ''}"></i>`).join('')}</div>`;
 
 // Auf "Heute" eingeklappt: nur Titel, Fortschritt und ein Knopf. Die Schritte stehen im Dialog.
-export function challengeKarte(state, inhalte) {
-  const x = aktiveChallenge(state, inhalte);
+export function challengeKarte(state, inhalte, tag = heute()) {
+  const x = aktiveChallenge(state, inhalte, tag);
   if (!x) {
     return karte({ art: 'challenge', marke: t('home.challenge_titel'), titel: t('home.challenge_kurz'), inhalt: `${satz(t('home.challenge_text'))}
       ${knopf('home:challengeZiehen', t('home.challenge_ziehen'), { art: 'ghost' })}` });
@@ -75,15 +76,16 @@ export const challengeAktionen = {
   challengeOeffnen: ({ setUi }) => setUi({ modal: { von: 'home', typ: 'challenge' } }),
   challengeSchliessen: ({ setUi }) => setUi({ modal: null }),
   // Nach dem letzten Schritt schließt der Dialog, damit die Karte mit der Wirkungs-Zeile zu sehen ist
-  challengeSchritt: ({ store, state, inhalte, setUi }) => {
-    const x = aktiveChallenge(state, inhalte);
+  challengeSchritt: ({ store, state, inhalte, setUi, ui }) => {
+    const tag = gewaehlt(ui);
+    const x = aktiveChallenge(state, inhalte, tag);
     if (!x || x.s.fertig) return;
     const letzter = x.s.geschafft + 1 >= x.s.anzahl;
     if (letzter) setUi({ modal: null });
     store.update((st) => {
       const a = st.fortschritt.challenges.aktiv;
-      a.done[x.s.index] = heute();
-      if (letzter) a.fertigAm = heute();
+      a.done[x.s.index] = tag;
+      if (letzter) a.fertigAm = Object.values(a.done).sort().at(-1);
     });
   },
   challengeZurueck: ({ store }) => store.update((s) => {

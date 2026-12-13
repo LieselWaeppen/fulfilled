@@ -1,5 +1,7 @@
 // Ansicht "Ich": Gewicht (SI-7), Budget (SI-2), Strategien (ST-1), Hilfe (SI-6), Export/Import (QS-3), Darstellung.
 
+import { verlaufKarte, verlaufAktionen } from '../teile/verlauf.js';
+import { tageswechsel, blaettern, gewaehlt } from '../util/tageswechsel.js';
 import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
 import { esc, sheet, pille } from '../util/html.js';
@@ -16,23 +18,19 @@ import { sicherungsAktionen, sicherungsEingaben } from '../teile/sicherung.js';
 const TYPEN = ['glueck', 'fokus', 'beruhigen', 'energie', 'ersatzhandlung', 'ventil', 'wichtig', 'satz'];
 const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', 'unterwegs', 'kommentar'];
 
-function gewichtKarte(state) {
+function gewichtKarte(state, tag, ui = {}) {
   const ws = Object.entries(state.gewichte).sort();
   if (!state.settings.zeigeGewicht) {
     return `<div class="card"><h2>${icon('waage', { groesse: 22 })} ${t('me.gewicht')}</h2><div class="mute">${t('me.gewicht_aus')}</div><button class="mt8 ghost" data-act="me:gewichtAn">${t('me.gewicht_einblenden')}</button></div>`;
   }
   const letztes = ws.length ? ws.at(-1)[1] : null, start = ws.length ? ws[0][1] : null;
   const diff = letztes === null ? null : letztes - start;
-  const grafik = ws.length > 1 ? (() => {
-    const v = ws.map((x) => x[1]), mn = Math.min(...v) - 1, mx = Math.max(...v) + 1, W = 300, H = 90;
-    const pts = ws.map((x, i) => [(i / (ws.length - 1)) * (W - 20) + 10, H - 8 - ((x[1] - mn) / (mx - mn)) * (H - 16)]);
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('me.verlauf')}" class="mt10"><polyline fill="none" class="s-bogen" stroke-width="2.5" points="${pts.map((p) => p.join(',')).join(' ')}"/>${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" class="s-fuellung"/>`).join('')}</svg>`;
-  })() : '';
   const fmt = (x) => String(x).replace('.', ',');
   return `<div class="card"><div class="row sp"><h2 class="m0">${icon('waage', { groesse: 22 })} ${t('me.gewicht')}</h2><button class="link" data-act="me:gewichtAus">${t('me.gewicht_ausblenden')}</button></div>
-    <div class="mt8 row"><input id="w" type="number" step="0.1" inputmode="decimal" placeholder="${t('me.kg_heute')}" aria-label="${t('me.kg_heute')}"><button data-act="me:gewichtSpeichern">${t('me.speichern')}</button></div>
+    <div class="mt8 row"><input id="w" type="number" step="0.1" inputmode="decimal" value="${state.gewichte[tag] ?? ''}" placeholder="${t(tag === heute() ? 'me.kg_heute' : 'me.kg_tag')}" aria-label="${t(tag === heute() ? 'me.kg_heute' : 'me.kg_tag')}"><button data-act="me:gewichtSpeichern">${t('me.speichern')}</button></div>
     ${letztes !== null ? `<div class="mt12 s-mitte row sp"><div><b>${fmt(start)} kg</b><div class="mute">${t('me.start')}</div></div><div><b>${fmt(letztes)} kg</b><div class="mute">${t('me.aktuell')}</div></div><div><b>${state.settings.zielgewicht ? fmt(state.settings.zielgewicht) + ' kg' : '–'}</b><div class="mute">${t('me.ziel')}</div></div><div><b>${(diff > 0 ? '+' : '') + fmt(Math.round(diff * 10) / 10)} kg</b><div class="mute">${t('me.differenz')}</div></div></div>` : `<div class="mt8 mute">${t('me.gewicht_leer')}</div>`}
-    ${grafik}${ws.slice(-5).reverse().map(([d, v]) => `<div class="entry"><span class="grow mute">${kurzesDatum(d)}</span><b>${fmt(v)} kg</b></div>`).join('')}</div>`;
+    ${ws.length ? `<button class="link" data-act="me:gewichtListe" aria-expanded="${!!ui.gewichtListe}">${t(ui.gewichtListe ? 'me.liste_zu' : 'me.liste_auf', { n: Math.min(5, ws.length) })}</button>` : ''}
+    ${ui.gewichtListe ? ws.slice(-5).reverse().map(([d, v]) => `<div class="entry"><span class="grow mute">${kurzesDatum(d)}</span><b>${fmt(v)} kg</b></div>`).join('') : ''}</div>`;
 }
 
 function strategieKarte(state, inhalte) {
@@ -48,9 +46,10 @@ function strategieKarte(state, inhalte) {
     ${ideen.length ? `<h3 class="mt14">${t('me.ideen')}</h3><div>${ideen.map((i) => pille('me:ideeNehmen', { id: i.id }, '+ ' + esc(i.titel), false)).join('')}</div>` : ''}</div>`;
 }
 
-export function render({ state, inhalte }) {
+export function render({ state, inhalte, ui }) {
+  const tag = gewaehlt(ui);
   const hi = CONFIG.hilfe;
-  return `${gewichtKarte(state)}
+  return `${tageswechsel(tag, 'me:blaettern')}${gewichtKarte(state, tag, ui)}${verlaufKarte(state, ui)}
   <div class="card"><h2>${t('me.budget')}</h2>
     <label for="budget">${t('me.budget_label')}</label><div class="row"><input id="budget" type="number" inputmode="numeric" value="${state.settings.budget}"><button data-act="me:budgetSpeichern">${t('me.speichern')}</button></div>
     <label for="groesse">${t('me.groesse')}</label><input id="groesse" type="number" inputmode="numeric" min="100" max="240" value="${state.settings.koerpergroesse ?? ''}" data-input="me:groesse" data-on="change">
@@ -95,10 +94,13 @@ function lesen(ui) { // aktuelle Formularwerte in den Entwurf übernehmen
 }
 
 export const actions = {
-  gewichtSpeichern: ({ store, toast }) => {
+  blaettern,
+  gewichtListe: ({ ui, setUi }) => setUi({ gewichtListe: !ui.gewichtListe }),
+  ...verlaufAktionen,
+  gewichtSpeichern: ({ store, toast, ui }) => {
     const v = parseFloat(document.getElementById('w').value.replace(',', '.'));
     if (!(v > 20 && v < 400)) { toast(t('me.gewicht_ungueltig')); return; }
-    store.update((s) => { s.gewichte[heute()] = v; });
+    store.update((s) => { s.gewichte[gewaehlt(ui)] = v; });
   },
   gewichtAus: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = false; }),
   gewichtAn: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = true; }),

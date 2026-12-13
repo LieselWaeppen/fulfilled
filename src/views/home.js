@@ -21,7 +21,9 @@ import { aktiveChallenge, challengeKarte, challengeDialog, challengeAktionen } f
 import { einschubVon, einschubKarte, einschubDialog, einschubAktionen } from '../teile/einschub.js';
 import { folgeVon, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben } from '../teile/tagesaufgabe.js';
 import { beetFalte } from '../teile/beet.js';
-import { tagKarte, tagAktionen } from '../teile/tag.js';
+import { tagKarte, tagAktionen, tagEingaben } from '../teile/tag.js';
+import { frueherTag, nachtragenAktionen } from '../teile/nachtragen.js';
+import { tageswechsel, blaettern, gewaehlt } from '../util/tageswechsel.js';
 
 function hinweisKarte(state) {
   const h = musterHinweis({
@@ -72,7 +74,9 @@ function wegKarten(state, t0) {
 }
 
 export function render({ state, inhalte, ui = {} }) {
-  const t0 = heute();
+  const t0 = heute(), tag = gewaehlt(ui);
+  const wechsel = tageswechsel(tag, 'home:blaettern');
+  if (tag < t0) return wechsel + frueherTag(state, inhalte, ui, tag);
   const liste = state.eintraege[t0] || [];
   const kcal = liste.reduce((s, e) => s + e.kcal, 0), rest = state.settings.budget - kcal;
   const folge = folgeVon(state, inhalte);
@@ -86,7 +90,7 @@ export function render({ state, inhalte, ui = {} }) {
 
   const angeheftet = einschubVon(inhalte, state.einschub?.id);
 
-  return `${hinweisKarte(state)}
+  return `${wechsel}${hinweisKarte(state)}
   ${einschubKarte(state, inhalte)}
   ${karte({ inhalt: `<div class="row"><div class="ring">${ring(kcal, state.settings.budget)}<div class="mid"><b>${Math.abs(rest)}</b><span class="mute">${rest >= 0 ? t('home.uebrig') : t('home.drueber')}</span></div></div>
     <div class="grow"><h2>${gruss}</h2><div class="mute">${t('home.neuanfang')}${liste.length ? '' : ' ' + t('home.noch_nichts')}</div>
@@ -115,7 +119,7 @@ export function render({ state, inhalte, ui = {} }) {
 export function renderModal({ state, inhalte, ui }) {
   const m = ui.modal;
   if (m.typ === 'challenge') {
-    const x = aktiveChallenge(state, inhalte);
+    const x = aktiveChallenge(state, inhalte, gewaehlt(ui));
     return x ? challengeDialog(x) : '';
   }
   if (m.typ === 'einschub') {
@@ -135,9 +139,11 @@ export const actions = {
   ...einschubAktionen,
   ...aufgabenAktionen,
   ...tagAktionen,
-  eintragen: ({ setUi }) => {
+  ...nachtragenAktionen,
+  blaettern,
+  eintragen: ({ setUi, ui }) => {
     const h = new Date().getHours();
-    setUi({ ansicht: 'diary', tag: heute(), modal: { von: 'diary', typ: 'add', mahlzeit: h < 10 ? 'fr' : h < 15 ? 'mi' : h < 20 ? 'ab' : 'sn', q: '', pick: null } });
+    setUi({ ansicht: 'diary', tag: gewaehlt(ui), modal: { von: 'diary', typ: 'add', mahlzeit: h < 10 ? 'fr' : h < 15 ? 'mi' : h < 20 ? 'ab' : 'sn', q: '', pick: null } });
   },
   hinweisOk: ({ store }) => store.update((s) => { s.hinweise.letzterHinweis = heute(); }),
   lektion: ({ setUi }, el) => setUi({ modal: { von: 'learn', typ: 'lektion', id: el.dataset.id, i: 0, antwort: null } }),
@@ -156,6 +162,7 @@ export const actions = {
 
 export const inputs = {
   ...aufgabenEingaben,
+  los: tagEingaben.los,
 };
 
 export function nachRender({ state, ui, setUi }) {

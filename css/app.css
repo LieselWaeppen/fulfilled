@@ -259,3 +259,17 @@ button.wetter[class*=w],.befinden .himmel[class*=" w"]{color:var(--wf)}
 @keyframes ziehen{from{transform:translateX(-10px)}to{transform:none}}
 @keyframes aufgehen{from{transform:translate(4px,7px)}to{transform:none}}
 @keyframes strahlen{from{transform:scale(.68)}to{transform:none}}
+
+/* Verlauf unter „Ich“ */
+.v-stimmung{--v:#2a78d6}.v-kcal{--v:#eb6834}.v-wirkung{--v:#1baf7a}.v-gewicht{--v:var(--ink)}
+[data-mode=dark] .v-stimmung{--v:#3987e5}[data-mode=dark] .v-kcal{--v:#d95926}[data-mode=dark] .v-wirkung{--v:#199e70}
+svg.verlauf{display:block;width:100%;height:auto;margin-top:8px;touch-action:pan-y}
+svg.verlauf text{fill:var(--mute);font-size:11px}
+.v-kurve{fill:none;stroke:var(--v);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.v-ende{fill:var(--v);stroke:var(--card);stroke-width:1.5}
+.v-gitter{stroke:var(--line)}.v-faden{stroke:var(--mute);stroke-dasharray:3 3}
+.v-punkt{fill:var(--ink);stroke:var(--card);stroke-width:1.5}
+.v-treffer{fill:transparent;cursor:pointer}
+.v-strich{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;background:var(--v)}
+.verlaufkarte .pill.on{background:var(--tint);color:var(--ink);border-color:var(--brand)}
+.v-budget{stroke:var(--v);stroke-width:1.5;stroke-dasharray:2 4;opacity:.8}

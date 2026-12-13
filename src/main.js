@@ -79,6 +79,7 @@ function ausfuehren(attr, el, ereignis) {
     if (aktion === 'nav') {
       ui.modal = null;
       ui.ansicht = el.dataset.v;
+      ui.tag = heute(); // jeder Wechsel beginnt bei heute, nachgetragen wird bewusst
       // Jede Ansicht räumt ihren Zustand selbst auf
       for (const a of Object.values(ansichten)) a.beimNavigieren?.(ui);
       ansichten[ui.ansicht].beimOeffnen?.(ui);
