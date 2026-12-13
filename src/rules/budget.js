@@ -16,3 +16,17 @@ export function pruefeBudget(wert, { ohneUntergrenze = false } = {}, cfg = CONFI
   if (!ohneUntergrenze && wert < cfg.warnschwelle) return { gueltig: true, warnung: true };
   return { gueltig: true, warnung: false };
 }
+
+/** Speichert das Budget mit Datum, damit frühere Tage ihren damaligen Wert behalten. Ändert den Stand selbst. */
+export function budgetSetzen(state, wert, heute) {
+  const alt = state.settings.budget;
+  state.settings.budget = wert;
+  if (wert === alt) return;
+  // Vor der ersten Änderung galt der bisherige Wert; seit wann, ist nicht mehr herstellbar
+  const verlauf = state.budgetVerlauf?.length ? state.budgetVerlauf : [{ ab: '', wert: alt }];
+  state.budgetVerlauf = [...verlauf.filter((x) => x.ab !== heute), { ab: heute, wert }];
+}
+
+/** Das Budget, das an diesem Tag galt. */
+export const budgetAm = (state, tag) => state.budgetVerlauf?.findLast((x) => x.ab <= tag)?.wert ?? state.settings.budget;
+

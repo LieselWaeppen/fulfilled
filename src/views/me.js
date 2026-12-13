@@ -5,7 +5,7 @@ import { tageswechsel, blaettern, gewaehlt } from '../util/tageswechsel.js';
 import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
 import { esc, sheet, pille } from '../util/html.js';
-import { pruefeBudget } from '../rules/budget.js';
+import { pruefeBudget, budgetSetzen } from '../rules/budget.js';
 import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { mitStartwerten } from '../store/store.js';
 import { loescheAlleMedien } from '../util/medien.js';
@@ -110,7 +110,7 @@ export const actions = {
     const p = pruefeBudget(v, { ohneUntergrenze: frei });
     if (!p.gueltig) { toast(t('me.budget_ungueltig', { min: frei ? CONFIG.budget.minOhneUntergrenze : CONFIG.budget.min, max: CONFIG.budget.max })); return; }
     if (p.warnung && !(await frage(t('budget.warnung', { schwelle: CONFIG.budget.warnschwelle }), { ja: t('frage.speichern') }))) return;
-    store.update((s) => { s.settings.budget = v; });
+    store.update((s) => { budgetSetzen(s, v, heute()); });
     toast(t('me.gespeichert'));
   },
   reihenfolge: ({ store }, el) => store.update((s) => { s.settings.reihenfolge = el.dataset.m; }),

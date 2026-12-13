@@ -7,18 +7,27 @@ import { heute, kurzesDatum, addTage } from '../util/date.js';
 import { karte } from '../util/ui.js';
 import { zeitraum, reihen, ereignisse, ersterTag, ZEITRAEUME, WENIGE } from '../rules/verlauf.js';
 import { blaetterleiste } from '../util/tageswechsel.js';
+import { budgetAm } from '../rules/budget.js';
 
 const STELLEN = { stimmung: 1, kcal: 0, wirkung: 0, gewicht: 1 };
 const AUS_ANFANGS = []; // alle Kurven sind an; was ausgeblendet wird, steht in ui.vAus
 
 const zeichen = (art, x, y) => (art === 'app' ? `<circle class="v-punkt" cx="${x}" cy="${y}" r="4"/>` : `<path class="v-punkt" d="M${x} ${y - 5}l5 5l-5 5l-5 -5Z"/>`);
 
+// Stufenlinie: an dem Tag, an dem das Budget geändert wurde, springt sie
+function budgetLinie(werte, x, y) {
+  const d = werte.map((w, i) => (i === 0 ? `M8 ${y(w)}` : w === werte[i - 1] ? '' : `L${x(i).toFixed(1)} ${y(werte[i - 1])}L${x(i).toFixed(1)} ${y(w)}`)).join('');
+  const schild = (w, ort, anker = '') => `<text x="${ort}" y="${Number(y(w)) + (y(w) < 16 ? 12 : -3)}"${anker}>${t('verlauf.budget', { n: w.toLocaleString('de-DE') })}</text>`;
+  const erster = werte[0], letzter = werte.at(-1);
+  return `<path class="v-budget v-kcal" d="${d}L332 ${y(letzter)}"/>${schild(erster, 10)}${erster === letzter ? '' : schild(letzter, 330, ' text-anchor="end"')}`;
+}
+
 function diagramm(liste, tage, wahl, was, { hoehe, titel, punkteImmer, feld, budget }) {
   const x = (i) => 8 + i * 324 / (tage.length - 1);
   const linien = liste.map((r) => {
     const zeigen = punkteImmer || r.roh.filter((w) => w !== null).length < WENIGE;
-    const marke = r.id === 'kcal' ? budget : null; // das Budget gehört mit auf die Skala
-    const da = [...r.werte, ...(zeigen ? r.roh : []), marke].filter((w) => w !== null);
+    const vorgaben = r.id === 'kcal' ? budget : []; // das Budget gehört mit auf die Skala
+    const da = [...r.werte, ...(zeigen ? r.roh : []), ...vorgaben].filter((w) => w !== null);
     if (!da.length) return '';
     const min = Math.min(...da), spanne = Math.max(...da) - min;
     const y = (w) => (spanne ? hoehe - 8 - (w - min) / spanne * (hoehe - 16) : hoehe / 2).toFixed(1);
@@ -31,7 +40,7 @@ function diagramm(liste, tage, wahl, was, { hoehe, titel, punkteImmer, feld, bud
     // Datenpunkte sind die echten Tageswerte: in Woche und Monat, und wenn es nur wenige sind
     const punkte = zeigen ? r.roh.map((w, i) => (w === null ? '' : `<circle class="v-${r.id} v-ende" cx="${x(i).toFixed(1)}" cy="${y(w)}" r="${tage.length > 14 ? 2 : 3.5}"/>`)).join('') : '';
     const gewaehlt = r.werte[wahl] === null ? '' : `<circle class="v-${r.id} v-ende" cx="${x(wahl)}" cy="${y(r.werte[wahl])}" r="4"/>`;
-    const linie = marke === null ? '' : `<line class="v-budget v-kcal" x1="8" x2="332" y1="${y(marke)}" y2="${y(marke)}"/><text x="10" y="${Number(y(marke)) + (y(marke) < 16 ? 12 : -3)}">${t('verlauf.budget', { n: marke.toLocaleString('de-DE') })}</text>`;
+    const linie = vorgaben.length ? budgetLinie(vorgaben, x, y) : '';
     return `${linie}<path class="v-kurve v-${r.id}" d="${d}"/>${punkte}${gewaehlt}`;
   }).join('');
   const marken = punkteImmer || was.length < WENIGE ? was.map((e) => zeichen(e.art, x(tage.indexOf(e.tag)), hoehe + 9)).join('') : '';
@@ -56,7 +65,7 @@ export function verlaufKarte(state, ui = {}) {
   const umschalter = Object.keys(ZEITRAEUME).map((z) => pille('me:verlaufZeit', { z }, t('verlauf.zeit.' + z), z === art)).join('');
   const schalter = alle.map((r) => pille('me:verlaufReihe', { id: r.id }, `<i class="v-strich v-${r.id}"></i>${t('verlauf.' + r.id)}`, !aus.includes(r.id))).join('')
     + (Z.schnitt > 1 ? pille('me:verlaufGlatt', {}, t('verlauf.glatt.' + Z.schnitt), glatt) : '') + pille('me:verlaufEinzeln', {}, t('verlauf.einzeln'), ui.vEinzeln);
-  const mass = { punkteImmer: Z.punkte, feld, budget: state.settings.budget };
+  const mass = { punkteImmer: Z.punkte, feld, budget: tage.map((d) => budgetAm(state, d)) };
   const leiste = Z.tage ? blaetterleiste(`${datum(tage[0], tage)} bis ${datum(tage.at(-1), tage)}`, 'me:verlaufBlaettern',
     { zurueck: 'verlauf.zurueck', vor: 'verlauf.vor', amAnfang: tage[0] <= ersterTag(state, heute()), amEnde: seite === 0 }) : '';
   const grafik = ui.vEinzeln

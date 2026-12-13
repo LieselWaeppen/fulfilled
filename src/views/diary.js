@@ -5,6 +5,7 @@ import { t } from '../i18n/de.js';
 import { esc, ampelZeichen, ampelBalken, legende } from '../util/html.js';
 import { ampel, verteilung } from '../rules/ampel.js';
 import { heute } from '../util/date.js';
+import { budgetAm } from '../rules/budget.js';
 import { icon } from '../util/icons.js';
 import { MAHLZEITEN } from '../teile/essen-suche.js';
 import { eintragenAktionen, eintragenEingaben } from '../teile/essen-eintragen.js';
@@ -22,7 +23,7 @@ export function render({ state, ui }) {
       <button class="mt8 ghost block" data-act="diary:neu" data-m="${m}">${t('diary.hinzufuegen')}</button></div>`;
   }).join('');
   return `${tageswechsel(ui.tag, 'diary:blaettern')}
-  <div class="card"><div class="row sp"><b>${kcal} / ${state.settings.budget} kcal</b><span class="mute">${Math.max(0, state.settings.budget - kcal)} ${t('home.uebrig')}</span></div>
+  <div class="card"><div class="row sp"><b>${kcal} / ${budgetAm(state, ui.tag)} kcal</b><span class="mute">${Math.max(0, budgetAm(state, ui.tag) - kcal)} ${t('home.uebrig')}</span></div>
   <div class="mt8">${ampelBalken(verteilung(liste))}</div>${legende()}</div>${meals}`;
 }
 

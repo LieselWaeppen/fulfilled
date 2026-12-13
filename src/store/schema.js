@@ -32,6 +32,7 @@ export function defaultState() {
       startdatum: null,          // erster Nutzungstag
       standortVerschoben: null,  // Datum, an dem die Standortbestimmung auf morgen verschoben wurde
     },
+    budgetVerlauf: [],           // [ { ab: 'JJJJ-MM-TT' oder '', wert } ]: seit wann welches Tagesbudget galt
     eintraege: {},               // { 'JJJJ-MM-TT': [ { id, mahlzeit, name, portion, kcal, gramm, kcal100, art, warum } ] }
     gewichte: {},                // { 'JJJJ-MM-TT': kg }
     notizen: {},                 // { 'JJJJ-MM-TT': text }
