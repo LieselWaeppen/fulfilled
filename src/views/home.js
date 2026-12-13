@@ -21,6 +21,7 @@ import { aktiveChallenge, challengeKarte, challengeDialog, challengeAktionen } f
 import { einschubVon, einschubKarte, einschubDialog, einschubAktionen } from '../teile/einschub.js';
 import { folgeVon, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben } from '../teile/tagesaufgabe.js';
 import { beetFalte } from '../teile/beet.js';
+import { tagKarte, tagAktionen } from '../teile/tag.js';
 
 function hinweisKarte(state) {
   const h = musterHinweis({
@@ -91,6 +92,7 @@ export function render({ state, inhalte, ui = {} }) {
     <div class="grow"><h2>${gruss}</h2><div class="mute">${t('home.neuanfang')}${liste.length ? '' : ' ' + t('home.noch_nichts')}</div>
     <div class="mt10">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
     <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button>` })}
+  ${tagKarte(state, ui)}
 
   ${abschnitt('tun')}
   ${aufgabeKarte(state, inhalte, ui, a, t0, !!angeheftet)}
@@ -132,6 +134,7 @@ export const actions = {
   ...challengeAktionen,
   ...einschubAktionen,
   ...aufgabenAktionen,
+  ...tagAktionen,
   eintragen: ({ setUi }) => {
     const h = new Date().getHours();
     setUi({ ansicht: 'diary', tag: heute(), modal: { von: 'diary', typ: 'add', mahlzeit: h < 10 ? 'fr' : h < 15 ? 'mi' : h < 20 ? 'ab' : 'sn', q: '', pick: null } });

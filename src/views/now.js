@@ -2,6 +2,7 @@
 // Dreischritt: Was erlebst du gerade? – Was ist dir jetzt wichtig? – Was wählst du?
 // Immer ein Ausweg ohne Schuld; Essen ist eine gleichwertige Option (SB-11).
 
+import { losFeld, tagEingaben } from '../teile/tag.js';
 import { CONFIG } from '../config.js';
 import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
@@ -29,7 +30,7 @@ export function render({ state, inhalte, ui }) {
   if (n.schritt === 'start') {
     inhalt = `<h2>${t('now.titel')}</h2><div class="mute">${t('now.einleitung')}</div>` +
       S.situationen.map((s) => `<button class="opt" data-act="now:situation" data-id="${s.id}">${icon(s.symbol, { groesse: 24 })} <span>${esc(s.titel)}</span></button>`).join('') +
-      `<button class="link" data-act="now:ohneSituation">${t('now.ohne_situation')}</button>`;
+      `<button class="link" data-act="now:ohneSituation">${t('now.ohne_situation')}</button>${losFeld(state)}`;
   } else if (n.schritt === 'kommentar') {
     const K = S.kommentar, st = K.stufen[Math.min(kommentarStufe(state), K.stufen.length - 1)];
     const eigene = state.strategien.filter((s) => s.situationen?.includes('kommentar') || ['ventil', 'energie', 'beruhigen'].includes(s.typ)).slice(0, 3);
@@ -88,7 +89,8 @@ export function render({ state, inhalte, ui }) {
       <div class="mt12 row wrap"><button class="grow" data-act="now:merken">${t('now.merken')}</button><button class="ghost grow" data-act="now:fertig">${t('now.schliessen')}</button></div>`;
   }
   const start = n.schritt === 'start';
-  return (start && arten.length ? einladung(arten) : '') + `<div class="card">${inhalt}</div>`
+  // „Gerade jetzt“ steht oben, die Einladung folgt darunter
+  return `<div class="card">${inhalt}</div>` + (start && arten.length ? einladung(arten) : '')
     + (start && inhalte.einschuebe?.length ? einschubAngebot(inhalte.einschuebe, state.einschub?.id) : '');
 }
 
@@ -156,6 +158,7 @@ export const actions = {
 };
 
 export const inputs = {
+  ...tagEingaben,
   hunger: ({ ui, inhalte }, el) => { // ohne Neuzeichnen, damit der Regler nicht springt
     ui.now.hunger = +el.value;
     document.getElementById('hv').textContent = el.value;

@@ -231,3 +231,31 @@ button.tick::after{content:"";position:absolute;inset:-8px}
 .s-spur{stroke:var(--track)!important}
 .s-bogen{stroke:var(--brand)!important}
 .s-fuellung{fill:var(--brand)!important}
+
+/* Befinden als Wetterkarte, wie die Karte mit dem Gruß */
+.befinden .himmel{width:124px;height:124px;margin:4px;flex:none;border-radius:50%;background:var(--tint);color:var(--brand-d);display:flex;align-items:center;justify-content:center}
+.wetterreihe{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
+button.wetter{background:none;color:var(--brand-d);padding:6px 0;border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:calc(11 * min(var(--u),1.25px))}
+button.wetter span{color:var(--mute);line-height:1.2}
+button.wetter[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+.befinden .himmel.leer{background:var(--line);color:var(--mute);opacity:.3} /* noch nichts gewählt: sehr blasser Windsack */
+
+/* Wetter von dunkel (links) nach hell (rechts) */
+.w1{--wf:#0f4d20}.w2{--wf:#146328}.w3{--wf:#167e30}.w4{--wf:#1f9440}.w5{--wf:#2aa548}
+[data-mode=dark] .w1{--wf:#4a9a66}[data-mode=dark] .w2{--wf:#57b374}[data-mode=dark] .w3{--wf:#65cc83}[data-mode=dark] .w4{--wf:#7fe89c}[data-mode=dark] .w5{--wf:#bdf8cd}
+button.wetter[class*=w],.befinden .himmel[class*=" w"]{color:var(--wf)}
+
+/* Kurz lebendig nach dem Antippen; wer weniger Bewegung eingestellt hat, sieht ein ruhiges Symbol */
+.befinden .himmel.heiter svg path.f{fill:var(--tint);fill-opacity:1} /* die Wolke deckt die Sonne dahinter ab */
+@media (prefers-reduced-motion:no-preference){
+  .himmel.lebt.gewitter path+path{animation:blitz .7s steps(1) 2}
+  .himmel.lebt.regen path+path{animation:tropfen .7s linear 2}
+  .himmel.lebt.wolke svg{animation:ziehen 1.2s ease-out 1}
+  .himmel.lebt.heiter path:first-child{animation:aufgehen 1.3s ease-out 1}
+  .himmel.lebt.sonne path{transform-origin:12px 12px;animation:strahlen 1.2s ease-out 1}
+}
+@keyframes blitz{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%{opacity:1}}
+@keyframes tropfen{0%{transform:translateY(-2px);opacity:0}30%{opacity:1}to{transform:translateY(2px);opacity:0}}
+@keyframes ziehen{from{transform:translateX(-10px)}to{transform:none}}
+@keyframes aufgehen{from{transform:translate(4px,7px)}to{transform:none}}
+@keyframes strahlen{from{transform:scale(.68)}to{transform:none}}

@@ -41,6 +41,8 @@ export function defaultState() {
       challenges: { aktiv: null, abgeschlossen: [] }, // aktiv: { id, start, done: { '<index>': Datum } }
     },
     aufgabenSpur: { vorgenommen: {}, bewegt: {}, serien: [] }, // { '<aufgabeId>': Datum }: „Das probier ich“, „Da hat sich was bewegt“; serien: [ { id, datum, schritte: [Datum], bewegt } ]
+    stimmung: {},                // { 'JJJJ-MM-TT': { wert: 1..5, zeit: 'HH:MM' } }
+    ereignisse: {},              // { 'JJJJ-MM-TT': text }: „Heute war was los“
     standort: [],                // frühere Standortbestimmung (bis Version 2), wird nur noch aufbewahrt
     lernpfad: leererLernpfad(),
     einschub: null,              // angehefteter Einschub: { id, seit }
@@ -80,6 +82,8 @@ export function migrate(daten) {
       },
     },
     aufgabenSpur: { vorgenommen: { ...(daten.aufgabenSpur?.vorgenommen || {}) }, bewegt: { ...(daten.aufgabenSpur?.bewegt || {}) }, serien: [...(daten.aufgabenSpur?.serien || [])] },
+    stimmung: { ...(daten.stimmung || {}) },
+    ereignisse: { ...(daten.ereignisse || {}) },
     standort: Array.isArray(daten.standort) ? daten.standort : [],
     // v2 -> v3: Lernpfad ergänzt
     lernpfad: { ...leererLernpfad(), ...(daten.lernpfad || {}) },

@@ -134,6 +134,8 @@ export const eintragenAktionen = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
       mahlzeit: m.mahlzeit, foodId: f.id, name: f.name, portion: (mul !== 1 ? mul + '× ' : '') + p.label,
       gramm, kcal: Math.round((f.kcal100 * gramm) / 100), kcal100: f.kcal100, art: f.art, warum: m.warum || null,
+      // Uhrzeit nur beim Eintragen für heute; nachgetragen wäre sie falsch
+      ...(ui.tag === heute() ? { zeit: new Date().toTimeString().slice(0, 5) } : {}),
     };
     store.update((s) => {
       (s.eintraege[ui.tag] = s.eintraege[ui.tag] || []).push(eintrag);
