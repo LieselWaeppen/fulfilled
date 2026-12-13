@@ -37,7 +37,7 @@ function gastKarten(g, state) {
   const stimme = stimmeVon(state, g.gast);
   return `<div class="card"><h2>${t('wg.eingezogen', { gast: esc(g.gast) })}</h2>
       ${g.steckbrief ? `<p>${esc(g.steckbrief)}</p>` : ''}${g.bereich ? `<div class="mute">${esc(g.bereich)}</div>` : ''}
-      ${g.hinweis ? `<p class="mute">${t('wg.achtung')} ${esc(g.hinweis)}</p>` : ''}</div>
+      ${g.hinweis ? `<p class="mute">${t('wg.achtung')} ${esc(g.hinweis)}</p>` : ''}<p class="mute">${t('wg.hinweise_luecken')}</p></div>
     <div class="card"><h2>${t('wg.was_kochen')}</h2>${gerichte}
       ${g.tausch ? `<p class="mute">${t('wg.tausch')} ${esc(g.tausch)}</p>` : ''}</div>
     <div class="card"><h2>${t('wg.frage')}</h2><p>${esc(g.frage)}</p></div>

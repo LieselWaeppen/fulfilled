@@ -130,7 +130,7 @@ const DE = {
   'wg.text_offen': 'Alle zwei Wochen dürft ihr jemanden einziehen lassen. Oder auch nicht.', 'wg.bis': 'Diese Runde geht bis {datum}',
   'wg.beworben': 'Es haben sich beworben', 'wg.einziehen': 'Einziehen', 'wg.weitere': 'Andere Bewerbungen zeigen', 'wg.war_da': 'war schon da: {stimme}',
   'wg.was_kochen': 'Was kochen wir mit dem Gast?', 'wg.steht_heute': 'Steht für heute', 'wg.dazu': 'Zu den Rezeptklassikern hinzufügen', 'wg.ist_klassiker': 'Zu den Rezeptklassikern hinzugefügt', 'wg.klassiker_voll': 'Die Rezeptklassiker sind voll.',
-  'wg.achtung': 'Achtung:', 'wg.tausch': 'Nebenbei tauschen:', 'wg.frage': 'Mitbewohnerfrage', 'wg.versammlung': 'Hausversammlung',
+  'wg.achtung': 'Achtung:', 'wg.hinweise_luecken': 'Die Hinweise sind nicht vollständig. Bei Allergien zählt die Zutatenliste.', 'wg.tausch': 'Nebenbei tauschen:', 'wg.frage': 'Mitbewohnerfrage', 'wg.versammlung': 'Hausversammlung',
   'wg.stimme.bleibt': 'Bleibt', 'wg.stimme.besuch': 'Kommt zu Besuch', 'wg.stimme.aus': 'Zieht aus',
   'wg.echo.bleibt': 'Zimmer vergeben.', 'wg.echo.besuch': 'Gern gesehen, ohne Schlüssel.', 'wg.echo.aus': 'Auch ein Ergebnis. Jetzt wisst ihr es.',
   'wg.wer_wohnt': 'Wer wohnt bei euch?', 'wg.noch_niemand': 'Noch keine Abstimmung.',
