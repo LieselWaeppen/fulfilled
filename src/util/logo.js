@@ -8,4 +8,10 @@ const UMRISS = 'M13.8 0Q11 0 9.3 -1.8Q7.5 -3.5 7.5 -6.1L7.5 -63.9Q7.5 -66.5 9.3 
 
 const schriftzug = `<svg class="schriftzug" viewBox="7.5 -74 368.5 75" width="107" height="22" fill="currentColor" aria-hidden="true"><path d="${UMRISS}"/></svg>`;
 
-export const kopfzeile = (name) => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${spross}${schriftzug}</button></h1></header>`;
+// Progress-Pride-Flagge: immer da, nicht ausblendbar. Antippen zeigt, wofür sie steht.
+const flagge = '<svg class="flagge" viewBox="0 0 30 18" width="30" height="18" aria-hidden="true">'
+  + ['#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787'].map((f, i) => `<rect y="${i * 3}" width="30" height="3" fill="${f}"/>`).join('')
+  + [['#000', 15], ['#784f17', 12.5], ['#5bcefa', 10], ['#f5a9b8', 7.5], ['#fff', 5]].map(([f, x]) => `<path fill="${f}" d="M0 0H${x - 5}L${x + 4} 9L${x - 5} 18H0Z"/>`).join('')
+  + '</svg>';
+
+export const kopfzeile = (name, flaggeName) => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${spross}${schriftzug}</button><button type="button" class="flagge-knopf" data-act="main:vielfalt" aria-label="${flaggeName}">${flagge}</button></h1></header>`;

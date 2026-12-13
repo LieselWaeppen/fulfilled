@@ -2,6 +2,10 @@
 // Sprache: gewöhnlich, ohne Schuldwörter, ohne Fachjargon. Siehe docs/07 (Prinzipien).
 const DE = {
   'app.name': 'Fulfilled',
+  'vielfalt.flagge': 'Progress-Pride-Flagge: Du gehörst dazu',
+  'vielfalt.titel': 'Für Vielfalt, gegen Hass',
+  'vielfalt.text': 'Fulfilled ist für alle da: egal, woher du kommst, wie dein Körper ist oder was er kann, wen du liebst und als wer du lebst. Jeder Mensch ist wertvoll und gehört dazu. Sei genau so, wie es dir guttut.',
+  'vielfalt.knopf': 'Genau so!',
   'nav.heute': 'Heute', 'nav.tagebuch': 'Tagebuch', 'nav.jetzt': 'Jetzt', 'nav.lernen': 'Lernen', 'nav.ich': 'Ich',
   'fehler.inhalte': 'Die Inhalte konnten nicht geladen werden.',
   'statt.machen': 'Etwas machen', 'statt.mensch': 'Mit jemandem', 'statt.frei': 'Einfach so',

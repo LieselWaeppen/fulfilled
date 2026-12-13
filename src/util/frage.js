@@ -4,24 +4,26 @@
 
 import { t } from '../i18n/de.js';
 import { esc } from './html.js';
+import { icon } from './icons.js';
 
 /**
  * @param {string} text
- * @param {{ja?: string, nein?: string|null, gefahr?: boolean, dritte?: string}} opt  nein: null = nur ein Knopf (Hinweis)
+ * @param {{titel?: string, jaIcon?: string, ja?: string, nein?: string|null, gefahr?: boolean, dritte?: string}} opt  nein: null = nur ein Knopf (Hinweis)
  * @returns {Promise<boolean|'dritte'>}  „dritte“ nur, wenn ein dritter Knopf angegeben ist
  */
-export function frage(text, { ja = t('frage.ja'), nein = t('frage.nein'), gefahr = false, dritte = '' } = {}) {
+export function frage(text, { ja = t('frage.ja'), nein = t('frage.nein'), gefahr = false, dritte = '', jaIcon = '', titel = '' } = {}) {
   if (document.querySelector('.frage')) return Promise.resolve(false); // eine Rückfrage zur Zeit
   return new Promise((fertig) => {
     const vorher = document.activeElement;
     const el = document.createElement('div');
     el.className = 'sheet frage';
-    el.innerHTML = `<div class="box" role="alertdialog" aria-modal="true" aria-describedby="frage-text">
+    el.innerHTML = `<div class="box" role="alertdialog" aria-modal="true" ${titel ? 'aria-labelledby="frage-titel" ' : ''}aria-describedby="frage-text">
+      ${titel ? `<h2 id="frage-titel">${esc(titel)}</h2>` : ''}
       <p id="frage-text" class="mu14">${esc(text)}</p>
       <div class="row wrap s-rechts">
         ${nein === null ? '' : `<button type="button" class="ghost frage-nein">${esc(nein)}</button>`}
         ${dritte ? `<button type="button" class="ghost frage-dritte">${esc(dritte)}</button>` : ''}
-        <button type="button" class="${gefahr ? 'danger ' : ''}frage-ja">${esc(ja)}</button></div></div>`;
+        <button type="button" class="${gefahr ? 'danger ' : ''}frage-ja">${esc(ja)}${jaIcon ? ` ${icon(jaIcon, { groesse: 18 })}` : ''}</button></div></div>`;
     const zu = (antwort) => {
       document.removeEventListener('keydown', taste, true);
       el.remove();

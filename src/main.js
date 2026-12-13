@@ -24,6 +24,7 @@ import * as stattfinden from './views/stattfinden.js';
 import { icon } from './util/icons.js';
 import { kopfzeile } from './util/logo.js';
 import { notiere } from './util/protokoll.js';
+import { frage } from './util/frage.js';
 
 const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale, entdecken, stattfinden };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
@@ -63,7 +64,7 @@ export function zeichne() {
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
   document.getElementById('app').innerHTML =
-    `${kopfzeile(t('app.name'))}${v.render(c)}${modal}`;
+    `${kopfzeile(t('app.name'), t('vielfalt.flagge'))}${v.render(c)}${modal}`;
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');
@@ -74,8 +75,9 @@ export function zeichne() {
 function ausfuehren(attr, el, ereignis) {
   const [ansicht, aktion] = el.dataset[attr].split(':');
   // Nur Klicks, nur der Name der Aktion: so zeigt das App-Feedback, wo ein Weg endet
-  if (attr === 'act') notiere(ansicht === 'main' ? `nav:${el.dataset.v}` : `${ansicht}:${aktion}`);
+  if (attr === 'act') notiere(aktion === 'nav' ? `nav:${el.dataset.v}` : `${ansicht}:${aktion}`);
   if (ansicht === 'main') {
+    if (aktion === 'vielfalt') frage(t('vielfalt.text'), { titel: t('vielfalt.titel'), ja: t('vielfalt.knopf'), jaIcon: 'stern', nein: null });
     if (aktion === 'nav') {
       ui.modal = null;
       ui.ansicht = el.dataset.v;
