@@ -260,6 +260,7 @@ const DE = {
   'me.strategien_leer': 'Noch nichts gesammelt. Füge etwas hinzu oder übernimm eine Idee.',
   'me.strategie_neu': '+ Neue Strategie', 'me.strategie_bearbeiten': 'Strategie bearbeiten', 'me.ideen': 'Ideen zum Übernehmen', 'me.bearbeiten': 'Bearbeiten',
   'me.budget': 'Tagesbudget', 'me.budget_label': 'Kalorien pro Tag', 'me.zielgewicht': 'Zielgewicht in kg (optional)',
+  'me.abschnitt.hilfe': 'Hilfe', 'me.abschnitt.app': 'Die App',
   'me.hilfe': 'Hilfe und Beratung', 'me.hilfe_text': 'Wenn dich Essen, Gewicht oder Körper belasten, gibt es Menschen, die zuhören.',
   'me.hilfe_quelle': 'Quelle:', 'me.hilfe_seite': 'Bundesgesundheitsministerium', 'me.geprueft': 'geprüft am',
   'me.darstellung': 'Darstellung', 'modus.auto': 'Automatisch', 'modus.hell': 'Hell', 'modus.dunkel': 'Dunkel',

@@ -18,6 +18,9 @@ import { sicherungsAktionen, sicherungsEingaben } from '../teile/sicherung.js';
 const TYPEN = ['glueck', 'fokus', 'beruhigen', 'energie', 'ersatzhandlung', 'ventil', 'wichtig', 'satz'];
 const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', 'unterwegs', 'kommentar'];
 
+// Wie auf „Heute“: oben ohne Überschrift die eigenen Werte, dann die Hilfe, zuletzt die Verwaltung der App
+const abschnitt = (name) => `<h2 class="abschnitt">${t('me.abschnitt.' + name)}</h2>`;
+
 function gewichtKarte(state, tag, ui = {}) {
   const ws = Object.entries(state.gewichte).sort();
   if (!state.settings.zeigeGewicht) {
@@ -56,8 +59,10 @@ export function render({ state, inhalte, ui }) {
     ${ohneUntergrenze(state) ? `<div class="mt6 mute">${t('me.ohne_schwelle')}</div>` : ''}
     <label for="ziel">${t('me.zielgewicht')}</label><input id="ziel" type="number" step="0.1" inputmode="decimal" value="${state.settings.zielgewicht ?? ''}" data-input="me:ziel" data-on="change"></div>
   ${strategieKarte(state, inhalte)}
+  ${abschnitt('hilfe')}
   <div class="card"><h2>${t('me.hilfe')}</h2><p class="mv6">${t('me.hilfe_text')}</p><p class="mv6"><b>${esc(hi.name)}</b><br>${esc(hi.telefon)} · ${esc(hi.zeiten)}<br><span class="mute">${esc(hi.kosten)}</span></p>
     <div class="mute">${t('me.hilfe_quelle')} <a href="${esc(hi.quelle)}" target="_blank" rel="noopener">${t('me.hilfe_seite')}</a>, ${t('me.geprueft')} ${esc(hi.geprueft)}.</div></div>
+  ${abschnitt('app')}
   <div class="card"><h2>${t('me.reihenfolge')}</h2><div class="mute">${t('me.reihenfolge_text')}</div>
     <div class="mt8">${['zufall', 'fest'].map((m) => pille('me:reihenfolge', { m }, t('me.reihenfolge.' + m), state.settings.reihenfolge === m)).join('')}</div>
     <div class="mt8 row wrap"><button class="ghost" data-act="me:neuMischen">${t('me.neu_mischen')}</button></div></div>
