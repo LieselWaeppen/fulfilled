@@ -1,11 +1,15 @@
 // Klänge für Pause und geführte Momente: der Herzschlag wird erzeugt, Windspiel und Amsel sind Aufnahmen (audio/HERKUNFT.md).
-// Ohne Web Audio (Tests, alte Browser) passiert nichts. Am iPhone schweigt Web Audio, wenn der Stummschalter an ist.
+// Ohne Web Audio (Tests, alte Browser) passiert nichts.
 
 export const KLAENGE = ['still', 'puls', 'windspiel', 'amsel'];
 const DATEI = { windspiel: 'audio/windspiel.mp3', amsel: 'audio/amsel.mp3' };
 const RUHEPULS = 33, ABSTAND = 60 / RUHEPULS, GRUNDRAUSCHEN = 0.028;
 const geladen = {};
 let ctx = null, laeuft = null;
+
+// Am iPhone schweigt Web Audio bei „stumm“. Als „playback“ klingt es wie ein Video (ab iOS 17, D-217). Nur solange
+// ein Klang läuft: sonst würde die App Musik aus anderen Apps unterbrechen, auch wenn sie selbst still ist.
+const sitzung = (art) => { if (globalThis.navigator?.audioSession) navigator.audioSession.type = art; };
 
 /** Muss aus einem Antippen heraus laufen, sonst bleibt das Gerät still. */
 export function wecken() {
@@ -77,7 +81,9 @@ function puls(ziel) {
 export function spiele(art) {
   if (laeuft?.art === art) return;
   stille();
-  if (art === 'still' || !KLAENGE.includes(art) || !wecken()) return;
+  if (art === 'still' || !KLAENGE.includes(art)) return;
+  sitzung('playback');
+  if (!wecken()) return;
   const ziel = ctx.createGain();
   ziel.gain.value = art === 'puls' ? 0.8 : 0.5;
   ziel.connect(ctx.destination);
@@ -86,6 +92,8 @@ export function spiele(art) {
 }
 
 export function stille() {
-  laeuft?.aus();
+  if (!laeuft) return;
+  laeuft.aus();
   laeuft = null;
+  sitzung('auto');
 }
