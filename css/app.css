@@ -70,6 +70,7 @@ span.tick{cursor:default}
 .entry:first-of-type{border-top:0}
 .sheet{position:fixed;inset:0;background:rgba(10,20,15,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet.frage{z-index:30}
+.sheet.frage p{white-space:pre-line} /* Zeilenumbrüche aus den Texten */
 .sheet .box{background:var(--card);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 28px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:calc(14 * var(--u));font-weight:600;cursor:pointer;margin:0 6px 6px 0;color:var(--ink)}
 .pill.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
