@@ -29,6 +29,9 @@ export function istFertig(aktiv, challenge) {
   return Object.keys(aktiv?.done || {}).length >= challenge.schritte.length;
 }
 
+/** Tag, an dem der letzte Schritt gemacht wurde; null, solange die Serie nicht durch ist. */
+export const fertigAm = (aktiv, challenge) => (istFertig(aktiv, challenge) ? Object.values(aktiv.done).sort().at(-1) : null);
+
 /** Nimmt den zuletzt erledigten Schritt zurück. Liefert den Zustand ohne Mutation. */
 export function schrittZurueck(aktiv) {
   const indizes = Object.keys(aktiv?.done || {}).map(Number);

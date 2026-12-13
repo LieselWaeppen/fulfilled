@@ -10,6 +10,7 @@ import { loescheAlleMedien } from '../util/medien.js';
 import { heute, kurzesDatum, addTage } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { frage } from '../util/frage.js';
+import { leereProtokoll } from '../util/protokoll.js';
 import { sicherungsAktionen, sicherungsEingaben } from '../teile/sicherung.js';
 
 const TYPEN = ['glueck', 'fokus', 'beruhigen', 'energie', 'ersatzhandlung', 'ventil', 'wichtig', 'satz'];
@@ -64,6 +65,8 @@ export function render({ state, inhalte }) {
   <div class="card"><h2>${t('me.darstellung')}</h2><div>${['auto', 'hell', 'dunkel'].map((m) => pille('me:modus', { m }, t('modus.' + m), state.settings.modus === m)).join('')}</div></div>
   <div class="card"><h2>${t('me.daten')}</h2><div class="mute">${t('me.daten_text')}</div>
     <div class="mt10 row wrap"><button class="ghost" data-act="me:export">${t('me.export')}</button><label class="m0 pill">${t('me.import')}<input type="file" accept="application/json,.json" data-input="me:import" data-on="change" class="s-weg"></label></div>
+    <div class="mt12 mute">${t('me.feedback_text')}</div>
+    <div class="mt8"><button class="ghost" data-act="me:appFeedback">${t('me.feedback')}</button></div>
     <div class="mt12"><button class="danger" data-act="me:loeschen">${t('me.alles_loeschen')}</button></div></div>
   <div class="card"><h2>${t('me.test')}</h2><div class="mute">${t('me.test_text')}</div>
     <div class="mt8 row wrap"><button class="ghost" data-act="me:testNaechste">${t('me.test_naechste')}</button></div></div>
@@ -159,6 +162,7 @@ export const actions = {
     if (!(await frage(t('me.loeschen_1'), { ja: t('frage.weiter') }))) return;
     if (!(await frage(t('me.loeschen_2'), { ja: t('frage.loeschen'), gefahr: true }))) return;
     store.zuruecksetzen();
+    leereProtokoll();
     loescheAlleMedien().catch(() => {});
     store.ersetze(mitStartwerten(store.get(), heute()));
     toast(t('me.geloescht'));

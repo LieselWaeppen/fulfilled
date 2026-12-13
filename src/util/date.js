@@ -1,6 +1,6 @@
 // Datumsfunktionen auf Basis lokaler Kalendertage (Format JJJJ-MM-TT).
 
-const iso = (d) => {
+export const iso = (d) => {
   const z = d.getTimezoneOffset() * 60000;
   return new Date(d - z).toISOString().slice(0, 10);
 };

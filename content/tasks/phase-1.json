@@ -243,7 +243,7 @@
    "typ": "ausprobieren",
    "thema": "Dampf ablassen",
    "kanal": "humor",
-   "text": "Such dir aus, womit du nach so einem Kommentar Dampf ablässt: Bewegung, Hände, eine Stimme aus deinem Team rauslassen oder Humor. Leg es als Strategie an und wähle „Kommentar“ als Situation.",
+   "text": "Manchmal kommentiert jemand dein Gewicht. Such dir aus, womit du danach Dampf ablässt: Bewegung, Hände, eine Stimme aus deinem Team rauslassen oder Humor. Leg es als Strategie an und wähle „Kommentar“ als Situation.",
    "frage": "Was hast du gewählt?",
    "dauer_min": 2,
    "fest": false
@@ -295,7 +295,7 @@
    "typ": "nachdenken",
    "thema": "Preis",
    "kanal": "keiner",
-   "text": "Nenn einen Preis, den dieser Umgang kostet: Energie, Beweglichkeit, Ruhe, Zeit. Eins reicht.",
+   "text": "So wie du gerade mit Essen umgehst, hat das auch einen Preis: Energie, Beweglichkeit, Ruhe, Zeit. Nenn einen. Eins reicht.",
    "frage": "Was kostet er?",
    "dauer_min": 1,
    "fest": false
@@ -360,7 +360,7 @@
    "typ": "rueckblick",
    "thema": "Woche vier",
    "kanal": "keiner",
-   "text": "Vier Wochen. Was machst du anders als am Anfang, auch wenn es winzig ist? Ein Stichwort.",
+   "text": "Denk an deine ersten Tage hier. Was machst du heute anders, auch wenn es winzig ist? Ein Stichwort.",
    "frage": "Was?",
    "dauer_min": 1,
    "fest": true

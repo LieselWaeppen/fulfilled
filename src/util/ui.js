@@ -20,3 +20,8 @@ export const knopf = (act, text, { art = '', daten = {}, zusatz = '' } = {}) =>
 /** Kopf einer Unterseite: Überschrift links, „Zurück“ zu „Heute“ rechts. */
 export const seitenkopf = (titel, { symbol = '', art = '', inhalt = '' } = {}) =>
   karte({ art, inhalt: `<div class="row sp"><h2 class="m0">${symbol ? icon(symbol, { groesse: 22 }) + ' ' : ''}${titel}</h2>${knopf('main:nav', t('plan.zurueck'), { art: 'link', daten: { v: 'home' } })}</div>${inhalt}` });
+
+/** Wirkung (D-184): leiser Knopf, nach dem Tippen ein Hinweis, kein Rückweg. `hinweis: false`, wenn die Ansicht es selbst sagt. */
+export const wirkung = (bewegt, act, { daten = {}, hinweis = true } = {}) => (bewegt
+  ? (hinweis ? `<div class="mute">${t('wirkung.stand')}</div>` : '')
+  : knopf(act, t('wirkung.knopf'), { art: 'link', daten }));

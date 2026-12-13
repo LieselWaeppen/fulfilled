@@ -153,6 +153,7 @@ h3 .ic{padding:4px}
 .einschub-teil{border-top:1px solid var(--line);padding:12px 0}
 .aufgabe.wartet{opacity:.6}
 .gemacht{color:var(--brand-d);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.aufgabe .gemacht,.challenge .gemacht{white-space:normal}
 .lektion button{white-space:nowrap}
 .such-hinweis{margin-top:12px}
 .energie{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:calc(14 * var(--u))}

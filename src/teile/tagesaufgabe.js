@@ -6,7 +6,7 @@ import { t } from '../i18n/de.js';
 import { esc } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
-import { karte, satz } from '../util/ui.js';
+import { karte, satz, wirkung } from '../util/ui.js';
 
 // Ankommen (Tage 1 bis 28), danach die Bausteine des Lernpfads
 export const folgeVon = (state, inhalte) => [
@@ -24,8 +24,10 @@ export function aufgabeKarte(state, inhalte, ui, a, t0, wartet) {
   const notizDa = !!state.notizen[t0];
   const notiz = x.frage && (offen || (a.erledigt && ui.notizOffen))
     ? `<label for="notiz">${esc(x.frage)}</label><textarea id="notiz" data-input="home:notiz" placeholder="${t('home.notiz_platzhalter')}">${esc(state.notizen[t0] || '')}</textarea>` : '';
+  const bewegt = !!state.aufgabenSpur.bewegt[x.id];
   const fuss = a.erledigt
-    ? `<div class="mt8 row sp">${gemacht(t('home.gemacht'))}${x.frage ? `<button class="link" data-act="home:notizFalte" aria-expanded="${!!ui.notizOffen}">${t(ui.notizOffen ? 'home.notiz_zu' : notizDa ? 'home.notiz_aendern' : 'home.notiz_neu')}</button>` : ''}</div>`
+    ? `<div class="mt8 row sp">${gemacht(t(bewegt ? 'home.gemacht_bewegt' : 'home.gemacht'))}${x.frage ? `<button class="link" data-act="home:notizFalte" aria-expanded="${!!ui.notizOffen}">${t(ui.notizOffen ? 'home.notiz_zu' : notizDa ? 'home.notiz_aendern' : 'home.notiz_neu')}</button>` : ''}</div>
+      ${wirkung(bewegt, 'home:bewegt', { daten: { id: x.id }, hinweis: false })}`
     : offen
       ? `<button class="mt12 block" data-act="home:aufgabe">${t('statt.da_war_ich')}</button><button class="link block" data-act="home:aufgabeZu">${t('home.spaeter')}</button>`
       : `<button class="ghost" data-act="home:aufgabeOffen" data-id="${esc(x.id)}">${t('statt.probieren')}</button>`;
@@ -35,7 +37,11 @@ export function aufgabeKarte(state, inhalte, ui, a, t0, wartet) {
 }
 
 export const aufgabenAktionen = {
-  aufgabeOffen: ({ setUi }, el) => setUi({ aufgabeOffen: el.dataset.id }),
+  aufgabeOffen: ({ store, setUi }, el) => {
+    store.update((s) => { s.aufgabenSpur.vorgenommen[el.dataset.id] ??= heute(); }, { silent: true });
+    setUi({ aufgabeOffen: el.dataset.id });
+  },
+  bewegt: ({ store }, el) => store.update((s) => { s.aufgabenSpur.bewegt[el.dataset.id] = heute(); }),
   notizFalte: ({ ui, setUi }) => setUi({ notizOffen: !ui.notizOffen }),
   aufgabeZu: ({ setUi }) => setUi({ aufgabeOffen: null }),
   aufgabe: ({ store, state, inhalte, ui }) => {
@@ -44,6 +50,7 @@ export const aufgabenAktionen = {
     const a = aufgabeHeute(state.fortschritt.programm, folgeVon(state, inhalte), t0);
     if (!a.aufgabe) return;
     store.update((s) => {
+      if (a.erledigt) delete s.aufgabenSpur.bewegt[a.aufgabe.id];
       s.fortschritt.programm = a.erledigt ? macheRueckgaengig(s.fortschritt.programm, a.aufgabe.id) : erledige(s.fortschritt.programm, a.aufgabe.id, t0);
       // Ein begonnener Baustein bleibt, wie er ist, auch wenn sich Quiz oder Rückmeldung ändern
       const b = a.aufgabe.baustein;

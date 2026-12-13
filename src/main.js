@@ -23,6 +23,7 @@ import * as entdecken from './views/entdecken.js';
 import * as stattfinden from './views/stattfinden.js';
 import { icon } from './util/icons.js';
 import { kopfzeile } from './util/logo.js';
+import { notiere } from './util/protokoll.js';
 
 const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale, entdecken, stattfinden };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
@@ -72,6 +73,8 @@ export function zeichne() {
 
 function ausfuehren(attr, el, ereignis) {
   const [ansicht, aktion] = el.dataset[attr].split(':');
+  // Nur Klicks, nur der Name der Aktion: so zeigt das App-Feedback, wo ein Weg endet
+  if (attr === 'act') notiere(ansicht === 'main' ? `nav:${el.dataset.v}` : `${ansicht}:${aktion}`);
   if (ansicht === 'main') {
     if (aktion === 'nav') {
       ui.modal = null;
@@ -102,7 +105,13 @@ for (const art of ['input', 'change']) {
   });
 }
 
+// Wo die App verlassen wird und wo etwas schiefgeht (nur Art und Stelle, keine Meldung)
+document.addEventListener('visibilitychange', () => notiere(document.hidden ? 'app:verlassen' : 'app:zurueck'));
+addEventListener('error', (e) => notiere(`fehler:${e.error?.name || 'Error'} ${String(e.filename).split('/').pop()}:${e.lineno}`));
+addEventListener('unhandledrejection', (e) => notiere(`fehler:${e.reason?.name || 'Promise'}`));
+
 async function start() {
+  notiere('app:start');
   // Zuerst registrieren, damit auch von der Sperrseite aus eine neue Version ankommt.
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

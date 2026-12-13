@@ -5,6 +5,8 @@ import { heute } from '../util/date.js';
 import { frage } from '../util/frage.js';
 import { ladeMedium, speichereMedium } from '../util/medien.js';
 import { exportiere, importiere, ImportFehler, mitStartwerten } from '../store/store.js';
+import { appFeedback } from '../rules/app-feedback.js';
+import { liesProtokoll } from '../util/protokoll.js';
 import { packe, entpacke } from '../store/medien-sicherung.js';
 
 function herunterladen(text, name) {
@@ -28,6 +30,11 @@ export const sicherungsAktionen = {
     const n = Object.keys(medien).length;
     herunterladen(exportiere(state, new Date(), medien), `fulfilled-${heute()}.json`);
     toast(ohne ? t('me.exportiert_ohne') : fehlt ? t('me.exportiert_luecke', { n: fehlt }) : n ? t('me.exportiert_medien', { n }) : t('me.exportiert'));
+  },
+  // Ohne Inhalte, deshalb ohne Warnung
+  appFeedback: ({ state, toast }) => {
+    herunterladen(JSON.stringify(appFeedback(state, new Date(), liesProtokoll()), null, 2), `fulfilled-app-feedback-${heute()}.json`);
+    toast(t('me.feedback_exportiert'));
   },
 };
 

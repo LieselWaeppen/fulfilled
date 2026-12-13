@@ -2,7 +2,7 @@
 // Fotos und Aufnahmen liegen nur auf dem Gerät (util/medien.js).
 
 import { t } from '../i18n/de.js';
-import { seitenkopf } from '../util/ui.js';
+import { seitenkopf, wirkung } from '../util/ui.js';
 import { esc, pille } from '../util/html.js';
 import { icon } from '../util/icons.js';
 import { heute, kurzesDatum } from '../util/date.js';
@@ -58,6 +58,7 @@ function gesammelt(state) {
   return `<div class="card"><h2>${t('statt.hier_warst_du')}</h2>${funde.slice(0, 20).map((f) => `<div class="s-block entry">
     <div class="row sp"><b class="grow">${icon(ZEICHEN[f.rubrik] || 'stern', { groesse: 18 })} ${esc(f.titel)}</b><button class="link" data-act="stattfinden:entfernen" data-id="${esc(f.id)}" aria-label="${t('statt.entfernen', { name: esc(f.titel) })}">${icon('kreuz', { groesse: 18 })}</button></div>
     <div class="mute">${esc(kurzesDatum(f.datum))}</div>${f.text ? `<div>${esc(f.text)}</div>` : ''}
+    ${f.bewegt || f.datum === heute() ? wirkung(f.bewegt, 'stattfinden:bewegt', { daten: { id: f.id } }) : ''}
     ${f.medium ? `<div data-medium="${esc(f.id)}" data-typ="${f.medium === 'bild' ? 'bild' : 'ton'}"></div>` : ''}</div>`).join('')}</div>`;
 }
 
@@ -119,6 +120,7 @@ export const actions = {
   rubrik: ({ setUi }, el) => setUi({ stattRubrik: el.dataset.r, stattSeite: 0 }),
   weitere: ({ ui, setUi }) => { setUi({ stattSeite: (ui.stattSeite || 0) + 1 }); window.scrollTo(0, 0); },
   probieren: ({ ui, setUi }, el) => { leeren(ui); setUi({ stattOffen: el.dataset.t }); window.scrollTo(0, 0); },
+  bewegt: ({ store }, el) => store.update((s) => { const f = s.stattfinden.funde.find((x) => x.id === el.dataset.id); if (f) f.bewegt = true; }),
   anders: ({ ui, zeichne }) => { leeren(ui); zeichne(); },
   ziehen: ({ ui, setUi, inhalte }) => setUi({ stattKarte: zieheKarte(inhalte.stattfinden, ui.stattKarte?.t) }),
   erfuellt: (ctx) => { if (ctx.ui.stattKarte) merke(ctx, ctx.ui.stattKarte, ctx.ui); },
