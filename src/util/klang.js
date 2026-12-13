@@ -85,7 +85,7 @@ export function spiele(art) {
   sitzung('playback');
   if (!wecken()) return;
   const ziel = ctx.createGain();
-  ziel.gain.value = art === 'puls' ? 0.8 : 0.5;
+  ziel.gain.value = art === 'puls' ? 0.8 : 0.2;
   ziel.connect(ctx.destination);
   const aus = art === 'puls' ? puls(ziel) : aufnahme(art, ziel);
   laeuft = { art, aus: () => { aus(); ziel.disconnect(); } };
