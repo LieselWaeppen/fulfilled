@@ -1,6 +1,7 @@
 // Ansicht "Heute": Ring, Ampel, Tagesaufgabe, Lektion, Mini-Challenge, Lernpfad (Bühne, Rückblick, Sätze),
 // Muster-Hinweis (SI-5), Willkommenshinweis (SI-1).
 
+import { neuerEintrag, mahlzeitZur } from '../teile/essen-eintragen.js';
 import { CONFIG } from '../config.js';
 import { t } from '../i18n/de.js';
 import { esc, ampelBalken, legende, ring } from '../util/html.js';
@@ -142,8 +143,7 @@ export const actions = {
   ...nachtragenAktionen,
   blaettern,
   eintragen: ({ setUi, ui }) => {
-    const h = new Date().getHours();
-    setUi({ ansicht: 'diary', tag: gewaehlt(ui), modal: { von: 'diary', typ: 'add', mahlzeit: h < 10 ? 'fr' : h < 15 ? 'mi' : h < 20 ? 'ab' : 'sn', q: '', pick: null } });
+    setUi({ ansicht: 'diary', tag: gewaehlt(ui), modal: neuerEintrag(mahlzeitZur()) });
   },
   hinweisOk: ({ store }) => store.update((s) => { s.hinweise.letzterHinweis = heute(); }),
   lektion: ({ setUi }, el) => setUi({ modal: { von: 'learn', typ: 'lektion', id: el.dataset.id, i: 0, antwort: null } }),

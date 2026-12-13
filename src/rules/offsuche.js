@@ -1,6 +1,6 @@
 // Online-Suche in Open Food Facts (Datenbank unter ODbL, Quellenangabe nötig; Wunsch der Nutzerin, 2026-12-06).
 // Nur der Suchbegriff oder die Barcode-Zahl geht ins Netz, keine Daten aus der App. Hier steht die reine Logik (URL bauen, Treffer
-// in unser Lebensmittel-Format umrechnen und auf Plausibilität prüfen); der Abruf selbst steckt in views/diary.js.
+// in unser Lebensmittel-Format umrechnen und auf Plausibilität prüfen); der Abruf selbst steckt in teile/essen-eintragen.js.
 // Die Daten bei Open Food Facts stammen von Freiwilligen und können falsch sein; offensichtlich unstimmige Treffer fliegen raus.
 
 export const OFF_QUELLE = { typ: 'off', name: 'Open Food Facts', lizenz: 'ODbL 1.0', url: 'https://world.openfoodfacts.org' };

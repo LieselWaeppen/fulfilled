@@ -7,7 +7,6 @@ import { icon } from '../util/icons.js';
 import { rundeVon, gastDer, zutatenDer } from '../rules/wg.js';
 import { wochenblick, vorschlaege, stufe, RICHTWERT } from '../rules/wochenblick.js';
 import { monatVon } from '../rules/saison.js';
-import { punkte } from './challenge.js';
 
 // Zugeklappt steht nur die Zahl da, das Beet selbst erst auf Antippen
 export function beetFalte(state, inhalte) {
@@ -33,9 +32,9 @@ export function beetKarte(state, inhalte) {
 
 export function beetInhalt(state, inhalte) {
   const w = wochenblick(state.eintraege, heute(), inhalte.lebensmittel || []);
-  const punkte = Array.from({ length: Math.max(RICHTWERT, w.anzahl) }, (_, i) => icon('spross', { klasse: `nackt bp${i < w.anzahl ? (i >= RICHTWERT ? ' mehr' : ' da') : ''}` })).join('');
+  const sprosse = Array.from({ length: Math.max(RICHTWERT, w.anzahl) }, (_, i) => icon('spross', { klasse: `nackt bp${i < w.anzahl ? (i >= RICHTWERT ? ' mehr' : ' da') : ''}` })).join('');
   return `<div class="zahl-gross" role="status">${w.anzahl}</div><div>${w.anzahl === 1 ? t('woche.eins') : t('woche.viele')}</div>
-    <div class="beet" aria-hidden="true">${punkte}</div>
+    <div class="beet" aria-hidden="true">${sprosse}</div>
     <p>${t('woche.satz.' + stufe(w.anzahl))}</p>
     ${mehrBlock(state, inhalte)}`;
 }

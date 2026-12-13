@@ -8,7 +8,6 @@ import { scanne } from '../util/scanner.js';
 import { offUrl, trefferAusAntwort, alsBarcode, pruefzifferStimmt, barcodeUrl, produktAusAntwort } from '../rules/offsuche.js';
 import { haeufigkeit, istOft, sortiere, planIds } from '../rules/haeufig.js';
 import { sucheBls } from '../rules/bls.js';
-import { passend } from '../rules/kochen.js';
 import { normal } from '../util/text.js';
 import { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, FAKTOREN, naehrstoffZeile } from './essen-suche.js';
 import { editModal } from './essen-aendern.js';
@@ -69,8 +68,14 @@ export function eintragenDialog({ state, inhalte, ui }) {
   return sheet(titel, body, 'diary:schliessen');
 }
 
+/** Zustand „Essen eintragen“, frisch geöffnet. Nur hier stehen die inneren Felder des Dialogs. */
+export const neuerEintrag = (mahlzeit, mehr = {}) => ({ von: 'diary', typ: 'add', mahlzeit, q: '', pick: null, ...mehr });
+
+/** Die Mahlzeit, die zur Uhrzeit passt. */
+export const mahlzeitZur = (stunde = new Date().getHours()) => (stunde < 10 ? 'fr' : stunde < 15 ? 'mi' : stunde < 20 ? 'ab' : 'sn');
+
 export const eintragenAktionen = {
-  neu: ({ setUi }, el) => setUi({ modal: { von: 'diary', typ: 'add', mahlzeit: el.dataset.m, q: '', pick: null } }),
+  neu: ({ setUi }, el) => setUi({ modal: neuerEintrag(el.dataset.m) }),
   waehle: ({ state, inhalte, ui, setUi }, el) => {
     const f = findeLebensmittel(state, inhalte, el.dataset.id, ui.modal.online?.treffer);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, warum: null } });

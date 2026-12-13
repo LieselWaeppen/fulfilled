@@ -8,8 +8,6 @@ import { CONFIG } from '../config.js';
 import { NAEHR_IDS, naehrMenge, nullen } from './naehrstoffe.js';
 import { mulberry32 } from './zufall.js';
 import { inSaison } from './saison.js';
-import { t } from '../i18n/de.js';
-import { heute } from '../util/date.js';
 import { portion, kcalP } from './planer-masse.js';
 import { packungsgerecht, VERSUCHE, RUNDEN } from './planer-packungen.js';
 

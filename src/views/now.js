@@ -2,6 +2,7 @@
 // Dreischritt: Was erlebst du gerade? – Was ist dir jetzt wichtig? – Was wählst du?
 // Immer ein Ausweg ohne Schuld; Essen ist eine gleichwertige Option (SB-11).
 
+import { neuerEintrag, mahlzeitZur } from '../teile/essen-eintragen.js';
 import { losFeld, tagEingaben } from '../teile/tag.js';
 import { karte, begleitung, begleitAktionen } from '../teile/verantwortung.js';
 import { CONFIG } from '../config.js';
@@ -131,11 +132,10 @@ export const actions = {
   essenWaehlen: ({ state, inhalte, setUi, ui }, el) => {
     const f = [...state.eigeneLebensmittel, ...inhalte.lebensmittel].find((x) => x.id === el.dataset.id);
     if (!f) return;
-    const h = new Date().getHours();
-    setUi({ ansicht: 'diary', now: null, tag: heute(), modal: { von: 'diary', typ: 'add', mahlzeit: h < 10 ? 'fr' : h < 15 ? 'mi' : h < 20 ? 'ab' : 'sn', q: '', pick: f, portionIdx: 0, mul: 1, warum: 'hunger' } });
+    setUi({ ansicht: 'diary', now: null, tag: heute(), modal: neuerEintrag(mahlzeitZur(), { pick: f, portionIdx: 0, mul: 1, warum: 'hunger' }) });
   },
   timerFertig: ({ ui, setUi }) => { stoppe(); setUi({ now: { ...ui.now, schritt: 'danach' } }); },
-  essenEintragen: ({ setUi }) => { stoppe(); setUi({ ansicht: 'diary', now: null, tag: heute(), modal: { von: 'diary', typ: 'add', mahlzeit: 'sn', q: '', pick: null } }); },
+  essenEintragen: ({ setUi }) => { stoppe(); setUi({ ansicht: 'diary', now: null, tag: heute(), modal: neuerEintrag('sn') }); },
   wirkung: ({ ui, setUi, store }, el) => {
     const k = el.dataset.k, n = { ...ui.now, wirkung: k, schritt: 'ende' };
     if (n.strategieId) {
