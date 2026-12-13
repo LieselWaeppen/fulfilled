@@ -7,6 +7,7 @@ import { heute, diffTage } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { stufe } from '../rules/wochenblick.js';
 import { hashText } from '../rules/zufall.js';
+import { angeleitet } from './meditation.js';
 
 export function passende(state, sit) {
   const alle = state.strategien;
@@ -48,5 +49,5 @@ export function angebot(art, nr, seed) {
   return `<div class="card"><span class="tag">${esc(art.titel)}</span><h2 class="mt6">${esc(idee.t)}</h2><p>${esc(idee.x)}</p>
     <button class="block" data-act="now:annehmen">${t('einladung.mach_ich')}</button>
     <button class="mt8 block ghost" data-act="now:anderes_angebot">${t('einladung.anderes')}</button>
-    <button class="link block" data-act="now:ablehnen">${t('einladung.zurueck')}</button></div>`;
+    <button class="link block" data-act="now:ablehnen">${t('einladung.zurueck')}</button>${angeleitet(art)}</div>`;
 }

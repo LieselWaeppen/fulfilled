@@ -38,6 +38,40 @@
      "t": "Sehr langsam hinsetzen",
      "x": "Mit Seufzer. Laut ist erlaubt."
     }
+   ],
+   "gefuehrt": [
+    {
+     "id": "koerper",
+     "t": "Körperreise",
+     "schritte": [
+      "Setz oder leg dich so, wie es bequem ist. Die Augen dürfen zu.",
+      "Spür die Füße. Warm, kalt, schwer oder gar nichts: alles gilt.",
+      "Wandere zu den Beinen und zum Becken. Wo liegt Gewicht auf?",
+      "Jetzt Bauch und Brust. Lass den Atem, wie er ist.",
+      "Schultern, Kiefer, Stirn. Was davon darf locker werden?",
+      "Spür einmal den ganzen Körper auf einmal. Er trägt dich gerade."
+     ]
+    },
+    {
+     "id": "lauschen",
+     "t": "Lauschen",
+     "schritte": [
+      "Mach die Augen halb zu und hör hin.",
+      "Welches Geräusch ist am weitesten weg?",
+      "Welches ist ganz nah? Vielleicht dein Atem.",
+      "Lass alle Geräusche kommen und gehen, ohne sie zu benennen."
+     ]
+    },
+    {
+     "id": "atemzuege",
+     "t": "Ruhig atmen",
+     "schritte": [
+      "Atme ein, während der Kreis wächst. Aus, während er kleiner wird.",
+      "Lass das Ausatmen länger sein. Es muss nicht tief sein.",
+      "Schweifen die Gedanken ab? Das tun sie. Komm zum Kreis zurück.",
+      "Noch ein paar Atemzüge, nur für dich."
+     ]
+    }
    ]
   },
   {

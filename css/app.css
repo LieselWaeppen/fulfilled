@@ -82,7 +82,9 @@ span.tick{cursor:default}
 .quote{border-left:4px solid var(--brand);background:var(--tint);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0}
 .slide{font-size:calc(17 * var(--u));line-height:1.55;min-height:110px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#22302a;color:#fff;padding:10px 16px;border-radius:999px;font-size:calc(14 * var(--u));z-index:30;max-width:90%}
-.timer{font-size:calc(44 * var(--u));font-weight:700;text-align:center;margin:14px 0;font-variant-numeric:tabular-nums}
+.atemfeld{display:flex;align-items:center;justify-content:center;height:200px}
+#atem{width:200px;height:200px}
+#timer{font-variant-numeric:tabular-nums}
 .step{font-size:calc(12 * var(--u));color:var(--mute);margin-bottom:4px}
 /* Bühne: Verlauf rollt, Knöpfe bleiben unten stehen */
 .sheet .box.buehne{height:90vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:14px}

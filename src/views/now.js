@@ -4,18 +4,18 @@
 
 import { neuerEintrag, mahlzeitZur } from '../teile/essen-eintragen.js';
 import { losFeld, tagEingaben } from '../teile/tag.js';
+import { pause, gefuehrt, takt, beenden, meditationAktionen } from '../teile/meditation.js';
 import { karte, begleitung, begleitAktionen } from '../teile/verantwortung.js';
 import { CONFIG } from '../config.js';
 import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
+import { wecken } from '../util/klang.js';
 import { stufe } from '../rules/wochenblick.js';
 import { stufe1, stufe2, stufe3 } from '../rules/hunger.js';
 import { tagesSumme, luecken, foodsNachId } from '../rules/naehrstoffe.js';
 import { einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBand } from '../teile/einladung.js';
-
-let timerId = null;
 
 const neu = () => ({ schritt: 'start', situation: null, hunger: 5, gefuehl: null, energie: null, wichtig: null, wichtigText: '', wahl: null, strategieId: null, timerEnde: null, wirkung: null, ausrutscherText: '', phase: null });
 
@@ -77,9 +77,9 @@ export function render({ state, inhalte, ui }) {
       <div class="mt8 mute">${t('hunger.hinweis')}</div>
       <div class="mt12 row wrap">${stufe < 3 ? `<button class="grow" data-act="now:stufeWeiter">${t('hunger.noch')}</button>` : `<div class="mute grow">${t('hunger.ende')}</div>`}<button class="ghost" data-act="now:essenFertig">${t('hunger.reicht')}</button></div>`;
   } else if (n.schritt === 'timer') {
-    inhalt = `${kopf(0, t('now.timer_titel'))}<div class="timer" id="timer" role="timer">10:00</div>
-      <div class="s-mitte mute">${t('now.timer_text')}</div>
-      <button class="mt12 block ghost" data-act="now:timerFertig">${t('now.timer_vorbei')}</button>`;
+    inhalt = `${kopf(0, t('now.timer_titel'))}${pause(state, n)}`;
+  } else if (n.schritt === 'gefuehrt') {
+    inhalt = gefuehrt(state, inhalte, n);
   } else if (n.schritt === 'danach') {
     const w = n.wahl === 'essen' ? `<button class="mb8 ghost block" data-act="now:essenEintragen">${t('now.essen_eintragen')}</button>` : '';
     inhalt = `${kopf(0, esc(S.danach.frage))}${w}${S.danach.antworten.map(([k, l]) => `<button class="opt" data-act="now:wirkung" data-k="${k}">${esc(l)}</button>`).join('')}`;
@@ -96,6 +96,7 @@ export function render({ state, inhalte, ui }) {
 
 /** Über die Navigation geöffnet beginnt „Jetzt“ von vorn. */
 export const beimOeffnen = (ui) => { ui.now = null; };
+export const beimNavigieren = () => beenden();
 
 export const actions = {
   einladen: ({ ui, setUi }, el) => { setUi({ now: { ...(ui.now || neu()), einladung: el.dataset.id, angebot: 0 } }); window.scrollTo(0, 0); },
@@ -122,7 +123,7 @@ export const actions = {
       store.update((s) => { s.strategien.push({ id: 's-' + Date.now().toString(36), titel: i.titel, typ: i.typ, situationen: i.situationen, dauer_min: i.dauer_min, notiz: '', herkunft: 'vorschlag', favorit: false, nutzungen: [] }); }, { silent: true });
       n.strategieId = store.get().strategien.at(-1).id;
     }
-    if (w === 'pause') { n.timerEnde = Date.now() + CONFIG.pauseSekunden * 1000; n.schritt = 'timer'; }
+    if (w === 'pause') { wecken(); n.timerEnde = Date.now() + CONFIG.pauseSekunden * 1000; n.schritt = 'timer'; }
     else if (w === 'essen') { n.schritt = 'essen'; n.stufe = 1; }
     else n.schritt = 'danach';
     setUi({ now: n });
@@ -134,8 +135,8 @@ export const actions = {
     if (!f) return;
     setUi({ ansicht: 'diary', now: null, tag: heute(), modal: neuerEintrag(mahlzeitZur(), { pick: f, portionIdx: 0, mul: 1, warum: 'hunger' }) });
   },
-  timerFertig: ({ ui, setUi }) => { stoppe(); setUi({ now: { ...ui.now, schritt: 'danach' } }); },
-  essenEintragen: ({ setUi }) => { stoppe(); setUi({ ansicht: 'diary', now: null, tag: heute(), modal: neuerEintrag('sn') }); },
+  ...meditationAktionen,
+  essenEintragen: ({ setUi }) => { beenden(); setUi({ ansicht: 'diary', now: null, tag: heute(), modal: neuerEintrag('sn') }); },
   wirkung: ({ ui, setUi, store }, el) => {
     const k = el.dataset.k, n = { ...ui.now, wirkung: k, schritt: 'ende' };
     if (n.strategieId) {
@@ -154,7 +155,7 @@ export const actions = {
     setUi({ ansicht: 'home', now: null });
   },
   ende: ({ ui, setUi }) => setUi({ now: { ...ui.now, schritt: 'ende' } }),
-  fertig: ({ setUi }) => { stoppe(); setUi({ ansicht: 'home', now: null }); },
+  fertig: ({ setUi }) => { beenden(); setUi({ ansicht: 'home', now: null }); },
 };
 
 export const inputs = {
@@ -168,21 +169,4 @@ export const inputs = {
   ausrutscherText: ({ ui }, el) => { ui.now.ausrutscherText = el.value; },
 };
 
-function stoppe() {
-  clearInterval(timerId);
-  timerId = null;
-}
-
-export function nachRender({ ui, setUi, toast }) {
-  stoppe();
-  const n = ui.now;
-  if (ui.ansicht !== 'now' || !n || n.schritt !== 'timer') return;
-  const tick = () => {
-    const rest = Math.max(0, Math.round((n.timerEnde - Date.now()) / 1000));
-    const el = document.getElementById('timer');
-    if (el) el.textContent = `${String(Math.floor(rest / 60)).padStart(2, '0')}:${String(rest % 60).padStart(2, '0')}`;
-    if (rest <= 0) { stoppe(); toast(t('now.timer_vorbei_toast')); setUi({ now: { ...n, schritt: 'danach' } }); }
-  };
-  tick();
-  timerId = setInterval(tick, 1000);
-}
+export const nachRender = takt;
