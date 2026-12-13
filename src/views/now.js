@@ -3,6 +3,7 @@
 // Immer ein Ausweg ohne Schuld; Essen ist eine gleichwertige Option (SB-11).
 
 import { losFeld, tagEingaben } from '../teile/tag.js';
+import { karte, begleitung, begleitAktionen } from '../teile/verantwortung.js';
 import { CONFIG } from '../config.js';
 import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
@@ -15,7 +16,7 @@ import { einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBa
 
 let timerId = null;
 
-const neu = () => ({ schritt: 'start', situation: null, hunger: 5, gefuehl: null, energie: null, wichtig: null, wichtigText: '', wahl: null, strategieId: null, timerEnde: null, wirkung: null, ausrutscherText: '' });
+const neu = () => ({ schritt: 'start', situation: null, hunger: 5, gefuehl: null, energie: null, wichtig: null, wichtigText: '', wahl: null, strategieId: null, timerEnde: null, wirkung: null, ausrutscherText: '', phase: null });
 
 export function render({ state, inhalte, ui }) {
   const n = (ui.now = ui.now || neu());
@@ -29,7 +30,7 @@ export function render({ state, inhalte, ui }) {
 
   if (n.schritt === 'start') {
     inhalt = `<h2>${t('now.titel')}</h2><div class="mute">${t('now.einleitung')}</div>` +
-      S.situationen.map((s) => `<button class="opt" data-act="now:situation" data-id="${s.id}">${icon(s.symbol, { groesse: 24 })} <span>${esc(s.titel)}</span></button>`).join('') +
+      S.situationen.filter((s) => s.id !== 'ausrutscher').map((s) => `<button class="opt" data-act="now:situation" data-id="${s.id}">${icon(s.symbol, { groesse: 24 })} <span>${esc(s.titel)}</span></button>`).join('') +
       `<button class="link" data-act="now:ohneSituation">${t('now.ohne_situation')}</button>${losFeld(state)}`;
   } else if (n.schritt === 'kommentar') {
     const K = S.kommentar, st = K.stufen[Math.min(kommentarStufe(state), K.stufen.length - 1)];
@@ -40,10 +41,8 @@ export function render({ state, inhalte, ui }) {
       ${eigene.map((s) => `<div class="entry"><div class="grow"><b>${esc(s.titel)}</b><div class="mute">${t('typ.s.' + s.typ)}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></div></div>`).join('')}
       ${ideen.map((i) => `<div class="entry"><div class="grow"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></div></div>`).join('')}
       <button class="mt12 block" data-act="now:ende">${t('now.fertig')}</button>`;
-  } else if (n.schritt === 'ausrutscher') {
-    inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="quote">${esc(S.ausrutscher.satz)}</div>
-      <label for="at">${esc(S.ausrutscher.frage)}</label><textarea id="at" data-input="now:ausrutscherText" placeholder="${t('home.notiz_platzhalter')}">${esc(n.ausrutscherText)}</textarea>
-      <button class="mt12 block" data-act="now:ende">${t('now.fertig')}</button>`;
+  } else if (n.schritt.startsWith('rp_')) {
+    inhalt = begleitung(inhalte.verantwortung, n);
   } else if (n.schritt === 'erleben') {
     inhalt = `${sit ? `<div class="mute">${esc(sit.einstieg)}</div>` : ''}${kopf(1, t('now.erleben'))}
       ${n.hunger === null
@@ -90,7 +89,7 @@ export function render({ state, inhalte, ui }) {
   }
   const start = n.schritt === 'start';
   // „Gerade jetzt“ steht oben, die Einladung folgt darunter
-  return `<div class="card">${inhalt}</div>` + (start && arten.length ? einladung(arten) : '')
+  return (start ? karte(inhalte.verantwortung) : '') + `<div class="card">${inhalt}</div>` + (start && arten.length ? einladung(arten) : '')
     + (start && inhalte.einschuebe?.length ? einschubAngebot(inhalte.einschuebe, state.einschub?.id) : '');
 }
 
@@ -104,8 +103,9 @@ export const actions = {
   annehmen: ({ setUi, toast }) => { toast(t('einladung.viel_freude')); setUi({ ansicht: 'home', now: null }); window.scrollTo(0, 0); },
   situation: ({ ui, setUi }, el) => {
     const id = el.dataset.id;
-    setUi({ now: { ...(ui.now || neu()), situation: id, schritt: id === 'ausrutscher' ? 'ausrutscher' : id === 'kommentar' ? 'kommentar' : 'erleben' } });
+    setUi({ now: { ...(ui.now || neu()), situation: id, schritt: id === 'kommentar' ? 'kommentar' : 'erleben' } });
   },
+  ...begleitAktionen,
   ohneSituation: ({ ui, setUi }) => setUi({ now: { ...(ui.now || neu()), schritt: 'erleben' } }),
   hungerNichts: ({ ui, setUi }) => setUi({ now: { ...ui.now, hunger: null } }),
   hungerWieder: ({ ui, setUi }) => setUi({ now: { ...ui.now, hunger: 5 } }),

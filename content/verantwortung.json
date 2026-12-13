@@ -1,0 +1,111 @@
+{
+ "_hinweis": "Begleitung bei „Es ist etwas passiert“, eigene Worte. Hintergrund in docs/19.",
+ "vorstellung": {
+  "titel": "Der Weg zur Verantwortung",
+  "text": [
+   "Wenn etwas passiert ist, reagiert der Kopf in Schritten. Alle Menschen gehen da durch, immer wieder.",
+   "Kein Schritt ist falsch und keiner lässt sich überspringen. Jeder zeigt dir, wo du gerade bist.",
+   "„Ich sollte“, „ich müsste“, „ich könnte“ sind Signale. Und Scham ist dein Freund: Sie zeigt, dass dir etwas nicht egal ist."
+  ],
+  "los": "Los geht's"
+ },
+ "frage": "Welcher Satz klingt gerade am ehesten nach dir?",
+ "still": "Was du hier antippst, wird nicht gespeichert.",
+ "weiter": "Einen Schritt weiter",
+ "andere": "Ein anderer Satz passt besser",
+ "genug": "Genug für jetzt",
+ "phasen": [
+  {
+   "id": "leugnen",
+   "name": "Leugnen",
+   "naechste": "beschuldigen",
+   "satz": "War doch gar nichts.",
+   "willkommen": "Wegschauen gehört dazu. Es hält erst mal den Druck fern.",
+   "einladung": "Magst du kurz hinsehen, was war? Nur für dich, in einem Satz."
+  },
+  {
+   "id": "beschuldigen",
+   "name": "Beschuldigen",
+   "naechste": "rechtfertigen",
+   "satz": "Wer hat das schon wieder eingekauft?",
+   "willkommen": "Die Schuld woanders zu suchen ist der erste Versuch, das Unbehagen loszuwerden. Ganz normal.",
+   "einladung": "Was sollte sich bei den anderen ändern? Sag es dir einmal in voller Lautstärke, im Kopf."
+  },
+  {
+   "id": "rechtfertigen",
+   "name": "Rechtfertigen",
+   "naechste": "scham",
+   "satz": "Bei dem Tag ging es nicht anders.",
+   "willkommen": "Die Umstände sind echt. Sie dürfen genannt werden.",
+   "einladung": "Zähl auf, was heute alles gegen dich stand."
+  },
+  {
+   "id": "scham",
+   "name": "Scham",
+   "naechste": "pflicht",
+   "satz": "Ich kriege es einfach nicht hin.",
+   "willkommen": "Hallo, Scham. Du bist ein Freund: Du zeigst, dass hier etwas liegt, das wichtig ist.",
+   "einladung": "Bleib einen Atemzug bei ihr. Was ist dir hier so wichtig?"
+  },
+  {
+   "id": "pflicht",
+   "name": "Pflicht",
+   "naechste": "verantwortung",
+   "satz": "Ab morgen muss ich wirklich …",
+   "willkommen": "Das „Ich muss“ ist ein Signal. Es will etwas verbessern und fühlt sich dabei eng an.",
+   "einladung": "Sag deinen Satz einmal mit „Ich sollte“ und dann mit „Ich brauche“. Was verändert sich?"
+  },
+  {
+   "id": "aufgeben",
+   "name": "Aufgeben",
+   "naechste": "scham",
+   "satz": "Ist eh egal.",
+   "willkommen": "Aussteigen ist eine Pause vom Druck. Auch die gehört dazu.",
+   "einladung": "Nimm dir die Pause ausdrücklich. Wie lange soll sie dauern?"
+  },
+  {
+   "id": "verantwortung",
+   "name": "Verantwortung",
+   "naechste": null,
+   "satz": "Das kann ich jetzt tun.",
+   "willkommen": "Verantwortung heißt: Du tust etwas damit. Such dir aus, was passt.",
+   "einladung": "Was nimmst du dir?",
+   "optionen": [
+    {
+     "id": "dranbleiben",
+     "titel": "Weitermachen und dranbleiben",
+     "text": "Eine Mahlzeit oder ein Abend entscheidet nichts. Weiter geht es mit der nächsten Handlung, die du schaffst."
+    },
+    {
+     "id": "protokollieren",
+     "titel": "Protokollieren",
+     "essen": true
+    },
+    {
+     "id": "reflektieren",
+     "titel": "Reflektieren",
+     "frage": "Was war los, und was hätte es gebraucht?"
+    },
+    {
+     "id": "anders",
+     "titel": "Beim nächsten Mal etwas anderes ausprobieren",
+     "frage": "Was probierst du beim nächsten Mal?"
+    },
+    {
+     "id": "wuerdigen",
+     "titel": "Würdigen, dass etwas passiert ist",
+     "text": "Es ist passiert, und du hast hingeschaut. Beides darf stehen bleiben."
+    }
+   ],
+   "genug": "Das nehme ich mit"
+  }
+ ],
+ "karte": {
+  "marke": "Wenn was war",
+  "titel": "Es ist etwas passiert",
+  "satz": "Es ist in Ordnung. Dass du hinschaust, ist viel.",
+  "knopf": "Begleite mich"
+ },
+ "andereHandlung": "Etwas anderes nehmen",
+ "fertig": "Fertig"
+}

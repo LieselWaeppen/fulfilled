@@ -28,7 +28,7 @@
    "id": "ausrutscher",
    "titel": "Es ist etwas passiert",
    "symbol": "spross",
-   "einstieg": "Es ist in Ordnung. Wir schauen freundlich darauf."
+   "einstieg": "Es ist in Ordnung. Dass du hinschaust, ist viel."
   },
   {
    "id": "unterwegs",
@@ -115,10 +115,6 @@
     "Stärker"
    ]
   ]
- },
- "ausrutscher": {
-  "satz": "Eine Mahlzeit oder ein Abend entscheidet nichts. Weiter geht es mit der nächsten Handlung, die du schaffst.",
-  "frage": "Was ist dir bei der nächsten Mahlzeit wichtig?"
  },
  "abschluss": [
   "Erledigt. Das war ein brauchbarer Moment.",

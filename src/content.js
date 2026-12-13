@@ -10,7 +10,7 @@ async function json(pfad) {
 }
 
 export async function ladeInhalte() {
-  const [lektionen, situationen, ideen, lebensmittel, bls, challenges, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, einschuebe, stattfinden, stattfindenOffen, einladung, ...taskDateien] = await Promise.all([
+  const [lektionen, situationen, ideen, lebensmittel, bls, challenges, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, einschuebe, stattfinden, stattfindenOffen, einladung, verantwortung, ...taskDateien] = await Promise.all([
     json('content/lessons.json'),
     json('content/situations.json'),
     json('content/strategies-start.json'),
@@ -28,6 +28,7 @@ export async function ladeInhalte() {
     json('content/stattfinden.json'),
     json('content/stattfinden-offen.json'),
     json('content/einladung.json'),
+    json('content/verantwortung.json'),
     ...TASK_DATEIEN.map(json),
   ]);
   const aufgaben = taskDateien.flatMap((d) => d.aufgaben).sort((a, b) => a.tag - b.tag);
@@ -50,5 +51,6 @@ export async function ladeInhalte() {
     stattfinden: stattfinden.ideen,
     stattfindenOffen: stattfindenOffen.ideen,
     einladung: einladung.arten,
+    verantwortung,
   };
 }
