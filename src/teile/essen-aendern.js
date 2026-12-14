@@ -6,7 +6,7 @@ import { ampel } from '../rules/ampel.js';
 import { icon } from '../util/icons.js';
 import { frage } from '../util/frage.js';
 import { aendere, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
-import { findeLebensmittel, WARUM, FAKTOREN, MAHLZEITEN } from './essen-suche.js';
+import { findeLebensmittel, portionText, WARUM, FAKTOREN, MAHLZEITEN } from './essen-suche.js';
 
 export function editModal({ state, inhalte, ui }) {
   const m = ui.modal;
@@ -14,7 +14,7 @@ export function editModal({ state, inhalte, ui }) {
   if (!e) return '';
   const f = m.food, einheit = e.art === 'getraenk' ? 'ml' : 'g';
   const kcal = Number.isFinite(m.gramm) ? Math.round((e.kcal100 * m.gramm) / 100) : 0;
-  const portionen = f ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((p, i) => pille('diary:editPortion', { i }, `${esc(p.label)} (${p.menge} ${einheit})`, m.portionIdx === i)).join('')}</div>
+  const portionen = f ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((p, i) => pille('diary:editPortion', { i }, esc(portionText(p, einheit)), m.portionIdx === i)).join('')}</div>
       <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:editMul', { m: x }, String(x).replace('.', ',') + '×', m.mul === x)).join('')}</div>` : '';
   const body = `<div class="s-flach card"><div class="row">${ampelZeichen(ampel(e.kcal100, e.art))}<div class="grow"><b>${esc(e.name)}</b></div></div></div>
     ${portionen}

@@ -13,6 +13,9 @@ export const WARUM = ['hunger', 'appetit', 'stress', 'langeweile', 'gesellschaft
 
 export const FAKTOREN = [0.5, 1, 1.5, 2, 3];
 
+/** Portionsname mit seiner Menge, denn „Portion“ kann alles heißen. Steht die Menge schon im Namen, bleibt er. */
+export const portionText = (p, einheit) => (new RegExp(`(^|[^\\d,.])${p.menge} ?${einheit}\\b`).test(p.label) ? p.label : `${p.label} (${String(p.menge).replace('.', ',')} ${einheit})`);
+
 export const NAEHRSTOFFE = [['ballaststoffe', 'g'], ['eiweiss', 'g'], ['kalzium', 'mg'], ['eisen', 'mg'], ['magnesium', 'mg'], ['kalium', 'mg']];
 
 export const passt = (f, q) => normal(f.name).includes(q) || (f.synonyme || []).some((s) => normal(s).includes(q))

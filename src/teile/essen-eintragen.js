@@ -9,8 +9,13 @@ import { offUrl, trefferAusAntwort, alsBarcode, pruefzifferStimmt, barcodeUrl, p
 import { haeufigkeit, istOft, sortiere, planIds } from '../rules/haeufig.js';
 import { sucheBls } from '../rules/bls.js';
 import { normal } from '../util/text.js';
-import { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, FAKTOREN, naehrstoffZeile } from './essen-suche.js';
+import { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, FAKTOREN, naehrstoffZeile, portionText } from './essen-suche.js';
+import { MIN_MENGE, MAX_MENGE, mengenText } from '../rules/eintrag.js';
 import { editModal } from './essen-aendern.js';
+
+// Die Menge in g oder ml: getippt, sonst Portion mal Anzahl
+const menge = (m) => m.gramm ?? m.pick.portionen[m.portionIdx || 0].menge * (m.mul || 1);
+const kcalFuer = (f, gramm) => (Number.isFinite(gramm) ? Math.round((f.kcal100 * gramm) / 100) : 0);
 
 export function eintragenDialog({ state, inhalte, ui }) {
   const m = ui.modal;
@@ -19,14 +24,15 @@ export function eintragenDialog({ state, inhalte, ui }) {
   let body;
   if (m.pick) {
     const f = m.pick, p = f.portionen[m.portionIdx || 0], mul = m.mul || 1;
-    const kcal = Math.round((f.kcal100 * p.menge * mul) / 100), farbe = ampel(f.kcal100, f.art);
+    const gramm = menge(m), kcal = kcalFuer(f, gramm), farbe = ampel(f.kcal100, f.art), einheit = f.art === 'getraenk' ? 'ml' : 'g';
     body = `<div class="s-flach card"><div class="row">${ampelZeichen(farbe)}<div class="grow"><b>${esc(f.name)}</b></div></div>
       <div class="mt6 mute">${t('ampel.hinweis.' + farbe)}</div>${f.hinweis ? `<div class="mt6 mute">${esc(f.hinweis)}</div>` : ''}<div class="mt6 mute">${quellenZeile(f)}</div>
-      <div class="mt6">${naehrstoffZeile(f, p.menge * mul)}</div></div>
-      ${f.portionen.length > 1 ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((q, i) => pille('diary:portion', { i }, esc(q.label), (m.portionIdx || 0) === i)).join('')}</div>` : `<div class="mute">${esc(p.label)}</div>`}
-      <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, String(x).replace('.', ',') + '×', mul === x)).join('')}</div>
+      <div class="mt6" id="neuNaehr">${naehrstoffZeile(f, gramm || 0)}</div></div>
+      ${f.portionen.length > 1 ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((q, i) => pille('diary:portion', { i }, esc(portionText(q, einheit)), (m.portionIdx || 0) === i)).join('')}</div>` : `<div class="mute">${t('diary.portion')}: ${esc(portionText(p, einheit))}</div>`}
+      <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, String(x).replace('.', ',') + '×', m.gramm == null && mul === x)).join('')}</div>
+      <label for="neuGramm">${t('diary.menge', { einheit })}</label><input id="neuGramm" type="number" inputmode="decimal" min="${MIN_MENGE}" max="${MAX_MENGE}" value="${Number.isFinite(gramm) ? gramm : ''}" data-input="diary:neuGramm">
       <label>${t('diary.warum')}</label><div>${WARUM.map((w) => pille('diary:warum', { w }, t('warum.' + w), m.warum === w)).join('')}</div>
-      <button class="mt14 block" data-act="diary:speichern">${t('diary.eintragen')} · ${kcal} kcal</button>
+      <button class="mt14 block" data-act="diary:speichern">${t('diary.eintragen')} · <span id="neuKcal">${kcal}</span> kcal</button>
       <button class="link block" data-act="diary:zurueckZurListe">${t('diary.zurueck')}</button>`;
   } else if (m.eigenes) {
     body = `<label for="en">${t('eigen.name')}</label><input id="en" value="${esc(m.entwurf?.name || '')}">
@@ -78,7 +84,7 @@ export const eintragenAktionen = {
   neu: ({ setUi }, el) => setUi({ modal: neuerEintrag(el.dataset.m) }),
   waehle: ({ state, inhalte, ui, setUi }, el) => {
     const f = findeLebensmittel(state, inhalte, el.dataset.id, ui.modal.online?.treffer);
-    if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, warum: null } });
+    if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, gramm: null, warum: null } });
   },
   // `lies` ist nur für den Test da: ohne Kamera
   scannen: async (ctx, el, ereignis, lies = scanne) => {
@@ -87,7 +93,7 @@ export const eintragenAktionen = {
     if (!code || ui.modal?.typ !== 'add') return;
     // Schon einmal gewählt: aus dem Gerät, auch ohne Netz
     const bekannt = alleLebensmittel(state, inhalte).find((f) => f.quelle?.code === code);
-    if (bekannt) { setUi({ modal: { ...ui.modal, q: code, pick: bekannt, portionIdx: 0, mul: 1, warum: null } }); return; }
+    if (bekannt) { setUi({ modal: { ...ui.modal, q: code, pick: bekannt, portionIdx: 0, mul: 1, gramm: null, warum: null } }); return; }
     setUi({ modal: { ...ui.modal, q: code, pick: null, eigenes: false } });
     await eintragenAktionen.online(ctx);
   },
@@ -113,10 +119,10 @@ export const eintragenAktionen = {
     } catch { neu = { status: 'fehler', q, treffer: [] }; }
     if (!ui.modal || ui.modal.typ !== 'add' || ui.modal.pick || (ui.modal.q || '').trim() !== q) return;
     // Ein Barcode meint genau ein Produkt: direkt zur Portion
-    setUi({ modal: { ...ui.modal, online: neu, ...(produkt ? { pick: produkt, portionIdx: 0, mul: 1, warum: null } : {}) } });
+    setUi({ modal: { ...ui.modal, online: neu, ...(produkt ? { pick: produkt, portionIdx: 0, mul: 1, gramm: null, warum: null } : {}) } });
   },
-  portion: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, portionIdx: +el.dataset.i } }),
-  mul: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mul: +el.dataset.m } }),
+  portion: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, portionIdx: +el.dataset.i, gramm: null } }),
+  mul: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mul: +el.dataset.m, gramm: null } }),
   warum: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, warum: ui.modal.warum === el.dataset.w ? null : el.dataset.w } }),
   zurueckZurListe: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, pick: null, eigenes: false } }),
   eigenes: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, eigenes: true } }),
@@ -131,15 +137,16 @@ export const eintragenAktionen = {
     }
     const f = { id: 'eigen-' + Date.now().toString(36), name, art, kcal100: (kcal / gramm) * 100, portionen: [{ label: `${gramm} ${art === 'getraenk' ? 'ml' : 'g'}`, menge: gramm }], eigen: true };
     store.update((s) => { s.eigeneLebensmittel.unshift(f); }, { silent: true });
-    setUi({ modal: { ...ui.modal, eigenes: false, pick: f, portionIdx: 0, mul: 1, warum: null } });
+    setUi({ modal: { ...ui.modal, eigenes: false, pick: f, portionIdx: 0, mul: 1, gramm: null, warum: null } });
   },
   speichern: ({ store, ui, setUi, toast }) => {
     const m = ui.modal, f = m.pick, p = f.portionen[m.portionIdx || 0], mul = m.mul || 1;
-    const gramm = p.menge * mul;
+    const gramm = menge(m);
+    if (!(gramm >= MIN_MENGE && gramm <= MAX_MENGE)) { toast(t('diary.menge_ungueltig', { max: MAX_MENGE })); return; }
     const eintrag = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-      mahlzeit: m.mahlzeit, foodId: f.id, name: f.name, portion: (mul !== 1 ? mul + '× ' : '') + p.label,
-      gramm, kcal: Math.round((f.kcal100 * gramm) / 100), kcal100: f.kcal100, art: f.art, warum: m.warum || null,
+      mahlzeit: m.mahlzeit, foodId: f.id, name: f.name, portion: m.gramm == null ? (mul !== 1 ? String(mul).replace('.', ',') + '× ' : '') + p.label : mengenText(f, gramm, f.art),
+      gramm, kcal: kcalFuer(f, gramm), kcal100: f.kcal100, art: f.art, warum: m.warum || null,
       // Uhrzeit nur beim Eintragen für heute; nachgetragen wäre sie falsch
       ...(ui.tag === heute() ? { zeit: new Date().toTimeString().slice(0, 5) } : {}),
     };
@@ -155,6 +162,16 @@ export const eintragenAktionen = {
 };
 
 export const eintragenEingaben = {
+  neuGramm: ({ ui }, el) => { // ohne Neuzeichnen, damit die Eingabe nicht springt
+    const m = ui.modal;
+    m.gramm = el.value === '' ? NaN : Number(el.value.replace(',', '.'));
+    const k = document.getElementById('neuKcal');
+    if (k) k.textContent = kcalFuer(m.pick, m.gramm);
+    const n = document.getElementById('neuNaehr');
+    if (n) n.innerHTML = naehrstoffZeile(m.pick, m.gramm || 0);
+    // Die getippte Menge gilt, keine Anzahl mehr
+    document.querySelectorAll('[data-act="diary:mul"]').forEach((x) => x.classList.remove('on'));
+  },
   suche: ({ ui, setUi }, el) => {
     const pos = el.selectionStart;
     setUi({ modal: { ...ui.modal, q: el.value } });
