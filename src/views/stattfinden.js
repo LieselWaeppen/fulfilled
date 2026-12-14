@@ -18,7 +18,22 @@ const name = (r) => t('statt.rubrik.' + r);
 const unterzeile = (g) => `<div class="mute">${icon(ZEICHEN[g.a], { groesse: 18 })} ${name(g.a)} · ${t('statt.weit.' + g.r)}</div>`;
 const knopfDatei = (text, zeichen, accept, extra = '') =>
   `<label class="knopfdatei">${icon(zeichen, { groesse: 18 })} ${text}<input type="file" accept="${accept}" ${extra} class="nur-sr" data-input="stattfinden:datei" data-on="change"></label>`;
-const vorschau = (m) => (!m ? '' : m.typ === 'bild' ? `<img class="fund" alt="${t('statt.dein_foto')}" src="${m.url}">` : `<audio controls src="${m.url}"></audio>`);
+const vorschau = (m) => (!m ? '' : m.typ === 'bild' ? `<img class="fund" alt="${t('statt.dein_foto')}" decoding="async" src="${m.url}">` : `<audio controls preload="metadata" src="${m.url}"></audio>`);
+const adressen = new Map(); // je gespeichertem Medium genau eine Adresse: jede weitere hielte es zusätzlich im Speicher
+
+async function adresse(id) {
+  if (!adressen.has(id)) {
+    const blob = await ladeMedium(id);
+    if (!blob) return null;
+    if (!adressen.has(id)) adressen.set(id, URL.createObjectURL(blob));
+  }
+  return adressen.get(id);
+}
+
+function vergiss(id) {
+  URL.revokeObjectURL(adressen.get(id));
+  adressen.delete(id);
+}
 
 function fangen(g, ui) {
   if (g.a === 'foto') return knopfDatei(t('statt.foto_machen'), 'foto', 'image/*', 'capture="environment"');
@@ -80,9 +95,9 @@ export function renderModal() { return ''; }
 /** Gespeicherte Fotos und Aufnahmen erst nach dem Zeichnen einsetzen. */
 export function nachRender() {
   for (const el of document.querySelectorAll('[data-medium]')) {
-    ladeMedium(el.dataset.medium).then((blob) => {
-      if (!blob || !el.isConnected) return;
-      el.innerHTML = vorschau({ typ: el.dataset.typ, url: URL.createObjectURL(blob) });
+    adresse(el.dataset.medium).then((url) => {
+      if (!url || !el.isConnected) return;
+      el.innerHTML = vorschau({ typ: el.dataset.typ, url });
     }).catch(() => {});
   }
 }
@@ -155,6 +170,7 @@ export const actions = {
     if (!(await frage(t('statt.entfernen_frage'), { ja: t('frage.loeschen'), gefahr: true }))) return;
     const id = el.dataset.id;
     loescheMedium(id).catch(() => {});
+    vergiss(id);
     store.update((s) => { s.stattfinden.funde = s.stattfinden.funde.filter((f) => f.id !== id); });
   },
 };

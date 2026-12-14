@@ -32,8 +32,11 @@ export const sicherungsAktionen = {
     toast(ohne ? t('me.exportiert_ohne') : fehlt ? t('me.exportiert_luecke', { n: fehlt }) : n ? t('me.exportiert_medien', { n }) : t('me.exportiert'));
   },
   // Ohne Inhalte, deshalb ohne Warnung
-  appFeedback: ({ state, toast }) => {
-    herunterladen(JSON.stringify(appFeedback(state, new Date(), liesProtokoll()), null, 2), `fulfilled-app-feedback-${heute()}.json`);
+  appFeedback: async ({ state, toast }) => {
+    // Nur die Größe: was App, Daten, Fotos und Aufnahmen zusammen belegen (Issue #30); null, wenn das Gerät es nicht sagt
+    const belegt = await navigator.storage?.estimate?.().then((e) => e.usage).catch(() => null);
+    const daten = { ...appFeedback(state, new Date(), liesProtokoll()), speicherMB: belegt == null ? null : Math.round(belegt / 1e5) / 10 };
+    herunterladen(JSON.stringify(daten, null, 2), `fulfilled-app-feedback-${heute()}.json`);
     toast(t('me.feedback_exportiert'));
   },
 };

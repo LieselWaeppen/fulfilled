@@ -5,7 +5,7 @@
 // Optional: beimOeffnen(ui) vor dem Öffnen über die Navigation, beimNavigieren(ui) bei jedem Wechsel.
 
 import { createStore, localStorageAdapter, persistenzAnfragen, mitStartwerten, LadeFehler } from './store/store.js';
-import { ladeInhalte } from './content.js';
+import { ladeInhalte, ladeNachschlag } from './content.js';
 import * as sperre from './views/sperre.js';
 import { t } from './i18n/de.js';
 import { heute } from './util/date.js';
@@ -116,9 +116,7 @@ addEventListener('unhandledrejection', (e) => notiere(`fehler:${e.reason?.name |
 async function start() {
   notiere('app:start');
   // Zuerst registrieren, damit auch von der Sperrseite aus eine neue Version ankommt.
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) haltAktuell();
   const adapter = localStorageAdapter();
   try {
     store = createStore(adapter);
@@ -137,7 +135,24 @@ async function start() {
   if (!store.get().settings.seed || !store.get().settings.startdatum) store.ersetze(mitStartwerten(store.get(), heute()));
   store.subscribe(zeichne);
   zeichne();
+  notiere(`app:bereit ${Math.round(performance.now())}ms`); // Ladezeit fürs App-Feedback (Issue #30)
+  ladeNachschlag(inhalte);
   persistenzAnfragen();
+}
+
+// Die App startet aus dem Zwischenspeicher. Eine neue Version lädt im Hintergrund; neu geladen wird erst,
+// wenn die App nicht zu sehen ist und auf „Heute“ nichts offen ist.
+function haltAktuell() {
+  const sw = navigator.serviceWorker;
+  const hatteVersion = !!sw.controller;
+  let neu = false;
+  sw.addEventListener('controllerchange', () => { neu = hatteVersion; });
+  sw.register('sw.js').then((r) => {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) r.update().catch(() => {});
+      else if (neu && !ui.modal && ui.ansicht === 'home') location.reload();
+    });
+  }).catch(() => {});
 }
 
 start();

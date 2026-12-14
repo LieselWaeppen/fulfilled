@@ -278,3 +278,6 @@ svg.verlauf text{fill:var(--mute);font-size:11px}
 .v-strich{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;background:var(--v)}
 .verlaufkarte .pill.on{background:var(--tint);color:var(--ink);border-color:var(--brand)}
 .v-budget{fill:none;stroke:var(--v);stroke-width:1.5;stroke-dasharray:2 4;opacity:.8}
+
+/* Bis die App gezeichnet hat (Issue #30): nie eine leere Fläche */
+.startet { text-align: center; margin-top: 40vh; opacity: .6; }
