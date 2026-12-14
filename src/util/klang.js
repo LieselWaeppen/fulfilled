@@ -1,10 +1,17 @@
-// Klänge für Pause und geführte Momente: der Herzschlag wird erzeugt, Windspiel und Amsel sind Aufnahmen (audio/HERKUNFT.md).
+// Klänge für Pause und geführte Momente: Herzschlag und Regen erzeugt das Gerät selbst (gehen immer), Windspiel und Amsel
+// sind Aufnahmen (audio/HERKUNFT.md) und werden nur mit Netz angeboten (D-227).
 // Ohne Web Audio (Tests, alte Browser) passiert nichts.
 
-export const KLAENGE = ['still', 'puls', 'windspiel', 'amsel'];
+export const KLAENGE = ['still', 'puls', 'regen', 'windspiel', 'amsel'];
 const DATEI = { windspiel: 'audio/windspiel.mp3', amsel: 'audio/amsel.mp3' };
 const RUHEPULS = 33, ABSTAND = 60 / RUHEPULS, GRUNDRAUSCHEN = 0.028;
 const geladen = {};
+// Aufnahmen: 0.2. Regen liegt hoch, wo das Ohr empfindlich ist, deshalb viel niedriger als der tiefe Puls (D-227)
+const LAUT = { puls: 0.8, regen: 0.018 };
+
+export const waehlbar = (mitNetz = globalThis.navigator?.onLine !== false) => KLAENGE.filter((k) => mitNetz || !DATEI[k]);
+/** Was wirklich klingt: ohne Netz statt einer Aufnahme der Regen. Die Wahl selbst bleibt gespeichert. */
+export const klingt = (wahl, mitNetz) => (!KLAENGE.includes(wahl) ? 'still' : waehlbar(mitNetz).includes(wahl) ? wahl : 'regen');
 let ctx = null, laeuft = null;
 
 // Am iPhone schweigt Web Audio bei „stumm“. Als „playback“ klingt es wie ein Video (ab iOS 17, D-217). Nur solange
@@ -22,7 +29,7 @@ export function wecken() {
 
 // Aufnahme in einem Stück laden und in Schleife spielen: so geht sie auch offline aus dem Zwischenspeicher
 function aufnahme(art, ziel) {
-  let quelle = null, aus = false;
+  let quelle = null, ersatz = null, aus = false;
   (geladen[art] ||= fetch(DATEI[art]).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b))).then((puffer) => {
     if (aus) return;
     quelle = ctx.createBufferSource();
@@ -30,8 +37,13 @@ function aufnahme(art, ziel) {
     quelle.loop = true;
     quelle.connect(ziel);
     quelle.start();
-  }).catch(() => { delete geladen[art]; });
-  return () => { aus = true; quelle?.stop(); };
+  }).catch(() => { // lässt sich nicht laden (kein Netz trotz Anzeige): Regen statt Stille
+    delete geladen[art];
+    if (aus) return;
+    ziel.gain.value = LAUT.regen;
+    ersatz = regen(ziel);
+  });
+  return () => { aus = true; quelle?.stop(); ersatz?.(); };
 }
 
 // Herzschlag wie im Mutterleib: zwei sehr tiefe, dumpfe Schläge in Ruhe, dazu fernes Rauschen. Ohne Kopfhörer kaum zu hören.
@@ -77,6 +89,26 @@ function puls(ziel) {
   return () => { clearInterval(takt); quelle.stop(); };
 }
 
+// Regen: gleichmäßiges Rauschen, darin viele einzelne Tropfen. Acht Sekunden in Schleife.
+function regen(ziel) {
+  const rate = ctx.sampleRate, puffer = ctx.createBuffer(1, rate * 8, rate), d = puffer.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.22;
+  for (let n = 0; n < 500; n++) {
+    const ab = Math.floor(Math.random() * d.length), hz = 900 + Math.random() * 2600, stark = 0.1 + Math.random() ** 3 * 0.8;
+    for (let i = 0; i < rate * 0.012; i++) d[(ab + i) % d.length] += Math.sin((2 * Math.PI * hz * i) / rate) * Math.exp(-i / (rate * 0.002)) * stark;
+  }
+  const quelle = ctx.createBufferSource(), hell = ctx.createBiquadFilter(), dumpf = ctx.createBiquadFilter();
+  quelle.buffer = puffer;
+  quelle.loop = true;
+  hell.type = 'highpass';
+  hell.frequency.value = 300;
+  dumpf.type = 'lowpass';
+  dumpf.frequency.value = 4500;
+  quelle.connect(hell).connect(dumpf).connect(ziel);
+  quelle.start();
+  return () => quelle.stop();
+}
+
 /** Spielt den gewählten Klang; läuft er schon, bleibt er ungestört. */
 export function spiele(art) {
   if (laeuft?.art === art) return;
@@ -85,9 +117,9 @@ export function spiele(art) {
   sitzung('playback');
   if (!wecken()) return;
   const ziel = ctx.createGain();
-  ziel.gain.value = art === 'puls' ? 0.8 : 0.2;
+  ziel.gain.value = LAUT[art] ?? 0.2;
   ziel.connect(ctx.destination);
-  const aus = art === 'puls' ? puls(ziel) : aufnahme(art, ziel);
+  const aus = art === 'puls' ? puls(ziel) : art === 'regen' ? regen(ziel) : aufnahme(art, ziel);
   laeuft = { art, aus: () => { aus(); ziel.disconnect(); } };
 }
 

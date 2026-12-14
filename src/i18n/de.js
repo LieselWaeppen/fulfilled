@@ -246,7 +246,7 @@ const DE = {
   'now.timer_vorbei': 'Pause beenden', 'now.timer_vorbei_toast': 'Die Pause ist vorbei.',
   'now.essen_eintragen': 'Essen eintragen',
   'meditation.angeleitet': 'Angeleitet', 'meditation.weiter': 'Weiter', 'meditation.genug': 'Genug für jetzt', 'meditation.ende': 'Schön, dass du dir das genommen hast.',
-  'klang.titel': 'Klang', 'klang.still': 'Still', 'klang.puls': 'Puls', 'klang.windspiel': 'Windspiel', 'klang.amsel': 'Amsel', 'now.schritt_von': '{n} von {m}',
+  'klang.titel': 'Klang', 'klang.still': 'Still', 'klang.puls': 'Puls', 'klang.regen': 'Regen', 'klang.netz': 'Windspiel und Amsel gibt es mit Netz.', 'klang.windspiel': 'Windspiel', 'klang.amsel': 'Amsel', 'now.schritt_von': '{n} von {m}',
   'now.nochmal_text': 'Der Impuls ist noch da. Das ist in Ordnung. Du darfst neu wählen, auch Essen.', 'now.nochmal': 'Neu wählen',
   'now.kommentar_danach': 'Danach auffangen', 'now.hunger_nichts': 'Spüre ich gerade nicht', 'now.hunger_doch': 'Doch, ich schätze es ein',
   'now.merken': 'Für mich merken', 'now.schliessen': 'Schließen', 'now.gemerkt': 'Gemerkt', 'now.fertig': 'Fertig',

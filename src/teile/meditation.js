@@ -2,18 +2,18 @@
 import { CONFIG } from '../config.js';
 import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
-import { KLAENGE, wecken, spiele, stille } from '../util/klang.js';
+import { waehlbar, klingt, wecken, spiele, stille } from '../util/klang.js';
 import { atemStart, atemEnde } from '../util/atemkreis.js';
 
 export const SCHRITT_SEKUNDEN = 20;
-const klang = (state) => (KLAENGE.includes(state.settings.klang) ? state.settings.klang : 'still');
+const klang = (state) => klingt(state.settings.klang);
 const uhr = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 const rest = (ende) => Math.max(0, Math.round((ende - Date.now()) / 1000));
 const seit = (n) => Math.max(0, CONFIG.pauseSekunden - (n.timerEnde - Date.now()) / 1000);
 
 // Der Kreis läuft ab Beginn durch; nach einem Neuzeichnen steigt er an derselben Stelle wieder ein
 const kreis = (seitSekunden) => `<div class="atemfeld" aria-hidden="true"><canvas id="atem" width="360" height="360" data-seit="${seitSekunden.toFixed(1)}"></canvas></div>`;
-const klangWahl = (state) => `<div class="s-mitte mt12"><div class="mute mb6">${t('klang.titel')}</div>${KLAENGE.map((k) => pille('now:klang', { k }, t('klang.' + k), klang(state) === k)).join('')}</div>`;
+const klangWahl = (state) => `<div class="s-mitte mt12"><div class="mute mb6">${t('klang.titel')}</div>${waehlbar().map((k) => pille('now:klang', { k }, t('klang.' + k), klang(state) === k)).join('')}${waehlbar().includes('amsel') ? '' : `<div class="mute">${t('klang.netz')}</div>`}</div>`;
 
 export function pause(state, n) {
   return `${kreis(seit(n))}<div class="s-mitte" id="timer" role="timer">${uhr(rest(n.timerEnde))}</div>
