@@ -313,6 +313,122 @@
    "quellen": []
   },
   {
+   "id": "l16",
+   "titel": "Mythos: Erst laufen, dann Kuchen",
+   "symbol": "teller",
+   "wochen": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "karten": [
+    "Der Mythos: Essen will erarbeitet sein. Erst bewegen, dann darf der Kuchen.",
+    "Essen steht dir zu, auch an einem Tag auf dem Sofa. Bewegung ist keine Währung.",
+    "Eine Auswertung von 23 Studien fand: Wurde Bewegung als mühsam oder aufgezwungen erlebt, griffen Menschen danach eher zu Energiedichtem. Wie oft das im Alltag passiert, weiß niemand."
+   ],
+   "frage": "Wann wird nach Bewegung eher mehr Energiedichtes gegessen?",
+   "optionen": [
+    "Wenn sie Spaß gemacht hat",
+    "Wenn sie sich wie eine Pflicht angefühlt hat",
+    "Immer gleich viel"
+   ],
+   "richtig": 1,
+   "erklaerung": "Pflicht und Plackerei rufen nach Ausgleich. Freiwillig und angenehm tut das weniger.",
+   "quellen": [
+    "E42"
+   ],
+   "beleg": "Porter u. a. 2025, Übersicht über 23 Studien",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/39943938/"
+  },
+  {
+   "id": "l17",
+   "titel": "Mythos: Der Sport richtet das schon",
+   "symbol": "waage",
+   "wochen": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "karten": [
+    "Der Mythos: Man muss sich nur genug bewegen, dann regelt die Waage den Rest.",
+    "Eine große Zusammenfassung von Übersichten fand: Training allein verändert das Gewicht nur wenig.",
+    "Wenn die Waage kaum reagiert, hast du also nichts falsch gemacht. Bewegung kann anderes besser."
+   ],
+   "frage": "Was bewirkt Training allein am Gewicht?",
+   "optionen": [
+    "Sehr viel",
+    "Nur wenig",
+    "Das hängt vom Ehrgeiz ab"
+   ],
+   "richtig": 1,
+   "erklaerung": "Wenig. Das liegt nicht an dir.",
+   "quellen": [
+    "E43"
+   ],
+   "beleg": "Bellicha u. a. 2021, 12 Übersichten mit 149 Studien",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/33955140/"
+  },
+  {
+   "id": "l18",
+   "titel": "Mythos: Ohne Gewichtsverlust bringt es nichts",
+   "symbol": "herz",
+   "wochen": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "karten": [
+    "Der Mythos: Bewegung lohnt sich nur, wenn man dabei leichter wird.",
+    "Eine Auswertung mit rund 400.000 Messwerten fand: Wer körperlich fit war, lebte nicht klar riskanter, egal ob schwerer oder leichter. Ohne Fitness war das Risiko in jeder Gewichtsklasse etwa doppelt bis dreifach.",
+    "Das waren Beobachtungen, kein Beweis für Ursache. Trotzdem: Fitness zählt für sich."
+   ],
+   "frage": "Was stimmt nach dieser Auswertung?",
+   "optionen": [
+    "Nur das Gewicht zählt",
+    "Fitness zählt, auch wenn sich das Gewicht nicht ändert",
+    "Bewegung ist egal"
+   ],
+   "richtig": 1,
+   "erklaerung": "Fitness hat ihren eigenen Wert, ganz ohne Waage.",
+   "quellen": [
+    "E44"
+   ],
+   "beleg": "Weeldreyer u. a. 2025, 20 Studien",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/39537313/"
+  },
+  {
+   "id": "l19",
+   "titel": "Mythos: Nur was wehtut, zählt",
+   "symbol": "wind",
+   "wochen": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "karten": [
+    "Der Mythos: Wenn du nicht keuchst, war es nichts.",
+    "In einer kleinen Studie mit 25 Frauen reichte ein nur zehn Prozent schnelleres Tempo als das selbst gewählte, und die mit höherem Gewicht fanden es deutlich unangenehmer.",
+    "Was unangenehm ist, macht man selten gern wieder. Dein Tempo ist ein gutes Tempo."
+   ],
+   "frage": "Welches Tempo fühlte sich besser an?",
+   "optionen": [
+    "Das vorgegebene, schnellere",
+    "Das selbst gewählte",
+    "Beide gleich"
+   ],
+   "richtig": 1,
+   "erklaerung": "Selbst gewählt. Die Studie ist klein, ausprobieren kostet aber nichts.",
+   "quellen": [
+    "E45"
+   ],
+   "beleg": "Ekkekakis und Lind 2006, 25 Frauen",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/16130028/"
+  },
+  {
    "id": "b-spueren",
    "bereich": "spueren",
    "titel": "Auf den Körper hören",
