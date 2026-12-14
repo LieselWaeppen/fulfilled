@@ -17,7 +17,8 @@ export const PFADE = {
   spiegel: '<ellipse class="f" cx="12" cy="10" rx="6" ry="7.5"/><path d="M12 17.5V21M8.5 21h7"/>',
   regen: '<path class="f" d="M7 15a4 4 0 0 1-.6-7.95 5.5 5.5 0 0 1 10.6-1A3.7 3.7 0 0 1 17 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
   gewitter: '<path class="f" d="M7 14a4 4 0 0 1-.6-7.95 5.5 5.5 0 0 1 10.6-1A3.6 3.6 0 0 1 17 14z"/><path d="M12.5 14l-2.5 4h3.5l-2.5 4"/>',
-  heiter: '<path d="M8 3v1.5M2.5 9H4M4.2 4.8l1.1 1.1M11.8 4.8l-1.1 1.1M5.4 10.5a3 3 0 0 1 4.9-3"/><path class="f" d="M9 20a3.5 3.5 0 0 1-.4-7 5 5 0 0 1 9.6-1A4 4 0 0 1 17.500 20z"/>',
+  // Die Sonne endet vor der Wolke, nichts überlagert sich
+  heiter: '<path d="M6.16 11.62A3.2 3.2 0 1 1 10.74 7.35M3.2 9H1.8M4.61 5.61L3.62 4.62M8 4.2V2.8M11.39 5.61l.99-.99"/><path class="f" d="M8.92 19.98a3.44 3.44 0 0 1-.52-6.84 4.73 4.73 0 0 1 9.12-1.12 4.04 4.04 0 0 1 0 7.96z"/>',
   sonne: '<circle class="f" cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
   windsack: '<path d="M4 3v19M2 22h4"/><path class="f" d="M4 5l5.500.9v6.200L4 13z"/><path class="f" d="M9.500 5.900l5 .8v4.600l-5 .8z"/><path class="f" d="M14.500 6.700l5.500.9v2.800l-5.500.9z"/>',
   mond: '<path class="f" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',

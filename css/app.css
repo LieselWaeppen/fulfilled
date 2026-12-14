@@ -238,20 +238,53 @@ button.wetter[aria-pressed=true]{border-color:var(--brand);background:var(--tint
 [data-mode=dark] .w1{--wf:#4a9a66}[data-mode=dark] .w2{--wf:#57b374}[data-mode=dark] .w3{--wf:#65cc83}[data-mode=dark] .w4{--wf:#7fe89c}[data-mode=dark] .w5{--wf:#bdf8cd}
 button.wetter[class*=w],.befinden .himmel[class*=" w"]{color:var(--wf)}
 
-/* Kurz lebendig nach dem Antippen; wer weniger Bewegung eingestellt hat, sieht ein ruhiges Symbol */
-.befinden .himmel.heiter svg path.f{fill:var(--tint);fill-opacity:1} /* die Wolke deckt die Sonne dahinter ab */
+/* Kurz lebendig nach dem Antippen: jedes Wetter entsteht aus dem eine Stufe davor (D-232).
+   .vorher ist, was dabei verschwindet; wer weniger Bewegung eingestellt hat, sieht nur das neue Symbol. */
+/* die Wolke deckt die Sonne dahinter ab und sieht trotzdem aus wie jede Wolke (15 % Füllung) */
+.befinden .himmel.heiter svg path.f,.befinden .himmel.sonne .vorher path.f{fill:color-mix(in srgb,currentColor 15%,var(--tint));fill-opacity:1}
+.befinden .himmel.sonne .vorher path.rand{fill:var(--tint);stroke:var(--tint);stroke-width:2.25}
+/* Startfarbe einer Bewegung ist die der Stufe davor */
+.himmel.w2{--von:#0f4d20}.himmel.w3{--von:#146328}.himmel.w4{--von:#167e30}.himmel.w5{--von:#1f9440}
+[data-mode=dark] .himmel.w2{--von:#4a9a66}[data-mode=dark] .himmel.w3{--von:#57b374}[data-mode=dark] .himmel.w4{--von:#65cc83}[data-mode=dark] .himmel.w5{--von:#7fe89c}
+.befinden .himmel svg{overflow:visible} /* die abziehende Wolke wird nicht abgeschnitten */
+.befinden .vorher{opacity:0}
 @media (prefers-reduced-motion:no-preference){
+  .befinden .himmel.lebt[class*=" w"]:not(.w1){animation:farbe 1s ease-in-out .3s both}
   .himmel.lebt.gewitter path+path{animation:blitz .7s steps(1) 2}
-  .himmel.lebt.regen path+path{animation:tropfen .7s linear 2}
-  .himmel.lebt.wolke svg{animation:ziehen 1.2s ease-out 1}
-  .himmel.lebt.heiter path:first-child{animation:aufgehen 1.3s ease-out 1}
-  .himmel.lebt.sonne path{transform-origin:12px 12px;animation:strahlen 1.2s ease-out 1}
+  /* Blitz erlischt, Regen setzt ein */
+  .himmel.lebt.regen svg>path:first-child{animation:von-gewitter .8s ease-in-out .3s both}
+  .himmel.lebt.regen .vorher{animation:erloeschen .8s steps(1) both}
+  .himmel.lebt.regen svg>path+path{animation:einsetzen .3s ease-out .8s both,tropfen .6s linear 1.1s 2}
+  /* Die letzten Tropfen fallen, die Wolke bleibt */
+  .himmel.lebt.wolke svg>path:first-child{animation:von-regen .8s ease-in-out .5s both}
+  .himmel.lebt.wolke .vorher{animation:abregnen .9s ease-in .3s both}
+  /* Die Sonne lugt hinter der Wolke hervor */
+  .himmel.lebt.heiter path.f{transform-origin:0 0;animation:von-wolke .9s ease-in-out .3s both}
+  .himmel.lebt.heiter path:first-child{animation:aufgehen 1.2s ease-out .7s both}
+  /* Die Wolke zieht ab, die Sonne bleibt und strahlt */
+  .himmel.lebt.sonne .vorher{animation:abziehen 1s ease-in .3s both}
+  .himmel.lebt.sonne circle,.himmel.lebt.sonne .strahl{transform-origin:12px 12px;animation:von-heiter 1s ease-in-out .4s both}
+  /* Die Sonne behält ihre Strahlen, ruht eine Sekunde, dann werden sie einmal länger */
+  .himmel.lebt.sonne .strahl{stroke-dasharray:.595 2;animation:von-heiter 1s ease-in-out .4s both,laenge 1s ease-in-out .4s both,puls .9s ease-in-out 2.4s}
+  /* diese vier hat die Sonne hinter der Wolke nicht, sie kommen beim Wandern dazu */
+  .himmel.lebt.sonne .strahl.neu{animation:von-heiter 1s ease-in-out .4s both,laenge 1s ease-in-out .4s both,puls .9s ease-in-out 2.4s,einblenden .5s ease-in .8s both}
 }
 @keyframes blitz{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%{opacity:1}}
-@keyframes tropfen{0%{transform:translateY(-2px);opacity:0}30%{opacity:1}to{transform:translateY(2px);opacity:0}}
-@keyframes ziehen{from{transform:translateX(-10px)}to{transform:none}}
-@keyframes aufgehen{from{transform:translate(4px,7px)}to{transform:none}}
-@keyframes strahlen{from{transform:scale(.68)}to{transform:none}}
+@keyframes erloeschen{0%{opacity:1}30%{opacity:0}55%{opacity:1}80%,to{opacity:0}}
+@keyframes ausblenden{from{opacity:1}to{opacity:0}}
+@keyframes einsetzen{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+@keyframes tropfen{0%{transform:translateY(-2px);opacity:0}30%{opacity:1}70%{transform:translateY(1.5px);opacity:1}to{transform:none;opacity:1}}
+@keyframes abregnen{from{opacity:1;transform:none}to{opacity:0;transform:translateY(5px)}}
+@keyframes von-gewitter{from{transform:translateY(-1px)}to{transform:none}}
+@keyframes von-regen{from{transform:translateY(-3px)}to{transform:none}}
+@keyframes von-wolke{from{transform:scale(1.1628) translate(-2.9px,-4.5px);stroke-width:1.505px}to{transform:none}}
+@keyframes aufgehen{from{opacity:0;transform:translate(4px,7px)}to{opacity:1;transform:none}}
+@keyframes abziehen{0%{opacity:1;transform:none}60%{opacity:1}to{opacity:0;transform:translate(13px,4px)}}
+@keyframes von-heiter{from{transform:translate(-4px,-3px) scale(.71);stroke-width:2.46px;fill-opacity:0}to{transform:none}}
+@keyframes laenge{from{stroke-dasharray:.41 2}}
+@keyframes einblenden{from{opacity:0}}
+@keyframes farbe{from{color:var(--von)}}
+@keyframes puls{50%{stroke-dasharray:1 2}}
 
 /* Verlauf unter „Ich“ */
 .v-stimmung{--v:#2a78d6}.v-kcal{--v:#eb6834}.v-wirkung{--v:#1baf7a}.v-gewicht{--v:var(--ink)}
