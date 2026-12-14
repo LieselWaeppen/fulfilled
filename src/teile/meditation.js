@@ -81,6 +81,8 @@ export function takt(c) {
   const leinwand = document.getElementById('atem');
   if (leinwand) atemStart(leinwand, Number(leinwand.dataset.seit));
   const tick = () => {
+    // Die Ansicht wurde verlassen, ohne neu zu takten: Uhr, Kreis und Klang anhalten
+    if (!ui.now || ui.ansicht !== 'now') { beenden(); return; }
     if (gefuehrtLaeuft) {
       const m = finde(c.inhalte.einladung, n.meditation);
       if (m && n.teil < m.schritte.length && rest(n.teilEnde) <= 0) naechsterTeil(c);

@@ -120,14 +120,12 @@ export const actions = {
   },
   reihenfolge: ({ store }, el) => store.update((s) => { s.settings.reihenfolge = el.dataset.m; }),
   neuMischen: ({ store, toast }) => { store.update((s) => { s.settings.seed = Math.floor(Math.random() * 2 ** 31) + 1; }); toast(t('me.gemischt')); },
-  // Zum Testen: heutige Erledigungen auf gestern setzen, damit sofort die nächste Aufgabe, Lektion und Challenge-Stufe kommt
+  // Zum Testen: heutige Erledigungen auf gestern setzen, damit sofort die nächste Aufgabe und Lektion kommt
   testNaechste: ({ store, toast }) => {
     const t0 = heute(), gestern = addTage(t0, -1);
     store.update((s) => {
       for (const [k, d] of Object.entries(s.fortschritt.programm.erledigt)) if (d === t0) s.fortschritt.programm.erledigt[k] = gestern;
       for (const [k, d] of Object.entries(s.fortschritt.lektionen)) if (d === t0) s.fortschritt.lektionen[k] = gestern;
-      const a = s.fortschritt.challenges.aktiv;
-      if (a) for (const [k, d] of Object.entries(a.done)) if (d === t0) a.done[k] = gestern;
       s.lernpfad.spaeter = null;
     });
     toast(t('me.test_weiter'));

@@ -1,4 +1,4 @@
-// Ansicht "Heute": Ring, Ampel, Tagesaufgabe, Lektion, Mini-Challenge, Lernpfad (Bühne, Rückblick, Sätze),
+// Ansicht "Heute": Ring, Ampel, Tagesaufgabe, Lektion, Lernpfad (Bühne, Rückblick, Sätze),
 // Muster-Hinweis (SI-5), Willkommenshinweis (SI-1).
 
 import { neuerEintrag, mahlzeitZur } from '../teile/essen-eintragen.js';
@@ -18,7 +18,6 @@ import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { karte, satz, knopf } from '../util/ui.js';
 import { wahlHeute, wahlInhalt } from '../teile/kochwahl.js';
 import { entdeckenKarte } from '../teile/entdecken-karte.js';
-import { aktiveChallenge, challengeKarte, challengeDialog, challengeAktionen } from '../teile/challenge.js';
 import { einschubVon, einschubKarte, einschubDialog, einschubAktionen } from '../teile/einschub.js';
 import { folgeVon, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben } from '../teile/tagesaufgabe.js';
 import { beetFalte } from '../teile/beet.js';
@@ -101,7 +100,6 @@ export function render({ state, inhalte, ui = {} }) {
 
   ${abschnitt('tun')}
   ${aufgabeKarte(state, inhalte, ui, a, t0, !!angeheftet)}
-  ${challengeKarte(state, inhalte)}
   ${karte({ marke: t('home.statt_marke'), titel: t('statt.titel'), inhalt: `${satz(t('home.statt_text'))}
     ${knopf('main:nav', `${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}`, { art: 'block btn-icon mt4', daten: { v: 'stattfinden' } })}` })}
 
@@ -119,10 +117,6 @@ export function render({ state, inhalte, ui = {} }) {
 
 export function renderModal({ state, inhalte, ui }) {
   const m = ui.modal;
-  if (m.typ === 'challenge') {
-    const x = aktiveChallenge(state, inhalte, gewaehlt(ui));
-    return x ? challengeDialog(x) : '';
-  }
   if (m.typ === 'einschub') {
     const e = einschubVon(inhalte, m.id);
     return e ? einschubDialog(state, e) : '';
@@ -136,7 +130,6 @@ export function renderModal({ state, inhalte, ui }) {
 }
 
 export const actions = {
-  ...challengeAktionen,
   ...einschubAktionen,
   ...aufgabenAktionen,
   ...tagAktionen,
