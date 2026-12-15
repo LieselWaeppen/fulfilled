@@ -6,7 +6,7 @@ import { esc, pille } from '../util/html.js';
 import { heute, kurzesDatum } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { seitenkopf } from '../util/ui.js';
-import { rundeVon, rundeBis, istOffen, bewerbungen, gastDer, STIMMEN } from '../rules/wg.js';
+import { rundeVon, rundeBis, istOffen, bewerbungen, gastDer, zutatenDer, STIMMEN } from '../rules/wg.js';
 import { mitKlassiker } from '../rules/kochen.js';
 
 const jetzt = (ui) => ui.wgTag || heute();
@@ -25,7 +25,15 @@ function bewerbungsKarte(wg, r, state, ui) {
   return `<div class="card"><h2>${t('wg.beworben')}</h2>${zeilen}<button class="link" data-act="entdecken:weitere">${t('wg.weitere')}</button></div>`;
 }
 
-function gastKarten(g, state) {
+// Vorschlag für den Zettel am Sonntag: nur Anzeige, nichts wird in den Wocheneinkauf geschrieben (D-121)
+function zettelKarte(g, lebensmittel) {
+  const posten = zutatenDer(g, lebensmittel);
+  if (!posten.length) return '';
+  return `<div class="card"><h2>${t('wg.zettel')}</h2><p class="mute">${t(g.zutaten ? 'wg.zettel_text' : 'wg.zettel_text_gast')}</p>
+    ${posten.map((p) => `<div class="s-listenzeile">${esc(p.name.split(',')[0])}</div>`).join('')}</div>`;
+}
+
+function gastKarten(g, state, lebensmittel) {
   const wahl = wahlHeute(state);
   const gerichte = g.gerichte.map((x) => {
     const gewaehlt = wahl?.name === x.name;
@@ -40,6 +48,7 @@ function gastKarten(g, state) {
       ${g.hinweis ? `<p class="mute">${t('wg.achtung')} ${esc(g.hinweis)}</p>` : ''}<p class="mute">${t('wg.hinweise_luecken')}</p></div>
     <div class="card"><h2>${t('wg.was_kochen')}</h2>${gerichte}
       ${g.tausch ? `<p class="mute">${t('wg.tausch')} ${esc(g.tausch)}</p>` : ''}</div>
+    ${zettelKarte(g, lebensmittel)}
     <div class="card"><h2>${t('wg.frage')}</h2><p>${esc(g.frage)}</p></div>
     <div class="card"><h2>${t('wg.versammlung')}</h2><div class="row wrap">${STIMMEN.map((s) => pille('entdecken:stimme', { name: g.gast, s }, t('wg.stimme.' + s), stimme === s)).join('')}</div>
       ${stimme ? `<p class="mute" role="status">${t('wg.echo.' + stimme)}</p>` : ''}</div>`;
@@ -53,7 +62,7 @@ export function render({ state, inhalte, ui }) {
   return `${seitenkopf(t(offen ? 'wg.titel_offen' : 'wg.titel'), { symbol: 'sofa', inhalt: `
       <p class="mute">${t(offen ? 'wg.text_offen' : 'wg.text')}</p><div class="mute">${t('wg.bis', { datum: kurzesDatum(rundeBis(wg, r)) })}</div>` })}
     ${offen ? bewerbungsKarte(wg, r, state, ui) : ''}
-    ${g ? gastKarten(g, state) : ''}
+    ${g ? gastKarten(g, state, inhalte.lebensmittel || []) : ''}
     <div class="card"><h2>${t('wg.wer_wohnt')}</h2>${bewohner || `<div class="mute">${t('wg.noch_niemand')}</div>`}</div>
     <p class="mute">${t('wg.b12')}</p>`;
 }

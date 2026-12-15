@@ -54,7 +54,7 @@ export function defaultState() {
     eigeneLebensmittel: [],
     planer: { form: 'vegan', ausgeschlossen: [], saison: true, aktuell: null }, // Wocheneinkauf-Planer
     kochen: { klassiker: [], heute: null }, // „Was kochen wir?“: [ { id, name } ], { datum, name, beilage }
-    wg: { einzug: {}, stimmen: {}, heute: null }, // „Entdecken“: { '<runde>': gast }, { gast: 'bleibt' | 'besuch' | 'aus' }, { datum, name, beilage }
+    wg: { einzug: {}, stimmen: {}, heute: null, haken: {} }, // „Entdecken“: { '<runde>': gast }, { gast: 'bleibt' | 'besuch' | 'aus' }, { datum, name, beilage }, { '<runde>': [abgehakter Posten der WG-Rubrik im Wocheneinkauf, der nicht im Plan steht] }
   };
 }
 
@@ -92,7 +92,8 @@ export function migrate(daten) {
       klassiker: Array.isArray(daten.kochen?.klassiker) ? daten.kochen.klassiker : [],
       heute: daten.kochen?.heute ?? null,
     },
-    wg: { einzug: { ...(daten.wg?.einzug || {}) }, stimmen: { ...(daten.wg?.stimmen || {}) }, heute: daten.wg?.heute ?? null },
+    wg: { einzug: { ...(daten.wg?.einzug || {}) }, stimmen: { ...(daten.wg?.stimmen || {}) }, heute: daten.wg?.heute ?? null,
+      haken: Object.fromEntries(Object.entries(daten.wg?.haken || {}).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.filter((x) => typeof x === 'string')])) },
     stattfinden: { funde: Array.isArray(daten.stattfinden?.funde) ? daten.stattfinden.funde : [] },
     hinweise: { ...basis.hinweise, ...(daten.hinweise || {}) },
     schemaVersion: SCHEMA_VERSION,

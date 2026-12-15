@@ -11,6 +11,8 @@ import { handelsmenge, grammText } from '../rules/einkauf.js';
 import { MONATE, hatSaisonJetzt, monatVon } from '../rules/saison.js';
 import { heute } from '../util/date.js';
 import { normal } from '../util/text.js';
+import { rundeVon, gastDer, zutatenDer } from '../rules/wg.js';
+import { pflanzenId } from '../rules/wochenblick.js';
 
 const REIHENFOLGE = ['gemuese', 'obst', 'getreide', 'huelsen', 'fleisch', 'fisch', 'ei', 'milch', 'nuesse', 'getraenke', 'fette', 'suesses', 'fertig'];
 
@@ -20,9 +22,31 @@ function suchTreffer(state, inhalte, q) {
   return inhalte.lebensmittel.filter((f) => f.naehrstoffe && (normal(f.name).includes(n) || (f.synonyme || []).some((s) => normal(s).includes(n))) && !state.planer.ausgeschlossen.includes(f.id)).slice(0, 8);
 }
 
-/** Die Einkaufsliste des Wochenplans, nach Gruppe geordnet. */
-function liste(state, nach) {
-  const posten = (state.planer.aktuell?.einkauf || []).filter((e) => nach.get(e.id)).map((e) => ({ kat: nach.get(e.id).kategorie, name: nach.get(e.id).name, e }));
+/**
+ * Vorschläge der WG: Zutaten des Gasts dieser Woche, ohne Ausgeschlossenes. Was schon im Wochenplan steht (auch in anderer Form,
+ * z. B. roh oder gekocht), gehört nur hierher und fehlt in den Gruppen darunter; was nicht im Plan steht, hat keine Menge.
+ * Gespeichert wird nichts (D-121), abgehakt wird nur, was im Plan steht.
+ */
+export function wgVorschlag(state, inhalte, tag = heute()) {
+  if (!inhalte.wg) return null;
+  const wg = inhalte.wg, r = rundeVon(wg, tag), gast = gastDer(wg, r, state.wg.einzug);
+  if (!gast) return null;
+  const aus = new Set(state.planer.ausgeschlossen.map(pflanzenId));
+  const nach = new Map(inhalte.lebensmittel.map((f) => [f.id, f]));
+  const posten = zutatenDer(gast, inhalte.lebensmittel).filter((p) => !(p.id && aus.has(pflanzenId(p.id))));
+  const plan = (state.planer.aktuell?.einkauf || []).filter((e) => nach.get(e.id));
+  const ids = new Set(posten.filter((p) => p.id).map((p) => pflanzenId(p.id)));
+  const imPlan = plan.filter((e) => ids.has(pflanzenId(e.id)));
+  const gedeckt = new Set(imPlan.map((e) => pflanzenId(e.id)));
+  const ohnePlan = posten.filter((p) => !(p.id && gedeckt.has(pflanzenId(p.id))));
+  const haken = new Set(state.wg.haken?.[r] || []);
+  return posten.length ? { gast: gast.gast, r, imPlan, ohnePlan: ohnePlan.map((p) => p.name.split(',')[0]).map((name) => ({ name, erledigt: haken.has(name) })) } : null;
+}
+
+/** Die Einkaufsliste des Wochenplans, nach Gruppe geordnet; ohne das, was die WG-Rubrik oben schon zeigt. */
+function liste(state, nach, wgv) {
+  const doppelt = wgv ? new Set(wgv.imPlan.map((e) => e.id)) : new Set();
+  const posten = (state.planer.aktuell?.einkauf || []).filter((e) => nach.get(e.id) && !doppelt.has(e.id)).map((e) => ({ kat: nach.get(e.id).kategorie, name: nach.get(e.id).name, e }));
   return REIHENFOLGE.map((kat) => ({ kat, posten: posten.filter((x) => x.kat === kat).sort((a, b) => a.name.localeCompare(b.name, 'de')) })).filter((g) => g.posten.length);
 }
 
@@ -33,9 +57,17 @@ function zeile(x, nach, A) {
     <div class="grow" style="${x.e.erledigt ? 'opacity:.5;text-decoration:line-through' : ''}"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="m0 tag">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: x.e.portionen, portion: esc(p.label) })}</div></div></div>`;
 }
 
-function listeKarte(nach, A, ui, gruppen) {
+function wgRubrik(wgv, nach, A, zu) {
+  if (!wgv) return '';
+  const offen = !zu.has('wg'), posten = wgv.imPlan.map((e) => ({ e })), erledigt = posten.filter((x) => x.e.erledigt).length + wgv.ohnePlan.filter((x) => x.erledigt).length;
+  const ohne = wgv.ohnePlan.map((x) => `<div class="entry"><button class="tick ${x.erledigt ? 'on' : ''}" data-act="plan:wghaken" data-r="${wgv.r}" data-n="${esc(x.name)}" aria-pressed="${x.erledigt}" aria-label="${esc(x.name)}">${x.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
+    <div class="grow" style="${x.erledigt ? 'opacity:.5;text-decoration:line-through' : ''}"><b>${esc(x.name)}</b></div></div>`).join('');
+  return `<button class="mt12 s-links ghost block row sp" data-act="plan:gruppe" data-k="wg" aria-expanded="${offen}"><b>${t('plan.wg', { gast: esc(wgv.gast) })}</b><span class="mute">${erledigt} / ${posten.length + wgv.ohnePlan.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A)).join('') + ohne : ''}`;
+}
+
+function listeKarte(nach, A, ui, gruppen, wgv) {
   const zu = new Set(ui.planZu || []);
-  const html = gruppen.map(({ kat, posten }) => {
+  const html = wgRubrik(wgv, nach, A, zu) + gruppen.map(({ kat, posten }) => {
     const offen = !zu.has(kat), erledigt = posten.filter((x) => x.e.erledigt).length;
     return `<button class="mt12 s-links ghost block row sp" data-act="plan:gruppe" data-k="${kat}" aria-expanded="${offen}"><b>${t('kat.' + kat)}</b><span class="mute">${erledigt} / ${posten.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A)).join('') : ''}`;
   }).join('');
@@ -57,8 +89,8 @@ export function render({ state, inhalte, ui }) {
     ${P.ausgeschlossen.length ? `<div class="mt6 mute">${t('plan.ausgeschlossen')}</div><div>${P.ausgeschlossen.map((id) => pille('plan:wieder', { id }, esc(nach.get(id)?.name ?? id) + ' ' + icon('kreuz', { groesse: 14, klasse: 'nackt' }), true)).join('')}</div>` : ''}
     <button class="mt12 block" data-act="plan:planen">${A ? t('plan.neu') : t('plan.planen')}</button>
     <div class="mt8 mute">${t('plan.hinweis')}</div>` });
-  const gruppenListe = liste(state, nach);
-  const listenKarte = gruppenListe.length ? listeKarte(nach, A, ui, gruppenListe) : '';
+  const wgv = wgVorschlag(state, inhalte, ui.wgTag || heute()), gruppenListe = liste(state, nach, wgv);
+  const listenKarte = gruppenListe.length || wgv ? listeKarte(nach, A, ui, gruppenListe, wgv) : '';
   return kopf + listenKarte; // Ergebnis (Nährstoffe) und Tagesansicht sind ausgeblendet (D-120); der Plan rechnet sie weiter mit
 }
 
@@ -66,16 +98,19 @@ export function renderModal() { return ''; }
 
 function listeAlsText(state, inhalte) {
   const nach = new Map(inhalte.lebensmittel.map((f) => [f.id, f]));
-  return liste(state, nach).map(({ kat, posten }) => {
-    const zeilen = posten.filter((x) => !x.e.erledigt).map((x) => { const f = nach.get(x.e.id); return `- ${f.name}: ${handelsmenge(f, x.e.portionen * f.portionen[0].menge).text}`; });
+  const wgv = wgVorschlag(state, inhalte);
+  const zeile = (x) => { const f = nach.get(x.e.id); return `- ${f.name}: ${handelsmenge(f, x.e.portionen * f.portionen[0].menge).text}`; };
+  const wgZeilen = wgv ? [...wgv.imPlan.filter((e) => !e.erledigt).map((e) => zeile({ e })), ...wgv.ohnePlan.filter((x) => !x.erledigt).map((x) => `- ${x.name}`)] : [];
+  return [wgZeilen.length ? `${t('plan.wg', { gast: wgv.gast })}\n${wgZeilen.join('\n')}` : '', ...liste(state, nach, wgv).map(({ kat, posten }) => {
+    const zeilen = posten.filter((x) => !x.e.erledigt).map(zeile);
     return zeilen.length ? `${t('kat.' + kat)}\n${zeilen.join('\n')}` : '';
-  }).filter(Boolean).join('\n\n');
+  })].filter(Boolean).join('\n\n');
 }
 
 export const actions = {
   saison: ({ store }) => store.update((s) => { s.planer.saison = s.planer.saison === false; }),
   gruppe: ({ ui, setUi }, el) => { const zu = new Set(ui.planZu || []); zu.has(el.dataset.k) ? zu.delete(el.dataset.k) : zu.add(el.dataset.k); setUi({ planZu: [...zu] }); },
-  alle: ({ setUi }, el) => setUi({ planZu: el.dataset.v === 'zu' ? [...REIHENFOLGE] : [] }),
+  alle: ({ setUi }, el) => setUi({ planZu: el.dataset.v === 'zu' ? ['wg', ...REIHENFOLGE] : [] }),
   form: ({ store }, el) => store.update((s) => { s.planer.form = el.dataset.f; }),
   aus: ({ store, ui, setUi }, el) => { store.update((s) => { s.planer.ausgeschlossen.push(el.dataset.id); }); setUi({ planSuche: '' }); },
   wieder: ({ store }, el) => store.update((s) => { s.planer.ausgeschlossen = s.planer.ausgeschlossen.filter((x) => x !== el.dataset.id); }),
@@ -88,6 +123,10 @@ export const actions = {
     });
     toast(t('plan.fertig'));
   },
+  wghaken: ({ store }, el) => store.update((s) => {
+    const liste = s.wg.haken[el.dataset.r] || [], n = el.dataset.n;
+    s.wg.haken[el.dataset.r] = liste.includes(n) ? liste.filter((x) => x !== n) : [...liste, n];
+  }),
   haken: ({ store }, el) => store.update((s) => { const e = s.planer.aktuell.einkauf.find((x) => x.id === el.dataset.id); if (e) e.erledigt = !e.erledigt; }),
   kopieren: ({ state, inhalte, toast }) => {
     const text = listeAlsText(state, inhalte);

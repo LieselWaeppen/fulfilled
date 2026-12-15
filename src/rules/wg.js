@@ -1,5 +1,5 @@
-// Die WG („Entdecken“): fünf Runden Hülsen-WG, danach alle 14 Tage vier Bewerbungen. Reine Funktionen.
-// Die Runden hängen am Kalender, damit Saisonales zur Jahreszeit passt. Es gibt kein Ende.
+// Die WG („Entdecken“): fünf Runden Hülsen-WG (je eine Woche), danach alle 14 Tage vier Bewerbungen. Reine Funktionen.
+// Die Runden hängen am Kalender, damit Saisonales zur Jahreszeit passt, und wechseln freitags. Es gibt kein Ende.
 
 import { addTage, diffTage } from '../util/date.js';
 
@@ -17,10 +17,23 @@ export function rundeVon(wg, datum) {
 
 export const istOffen = (wg, r) => r >= wg.huelsen.length;
 
-const beginn = (wg, r) => (istOffen(wg, r) ? addTage(wg.weiterAb, (r - wg.huelsen.length) * RUNDENLAENGE) : wg.huelsen[r].ab);
+export const beginn = (wg, r) => (istOffen(wg, r) ? addTage(wg.weiterAb, (r - wg.huelsen.length) * RUNDENLAENGE) : wg.huelsen[r].ab);
 
 /** Letzter Tag der Runde. */
 export const rundeBis = (wg, r) => addTage(r + 1 < wg.huelsen.length ? wg.huelsen[r + 1].ab : istOffen(wg, r) ? beginn(wg, r + 1) : wg.weiterAb, -1);
+
+/** Tage seit dem Einzug der Runde am Datum (0 = Wechseltag); die erste Runde zählt erst ab ihrem Beginn. */
+export function tageSeitWechsel(wg, datum) {
+  const r = rundeVon(wg, datum);
+  return datum < beginn(wg, r) ? null : diffTage(beginn(wg, r), datum);
+}
+
+/** Meldung „Neuer Gast“: am Wechseltag und bis zum Samstag, an dem eingekauft wird (Freitag und Samstag). */
+export const NEU_BIS_TAG = 1;
+export function neuerGast(wg, datum) {
+  const r = rundeVon(wg, datum), n = tageSeitWechsel(wg, datum);
+  return r > 0 && n !== null && n <= NEU_BIS_TAG;
+}
 
 const monatDer = (wg, r) => Number(addTage(beginn(wg, r), 6).slice(5, 7));
 const da = (monate, monat) => !monate.length || monate.includes(monat);
