@@ -1,23 +1,9 @@
-// Ansicht "Lernen": Mikro-Lektionen mit Kontrollfrage (LE-1, LE-3).
+// Lektionsdialog: Mikro-Lektionen mit Kontrollfrage (LE-1, LE-3). Geöffnet von „Heute“; die Rubrik „Lernen“ gibt es seit D-236 nicht mehr.
 
 import { t } from '../i18n/de.js';
 import { esc, sheet } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
-import { karte, knopf } from '../util/ui.js';
-
-export function render({ state, inhalte }) {
-  const fertig = inhalte.lektionen.filter((l) => state.fortschritt.lektionen[l.id]).length;
-  const kopf = karte({ inhalt: `<h2>${icon('gluehbirne', { groesse: 22 })} ${t('learn.titel')}</h2><div class="mute">${t('learn.einleitung')} ${t('learn.stand', { n: fertig, m: inhalte.lektionen.length })}</div>
-    <div class="mt10 prog"><i style="width:${(fertig / inhalte.lektionen.length) * 100}%"></i></div>
-    ${knopf('main:nav', t('weg.titel'), { art: 'ghost mt10', daten: { v: 'weg' } })}` });
-  return kopf + inhalte.lektionen.map((l) => lektionsZeile(l, state.fortschritt.lektionen[l.id])).join('');
-}
-
-// Kompakte Zeile statt Standardaufbau: 22 Lektionen sollen überfliegbar bleiben
-const lektionsZeile = (l, gelesen) => karte({ inhalt: `<div class="row umbruch">${icon(l.symbol, { groesse: 30 })}
-      <div class="grow"><h3>${esc(l.titel)}</h3><div class="mute">${gelesen ? icon('haken', { groesse: 14, klasse: 'nackt' }) + ' ' + t('learn.gelesen') : t('learn.dauer')}</div></div>
-      ${knopf('learn:oeffne', gelesen ? t('learn.wiederholen') : t('learn.start'), { art: 'ghost', daten: { id: l.id } })}</div>` });
 
 export function renderModal({ inhalte, ui }) {
   const m = ui.modal, l = inhalte.lektionen.find((x) => x.id === m.id), n = l.karten.length;
@@ -34,7 +20,6 @@ export function renderModal({ inhalte, ui }) {
 }
 
 export const actions = {
-  oeffne: ({ setUi }, el) => setUi({ modal: { von: 'learn', typ: 'lektion', id: el.dataset.id, i: 0, antwort: null } }),
   weiter: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, i: ui.modal.i + 1 } }),
   zurueck: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, i: ui.modal.i - 1 } }),
   antwort: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, antwort: +el.dataset.i } }),

@@ -27,7 +27,7 @@ import { notiere } from './util/protokoll.js';
 import { frage } from './util/frage.js';
 
 const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale, entdecken, stattfinden };
-const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['learn', 'gluehbirne', 'nav.lernen'], ['me', 'person', 'nav.ich']];
+const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['me', 'person', 'nav.ich']];
 
 const ui = { ansicht: 'home', tag: heute(), modal: null, now: null };
 let store, inhalte, toastTimer;
