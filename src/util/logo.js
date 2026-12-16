@@ -14,4 +14,10 @@ const flagge = '<svg class="flagge" viewBox="0 0 30 18" width="30" height="18" a
   + [['#000', 15], ['#784f17', 12.5], ['#5bcefa', 10], ['#f5a9b8', 7.5], ['#fff', 5]].map(([f, x]) => `<path fill="${f}" d="M0 0H${x - 5}L${x + 4} 9L${x - 5} 18H0Z"/>`).join('')
   + '</svg>';
 
-export const kopfzeile = (name, flaggeName) => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${spross}${schriftzug}</button><button type="button" class="flagge-knopf" data-act="main:vielfalt" aria-label="${flaggeName}">${flagge}</button></h1></header>`;
+// Weihnachtsfassung (24. bis 26. Dezember, D-237): statt des Sprosses ein weißer Baum mit drei Kugeln und leisem Funkeln.
+const baum = '<svg class="spross logo-baum" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">'
+  + '<path d="M15 28V32H19V28" fill="currentColor"/><path d="M17 15L7 28H27Z" fill="currentColor"/><path d="M17 8L9 20H25Z" fill="currentColor"/><path d="M17 3L11.5 12H22.5Z" fill="currentColor"/>'
+  + '<circle cx="14" cy="22" r="1.6" fill="var(--y)"/><circle cx="20.5" cy="25" r="1.6" fill="var(--r)"/><circle cx="17" cy="15" r="1.4" fill="var(--y)"/>'
+  + '<path class="funke-k" d="M28 5l.8 2.4 2.4.8-2.4.8L28 11.4l-.8-2.4-2.4-.8 2.4-.8z" fill="#fff"/><path class="funke-k z" d="M5 9l.6 1.8 1.8.6-1.8.6L5 13.8l-.6-1.8L2.6 11.4l1.8-.6z" fill="#fff"/></svg>';
+
+export const kopfzeile = (name, flaggeName, weihnacht = false) => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${weihnacht ? baum : spross}${schriftzug}</button><button type="button" class="flagge-knopf" data-act="main:vielfalt" aria-label="${flaggeName}">${flagge}</button></h1></header>`;

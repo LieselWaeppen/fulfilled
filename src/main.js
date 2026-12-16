@@ -8,7 +8,7 @@ import { createStore, localStorageAdapter, persistenzAnfragen, mitStartwerten, L
 import { ladeInhalte, ladeNachschlag } from './content.js';
 import * as sperre from './views/sperre.js';
 import { t } from './i18n/de.js';
-import { heute } from './util/date.js';
+import { heute, istWeihnachten } from './util/date.js';
 import * as home from './views/home.js';
 import * as diary from './views/diary.js';
 import * as now from './views/now.js';
@@ -64,7 +64,7 @@ export function zeichne() {
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
   document.getElementById('app').innerHTML =
-    `${kopfzeile(t('app.name'), t('vielfalt.flagge'))}${v.render(c)}${modal}`;
+    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), istWeihnachten())}${v.render(c)}${modal}`;
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');
