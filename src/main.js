@@ -64,7 +64,7 @@ export function zeichne() {
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
   document.getElementById('app').innerHTML =
-    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), istWeihnachten())}${v.render(c)}${modal}`;
+    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), istWeihnachten() || !!ui.weihnachtTest)}${v.render(c)}${modal}`;
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');

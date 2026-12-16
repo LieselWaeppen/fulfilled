@@ -73,7 +73,9 @@ export function render({ state, inhalte, ui }) {
     <div class="mt8"><button class="ghost" data-act="me:appFeedback">${t('me.feedback')}</button></div>
     <div class="mt12"><button class="danger" data-act="me:loeschen">${t('me.alles_loeschen')}</button></div></div>
   <div class="card"><h2>${t('me.test')}</h2><div class="mute">${t('me.test_text')}</div>
-    <div class="mt8 row wrap"><button class="ghost" data-act="me:testNaechste">${t('me.test_naechste')}</button></div></div>
+    <div class="mt8 row wrap"><button class="ghost" data-act="me:testNaechste">${t('me.test_naechste')}</button></div>
+    <div class="mt12 mute">${t('me.test_weihnacht_text')}</div>
+    <div class="mt8 row wrap"><button class="ghost" data-act="me:testWeihnacht" aria-pressed="${!!ui.weihnachtTest}">${t(ui.weihnachtTest ? 'me.test_weihnacht_aus' : 'me.test_weihnacht')}</button></div></div>
   <p class="s-innen mute">${t('me.kein_rat')}</p>`;
 }
 
@@ -130,6 +132,8 @@ export const actions = {
     });
     toast(t('me.test_weiter'));
   },
+  // Zum Testen: Weihnachtsfassung (Baum im Kopf) bis zum Neuladen ein- oder ausschalten, ohne etwas zu speichern
+  testWeihnacht: ({ ui, setUi }) => setUi({ weihnachtTest: !ui.weihnachtTest }),
   modus: ({ store }, el) => store.update((s) => { s.settings.modus = el.dataset.m; }),
   strategieNeu: ({ setUi }) => setUi({ modal: { von: 'me', neu: true, s: { id: 's-' + Date.now().toString(36), titel: '', typ: 'glueck', situationen: [], dauer_min: null, notiz: '', herkunft: 'eigen', favorit: false, nutzungen: [] } } }),
   strategieBearbeiten: ({ state, setUi }, el) => setUi({ modal: { von: 'me', neu: false, s: structuredClone(state.strategien.find((x) => x.id === el.dataset.id)) } }),
