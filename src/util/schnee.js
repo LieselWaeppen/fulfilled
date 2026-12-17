@@ -1,9 +1,9 @@
 // Schnee der Weihnachtsfassung (24. bis 26. Dezember, D-239). Sparsam gebaut:
-// 30 Bilder pro Sekunde, vorgezeichnete Kristalle, höchstens 90 Flocken, je Ansicht nur 20 Sekunden Schneefall pro Start.
+// 30 Bilder pro Sekunde, vorgezeichnete Kristalle, höchstens 90 Flocken, 60 Sekunden Schneefall bei jedem Wechsel der Ansicht. Die Schneehöhe wandert mit: eine neue Ansicht beginnt mit etwa so viel Schnee, wie in der letzten lag.
 // Danach liegt die Schneedecke still auf den Karten und nichts rechnet mehr. Bei „Bewegung reduzieren“ gibt es nur die Decke.
 // Nichts wird gespeichert. Der Schnee liegt über der Seite, fängt aber keine Klicks ab.
 
-const SPALTE = 4, MAXH = 7, FPS = 30, LAUFZEIT = 20, MAXFLOCKEN = 90, GROESSEN = [3.4, 4.4, 5.4, 6.4], RAND = 18;
+const SPALTE = 4, MAXH = 7, FPS = 30, LAUFZEIT = 60, MAXFLOCKEN = 90, GROESSEN = [3.4, 4.4, 5.4, 6.4], RAND = 18;
 
 /** Neue Höhen-Spalten für eine Karte dieser Breite. */
 export const neueHoehen = (breite) => new Float32Array(Math.max(1, Math.floor((breite - 2 * RAND) / SPALTE)));
@@ -14,7 +14,23 @@ export function lege(h, i, mehr) {
   for (const j of [-1, 0, 1]) if (h[i + j] !== undefined) h[i + j] = Math.min(MAXH, h[i + j] + (j === 0 ? mehr : mehr * 0.5));
 }
 
-let cv = null, aktiv = false, ansicht = '', flocken = [], glint = [], haufen = {}, gelaufen = new Set();
+/** Durchschnittliche Schneehöhe über alle Karten und Spalten einer Ansicht. */
+export function mitteHoehe(karten) {
+  let summe = 0, n = 0;
+  for (const h of karten || []) if (h) for (const v of h) { summe += v; n++; }
+  return n ? summe / n : 0;
+}
+
+/** Schneeschichten für neue Karten, ungefähr so hoch wie der Durchschnitt der letzten Ansicht, leicht wellig. */
+export function deckeAus(breiten, mittel, zufall = Math.random) {
+  return breiten.map((b) => {
+    const h = neueHoehen(b); let v = 0.7 + zufall() * 0.6;
+    for (let i = 0; i < h.length; i++) { v = Math.min(1.3, Math.max(0.3, v + (zufall() - 0.5) * 0.25)); h[i] = Math.min(MAXH, mittel * v); }
+    return h;
+  });
+}
+
+let cv = null, aktiv = false, ansicht = '', flocken = [], glint = [], haufen = {}, decke = 0;
 let schmutz = new Set(), windT = 0, lauf = 0, geweht = true, laeuft = false, t0 = 0, acc = 0, sp = null, dpr = 1, neuZ = 0, gebunden = false;
 const ruhig = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dunkel = () => document.documentElement.dataset.mode === 'dark';
@@ -135,11 +151,17 @@ function schneien() { lauf = LAUFZEIT; geweht = false; weiter(); }
 export function schneeSteuern(an, name) {
   if (typeof document === 'undefined') return;
   cv ??= document.getElementById('schnee'); if (!cv) return;
-  if (!an) { if (aktiv) { aktiv = false; cv.classList.remove('on'); flocken = []; glint = []; haufen = {}; gelaufen = new Set(); laeuft = false; } return; }
+  if (!an) { if (aktiv) { aktiv = false; cv.classList.remove('on'); flocken = []; glint = []; haufen = {}; decke = 0; laeuft = false; } return; }
   if (!gebunden) { gebunden = true; addEventListener('resize', () => { if (aktiv) { gross(); neuZeichnen(); } }); }
-  if (!aktiv) { aktiv = true; cv.classList.add('on'); gross(); }
-  if (name !== ansicht) { ansicht = name; flocken = []; glint = []; }
+  const frisch = !aktiv;
+  if (frisch) { aktiv = true; ansicht = ''; cv.classList.add('on'); gross(); }
+  const neu = frisch || name !== ansicht;
+  if (name !== ansicht) {
+    if (ansicht && haufen[ansicht]) decke = mitteHoehe(haufen[ansicht]); // die Schneehöhe wandert mit
+    ansicht = name; flocken = []; glint = [];
+    if (!haufen[name]) haufen[name] = deckeAus(alleKarten().map((el) => el.offsetWidth), ruhig() ? 3 : decke);
+  }
   pflegeDecken(true); // die Karten sind nach jedem Zeichnen neu: Schicht wieder anlegen
-  if (!gelaufen.has(name)) { gelaufen.add(name); if (ruhig()) neuZeichnen(); else schneien(); } // jede Ansicht schneit einmal je Start
+  if (neu) { if (ruhig()) neuZeichnen(); else schneien(); } // bei jedem Wechsel der Ansicht schneit es wieder
   else neuZeichnen();
 }
