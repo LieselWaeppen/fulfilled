@@ -22,6 +22,7 @@ export const PFADE = {
   sonne: '<circle class="f" cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
   windsack: '<path d="M4 3v19M2 22h4"/><path class="f" d="M4 5l5.500.9v6.200L4 13z"/><path class="f" d="M9.500 5.900l5 .8v4.600l-5 .8z"/><path class="f" d="M14.500 6.700l5.500.9v2.800l-5.500.9z"/>',
   mond: '<path class="f" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+  herunter: '<path d="M12 4v11M7.5 11l4.5 4.500 4.500-4.500"/><path d="M5 19.500h14"/>',
   spross: '<path d="M12 21V11"/><path class="f" d="M12 11C12 7 9 5 5 5c0 4 2 6 7 6z"/><path class="f" d="M12 15c0-3 2-5.5 7-5.5 0 3.500-2 5.500-7 5.500z"/>',
   berg: '<path class="f" d="M3 20l6.500-11 4 6.500 2-3L21 20z"/>',
   sofa: '<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path class="f" d="M3 14a2 2 0 0 1 4 0v1.500h10V14a2 2 0 0 1 4 0v5H3z"/><path d="M6 19v1.500M18 19v1.500"/>',

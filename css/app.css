@@ -29,6 +29,7 @@ header .logo-link{display:flex;align-items:center;gap:8px;margin:0;padding:0;bor
 @keyframes funke-k{0%,100%{opacity:.15;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.logo-baum .funke-k{animation:none;opacity:.8}}
 header .flagge-knopf{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-8px 0;padding:0;border:0;background:none;cursor:pointer}
+.install-knopf{display:flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0;padding:0 12px;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;background:none;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;width:auto}
 .flagge{display:block;border-radius:4px;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 .card{background:var(--card);border-radius:var(--rad);padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(30,60,40,.05)}
 .card h2{font-size:calc(17 * var(--u));margin:0 0 8px}.card h3{font-size:calc(15 * var(--u));margin:0 0 4px}

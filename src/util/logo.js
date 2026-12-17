@@ -1,3 +1,5 @@
+import { icon } from './icons.js';
+
 // Kopfzeile: Spross aus dem App-Symbol und Schriftzug als Umriss.
 // Kein Webfont: sieht überall gleich aus, geht offline, keine Lizenzfragen.
 
@@ -20,4 +22,5 @@ const baum = '<svg class="spross logo-baum" viewBox="0 0 34 34" width="34" heigh
   + '<circle cx="14" cy="22" r="1.6" fill="var(--y)"/><circle cx="20.5" cy="25" r="1.6" fill="var(--r)"/><circle cx="17" cy="15" r="1.4" fill="var(--y)"/>'
   + '<path class="funke-k" d="M28 5l.8 2.4 2.4.8-2.4.8L28 11.4l-.8-2.4-2.4-.8 2.4-.8z" fill="#fff"/><path class="funke-k z" d="M5 9l.6 1.8 1.8.6-1.8.6L5 13.8l-.6-1.8L2.6 11.4l1.8-.6z" fill="#fff"/></svg>';
 
-export const kopfzeile = (name, flaggeName, weihnacht = false) => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${weihnacht ? baum : spross}${schriftzug}</button><button type="button" class="flagge-knopf" data-act="main:vielfalt" aria-label="${flaggeName}">${flagge}</button></h1></header>`;
+// installName: Beschriftung des Installationsknopfs rechts (Issue #34); leer = kein Knopf (App schon installiert)
+export const kopfzeile = (name, flaggeName, weihnacht = false, installName = '') => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${weihnacht ? baum : spross}${schriftzug}</button><button type="button" class="flagge-knopf" data-act="main:vielfalt" aria-label="${flaggeName}">${flagge}</button></h1>${installName ? `<button type="button" class="install-knopf" data-act="main:installieren">${icon('herunter', { groesse: 18 })}<span>${installName}</span></button>` : ''}</header>`;

@@ -1,9 +1,9 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v134';
+const CACHE = 'fulfilled-v135';
 const DATEIEN = [
   './', 'index.html', 'favicon.ico', 'manifest.webmanifest', 'css/app.css',
   'src/main.js', 'src/config.js', 'src/content.js',
-  'src/i18n/de.js', 'src/util/date.js', 'src/util/frage.js', 'src/util/scanner.js', 'src/util/html.js', 'src/util/ui.js', 'src/util/protokoll.js', 'src/util/icons.js', 'src/util/logo.js', 'src/util/schnee.js', 'src/teile/weihnachten.js',
+  'src/i18n/de.js', 'src/util/date.js', 'src/util/frage.js', 'src/util/installieren.js', 'src/util/scanner.js', 'src/util/html.js', 'src/util/ui.js', 'src/util/protokoll.js', 'src/util/icons.js', 'src/util/logo.js', 'src/util/schnee.js', 'src/teile/weihnachten.js',
   'src/rules/ampel.js', 'src/rules/bls.js', 'src/rules/budget.js', 'src/rules/hinweise.js', 'src/rules/programm.js', 'src/rules/app-feedback.js',
   'src/rules/zufall.js', 'src/rules/eintrag.js', 'src/rules/gewichtsindex.js', 'src/rules/naehrstoffe.js', 'src/rules/hunger.js', 'src/rules/planer.js', 'src/rules/einkauf.js', 'src/rules/saison.js', 'src/rules/offsuche.js', 'src/rules/lektion.js', 'src/rules/lernpfad.js', 'src/rules/kochen.js', 'src/rules/wg.js', 'src/rules/haeufig.js', 'src/rules/darm.js', 'src/rules/wochenblick.js', 'src/rules/naehrbeet.js', 'src/rules/schaetzung.js', 'src/rules/stattfinden.js', 'src/util/medien.js', 'src/views/stattfinden.js',
   'src/store/store.js', 'src/store/medien-sicherung.js', 'src/teile/sicherung.js', 'src/util/text.js', 'src/rules/neuer-start.js', 'src/rules/planer-masse.js', 'src/rules/planer-packungen.js', 'src/store/schema.js', 'src/teile/beet.js', 'src/teile/einladung.js', 'src/teile/einschub.js', 'src/teile/entdecken-karte.js', 'src/teile/essen-aendern.js', 'src/teile/essen-eintragen.js', 'src/teile/essen-suche.js', 'src/teile/kochwahl.js', 'src/teile/ritual.js', 'src/teile/tagesaufgabe.js', 'src/teile/tag.js', 'src/teile/verlauf.js', 'src/teile/verantwortung.js', 'src/teile/meditation.js', 'src/util/klang.js', 'src/util/atemkreis.js', 'src/rules/verlauf.js', 'src/teile/nachtragen.js', 'src/util/tageswechsel.js',
