@@ -9,6 +9,9 @@ export const heute = () => iso(new Date());
 
 /** Weihnachtsfassung: 24. bis 26. Dezember, jedes Jahr. */
 export const istWeihnachten = (tag = heute()) => /^\d{4}-12-2[456]$/.test(tag);
+
+/** Weihnachtsfassung aktiv: an den drei Tagen oder durch den Testschalter in „Ich“ (bis zum Neuladen). */
+export const weihnachtsfassung = (ui = {}) => istWeihnachten() || !!ui.weihnachtTest;
 export const parse = (s) => new Date(s + 'T12:00:00');
 
 export function addTage(s, n) {

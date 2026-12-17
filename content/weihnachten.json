@@ -1,0 +1,75 @@
+{
+  "_hinweis": "Weihnachtsfassung, 24. bis 26. Dezember (D-237, D-239). Eigene Texte: Satire auf Situationen und Rituale, nie auf Körper, Gewicht oder Menschen. Gilt dieselbe Sperrliste wie überall.",
+  "wetter": {
+    "namen": ["Familiengewitter", "Regen", "wolkig", "heiter", "festlich"],
+    "saetze": [
+      "Blitz und Donner sind kein Urteil über dich. Es ist Wetter.",
+      "Regen darf. Drinnen ist es warm.",
+      "Wolkig ist ein vollwertiges Wetter.",
+      "Gut. Schreib dir das nicht als Auftrag auf.",
+      "Lichterkette an, Laune auch."
+    ]
+  },
+  "aufgabe": {
+    "marke": "Weihnachten",
+    "titel": "Auszeit nehmen",
+    "text": "Wenn alle gleichzeitig reden, geh in die Küche und gieß dir eine Tasse Weihnachtstee ein. Das ist keine Flucht, das ist Hauswirtschaft. Dauer: zwei Minuten, Publikum optional.",
+    "knopf": "Das probier ich",
+    "gemerkt": "Notiert. Kein Haken, kein Punkt, kein Applaus."
+  },
+  "gelegenheiten": {
+    "titel": "Schöne Gelegenheiten",
+    "knopf": "Da war ich",
+    "gemerkt": "Da warst du. Ohne Zähler.",
+    "eintraege": [
+      { "id": "ofen", "titel": "Der Ofen, der die Küche warm riecht", "text": "Stell dich zwei Minuten dazu. Mehr ist nicht vorgesehen." },
+      { "id": "schreiben", "titel": "Jemandem schreiben, der heute allein ist", "text": "Ein Satz reicht. „Ich hab an dich gedacht“ ist vollständig." },
+      { "id": "dunkel", "titel": "Raus, wenn es dunkel ist und die Fenster leuchten", "text": "Eine Runde um den Block, die Schuhe müssen nicht gebunden aussehen." },
+      { "id": "teig", "titel": "Etwas backen, bei dem man dreckige Hände bekommt", "text": "Teig ist freundlich zu allen, die ihn kneten." }
+    ]
+  },
+  "beides": {
+    "titel": "Beides stimmt",
+    "text": "Spannungen, die im Raum stehen. Tippen zeigt, wie beides Platz hat.",
+    "knopf": "Beides darf stimmen",
+    "paare": [
+      { "a": "Harmonie", "b": "ehrlich sein", "text": "Du kannst freundlich bleiben und trotzdem einen Satz weniger erklären. Beides geht in einem Atemzug." },
+      { "a": "noch ein Stück", "b": "satt sein", "text": "Lust und satt passen in denselben Menschen. Wer zuerst spricht, darf entscheiden, und du darfst es dir anders überlegen." },
+      { "a": "dazugehören", "b": "allein sein wollen", "text": "Ein Gang zur Spüle ist Dazugehören mit Fluchtweg. Niemand nimmt es dir übel, dass du Geschirr schön findest." },
+      { "a": "Tradition", "b": "dein Rezept", "text": "Der Kartoffelsalat bleibt, wie er immer war, und der Rotkohl steht trotzdem auf dem Tisch. Niemand muss gewinnen." },
+      { "a": "Geschenke-Stress", "b": "Ruhe", "text": "Eine Sache weniger ist keine Pflichtverletzung. Das Papier ist ohnehin nach vier Sekunden Müll." }
+    ]
+  },
+  "einschuebe": [
+    {
+      "id": "teller",
+      "name": "Jemand kommentiert meinen Teller",
+      "unter": "Am Tisch fällt ein Satz über dein Essen.",
+      "teile": [
+        { "wann": "Jetzt", "text": "Raus ohne Worte: Wasser holen, Balkon, Handy. Such dir einen davon aus. Der Teller bleibt, wo er ist." },
+        { "wann": "Danach", "text": "Setz dich hin, Schultern runter, eine Hand um etwas Warmes. Das ist deine Runde, nicht die der anderen." },
+        { "wann": "Später, wenn du magst", "text": "Ein Stichwort wie im Wetterbericht: Tisch, Gegenwind. Keine Schuldigen, keine Verhandlung." }
+      ]
+    },
+    {
+      "id": "dose",
+      "name": "Die Plätzchendose steht offen",
+      "unter": "Die Dose steht da und sieht zu.",
+      "teile": [
+        { "wann": "Jetzt", "text": "Stell einen Wecker auf vier Minuten und sieh nach, wohin die Welle geht. Die Dose wartet, sie ist geduldig." },
+        { "wann": "Danach", "text": "Was wäre schön? Ein Plätzchen, langsam, im Sitzen, mit Tee? Oder gar keins und frische Luft? Beides ist ein Weg." },
+        { "wann": "Wenn du magst", "text": "Plätzchen sind nach dem Wecker immer noch Plätzchen. Du auch." }
+      ]
+    },
+    {
+      "id": "viele",
+      "name": "Alle sind zu viel, ich auch",
+      "unter": "Zu viele Menschen, zu viele Stimmen, zu wenig Platz.",
+      "teile": [
+        { "wann": "Jetzt", "text": "Das Bad ist die nächsten elf Minuten dein Büro. Besprechung mit dir selbst, Tagesordnung offen." },
+        { "wann": "Dann", "text": "Frag jemanden, der auch gerade zu viel hat, ob ihr zusammen den Müll rausbringt." },
+        { "wann": "Wenn du magst", "text": "Ein Moment am Fenster, dunkle Straße, ein Nachbar mit Lichterkette. Mehr braucht es nicht." }
+      ]
+    }
+  ]
+}

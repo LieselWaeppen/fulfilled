@@ -9,12 +9,13 @@ import { karte, begleitung, begleitAktionen } from '../teile/verantwortung.js';
 import { CONFIG } from '../config.js';
 import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
-import { heute } from '../util/date.js';
+import { heute, weihnachtsfassung } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { wecken } from '../util/klang.js';
 import { stufe } from '../rules/wochenblick.js';
 import { stufe1, stufe2, stufe3 } from '../rules/hunger.js';
 import { tagesSumme, luecken, foodsNachId } from '../rules/naehrstoffe.js';
+import { beidesStimmt, beidesAktionen } from '../teile/weihnachten.js';
 import { einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBand } from '../teile/einladung.js';
 
 const neu = () => ({ schritt: 'start', situation: null, hunger: 5, gefuehl: null, energie: null, wichtig: null, wichtigText: '', wahl: null, strategieId: null, timerEnde: null, wirkung: null, ausrutscherText: '', phase: null });
@@ -88,10 +89,11 @@ export function render({ state, inhalte, ui }) {
     inhalt = `<h2>${esc(text)}</h2>${n.wirkung === 'gleich' || n.wirkung === 'staerker' ? `<div class="quote">${t('now.nochmal_text')}</div><button class="ghost block" data-act="now:nochmal">${t('now.nochmal')}</button>` : ''}
       <div class="mt12 row wrap"><button class="grow" data-act="now:merken">${t('now.merken')}</button><button class="ghost grow" data-act="now:fertig">${t('now.schliessen')}</button></div>`;
   }
-  const start = n.schritt === 'start';
+  const start = n.schritt === 'start', weih = weihnachtsfassung(ui);
   // „Gerade jetzt“ steht oben, die Einladung folgt darunter
   return (start ? karte(inhalte.verantwortung) : '') + `<div class="card">${inhalt}</div>` + (start && arten.length ? einladung(arten) : '')
-    + (start && inhalte.einschuebe?.length ? einschubAngebot(inhalte.einschuebe, state.einschub?.id) : '');
+    + (start && inhalte.einschuebe?.length ? einschubAngebot([...inhalte.einschuebe, ...(weih ? inhalte.weihnachten?.einschuebe || [] : [])], state.einschub?.id) : '')
+    + (start && weih ? beidesStimmt(inhalte, ui) : '');
 }
 
 /** Über die Navigation geöffnet beginnt „Jetzt“ von vorn. */
@@ -99,6 +101,7 @@ export const beimOeffnen = (ui) => { ui.now = null; };
 export const beimNavigieren = () => beenden();
 
 export const actions = {
+  ...beidesAktionen,
   einladen: ({ ui, setUi }, el) => { setUi({ now: { ...(ui.now || neu()), einladung: el.dataset.id, angebot: 0 } }); window.scrollTo(0, 0); },
   anderes_angebot: ({ ui, setUi }) => setUi({ now: { ...ui.now, angebot: (ui.now.angebot || 0) + 1 } }),
   ablehnen: ({ ui, setUi }) => setUi({ now: { ...ui.now, einladung: null } }),

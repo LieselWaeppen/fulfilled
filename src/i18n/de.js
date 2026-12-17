@@ -278,7 +278,7 @@ const DE = {
   'me.reihenfolge.zufall': 'Zufall', 'me.reihenfolge.fest': 'Fest', 'me.neu_mischen': 'Neu mischen', 'me.gemischt': 'Neu gemischt',
   'me.test': 'Zum Testen', 'me.test_text': 'Setzt die heutigen Erledigungen auf gestern, damit sofort die nächste Aufgabe und Lektion kommt.',
   'me.test_naechste': 'Nächste Aufgabe', 'me.test_weiter': 'Weiter zur nächsten',
-  'me.test_weihnacht': 'Weihnachtsfassung ansehen', 'me.test_weihnacht_aus': 'Weihnachtsfassung beenden', 'me.test_weihnacht_text': 'Zeigt den Baum in der Kopfzeile, auch außerhalb des 24. bis 26. Dezember, bis zum Neuladen. Es wird nichts gespeichert.',
+  'me.test_weihnacht': 'Weihnachtsfassung ansehen', 'me.test_weihnacht_aus': 'Weihnachtsfassung beenden', 'me.test_weihnacht_text': 'Zeigt die ganze Weihnachtsfassung (Baum, Schnee, Wetter, Karten), auch außerhalb des 24. bis 26. Dezember, bis zum Neuladen. Es wird nichts gespeichert.',
   'me.groesse': 'Körpergröße in cm (nur für die Regel zur Warnschwelle, wird nicht angezeigt)', 'me.groesse_ungueltig': 'Bitte eine Größe zwischen 100 und 240 cm angeben.',
   'me.ohne_schwelle': 'Für dich gilt beim Budget derzeit keine Warnschwelle, so wie du es festgelegt hast.',
   'me.s_titel': 'Titel', 'me.s_typ': 'Art', 'me.s_dauer': 'Dauer in Minuten (optional)', 'me.s_situationen': 'Wann passt das?',

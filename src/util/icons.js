@@ -80,6 +80,8 @@ export const PFADE = {
   teekanne: '<path class="f" d="M6 10h10v5a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z"/><path d="M16 11c3-1 4 0 4 1.5S19 16 15.5 16M6 14L3 9M9 10c0-2 4-2 4 0M11 6v2"/>',
   teetasse: '<path class="f" d="M4 10h16a8 8 0 0 1-16 0z"/><path d="M6 21h12M9 3c-1 1.5 1 2.5 0 4M14 3c-1 1.5 1 2.5 0 4"/>',
   krone: '<path class="f" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/><path d="M5.5 16h13"/>',
+  // Weihnachtsfassung: leeres Wetter statt Windsack
+  schneemann: '<circle class="f" cx="12" cy="17" r="5"/><circle class="f" cx="12" cy="9.2" r="3.3"/><path d="M8.6 6.6h6.8M10 6.6V3.6h4v3"/><path d="M7.3 15.2L3.8 13.2M16.7 15.2l3.5-2"/><path d="M11 9v.1M13 9v.1M12 15.2v.1M12 18v.1"/>',
   wuerfel: '<rect class="f" x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5v.1M15.5 8.5v.1M12 12v.1M8.5 15.5v.1M15.5 15.5v.1"/>',
 };
 

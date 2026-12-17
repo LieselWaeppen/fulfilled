@@ -6,7 +6,7 @@ import { heute } from '../util/date.js';
 import { karte, knopf } from '../util/ui.js';
 
 // Einschübe (docs/13): Einstieg unter „Jetzt“ (now.js); angeheftet stehen sie oben auf „Heute“.
-export const einschubVon = (inhalte, id) => inhalte.einschuebe?.find((e) => e.id === id);
+export const einschubVon = (inhalte, id) => inhalte.einschuebe?.find((e) => e.id === id) ?? inhalte.weihnachten?.einschuebe?.find((e) => e.id === id);
 
 export function einschubKarte(state, inhalte) {
   const e = einschubVon(inhalte, state.einschub?.id);

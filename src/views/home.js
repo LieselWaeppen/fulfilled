@@ -6,7 +6,7 @@ import { CONFIG } from '../config.js';
 import { t } from '../i18n/de.js';
 import { esc, ampelBalken, legende, ring } from '../util/html.js';
 import { verteilung } from '../rules/ampel.js';
-import { heute } from '../util/date.js';
+import { weihnachtsfassung, heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { aufgabeHeute } from '../rules/programm.js';
 import { lektionHeute as waehleLektion } from '../rules/lektion.js';
@@ -22,6 +22,7 @@ import { einschubVon, einschubKarte, einschubDialog, einschubAktionen } from '..
 import { folgeVon, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben } from '../teile/tagesaufgabe.js';
 import { beetFalte } from '../teile/beet.js';
 import { tagKarte, tagAktionen, tagEingaben } from '../teile/tag.js';
+import { weihnachtsAufgabe, gelegenheiten, weihnachtsAktionen } from '../teile/weihnachten.js';
 import { frueherTag, nachtragenAktionen } from '../teile/nachtragen.js';
 import { tageswechsel, blaettern, gewaehlt } from '../util/tageswechsel.js';
 
@@ -89,6 +90,7 @@ export function render({ state, inhalte, ui = {} }) {
   const gruss = stunde < 11 ? t('home.morgen') : stunde < 18 ? t('home.tag') : t('home.abend');
 
   const angeheftet = einschubVon(inhalte, state.einschub?.id);
+  const weih = weihnachtsfassung(ui);
 
   return `${wechsel}${hinweisKarte(state)}
   ${einschubKarte(state, inhalte)}
@@ -96,12 +98,14 @@ export function render({ state, inhalte, ui = {} }) {
     <div class="grow"><h2>${gruss}</h2><div class="mute">${t('home.neuanfang')}${liste.length ? '' : ' ' + t('home.noch_nichts')}</div>
     <div class="mt10">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
     <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button>` })}
-  ${tagKarte(state, ui)}
+  ${tagKarte(state, ui, undefined, weih ? inhalte.weihnachten?.wetter : null)}
 
   ${abschnitt('tun')}
   ${aufgabeKarte(state, inhalte, ui, a, t0, !!angeheftet)}
+  ${weih ? weihnachtsAufgabe(inhalte, ui) : ''}
   ${karte({ marke: t('home.statt_marke'), titel: t('statt.titel'), inhalt: `${satz(t('home.statt_text'))}
     ${knopf('main:nav', `${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}`, { art: 'block btn-icon mt4', daten: { v: 'stattfinden' } })}` })}
+  ${weih ? gelegenheiten(inhalte, ui) : ''}
 
   ${abschnitt('essen')}
   ${kochBlock(state)}
@@ -131,6 +135,7 @@ export function renderModal({ state, inhalte, ui }) {
 
 export const actions = {
   ...einschubAktionen,
+  ...weihnachtsAktionen,
   ...aufgabenAktionen,
   ...tagAktionen,
   ...nachtragenAktionen,
