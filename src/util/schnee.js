@@ -15,7 +15,7 @@ export function lege(h, i, mehr) {
 }
 
 let cv = null, aktiv = false, ansicht = '', flocken = [], glint = [], haufen = {}, gelaufen = new Set();
-let windT = 0, lauf = 0, geweht = true, laeuft = false, t0 = 0, acc = 0, sp = null, dpr = 1, neuZ = 0, gebunden = false;
+let schmutz = new Set(), windT = 0, lauf = 0, geweht = true, laeuft = false, t0 = 0, acc = 0, sp = null, dpr = 1, neuZ = 0, gebunden = false;
 const ruhig = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dunkel = () => document.documentElement.dataset.mode === 'dark';
 
@@ -53,7 +53,7 @@ function schritt(dt, ks) {
     if (flocken.length < MAXFLOCKEN && Math.random() < dt * 16) flocken.push(flocke(Math.random() * innerWidth, -6));
     for (const k of ks) if (flocken.length < MAXFLOCKEN + 40 && Math.random() < dt * k.r.width / 40) flocken.push(flocke(k.r.left + RAND + Math.random() * (k.r.width - 2 * RAND), k.r.top - 10, { eig: k.i }));
     if (lauf < 6 && !geweht) { geweht = true; windstoss(); }
-    if (Math.random() < dt * 3.5 && ks.length) { const k = ks[Math.floor(Math.random() * ks.length)], h = spalten(k), i = Math.floor(Math.random() * h.length); if (h[i] > 0.8) glint.push({ x: k.r.left + RAND + i * SPALTE, y: k.r.top - h[i], s: 3 + Math.random() * 3.5, age: 0, life: 0.7 + Math.random() * 0.6 }); }
+    if (Math.random() < dt * 3.5 && ks.length) { const k = ks[Math.floor(Math.random() * ks.length)], h = spalten(k), i = Math.floor(Math.random() * h.length); if (h[i] > 0.8) glint.push({ i: k.i, dx: i * SPALTE, hoch: h[i], s: 3 + Math.random() * 3.5, age: 0, life: 0.7 + Math.random() * 0.6 }); }
   }
   for (const g of glint) g.age += dt; glint = glint.filter((g) => g.age < g.life);
   let w = 0; const DAUER = 4;
@@ -68,13 +68,13 @@ function schritt(dt, ks) {
     for (const k of (f.eig !== undefined ? ks.filter((q) => q.i === f.eig) : ks)) {
       const r = k.r; if (f.x < r.left + RAND || f.x > r.right - RAND) continue;
       const hh = spalten(k), i = Math.min(hh.length - 1, Math.max(0, spalteBei(k, f.x)));
-      if (y0 < r.top - hh[i] && f.y >= r.top - hh[i]) { if (!f.weht) lege(hh, i, 0.7); f.tot = true; break; }
+      if (y0 < r.top - hh[i] && f.y >= r.top - hh[i]) { if (!f.weht) { lege(hh, i, 0.7); schmutz.add(k.i); } f.tot = true; break; }
       if (f.eig === undefined && f.y > r.top && f.y < r.bottom) { f.tot = true; break; }
     }
     if (f.y > innerHeight + 8) f.tot = true;
   }
   flocken = flocken.filter((f) => !f.tot);
-  if (w > 0.05) for (const k of ks) { const h = spalten(k); for (let i = 0; i < h.length; i++) { if (h[i] > 0.2 && Math.random() < dt * w * 9 * (i % 7 === 3 ? 0.15 : 1)) { const ab = Math.min(h[i], 0.9 + Math.random()); h[i] -= ab; if (flocken.length < MAXFLOCKEN + 80) flocken.push(flocke(k.r.left + RAND + i * SPALTE, k.r.top - h[i] - 1, { vy: -10 + Math.random() * 18, vx: 120 + Math.random() * 160, weht: true, glanz: false })); } } }
+  if (w > 0.05) for (const k of ks) { const h = spalten(k); for (let i = 0; i < h.length; i++) { if (h[i] > 0.2 && Math.random() < dt * w * 9 * (i % 7 === 3 ? 0.15 : 1)) { const ab = Math.min(h[i], 0.9 + Math.random()); h[i] -= ab; schmutz.add(k.i); if (flocken.length < MAXFLOCKEN + 80) flocken.push(flocke(k.r.left + RAND + i * SPALTE, k.r.top - h[i] - 1, { vy: -10 + Math.random() * 18, vx: 120 + Math.random() * 160, weht: true, glanz: false })); } } }
 }
 
 // Funkeln: vierzackiger Stern, weiß mit feinem goldenem Rand
@@ -85,19 +85,35 @@ function glanz(c, x, y, s, a) {
 }
 function zeichne(ks) {
   const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, innerWidth, innerHeight);
-  c.lineWidth = 1; c.strokeStyle = 'rgba(70,70,70,.32)'; c.fillStyle = '#fff';
-  for (const k of ks) {
-    const h = haufen[ansicht]?.[k.i]; if (!h || !h.some((v) => v > 0.2)) continue;
-    const x0 = k.r.left + RAND, y = k.r.top + 0.5; c.beginPath(); c.moveTo(x0, y);
-    for (let i = 0; i < h.length; i++) c.lineTo(x0 + i * SPALTE + SPALTE / 2, y - h[i]);
-    c.lineTo(x0 + h.length * SPALTE, y); c.closePath(); c.fill(); c.stroke();
-  }
   const s = sprites();
   for (const f of flocken) {
     const q = s[f.sz]; c.save(); c.translate(f.x, f.y); c.rotate(f.rot); c.globalAlpha = f.al; c.drawImage(q.cv, -q.w / 2, -q.w / 2, q.w, q.w); c.restore();
     if (f.glanz) glanz(c, f.x + GROESSEN[f.sz] * 0.6, f.y - GROESSEN[f.sz] * 0.6, 2.2 + 2.2 * Math.abs(Math.sin(f.ph * 2.2)), Math.abs(Math.sin(f.ph * 2.2)));
   }
-  for (const g of glint) glanz(c, g.x, g.y, g.s, Math.sin((g.age / g.life) * Math.PI));
+  for (const g of glint) { const k = ks.find((q) => q.i === g.i); if (k) glanz(c, k.r.left + RAND + g.dx, k.r.top - g.hoch, g.s, Math.sin((g.age / g.life) * Math.PI)); }
+}
+
+// Die liegengebliebene Schneeschicht gehört zur Karte: ein kleines Feld direkt an ihrer Oberkante scrollt mit der Seite
+// (kein Hinterherhinken) und wird nur neu gezeichnet, wenn sich die Schicht ändert.
+const alleKarten = () => [...document.querySelectorAll('#app .card')].filter((el) => !el.closest('.sheet'));
+function malDecke(el, h) {
+  let c = el.querySelector(':scope > .decke');
+  if (!c) { c = document.createElement('canvas'); c.className = 'decke'; c.setAttribute('aria-hidden', 'true'); el.appendChild(c); }
+  const w = h.length * SPALTE, H = MAXH + 2;
+  if (c._w !== w || c._d !== dpr) { c.width = w * dpr; c.height = H * dpr; c.style.width = w + 'px'; c.style.height = H + 'px'; c._w = w; c._d = dpr; }
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, H);
+  g.lineWidth = 1; g.strokeStyle = 'rgba(70,70,70,.32)'; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, H - 0.5);
+  for (let i = 0; i < h.length; i++) g.lineTo(i * SPALTE + SPALTE / 2, H - 0.5 - h[i]);
+  g.lineTo(w, H - 0.5); g.closePath(); g.fill(); g.stroke();
+}
+function pflegeDecken(alle = false) {
+  if (!aktiv) return;
+  alleKarten().forEach((el, i) => {
+    const h = haufen[ansicht]?.[i]; const hatCanvas = !!el.querySelector(':scope > .decke');
+    if (!h || !h.some((v) => v > 0.2)) { if (hatCanvas) el.querySelector(':scope > .decke').remove(); return; }
+    if (alle || !hatCanvas || schmutz.has(i)) malDecke(el, h);
+  });
+  schmutz.clear();
 }
 
 // Die Schleife läuft nur, solange etwas in Bewegung ist; danach zeichnen Scrollen und neues Zeichnen die stille Decke neu
@@ -105,13 +121,13 @@ const bewegt = () => lauf > 0 || flocken.length || windT || glint.length;
 function schleife(t) {
   if (!aktiv) { laeuft = false; return; }
   if (!t0) t0 = t; acc += t - t0; t0 = t;
-  if (acc >= 1000 / FPS - 1) { const dt = Math.min(0.1, acc / 1000); acc = 0; const ks = karten(); schritt(dt, ks); zeichne(ks); }
+  if (acc >= 1000 / FPS - 1) { const dt = Math.min(0.1, acc / 1000); acc = 0; const ks = karten(); schritt(dt, ks); zeichne(ks); if (schmutz.size) pflegeDecken(); }
   if (bewegt()) requestAnimationFrame(schleife); else { laeuft = false; t0 = 0; }
 }
 function weiter() { if (aktiv && !laeuft && !ruhig()) { laeuft = true; t0 = 0; requestAnimationFrame(schleife); } }
 function neuZeichnen() {
   if (!aktiv || laeuft || neuZ) return;
-  neuZ = requestAnimationFrame(() => { neuZ = 0; if (aktiv && !laeuft) { const ks = karten(); ks.forEach(spalten); zeichne(ks); } });
+  neuZ = requestAnimationFrame(() => { neuZ = 0; if (!aktiv || laeuft) return; const ks = karten(); ks.forEach(spalten); alleKarten().forEach((el, i) => { if (!(haufen[ansicht] ??= [])[i] && ruhig()) spalten({ i, r: { width: el.offsetWidth } }); }); pflegeDecken(true); zeichne(ks); });
 }
 function schneien() { lauf = LAUFZEIT; geweht = false; weiter(); }
 
@@ -120,9 +136,10 @@ export function schneeSteuern(an, name) {
   if (typeof document === 'undefined') return;
   cv ??= document.getElementById('schnee'); if (!cv) return;
   if (!an) { if (aktiv) { aktiv = false; cv.classList.remove('on'); flocken = []; glint = []; haufen = {}; gelaufen = new Set(); laeuft = false; } return; }
-  if (!gebunden) { gebunden = true; addEventListener('scroll', neuZeichnen, { passive: true }); addEventListener('resize', () => { if (aktiv) { gross(); neuZeichnen(); } }); }
+  if (!gebunden) { gebunden = true; addEventListener('resize', () => { if (aktiv) { gross(); neuZeichnen(); } }); }
   if (!aktiv) { aktiv = true; cv.classList.add('on'); gross(); }
   if (name !== ansicht) { ansicht = name; flocken = []; glint = []; }
+  pflegeDecken(true); // die Karten sind nach jedem Zeichnen neu: Schicht wieder anlegen
   if (!gelaufen.has(name)) { gelaufen.add(name); if (ruhig()) neuZeichnen(); else schneien(); } // jede Ansicht schneit einmal je Start
   else neuZeichnen();
 }
