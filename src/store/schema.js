@@ -53,7 +53,7 @@ export function defaultState() {
     hinweise: { letzterHinweis: null },
     eigeneLebensmittel: [],
     planer: { form: 'vegan', ausgeschlossen: [], saison: true, aktuell: null }, // Wocheneinkauf-Planer
-    kochen: { klassiker: [], heute: null }, // „Was kochen wir?“: [ { id, name } ], { datum, name, beilage }
+    kochen: { klassiker: [], heute: null }, // „Was kochen wir?“: [ { id, name } ], { datum, name, beilage, rezeptId?, quelle?: 'wg' | 'weihnachten' | 'klassiker' | 'ideen' }
     wg: { einzug: {}, stimmen: {}, heute: null, haken: {} }, // „Entdecken“: { '<runde>': gast }, { gast: 'bleibt' | 'besuch' | 'aus' }, { datum, name, beilage }, { '<runde>': [abgehakter Posten der WG-Rubrik im Wocheneinkauf, der nicht im Plan steht] }
   };
 }

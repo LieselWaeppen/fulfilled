@@ -12,5 +12,10 @@ export const rezeptLink = (id) => knopf('kochen:rezept', t('rezepte.ansehen'), {
 /** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
 export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);
 
-export const wahlInhalt = (w) => `<span class="tag">${t('kochen.heute')}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${/^[gw]\d+$/.test(w.rezeptId || '')
+/** Woher ein Gericht kommt: Klassiker und WG werden mitgespeichert, sonst zeigt die Rezept-Kennung den Weg (w Weihnachten, h WG). */
+export const quelleVon = (id = '') => (id[0] === 'w' ? 'weihnachten' : id[0] === 'h' ? 'wg' : 'ideen');
+const QUELLEN = ['wg', 'weihnachten', 'klassiker', 'ideen'];
+const marke = (w) => t(QUELLEN.includes(w.quelle) ? 'kochen.quelle.' + w.quelle : 'kochen.heute');
+
+export const wahlInhalt = (w) => `<span class="tag">${marke(w)}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${/^[ghw]\d+$/.test(w.rezeptId || '')
   ? `<div>${rezeptLink(w.rezeptId)}</div>` : ''}`;

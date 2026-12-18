@@ -6,9 +6,10 @@ import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { seitenkopf, karte, knopf } from '../util/ui.js';
 import { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME } from '../rules/kochen.js';
-import { wahlHeute, wahlInhalt, frisches, rezeptLink } from '../teile/kochwahl.js';
+import { wahlHeute, wahlInhalt, frisches, rezeptLink, quelleVon } from '../teile/kochwahl.js';
 import { monatVon } from '../rules/saison.js';
 import { ampelPortion } from '../rules/ampel.js';
+import { rezeptVon } from '../rules/rezepte.js';
 import { naehrBeet, gerichteFuer, AB_TAGEN } from '../rules/naehrbeet.js';
 
 const REITER = ['ideen', 'vorrat', 'klassiker'];
@@ -17,8 +18,6 @@ const REITER = ['ideen', 'vorrat', 'klassiker'];
 const SAISON = { weihnachten: [12] };
 
 export const reiterFuer = (monat) => [...REITER, ...Object.keys(SAISON).filter((r) => SAISON[r].includes(monat))];
-
-const alleGerichte = (K) => [...(K?.gerichte || []), ...Object.keys(SAISON).flatMap((r) => K?.[r] || [])];
 
 const AUSWAHL = 9; // so viele passende Gerichte lassen sich in Dreiergruppen durchblättern
 
@@ -33,12 +32,12 @@ const weitere = (liste) => (liste.length > 3 ? `<button class="block" data-act="
 // Farbe und kcal je Portion bei den eigenen Kurzrezepten
 const energie = (kcal) => (kcal ? `<div class="energie">${ampelZeichen(ampelPortion(kcal))} <span class="mute">${t('rezepte.je_portion', { n: kcal })}</span></div>` : '');
 
-const nehmen = (name, beilage, rezeptId = '') => knopf('kochen:nehmen', t('kochen.nehmen'), { art: 'ghost', daten: { name, beilage, ...(rezeptId ? { rezept: rezeptId } : {}) } });
+const nehmen = (name, beilage, rezeptId = '', quelle = 'ideen') => knopf('kochen:nehmen', t('kochen.nehmen'), { art: 'ghost', daten: { name, beilage, quelle, ...(rezeptId ? { rezept: rezeptId } : {}) } });
 
 const gericht = (g, beilage, zusatz = '') => karte({
   marke: t('kochen.marke', { n: g.minuten }),
   titel: esc(g.name),
-  inhalt: `${zusatz ? `<div class="mute">${zusatz}</div>` : ''}${energie(g.kcal)}${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage, g.schritte ? g.id : '')}${rezeptLink(g.id)}</div>`,
+  inhalt: `${zusatz ? `<div class="mute">${zusatz}</div>` : ''}${energie(g.kcal)}${frisches(beilage)}<div class="row wrap">${nehmen(g.name, beilage, g.schritte ? g.id : '', quelleVon(g.id))}${rezeptLink(g.id)}</div>`,
 });
 
 const angaben = (r) => [r.p && t('rezepte.portionen', { n: esc(r.p) }), r.d && esc(r.d)].filter(Boolean).join(' · ');
@@ -110,7 +109,7 @@ export function render({ state, inhalte, ui }) {
     const offen = ui.kochAnders === k.id;
     return karte({ inhalt: `<div class="row sp"><h3 class="grow">${esc(k.name)}</h3><button class="link" data-act="kochen:entfernen" data-id="${esc(k.id)}" aria-label="${t('kochen.entfernen', { name: esc(k.name) })}">${icon('kreuz', { groesse: 18 })}</button></div>
       ${frisches(beilage)}${offen ? `<p><b>${t('kochen.mal_anders')}</b> ${esc(K.abwandlungen[(i + (dreh[k.id] || 0)) % K.abwandlungen.length])}</p>` : ''}
-      <div class="row wrap">${nehmen(k.name, beilage)}<button class="link" data-act="kochen:beilage" data-id="${esc(k.id)}">${t('kochen.andere_beilage')}</button><button class="link" data-act="kochen:abwandeln" data-id="${esc(k.id)}" aria-expanded="${offen}">${offen ? t('kochen.wie_immer') : t('kochen.abwandeln')}</button></div>` });
+      <div class="row wrap">${nehmen(k.name, beilage, '', 'klassiker')}<button class="link" data-act="kochen:beilage" data-id="${esc(k.id)}">${t('kochen.andere_beilage')}</button><button class="link" data-act="kochen:abwandeln" data-id="${esc(k.id)}" aria-expanded="${offen}">${offen ? t('kochen.wie_immer') : t('kochen.abwandeln')}</button></div>` });
   }).join('');
   return kopf + karten + karte({ inhalt: `<label for="klassikerNeu">${t(state.kochen.klassiker.length ? 'kochen.neu_weitere' : 'kochen.neu_erstes')}</label>
     <input id="klassikerNeu" maxlength="${MAX_NAME}" autocomplete="off" data-input="kochen:entwurf" value="${esc(ui.kochEntwurf || '')}">
@@ -119,10 +118,11 @@ export function render({ state, inhalte, ui }) {
 
 // Zu den eigenen Gerichten (content/gerichte.json) gehört ein Kurzrezept ohne fremde Quelle
 const eigenesRezept = (g) => g && g.schritte && { id: g.id, t: g.name, p: '2', d: t('kochen.dauer', { n: g.minuten }), z: g.mengen, s: g.schritte, kcal: g.kcal };
+const rezeptZu = (inhalte, id) => eigenesRezept(rezeptVon(inhalte.rezepte, id));
 
 export function renderModal({ inhalte, ui }) {
   if (ui.modal?.typ !== 'rezept') return '';
-  const r = eigenesRezept(alleGerichte(inhalte.kochen).find((x) => x.id === ui.modal.id));
+  const r = rezeptZu(inhalte, ui.modal.id);
   return r ? rezeptDialog(r) : '';
 }
 
@@ -135,10 +135,10 @@ export const actions = {
   rezept: ({ setUi }, el) => setUi({ modal: { von: 'kochen', typ: 'rezept', id: el.dataset.id } }),
   schliessen: ({ setUi }) => setUi({ modal: null }),
   rezeptNehmen: ({ store, state, inhalte, ui, setUi }, el) => {
-    const r = eigenesRezept(alleGerichte(inhalte.kochen).find((x) => x.id === el.dataset.id));
+    const r = rezeptZu(inhalte, el.dataset.id);
     const beilagen = beilagenImMonat(inhalte.kochen.beilagen, monatVon(heute()));
     ui.kochNeu = false;
-    store.update((s) => { s.kochen.heute = { datum: heute(), name: r.t, beilage: beilageFuer(beilagen, state.settings.seed % beilagen.length), rezeptId: r.id }; }, { silent: true });
+    store.update((s) => { s.kochen.heute = { datum: heute(), name: r.t, beilage: beilageFuer(beilagen, state.settings.seed % beilagen.length), rezeptId: r.id, quelle: quelleVon(r.id) }; }, { silent: true });
     setUi({ ansicht: 'kochen', modal: null });
     window.scrollTo(0, 0);
   },
@@ -150,7 +150,7 @@ export const actions = {
   nehmen: ({ store, ui, setUi }, el) => {
     ui.kochNeu = false;
     ui.naehrOffen = null;
-    store.update((s) => { s.kochen.heute = { datum: heute(), name: el.dataset.name, beilage: el.dataset.beilage, ...(el.dataset.rezept ? { rezeptId: el.dataset.rezept } : {}) }; }, { silent: true });
+    store.update((s) => { s.kochen.heute = { datum: heute(), name: el.dataset.name, beilage: el.dataset.beilage, quelle: el.dataset.quelle, ...(el.dataset.rezept ? { rezeptId: el.dataset.rezept } : {}) }; }, { silent: true });
     setUi({ ansicht: 'kochen' });
     window.scrollTo(0, 0);
   },

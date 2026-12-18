@@ -1,6 +1,8 @@
 // Lädt die Inhaltsdateien (Aufgaben, Lektionen, Situationen, Ideen, Lebensmittel).
 // Neue Aufgaben-Wellen: Datei in content/tasks/ anlegen und in TASK_DATEIEN eintragen (und in sw.js).
 
+import { mitRezepten } from './rules/rezepte.js';
+
 const TASK_DATEIEN = ['content/tasks/phase-1.json'];
 
 async function json(pfad) {
@@ -17,7 +19,7 @@ export async function ladeNachschlag(inhalte) {
 }
 
 export async function ladeInhalte() {
-  const [lektionen, situationen, ideen, lebensmittel, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, einschuebe, stattfinden, stattfindenOffen, einladung, verantwortung, weihnachten, ...taskDateien] = await Promise.all([
+  const [lektionen, situationen, ideen, lebensmittel, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, rezepte, einschuebe, stattfinden, stattfindenOffen, einladung, verantwortung, weihnachten, ...taskDateien] = await Promise.all([
     json('content/lessons.json'),
     json('content/situations.json'),
     json('content/strategies-start.json'),
@@ -29,6 +31,7 @@ export async function ladeInhalte() {
     json('content/bausteine.json'),
     json('content/gerichte.json'),
     json('content/wg.json'),
+    json('content/rezepte.json'),
     json('content/einschuebe.json'),
     json('content/stattfinden.json'),
     json('content/stattfinden-offen.json'),
@@ -50,7 +53,8 @@ export async function ladeInhalte() {
     rueckblick,
     lernpfad,
     bausteine: bausteine.bausteine,
-    kochen,
+    kochen: mitRezepten(kochen, rezepte.rezepte),
+    rezepte: rezepte.rezepte,
     wg,
     einschuebe: einschuebe.einschuebe,
     stattfinden: stattfinden.ideen,

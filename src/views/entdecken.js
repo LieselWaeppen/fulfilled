@@ -8,11 +8,9 @@ import { icon } from '../util/icons.js';
 import { seitenkopf } from '../util/ui.js';
 import { rundeVon, rundeBis, istOffen, bewerbungen, gastDer, zutatenDer, STIMMEN } from '../rules/wg.js';
 import { mitKlassiker } from '../rules/kochen.js';
+import { rezeptLink, wahlHeute } from '../teile/kochwahl.js';
 
 const jetzt = (ui) => ui.wgTag || heute();
-
-// Eigene Tageswahl der WG: „Was kochen wir?“ bleibt davon unberührt
-const wahlHeute = (state) => (state.wg.heute?.datum === heute() ? state.wg.heute : null);
 
 const stimmeVon = (state, name) => (STIMMEN.includes(state.wg.stimmen[name]) ? state.wg.stimmen[name] : null);
 
@@ -39,7 +37,8 @@ function gastKarten(g, state, lebensmittel) {
     const gewaehlt = wahl?.name === x.name;
     const klassiker = state.kochen.klassiker.some((k) => k.name.toLowerCase() === x.name.toLowerCase());
     return `<div class="task"><div class="grow"><h3>${esc(x.name)}</h3><div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(x.beilage)}</div>
-      <div class="row wrap">${gewaehlt ? `<span class="mute">${t('wg.steht_heute')}</span>` : `<button class="ghost" data-act="entdecken:nehmen" data-name="${esc(x.name)}" data-beilage="${esc(x.beilage)}">${t('kochen.nehmen')}</button>`}
+      <div class="row wrap">${gewaehlt ? `<span class="mute">${t('wg.steht_heute')}</span>` : `<button class="ghost" data-act="entdecken:nehmen" data-name="${esc(x.name)}" data-beilage="${esc(x.beilage)}"${x.rezeptId ? ` data-rezept="${x.rezeptId}"` : ''}>${t('kochen.nehmen')}</button>`}
+      ${x.rezeptId ? rezeptLink(x.rezeptId) : ''}
       ${klassiker ? `<span class="mute">${icon('haken', { groesse: 14 })} ${t('wg.ist_klassiker')}</span>` : `<button class="link" data-act="entdecken:klassiker" data-name="${esc(x.name)}">${t('wg.dazu')}</button>`}</div></div></div>`;
   }).join('');
   const stimme = stimmeVon(state, g.gast);
@@ -74,7 +73,8 @@ export const beimOeffnen = (ui) => { ui.wgSeite = 0; };
 export const actions = {
   einziehen: ({ store }, el) => store.update((s) => { s.wg.einzug[el.dataset.r] = el.dataset.name; }),
   weitere: ({ ui, setUi }) => setUi({ wgSeite: (ui.wgSeite || 0) + 1 }),
-  nehmen: ({ store }, el) => store.update((s) => { s.wg.heute = { datum: heute(), name: el.dataset.name, beilage: el.dataset.beilage }; }),
+  // Eine gemeinsame Tageswahl mit „Was kochen wir?“ und „Heute“ (D-245)
+  nehmen: ({ store }, el) => store.update((s) => { s.kochen.heute = { datum: heute(), name: el.dataset.name, beilage: el.dataset.beilage, quelle: 'wg', ...(el.dataset.rezept ? { rezeptId: el.dataset.rezept } : {}) }; }),
   klassiker: ({ store, toast }, el) => {
     let neu = false;
     store.update((s) => {
