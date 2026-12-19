@@ -7,6 +7,17 @@ import { addTage, heute, langesDatum } from './date.js';
 
 export const gewaehlt = (ui) => ui?.tag || heute();
 
+/**
+ * Die App bleibt oft über Nacht offen: Wer bei „heute“ stand, steht danach beim neuen Tag;
+ * ein bewusst gewählter früherer Tag bleibt. ui.heute merkt, welcher Tag zuletzt als heute galt.
+ */
+export function tagNachziehen(ui, jetzt = heute()) {
+  if (ui.heute === jetzt) return false;
+  if (!ui.tag || ui.tag === ui.heute) ui.tag = jetzt;
+  ui.heute = jetzt;
+  return true;
+}
+
 /** Zwei Pfeile mit dem, was gerade zu sehen ist, dazwischen. */
 export function blaetterleiste(mitte, act, { zurueck = 'diary.zurueck', vor = 'diary.vor', amAnfang = false, amEnde = false } = {}) {
   const pfeil = (n, zeichen, name, aus) => `<button class="ghost" data-act="${act}" data-n="${n}" ${aus ? 'disabled' : ''} aria-label="${t(name)}">${icon(zeichen, { groesse: 20 })}</button>`;

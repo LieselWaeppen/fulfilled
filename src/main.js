@@ -9,6 +9,7 @@ import { ladeInhalte, ladeNachschlag } from './content.js';
 import * as sperre from './views/sperre.js';
 import { t } from './i18n/de.js';
 import { heute, weihnachtsfassung } from './util/date.js';
+import { tagNachziehen } from './util/tageswechsel.js';
 import { schneeSteuern } from './util/schnee.js';
 import * as home from './views/home.js';
 import * as diary from './views/diary.js';
@@ -33,7 +34,7 @@ merkeAngebot(); // das Installationsangebot des Browsers kommt oft vor „Ich“
 const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale, entdecken, stattfinden };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['me', 'person', 'nav.ich']];
 
-const ui = { ansicht: 'home', tag: heute(), modal: null, now: null };
+const ui = { ansicht: 'home', tag: heute(), heute: heute(), modal: null, now: null };
 let store, inhalte, toastTimer;
 
 const ctx = () => ({ store, state: store.get(), inhalte, ui, zeichne, toast, setUi });
@@ -62,6 +63,7 @@ function toast(text) {
 }
 
 export function zeichne() {
+  if (!ui.modal) tagNachziehen(ui); // ein offener Dialog gehört noch zum alten Tag
   const c = ctx();
   const dialogOben = document.querySelector('.sheet .box')?.scrollTop ?? 0; // Position im Dialog behalten
   document.documentElement.dataset.mode = modus(c.state);
@@ -113,6 +115,11 @@ for (const art of ['input', 'change']) {
     if (el && (el.dataset.on || 'input') === art) ausfuehren('input', el, e);
   });
 }
+
+// Zurück in der App nach Mitternacht: neu zeichnen, sonst steht noch der Stand von gestern da (Issue #37)
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && inhalte && !ui.modal && ui.heute !== heute()) zeichne();
+});
 
 // Wo die App verlassen wird und wo etwas schiefgeht (nur Art und Stelle, keine Meldung)
 document.addEventListener('visibilitychange', () => notiere(document.hidden ? 'app:verlassen' : 'app:zurueck'));

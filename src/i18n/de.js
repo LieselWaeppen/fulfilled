@@ -27,7 +27,7 @@ const DE = {
   'home.eintragen': 'Essen eintragen', 'home.abschnitt.tun': 'Tun', 'home.abschnitt.essen': 'Essen', 'home.abschnitt.lernen': 'Lernen',
   'wirkung.knopf': 'Das hat was verändert', 'wirkung.stand': 'Das hat was verändert.',
   'home.gemacht_bewegt': 'Da warst du · das hat was verändert',
-  'home.erledigt_markieren': 'Als erledigt markieren', 'home.tag_nr': 'Tag {n}', 'home.gemacht': 'Da warst du', 'home.spaeter': 'Später', 'home.notiz_aendern': 'Notiz ändern', 'home.notiz_neu': 'Notiz dazuschreiben', 'home.notiz_zu': 'Notiz einklappen',
+  'home.erledigt_markieren': 'Als erledigt markieren', 'home.tag_nr': 'Aufgabe {n}', 'home.gemacht': 'Da warst du', 'home.spaeter': 'Später', 'home.notiz_aendern': 'Notiz ändern', 'home.notiz_neu': 'Notiz dazuschreiben', 'home.notiz_zu': 'Notiz einklappen',
   'home.notiz_platzhalter': 'Optional: Gedanken notieren …',
   'home.programm_ende': 'Du hast alle vorhandenen Aufgaben durch. Neue Aufgaben folgen.',
   'home.lektion': 'Lektion · 2 Min', 'home.nochmal': 'Nochmal lesen', 'home.start': 'Starten',
