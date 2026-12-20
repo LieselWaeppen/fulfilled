@@ -158,7 +158,7 @@ const DE = {
   'plan.form': 'Ernährungsform', 'plan.form.alles': 'Alles', 'plan.form.vegetarisch': 'Vegetarisch', 'plan.form.vegan': 'Vegan',
   'plan.ausschliessen': 'Lebensmittel ausschließen', 'plan.suche_platzhalter': 'Name eingeben …', 'plan.ausgeschlossen': 'Ausgeschlossen (antippen zum Zulassen):',
   'plan.planen': 'Woche planen', 'plan.neu': 'Neu planen', 'plan.fertig': 'Woche geplant',
-  'plan.hinweis': 'Die Tagesziele für Nährstoffe folgen den Referenzwerten der DGE für Erwachsene und sind nicht auf dich persönlich zugeschnitten. Das ist eine Berechnung, keine Ernährungsberatung.', 'plan.liste': 'Einkaufsliste', 'plan.kopieren': 'Kopieren', 'plan.kopiert': 'Liste kopiert', 'plan.kopieren_fehler': 'Kopieren hat nicht geklappt',
+  'plan.hinweis': 'Die Tagesziele für Nährstoffe folgen den Referenzwerten der DGE für Erwachsene und sind nicht auf dich persönlich zugeschnitten. Das ist eine Berechnung, keine Ernährungsberatung.', 'plan.liste': 'Einkaufsliste', 'plan.kopieren': 'Kopieren', 'plan.kopiert': 'Liste kopiert', 'plan.nichts_angehakt': 'Hake zuerst an, was mit auf die Liste soll', 'plan.kopieren_fehler': 'Kopieren hat nicht geklappt',
   'plan.saison': 'Saison', 'plan.saison.an': 'Saison beachten ({monat})', 'plan.saison.tag': 'Saison',
   'plan.saison.text': 'Frisches Obst und Gemüse nur, wenn es in Deutschland gerade Saison hat (frisch oder aus dem Lager). Südfrüchte, Tiefkühl, Dose und Trockenware gehen immer. Der Kalender ist eine Annahme.',
   'plan.wg': 'Von der WG: {gast}',

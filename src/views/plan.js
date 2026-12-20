@@ -54,14 +54,14 @@ function zeile(x, nach, A) {
   const f = nach.get(x.e.id), p = f.portionen[0], geplant = x.e.portionen * p.menge, h = handelsmenge(f, geplant);
   const saison = A.saison !== false && hatSaisonJetzt(x.e.id, A.monat);
   return `<div class="entry"><button class="tick ${x.e.erledigt ? 'on' : ''}" data-act="plan:haken" data-id="${esc(x.e.id)}" aria-pressed="${!!x.e.erledigt}" aria-label="${esc(f.name)}">${x.e.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
-    <div class="grow" style="${x.e.erledigt ? 'opacity:.5;text-decoration:line-through' : ''}"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="m0 tag">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: x.e.portionen, portion: esc(p.label) })}</div></div></div>`;
+    <div class="grow"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="m0 tag">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: x.e.portionen, portion: esc(p.label) })}</div></div></div>`;
 }
 
 function wgRubrik(wgv, nach, A, zu) {
   if (!wgv) return '';
   const offen = !zu.has('wg'), posten = wgv.imPlan.map((e) => ({ e })), erledigt = posten.filter((x) => x.e.erledigt).length + wgv.ohnePlan.filter((x) => x.erledigt).length;
   const ohne = wgv.ohnePlan.map((x) => `<div class="entry"><button class="tick ${x.erledigt ? 'on' : ''}" data-act="plan:wghaken" data-r="${wgv.r}" data-n="${esc(x.name)}" aria-pressed="${x.erledigt}" aria-label="${esc(x.name)}">${x.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
-    <div class="grow" style="${x.erledigt ? 'opacity:.5;text-decoration:line-through' : ''}"><b>${esc(x.name)}</b></div></div>`).join('');
+    <div class="grow"><b>${esc(x.name)}</b></div></div>`).join('');
   return `<button class="mt12 s-links ghost block row sp" data-act="plan:gruppe" data-k="wg" aria-expanded="${offen}"><b>${t('plan.wg', { gast: esc(wgv.gast) })}</b><span class="mute">${erledigt} / ${posten.length + wgv.ohnePlan.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A)).join('') + ohne : ''}`;
 }
 
@@ -96,13 +96,14 @@ export function render({ state, inhalte, ui }) {
 
 export function renderModal() { return ''; }
 
-// Eine Zeile je Zutat, ohne Überschriften, Striche und Leerzeilen: so wird in Google Keep jede Zeile ein Haken (Issue #40).
+// Nur das Angehakte, unter Überschriften, ohne Striche und Leerzeilen: in Google Keep wird jede Zeile ein Haken (Issue #40).
 function listeAlsText(state, inhalte) {
   const nach = new Map(inhalte.lebensmittel.map((f) => [f.id, f]));
   const wgv = wgVorschlag(state, inhalte);
   const zeile = (x) => { const f = nach.get(x.e.id); return `${f.name}: ${handelsmenge(f, x.e.portionen * f.portionen[0].menge).text}`; };
-  const wgZeilen = wgv ? [...wgv.imPlan.filter((e) => !e.erledigt).map((e) => zeile({ e })), ...wgv.ohnePlan.filter((x) => !x.erledigt).map((x) => x.name)] : [];
-  return [...wgZeilen, ...liste(state, nach, wgv).flatMap(({ posten }) => posten.filter((x) => !x.e.erledigt).map(zeile))].join('\n');
+  const wgZeilen = wgv ? [...wgv.imPlan.filter((e) => e.erledigt).map((e) => zeile({ e })), ...wgv.ohnePlan.filter((x) => x.erledigt).map((x) => x.name)] : [];
+  const gruppen = liste(state, nach, wgv).map(({ kat, posten }) => ({ titel: t('kat.' + kat), zeilen: posten.filter((x) => x.e.erledigt).map(zeile) }));
+  return [{ titel: wgv && t('plan.wg', { gast: wgv.gast }), zeilen: wgZeilen }, ...gruppen].filter((g) => g.zeilen.length).flatMap((g) => [g.titel, ...g.zeilen]).join('\n');
 }
 
 export const actions = {
@@ -128,6 +129,7 @@ export const actions = {
   haken: ({ store }, el) => store.update((s) => { const e = s.planer.aktuell.einkauf.find((x) => x.id === el.dataset.id); if (e) e.erledigt = !e.erledigt; }),
   kopieren: ({ state, inhalte, toast }) => {
     const text = listeAlsText(state, inhalte);
+    if (!text) return toast(t('plan.nichts_angehakt'));
     (navigator.clipboard?.writeText(text) ?? Promise.reject()).then(() => toast(t('plan.kopiert')), () => toast(t('plan.kopieren_fehler')));
   },
 };
