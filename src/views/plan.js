@@ -96,15 +96,13 @@ export function render({ state, inhalte, ui }) {
 
 export function renderModal() { return ''; }
 
+// Eine Zeile je Zutat, ohne Überschriften, Striche und Leerzeilen: so wird in Google Keep jede Zeile ein Haken (Issue #40).
 function listeAlsText(state, inhalte) {
   const nach = new Map(inhalte.lebensmittel.map((f) => [f.id, f]));
   const wgv = wgVorschlag(state, inhalte);
-  const zeile = (x) => { const f = nach.get(x.e.id); return `- ${f.name}: ${handelsmenge(f, x.e.portionen * f.portionen[0].menge).text}`; };
-  const wgZeilen = wgv ? [...wgv.imPlan.filter((e) => !e.erledigt).map((e) => zeile({ e })), ...wgv.ohnePlan.filter((x) => !x.erledigt).map((x) => `- ${x.name}`)] : [];
-  return [wgZeilen.length ? `${t('plan.wg', { gast: wgv.gast })}\n${wgZeilen.join('\n')}` : '', ...liste(state, nach, wgv).map(({ kat, posten }) => {
-    const zeilen = posten.filter((x) => !x.e.erledigt).map(zeile);
-    return zeilen.length ? `${t('kat.' + kat)}\n${zeilen.join('\n')}` : '';
-  })].filter(Boolean).join('\n\n');
+  const zeile = (x) => { const f = nach.get(x.e.id); return `${f.name}: ${handelsmenge(f, x.e.portionen * f.portionen[0].menge).text}`; };
+  const wgZeilen = wgv ? [...wgv.imPlan.filter((e) => !e.erledigt).map((e) => zeile({ e })), ...wgv.ohnePlan.filter((x) => !x.erledigt).map((x) => x.name)] : [];
+  return [...wgZeilen, ...liste(state, nach, wgv).flatMap(({ posten }) => posten.filter((x) => !x.e.erledigt).map(zeile))].join('\n');
 }
 
 export const actions = {
