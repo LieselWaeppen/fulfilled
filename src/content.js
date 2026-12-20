@@ -16,6 +16,9 @@ export async function ladeNachschlag(inhalte) {
   try {
     inhalte.bls = await json('data/bls.json');
   } catch { /* beim nächsten Start wieder */ }
+  try {
+    inhalte.rezepte = [...inhalte.rezepte, ...(await json('content/rezepte-wg.json')).rezepte];
+  } catch { /* beim nächsten Start wieder */ }
 }
 
 export async function ladeInhalte() {
@@ -54,7 +57,7 @@ export async function ladeInhalte() {
     lernpfad,
     bausteine: bausteine.bausteine,
     kochen: mitRezepten(kochen, rezepte.rezepte),
-    rezepte: rezepte.rezepte,
+    rezepte: [...rezepte.rezepte, ...rezepte.zurListe],
     wg,
     einschuebe: einschuebe.einschuebe,
     stattfinden: stattfinden.ideen,

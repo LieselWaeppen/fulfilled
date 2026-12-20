@@ -42,11 +42,12 @@ const gericht = (g, beilage, zusatz = '') => karte({
 
 const angaben = (r) => [r.p && t('rezepte.portionen', { n: esc(r.p) }), r.d && esc(r.d)].filter(Boolean).join(' · ');
 
-function rezeptDialog(r) {
+function rezeptDialog(r, zutat, auch = []) {
   return sheet(esc(r.t), `<p class="mute">${angaben(r)}</p>${energie(r.kcal)}
     <h3>${t('rezepte.zutaten')}</h3><ul>${r.z.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>${t('rezepte.schritte')}</h3><ol>${r.s.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
     <button class="mt12 block" data-act="kochen:rezeptNehmen" data-id="${esc(r.id)}">${t('kochen.nehmen')}</button>
+    ${auch.length ? `<h3>${t('rezepte.auch_mit', { zutat: esc(zutat) })}</h3>${auch.map((x) => `<div>${knopf('kochen:rezept', esc(x.t), { art: 'link', daten: { id: x.id, zutat, auch: [r.id, ...auch.map((a) => a.id).filter((id) => id !== x.id)].join(' ') } })}</div>`).join('')}` : ''}
     <p class="mute">${t('rezepte.eigen')}</p>`, 'kochen:schliessen');
 }
 
@@ -117,13 +118,13 @@ export function render({ state, inhalte, ui }) {
 }
 
 // Zu den eigenen Gerichten (content/gerichte.json) gehört ein Kurzrezept ohne fremde Quelle
-const eigenesRezept = (g) => g && g.schritte && { id: g.id, t: g.name, p: '2', d: t('kochen.dauer', { n: g.minuten }), z: g.mengen, s: g.schritte, kcal: g.kcal };
+const eigenesRezept = (g) => g && g.schritte && { id: g.id, t: g.name, p: String(g.portionen || 2), d: t('kochen.dauer', { n: g.minuten }), z: g.mengen, s: g.schritte, kcal: g.kcal };
 const rezeptZu = (inhalte, id) => eigenesRezept(rezeptVon(inhalte.rezepte, id));
 
 export function renderModal({ inhalte, ui }) {
   if (ui.modal?.typ !== 'rezept') return '';
   const r = rezeptZu(inhalte, ui.modal.id);
-  return r ? rezeptDialog(r) : '';
+  return r ? rezeptDialog(r, ui.modal.zutat, (ui.modal.auch || []).map((id) => rezeptZu(inhalte, id)).filter(Boolean)) : '';
 }
 
 /** Beim Öffnen zuerst die heutige Wahl zeigen. */
@@ -132,7 +133,7 @@ export const beimOeffnen = (ui) => { ui.kochNeu = false; };
 export const actions = {
   reiter: ({ setUi }, el) => setUi({ kochTab: el.dataset.r, kochNeu: true, kochSeite: 0 }),
   weitere: ({ ui, setUi }) => setUi({ kochSeite: (ui.kochSeite || 0) + 1 }),
-  rezept: ({ setUi }, el) => setUi({ modal: { von: 'kochen', typ: 'rezept', id: el.dataset.id } }),
+  rezept: ({ setUi }, el) => setUi({ modal: { von: 'kochen', typ: 'rezept', id: el.dataset.id, zutat: el.dataset.zutat, auch: (el.dataset.auch || '').split(' ').filter(Boolean) } }),
   schliessen: ({ setUi }) => setUi({ modal: null }),
   rezeptNehmen: ({ store, state, inhalte, ui, setUi }, el) => {
     const r = rezeptZu(inhalte, el.dataset.id);

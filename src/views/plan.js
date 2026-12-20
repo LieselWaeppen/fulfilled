@@ -13,6 +13,8 @@ import { heute } from '../util/date.js';
 import { normal } from '../util/text.js';
 import { rundeVon, gastDer, zutatenDer } from '../rules/wg.js';
 import { pflanzenId } from '../rules/wochenblick.js';
+import { rezepteZurListe, zutatSchluessel } from '../rules/einkauf-rezepte.js';
+import { knopf } from '../util/ui.js';
 
 const REIHENFOLGE = ['gemuese', 'obst', 'getreide', 'huelsen', 'fleisch', 'fisch', 'ei', 'milch', 'nuesse', 'getraenke', 'fette', 'suesses', 'fertig'];
 
@@ -40,7 +42,7 @@ export function wgVorschlag(state, inhalte, tag = heute()) {
   const gedeckt = new Set(imPlan.map((e) => pflanzenId(e.id)));
   const ohnePlan = posten.filter((p) => !(p.id && gedeckt.has(pflanzenId(p.id))));
   const haken = new Set(state.wg.haken?.[r] || []);
-  return posten.length ? { gast: gast.gast, r, imPlan, ohnePlan: ohnePlan.map((p) => p.name.split(',')[0]).map((name) => ({ name, erledigt: haken.has(name) })) } : null;
+  return posten.length ? { gast: gast.gast, r, imPlan, ohnePlan: ohnePlan.map((p) => ({ ...(p.id ? { id: p.id } : {}), name: p.name.split(',')[0] })).map((x) => ({ ...x, erledigt: haken.has(x.name) })) } : null;
 }
 
 /** Die Einkaufsliste des Wochenplans, nach Gruppe geordnet; ohne das, was die WG-Rubrik oben schon zeigt. */
@@ -50,26 +52,32 @@ function liste(state, nach, wgv) {
   return REIHENFOLGE.map((kat) => ({ kat, posten: posten.filter((x) => x.kat === kat).sort((a, b) => a.name.localeCompare(b.name, 'de')) })).filter((g) => g.posten.length);
 }
 
-function zeile(x, nach, A) {
+/** Der Link neben einer Zutat: öffnet das passendste Rezept, die übrigen stehen darunter zur Wahl. */
+function rezeptZur(R, schluessel, name) {
+  const [erstes, ...weitere] = R(schluessel);
+  return erstes ? `<div>${knopf('kochen:rezept', t('rezepte.ansehen'), { art: 'link', daten: { id: erstes.id, zutat: name, auch: weitere.map((r) => r.id).join(' ') } })}</div>` : '';
+}
+
+function zeile(x, nach, A, R) {
   const f = nach.get(x.e.id), p = f.portionen[0], geplant = x.e.portionen * p.menge, h = handelsmenge(f, geplant);
   const saison = A.saison !== false && hatSaisonJetzt(x.e.id, A.monat);
   return `<div class="entry"><button class="tick ${x.e.erledigt ? 'on' : ''}" data-act="plan:haken" data-id="${esc(x.e.id)}" aria-pressed="${!!x.e.erledigt}" aria-label="${esc(f.name)}">${x.e.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
-    <div class="grow"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="m0 tag">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: x.e.portionen, portion: esc(p.label) })}</div></div></div>`;
+    <div class="grow"><b>${esc(f.name)}</b> <span class="mute">· ${esc(h.text)}</span>${saison ? ` <span class="m0 tag">${t('plan.saison.tag')}</span>` : ''}<div class="mute">${t('plan.geplant', { menge: grammText(geplant), n: x.e.portionen, portion: esc(p.label) })}</div>${rezeptZur(R, zutatSchluessel(x.e.id), f.name)}</div></div>`;
 }
 
-function wgRubrik(wgv, nach, A, zu) {
+function wgRubrik(wgv, nach, A, zu, R) {
   if (!wgv) return '';
   const offen = !zu.has('wg'), posten = wgv.imPlan.map((e) => ({ e })), erledigt = posten.filter((x) => x.e.erledigt).length + wgv.ohnePlan.filter((x) => x.erledigt).length;
   const ohne = wgv.ohnePlan.map((x) => `<div class="entry"><button class="tick ${x.erledigt ? 'on' : ''}" data-act="plan:wghaken" data-r="${wgv.r}" data-n="${esc(x.name)}" aria-pressed="${x.erledigt}" aria-label="${esc(x.name)}">${x.erledigt ? icon('haken', { groesse: 16 }) : ''}</button>
-    <div class="grow"><b>${esc(x.name)}</b></div></div>`).join('');
-  return `<button class="mt12 s-links ghost block row sp" data-act="plan:gruppe" data-k="wg" aria-expanded="${offen}"><b>${t('plan.wg', { gast: esc(wgv.gast) })}</b><span class="mute">${erledigt} / ${posten.length + wgv.ohnePlan.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A)).join('') + ohne : ''}`;
+    <div class="grow"><b>${esc(x.name)}</b>${rezeptZur(R, zutatSchluessel(x.id, x.name), x.name)}</div></div>`).join('');
+  return `<button class="mt12 s-links ghost block row sp" data-act="plan:gruppe" data-k="wg" aria-expanded="${offen}"><b>${t('plan.wg', { gast: esc(wgv.gast) })}</b><span class="mute">${erledigt} / ${posten.length + wgv.ohnePlan.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A, R)).join('') + ohne : ''}`;
 }
 
-function listeKarte(nach, A, ui, gruppen, wgv) {
+function listeKarte(nach, A, ui, gruppen, wgv, R) {
   const zu = new Set(ui.planZu || []);
-  const html = wgRubrik(wgv, nach, A, zu) + gruppen.map(({ kat, posten }) => {
+  const html = wgRubrik(wgv, nach, A, zu, R) + gruppen.map(({ kat, posten }) => {
     const offen = !zu.has(kat), erledigt = posten.filter((x) => x.e.erledigt).length;
-    return `<button class="mt12 s-links ghost block row sp" data-act="plan:gruppe" data-k="${kat}" aria-expanded="${offen}"><b>${t('kat.' + kat)}</b><span class="mute">${erledigt} / ${posten.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A)).join('') : ''}`;
+    return `<button class="mt12 s-links ghost block row sp" data-act="plan:gruppe" data-k="${kat}" aria-expanded="${offen}"><b>${t('kat.' + kat)}</b><span class="mute">${erledigt} / ${posten.length} ${icon(offen ? 'pfeil_hoch' : 'pfeil_runter', { groesse: 16, klasse: 'nackt' })}</span></button>${offen ? posten.map((x) => zeile(x, nach, A, R)).join('') : ''}`;
   }).join('');
   return `<div class="card"><div class="row sp"><h2 class="m0">${t('plan.liste')}</h2><button class="ghost" data-act="plan:kopieren">${t('plan.kopieren')}</button></div>
     <div class="mt6 row wrap"><button class="link" data-act="plan:alle" data-v="auf">${t('plan.alle_auf')}</button><button class="link" data-act="plan:alle" data-v="zu">${t('plan.alle_zu')}</button></div>${html}</div>`;
@@ -90,7 +98,9 @@ export function render({ state, inhalte, ui }) {
     <button class="mt12 block" data-act="plan:planen">${A ? t('plan.neu') : t('plan.planen')}</button>
     <div class="mt8 mute">${t('plan.hinweis')}</div>` });
   const wgv = wgVorschlag(state, inhalte, ui.wgTag || heute()), gruppenListe = liste(state, nach, wgv);
-  const listenKarte = gruppenListe.length || wgv ? listeKarte(nach, A, ui, gruppenListe, wgv) : '';
+  const R = rezepteZurListe({ gerichte: inhalte.kochen?.gerichte, zutatenIds: inhalte.kochen?.zutaten_ids, rezepte: inhalte.rezepte, ausgeschlossen: P.ausgeschlossen,
+    liste: [...(A?.einkauf || []).map((e) => zutatSchluessel(e.id)), ...(wgv?.ohnePlan || []).map((x) => zutatSchluessel(x.id, x.name))] });
+  const listenKarte = gruppenListe.length || wgv ? listeKarte(nach, A, ui, gruppenListe, wgv, R) : '';
   return kopf + listenKarte; // Ergebnis (Nährstoffe) und Tagesansicht sind ausgeblendet (D-120); der Plan rechnet sie weiter mit
 }
 
