@@ -17,6 +17,7 @@ import * as now from './views/now.js';
 import * as learn from './views/learn.js';
 import * as me from './views/me.js';
 import * as plan from './views/plan.js';
+import * as naehen from './views/naehen.js';
 import * as kochen from './views/kochen.js';
 import * as start_ from './views/start.js';
 import * as weg from './views/weg.js';
@@ -31,7 +32,7 @@ import { merkeAngebot, istInstalliert, installAktionen } from './util/installier
 
 merkeAngebot(); // das Installationsangebot des Browsers kommt oft vor „Ich“
 
-const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale, entdecken, stattfinden };
+const ansichten = { home, diary, now, learn, me, plan, kochen, start: start_, weg, rituale, entdecken, stattfinden, naehen };
 const NAV = [['home', 'haus', 'nav.heute'], ['diary', 'buch', 'nav.tagebuch'], ['now', 'moment', 'nav.jetzt'], ['me', 'person', 'nav.ich']];
 
 const ui = { ansicht: 'home', tag: heute(), heute: heute(), modal: null, now: null };

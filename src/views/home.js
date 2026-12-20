@@ -105,6 +105,8 @@ export function render({ state, inhalte, ui = {} }) {
   ${weih ? weihnachtsAufgabe(inhalte, ui) : ''}
   ${karte({ marke: t('home.statt_marke'), titel: t('statt.titel'), inhalt: `${satz(t('home.statt_text'))}
     ${knopf('main:nav', `${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}`, { art: 'block btn-icon mt4', daten: { v: 'stattfinden' } })}` })}
+  ${karte({ titel: t('naehen.titel'), inhalt: `${satz(t('naehen.einstieg'))}
+    ${knopf('main:nav', t('naehen.oeffnen'), { art: 'block ghost mt4', daten: { v: 'naehen' } })}` })}
   ${weih ? gelegenheiten(inhalte, ui) : ''}
 
   ${abschnitt('essen')}
