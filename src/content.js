@@ -22,7 +22,7 @@ export async function ladeNachschlag(inhalte) {
 }
 
 export async function ladeInhalte() {
-  const [lektionen, situationen, ideen, lebensmittel, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, rezepte, naehen, einschuebe, stattfinden, stattfindenOffen, einladung, verantwortung, weihnachten, ...taskDateien] = await Promise.all([
+  const [lektionen, situationen, ideen, lebensmittel, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, rezepte, einschuebe, stattfinden, stattfindenOffen, einladung, verantwortung, weihnachten, ...taskDateien] = await Promise.all([
     json('content/lessons.json'),
     json('content/situations.json'),
     json('content/strategies-start.json'),
@@ -35,7 +35,6 @@ export async function ladeInhalte() {
     json('content/gerichte.json'),
     json('content/wg.json'),
     json('content/rezepte.json'),
-    json('content/naehen.json'),
     json('content/einschuebe.json'),
     json('content/stattfinden.json'),
     json('content/stattfinden-offen.json'),
@@ -57,7 +56,6 @@ export async function ladeInhalte() {
     rueckblick,
     lernpfad,
     bausteine: bausteine.bausteine,
-    naehen,
     kochen: mitRezepten(kochen, rezepte.rezepte),
     rezepte: [...rezepte.rezepte, ...rezepte.zurListe],
     wg,

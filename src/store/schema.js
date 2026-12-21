@@ -54,7 +54,6 @@ export function defaultState() {
     eigeneLebensmittel: [],
     planer: { form: 'vegan', ausgeschlossen: [], saison: true, aktuell: null }, // Wocheneinkauf-Planer
     kochen: { klassiker: [], heute: null }, // „Was kochen wir?“: [ { id, name } ], { datum, name, beilage, rezeptId?, quelle?: 'wg' | 'weihnachten' | 'klassiker' | 'ideen' }
-    naehen: { situationen: [], wetter: [], koennen: [], weg: [], eigeneStuecke: [] }, // Nähen: Ids aus content/naehen.json; eigene Stücke als { id, name }
     wg: { einzug: {}, stimmen: {}, heute: null, haken: {} }, // „Entdecken“: { '<runde>': gast }, { gast: 'bleibt' | 'besuch' | 'aus' }, { datum, name, beilage }, { '<runde>': [abgehakter Posten der WG-Rubrik im Wocheneinkauf, der nicht im Plan steht] }
   };
 }
@@ -95,8 +94,6 @@ export function migrate(daten) {
     },
     wg: { einzug: { ...(daten.wg?.einzug || {}) }, stimmen: { ...(daten.wg?.stimmen || {}) }, heute: daten.wg?.heute ?? null,
       haken: Object.fromEntries(Object.entries(daten.wg?.haken || {}).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.filter((x) => typeof x === 'string')])) },
-    naehen: Object.fromEntries(Object.keys(basis.naehen).map((k) => [k, Array.isArray(daten.naehen?.[k])
-      ? daten.naehen[k].filter((x) => (k.startsWith('eigene') ? typeof x?.id === 'string' && typeof x.name === 'string' : typeof x === 'string')) : []])),
     stattfinden: { funde: Array.isArray(daten.stattfinden?.funde) ? daten.stattfinden.funde : [] },
     hinweise: { ...basis.hinweise, ...(daten.hinweise || {}) },
     schemaVersion: SCHEMA_VERSION,

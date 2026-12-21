@@ -59,7 +59,6 @@ export function render({ state, inhalte, ui }) {
     ${ohneUntergrenze(state) ? `<div class="mt6 mute">${t('me.ohne_schwelle')}</div>` : ''}
     <label for="ziel">${t('me.zielgewicht')}</label><input id="ziel" type="number" step="0.1" inputmode="decimal" value="${state.settings.zielgewicht ?? ''}" data-input="me:ziel" data-on="change"></div>
   ${strategieKarte(state, inhalte)}
-  <div class="card"><h2>${t('naehen.titel')}</h2><div class="mute">${t('naehen.einstieg')}</div><button class="mt10 ghost block" data-act="main:nav" data-v="naehen">${t('naehen.oeffnen')}</button></div>
   ${abschnitt('hilfe')}
   <div class="card"><h2>${t('me.hilfe')}</h2><p class="mv6">${t('me.hilfe_text')}</p><p class="mv6"><b>${esc(hi.name)}</b><br>${esc(hi.telefon)} · ${esc(hi.zeiten)}<br><span class="mute">${esc(hi.kosten)}</span></p>
     <div class="mute">${t('me.hilfe_quelle')} <a href="${esc(hi.quelle)}" target="_blank" rel="noopener">${t('me.hilfe_seite')}</a>, ${t('me.geprueft')} ${esc(hi.geprueft)}.</div></div>
