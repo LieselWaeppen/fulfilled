@@ -9,11 +9,17 @@ import { stufe } from '../rules/wochenblick.js';
 import { hashText } from '../rules/zufall.js';
 import { angeleitet } from './meditation.js';
 
+/** Leere eigene Strategie, so wie sie gespeichert wird. */
+export const neueStrategie = () => ({ id: 's-' + Date.now().toString(36), titel: '', typ: 'glueck', situationen: [], dauer_min: null, notiz: '', herkunft: 'eigen', favorit: false, nutzungen: [] });
+
+/** Strategie aus einer Startidee (content/ideen). */
+export const ausIdee = (i) => ({ ...neueStrategie(), titel: i.titel, typ: i.typ, situationen: i.situationen, dauer_min: i.dauer_min, herkunft: 'vorschlag' });
+
 export function passende(state, sit) {
   const alle = state.strategien;
   const trifft = (s) => !sit || s.situationen?.includes(sit) || ((sit === 'heisshunger' || sit === 'hunger') && s.situationen?.includes('stress'));
   const liste = alle.filter(trifft);
-  return (liste.length ? liste : alle).sort((a, b) => (b.favorit ? 1 : 0) - (a.favorit ? 1 : 0)).slice(0, 3);
+  return [...(liste.length ? liste : alle)].sort((a, b) => (b.favorit ? 1 : 0) - (a.favorit ? 1 : 0)).slice(0, 3);
 }
 
 export function kommentarStufe(state) {

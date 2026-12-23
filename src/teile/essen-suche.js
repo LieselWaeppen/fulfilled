@@ -7,11 +7,7 @@ import { quelleKurz, alsBarcode } from '../rules/offsuche.js';
 import { blsLebensmittel } from '../rules/bls.js';
 import { normal } from '../util/text.js';
 
-export const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
-
 export const WARUM = ['hunger', 'appetit', 'stress', 'langeweile', 'gesellschaft', 'belohnung', 'gewohnheit'];
-
-export const FAKTOREN = [0.5, 1, 1.5, 2, 3];
 
 /** Portionsname mit seiner Menge, denn „Portion“ kann alles heißen. Steht die Menge schon im Namen, bleibt er. */
 export const portionText = (p, einheit) => (new RegExp(`(^|[^\\d,.])${p.menge} ?${einheit}\\b`).test(p.label) ? p.label : `${p.label} (${String(p.menge).replace('.', ',')} ${einheit})`);

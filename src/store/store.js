@@ -4,7 +4,6 @@
 // Datenformat: siehe defaultState(). schemaVersion steigt bei jeder Änderung des Formats;
 // migrate() hebt ältere Stände (auch aus Importen) auf die aktuelle Version.
 
-import { heute } from '../util/date.js';
 import { defaultState, migrate, ImportFehler } from './schema.js';
 
 // Das Datenformat steht in schema.js; von hier aus weitergereicht, damit es eine Anlaufstelle bleibt
@@ -51,6 +50,7 @@ export class LadeFehler extends Error {
 
 export function localStorageAdapter(key = 'fulfilled.v1', storage = globalThis.localStorage) {
   return {
+    key,
     /** null, wenn nichts gespeichert ist. Wirft LadeFehler, wenn etwas da ist, das sich nicht lesen lässt. */
     load() {
       let raw;
@@ -84,8 +84,10 @@ export function localStorageAdapter(key = 'fulfilled.v1', storage = globalThis.l
         return false;
       }
     },
+    /** Löscht den Stand und alles, was beiseitelegen() aufgehoben hat. */
     clear() {
-      storage.removeItem(key);
+      const namen = Array.from({ length: storage.length }, (_, i) => storage.key(i));
+      for (const n of namen) if (n === key || n.startsWith(`${key}.unlesbar-`)) storage.removeItem(n);
     },
   };
 }
@@ -123,6 +125,13 @@ export function createStore(adapter) {
       state = neu;
       speicherFehler = !adapter.save(state);
       hoerer.forEach((h) => h(state));
+    },
+    /** Ein anderes Fenster hat gespeichert: dessen Stand übernehmen, sonst überschriebe ihn das nächste Speichern hier. */
+    nachladen() {
+      const neu = adapter.load();
+      if (!neu) return false;
+      state = neu;
+      return true;
     },
     zuruecksetzen() {
       adapter.clear();

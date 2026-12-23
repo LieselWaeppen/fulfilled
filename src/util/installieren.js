@@ -35,8 +35,6 @@ export function hatEintraege(state) {
 
 export const anleitungsschluessel = (p) => `install.anleitung_${p}`;
 
-export function installierbar() { return !!angebot; }
-
 export const installAktionen = {
   installieren: async ({ state, toast }) => {
     if (hatEintraege(state)) {

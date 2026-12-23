@@ -5,7 +5,7 @@ import { esc, ampelZeichen, sheet, pille } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { seitenkopf, karte, knopf } from '../util/ui.js';
-import { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME } from '../rules/kochen.js';
+import { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME, MAX_KLASSIKER } from '../rules/kochen.js';
 import { wahlHeute, wahlInhalt, frisches, rezeptLink, quelleVon, allergenZeile } from '../teile/kochwahl.js';
 import { monatVon } from '../rules/saison.js';
 import { ampelPortion } from '../rules/ampel.js';
@@ -158,8 +158,9 @@ export const actions = {
   anders: ({ setUi }) => setUi({ kochNeu: true }),
   beilage: ({ ui, setUi }, el) => setUi({ kochDreh: { ...ui.kochDreh, [el.dataset.id]: (ui.kochDreh?.[el.dataset.id] || 0) + 1 } }),
   abwandeln: ({ ui, setUi }, el) => setUi({ kochAnders: ui.kochAnders === el.dataset.id ? null : el.dataset.id }),
-  dazu: ({ store, ui, zeichne }) => {
+  dazu: ({ store, ui, zeichne, toast }) => {
     const name = ui.kochEntwurf;
+    if (name?.trim() && store.get().kochen.klassiker.length >= MAX_KLASSIKER) { toast(t('wg.klassiker_voll')); return; }
     ui.kochEntwurf = '';
     store.update((s) => { s.kochen.klassiker = mitKlassiker(s.kochen.klassiker, name, 'k-' + Date.now().toString(36)); }, { silent: true });
     zeichne();

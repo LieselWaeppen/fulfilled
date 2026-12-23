@@ -3,6 +3,7 @@
 import { t } from '../i18n/de.js';
 import { APP_ID } from '../store/store.js';
 import { frage } from '../util/frage.js';
+import { herunterladen } from '../util/ui.js';
 
 /** Inhalt der Sicherungsdatei: lesbare Stände im Export-Format (später importierbar), sonst unverändert. */
 export function sicherung(roh) {
@@ -22,13 +23,7 @@ export function render(code) {
 export function zeige(fehler, adapter) {
   document.getElementById('app').innerHTML = render(fehler.code);
   document.getElementById('sperre-laden').onclick = () => location.reload();
-  document.getElementById('sperre-sichern').onclick = () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([sicherung(fehler.roh)], { type: 'application/json' }));
-    a.download = 'fulfilled-gerettet.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
+  document.getElementById('sperre-sichern').onclick = () => herunterladen(sicherung(fehler.roh), 'fulfilled-gerettet.json');
   const neu = document.getElementById('sperre-neu');
   if (neu) neu.onclick = async () => {
     if (!(await frage(t('sperre.neu_frage'), { ja: t('frage.neu'), gefahr: true }))) return;

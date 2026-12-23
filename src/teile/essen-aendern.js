@@ -5,8 +5,8 @@ import { esc, ampelZeichen, sheet, pille } from '../util/html.js';
 import { ampel } from '../rules/ampel.js';
 import { icon } from '../util/icons.js';
 import { frage } from '../util/frage.js';
-import { aendere, EintragFehler, MAX_MENGE } from '../rules/eintrag.js';
-import { findeLebensmittel, portionText, WARUM, FAKTOREN, MAHLZEITEN } from './essen-suche.js';
+import { aendere, EintragFehler, MAX_MENGE, MAHLZEITEN, FAKTOREN } from '../rules/eintrag.js';
+import { findeLebensmittel, portionText, WARUM } from './essen-suche.js';
 
 export function editModal({ state, inhalte, ui }) {
   const m = ui.modal;
@@ -33,7 +33,7 @@ export const aendernAktionen = {
     const f = e.foodId ? findeLebensmittel(state, inhalte, e.foodId) : null;
     // passende Portion und Vielfaches vorauswählen, falls die Menge einer Portion entspricht
     let portionIdx = null, mul = null;
-    (f?.portionen || []).forEach((p, i) => [0.5, 1, 1.5, 2, 3].forEach((x) => { if (Math.abs(p.menge * x - e.gramm) < 0.01 && portionIdx === null) { portionIdx = i; mul = x; } }));
+    (f?.portionen || []).forEach((p, i) => FAKTOREN.forEach((x) => { if (Math.abs(p.menge * x - e.gramm) < 0.01 && portionIdx === null) { portionIdx = i; mul = x; } }));
     setUi({ modal: { von: 'diary', typ: 'edit', id: e.id, tag: ui.tag, food: f, kcal100: e.kcal100, gramm: e.gramm, portionIdx, mul, mahlzeit: e.mahlzeit, warum: e.warum || null } });
   },
   editPortion: ({ ui, setUi }, el) => {

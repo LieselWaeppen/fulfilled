@@ -12,11 +12,10 @@ import { esc, pille } from '../util/html.js';
 import { heute, weihnachtsfassung } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { wecken } from '../util/klang.js';
-import { stufe } from '../rules/wochenblick.js';
 import { stufe1, stufe2, stufe3 } from '../rules/hunger.js';
 import { tagesSumme, luecken, foodsNachId } from '../rules/naehrstoffe.js';
 import { beidesStimmt, beidesAktionen } from '../teile/weihnachten.js';
-import { einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBand } from '../teile/einladung.js';
+import { ausIdee, einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBand } from '../teile/einladung.js';
 
 const neu = () => ({ schritt: 'start', situation: null, hunger: 5, gefuehl: null, energie: null, wichtig: null, wichtigText: '', wahl: null, strategieId: null, timerEnde: null, wirkung: null, ausrutscherText: '', phase: null });
 
@@ -123,7 +122,7 @@ export const actions = {
     const n = { ...ui.now, wahl: w, strategieId: el.dataset.id || null };
     if (w === 'idee') { // Startidee in die eigene Liste übernehmen
       const i = inhalte.ideen.find((x) => x.id === el.dataset.id);
-      store.update((s) => { s.strategien.push({ id: 's-' + Date.now().toString(36), titel: i.titel, typ: i.typ, situationen: i.situationen, dauer_min: i.dauer_min, notiz: '', herkunft: 'vorschlag', favorit: false, nutzungen: [] }); }, { silent: true });
+      store.update((s) => { s.strategien.push(ausIdee(i)); }, { silent: true });
       n.strategieId = store.get().strategien.at(-1).id;
     }
     if (w === 'pause') { wecken(); n.timerEnde = Date.now() + CONFIG.pauseSekunden * 1000; n.schritt = 'timer'; }

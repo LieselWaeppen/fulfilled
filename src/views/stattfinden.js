@@ -110,17 +110,17 @@ function leeren(ui) {
 
 async function merke({ store, toast }, idee, ui) {
   const id = 's-' + Date.now().toString(36);
-  const m = ui.stattMedium;
+  const m = ui.stattMedium, text = ui.stattText;
   let medium = null;
+  // Vor dem Speichern leeren: ein zweites Tippen fände sonst dasselbe Foto noch einmal
+  leeren(ui);
+  ui.stattKarte = null;
   if (m) {
     try {
       await speichereMedium(id, m.blob);
       medium = m.typ;
     } catch { toast(t('statt.nicht_gespeichert')); }
   }
-  const text = ui.stattText;
-  leeren(ui);
-  ui.stattKarte = null;
   store.update((s) => { s.stattfinden.funde = mitFund(s.stattfinden.funde, { id, datum: heute(), rubrik: idee.a, titel: idee.t, text, medium }); });
 }
 
@@ -129,7 +129,9 @@ function setzeMedium(ui, blob, typ) {
   ui.stattMedium = { blob, typ, url: URL.createObjectURL(blob) };
 }
 
-export const beimOeffnen = (ui) => { Object.assign(ui, { stattOffen: null, stattKarte: null }); };
+export const beimOeffnen = (ui) => { ui.stattKarte = null; };
+/** Beim Verlassen: Aufnahme beenden, Foto und Text nicht zur nächsten Idee mitnehmen. */
+export const beimNavigieren = leeren;
 
 export const actions = {
   rubrik: ({ setUi }, el) => setUi({ stattRubrik: el.dataset.r, stattSeite: 0 }),
@@ -150,6 +152,7 @@ export const actions = {
     const offen = ui.stattOffen;
     try {
       const strom = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (aufnahme || ui.stattOffen !== offen) { strom.getTracks().forEach((x) => x.stop()); return; } // inzwischen woanders
       const teile = [];
       const r = new MediaRecorder(strom);
       r.ondataavailable = (e) => teile.push(e.data);
@@ -164,7 +167,7 @@ export const actions = {
       r.start();
       aufnahme = r;
       setUi({ stattLaeuft: true, stattHinweis: false });
-    } catch { setUi({ stattHinweis: true }); }
+    } catch { if (ui.stattOffen === offen) setUi({ stattHinweis: true }); }
   },
   entfernen: async ({ store }, el) => {
     if (!(await frage(t('statt.entfernen_frage'), { ja: t('frage.loeschen'), gefahr: true }))) return;
@@ -180,8 +183,10 @@ export const inputs = {
   datei: async ({ ui, zeichne }, el) => {
     const f = el.files?.[0];
     if (!f) return;
-    const bild = f.type.startsWith('image');
-    setzeMedium(ui, bild ? await verkleinere(f) : f, bild ? 'bild' : 'ton');
+    const bild = f.type.startsWith('image'), offen = ui.stattOffen;
+    const blob = bild ? await verkleinere(f) : f;
+    if (ui.stattOffen !== offen) return; // inzwischen woanders
+    setzeMedium(ui, blob, bild ? 'bild' : 'ton');
     zeichne();
   },
 };

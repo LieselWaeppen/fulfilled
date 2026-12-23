@@ -9,6 +9,9 @@ import { esc } from './html.js';
 export const karte = ({ art = '', marke = '', titel = '', inhalt = '' }) =>
   `<div class="card${art ? ' ' + art : ''}">${marke ? `<span class="tag">${marke}</span>` : ''}${titel ? `<h3>${titel}</h3>` : ''}${inhalt}</div>`;
 
+/** Oben auf jeder Seite, solange das Gerät nichts speichert (Speicher voll oder gesperrt). */
+export const speicherHinweis = (fehler) => (fehler ? `<div class="hinweis" role="alert"><b>${t('speicher.titel')}</b><p class="mv6">${t('speicher.text')}</p></div>` : '');
+
 /** Der eine erklärende Satz einer Karte. */
 export const satz = (text) => `<p class="mv8">${text}</p>`;
 
@@ -25,3 +28,12 @@ export const seitenkopf = (titel, { symbol = '', art = '', inhalt = '' } = {}) =
 export const wirkung = (bewegt, act, { daten = {}, hinweis = true } = {}) => (bewegt
   ? (hinweis ? `<div class="mute">${t('wirkung.stand')}</div>` : '')
   : knopf(act, t('wirkung.knopf'), { art: 'link', daten }));
+
+/** Text als JSON-Datei auf dem Gerät speichern. */
+export function herunterladen(text, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}

@@ -9,8 +9,8 @@ import { offUrl, trefferAusAntwort, alsBarcode, pruefzifferStimmt, barcodeUrl, p
 import { haeufigkeit, istOft, sortiere, planIds } from '../rules/haeufig.js';
 import { sucheBls } from '../rules/bls.js';
 import { normal } from '../util/text.js';
-import { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, FAKTOREN, MAHLZEITEN, naehrstoffZeile, portionText } from './essen-suche.js';
-import { MIN_MENGE, MAX_MENGE, mengenText } from '../rules/eintrag.js';
+import { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, naehrstoffZeile, portionText } from './essen-suche.js';
+import { MIN_MENGE, MAX_MENGE, mengenText, MAHLZEITEN, FAKTOREN } from '../rules/eintrag.js';
 import { editModal } from './essen-aendern.js';
 
 // Die Menge in g oder ml: getippt, sonst Portion mal Anzahl
@@ -78,12 +78,18 @@ export function eintragenDialog({ state, inhalte, ui }) {
 /** Zustand „Essen eintragen“, frisch geöffnet. Nur hier stehen die inneren Felder des Dialogs. */
 export const neuerEintrag = (mahlzeit, mehr = {}) => ({ von: 'diary', typ: 'add', mahlzeit, q: '', pick: null, ...mehr });
 
+// Was im Formular „Eigenes Lebensmittel“ steht, damit Neuzeichnen nichts verwirft
+const getippt = () => {
+  const wert = (id) => globalThis.document?.getElementById(id)?.value ?? '';
+  return { name: wert('en'), gramm: wert('eg'), kcal: wert('ek'), art: wert('ea') };
+};
+
 /** Vorschlag nach der Uhrzeit: nachmittags Snacks, spätabends auch. */
 export const mahlzeitZur = (stunde = new Date().getHours()) => (stunde < 11 ? 'fr' : stunde < 15 ? 'mi' : stunde < 18 ? 'sn' : stunde < 20 ? 'ab' : 'sn');
 
 export const eintragenAktionen = {
   neu: ({ setUi }, el) => setUi({ modal: neuerEintrag(el.dataset.m) }),
-  mahlzeit: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mahlzeit: el.dataset.m } }),
+  mahlzeit: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mahlzeit: el.dataset.m, entwurf: ui.modal.eigenes ? getippt() : null } }),
   waehle: ({ state, inhalte, ui, setUi }, el) => {
     const f = findeLebensmittel(state, inhalte, el.dataset.id, ui.modal.online?.treffer);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, gramm: null, warum: null } });
@@ -100,7 +106,7 @@ export const eintragenAktionen = {
     await eintragenAktionen.online(ctx);
   },
   online: async ({ ui, setUi }) => {
-    const q = (ui.modal.q || '').trim();
+    const q = (ui.modal?.q || '').trim();
     if (!q) return;
     const melde = (status) => setUi({ modal: { ...ui.modal, online: { status, q, treffer: [] } } });
     const code = alsBarcode(q);
@@ -127,7 +133,7 @@ export const eintragenAktionen = {
   mul: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mul: +el.dataset.m, gramm: null } }),
   warum: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, warum: ui.modal.warum === el.dataset.w ? null : el.dataset.w } }),
   zurueckZurListe: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, pick: null, eigenes: false } }),
-  eigenes: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, eigenes: true } }),
+  eigenes: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, eigenes: true, entwurf: null } }),
   eigenesWeiter: ({ ui, setUi, store, toast }) => {
     const name = document.getElementById('en').value.trim();
     const gramm = +document.getElementById('eg').value;

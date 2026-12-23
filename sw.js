@@ -1,5 +1,5 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v149';
+const CACHE = 'fulfilled-v150';
 const DATEIEN = ["./","index.html","favicon.ico","manifest.webmanifest","css/app.css","content/rezepte-wg.json","data/bls.json","icons/icon.svg","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","app.js","content/start.json"];
 // Die Klänge sind groß und selten gebraucht: erst beim ersten Abspielen laden, über neue Versionen hinweg behalten.
 const KLANG = 'fulfilled-klang';
@@ -10,8 +10,9 @@ const ENTWICKLUNG = self.location.hostname === 'localhost';
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE)
   .then((c) => c.addAll(DATEIEN.map((f) => new Request(f, { cache: 'no-cache' }))))
   .then(() => self.skipWaiting())));
+// Nur Eigenes aufräumen: Unter derselben Adresse können andere Seiten liegen
 self.addEventListener('activate', (e) => e.waitUntil(
-  caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== KLANG).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+  caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('fulfilled-') && k !== CACHE && k !== KLANG).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 
 const holeUndMerke = (anfrage, lager) => fetch(anfrage, { cache: 'no-cache' }).then((r) => {
   if (r.status === 200) {

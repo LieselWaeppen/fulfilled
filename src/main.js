@@ -9,7 +9,7 @@ import { ladeInhalte, ladeNachschlag } from './content.js';
 import * as sperre from './views/sperre.js';
 import { t } from './i18n/de.js';
 import { heute, weihnachtsfassung } from './util/date.js';
-import { tagNachziehen } from './util/tageswechsel.js';
+import { tagNachziehen, dialogVerfaellt } from './util/tageswechsel.js';
 import { schneeSteuern } from './util/schnee.js';
 import * as home from './views/home.js';
 import * as diary from './views/diary.js';
@@ -24,6 +24,7 @@ import * as rituale from './views/rituale.js';
 import * as entdecken from './views/entdecken.js';
 import * as stattfinden from './views/stattfinden.js';
 import { icon } from './util/icons.js';
+import { speicherHinweis } from './util/ui.js';
 import { kopfzeile } from './util/logo.js';
 import { notiere } from './util/protokoll.js';
 import { frage } from './util/frage.js';
@@ -63,7 +64,7 @@ function toast(text) {
 }
 
 export function zeichne() {
-  if (!ui.modal) tagNachziehen(ui); // ein offener Dialog gehört noch zum alten Tag
+  tagNachziehen(ui);
   if (!ui.modal) ansichten[ui.ansicht].vorRender?.(ctx());
   const c = ctx();
   const dialogOben = document.querySelector('.sheet .box')?.scrollTop ?? 0; // Position im Dialog behalten
@@ -71,7 +72,7 @@ export function zeichne() {
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
   document.getElementById('app').innerHTML =
-    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), weihnachtsfassung(ui), istInstalliert() ? '' : t('install.knopf'))}${v.render(c)}${modal}`;
+    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), weihnachtsfassung(ui), istInstalliert() ? '' : t('install.knopf'))}${speicherHinweis(store.speicherFehler)}${v.render(c)}${modal}`;
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');
@@ -81,6 +82,7 @@ export function zeichne() {
 }
 
 function ausfuehren(attr, el, ereignis) {
+  if (dialogVerfaellt(ui)) { zeichne(); return; } // sonst landet der Eintrag noch auf gestern
   const [ansicht, aktion] = el.dataset[attr].split(':');
   // Nur Klicks, nur der Name der Aktion: so zeigt das App-Feedback, wo ein Weg endet
   if (attr === 'act') notiere(aktion === 'nav' ? `nav:${el.dataset.v}` : `${ansicht}:${aktion}`);
@@ -118,9 +120,14 @@ for (const art of ['input', 'change']) {
 }
 
 // Zurück in der App nach Mitternacht: neu zeichnen, sonst steht noch der Stand von gestern da (Issue #37)
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && inhalte && !ui.modal && ui.heute !== heute()) zeichne();
-});
+const neuerTag = () => inhalte && !document.hidden && ui.heute !== heute() && (!ui.modal || dialogVerfaellt(ui));
+document.addEventListener('visibilitychange', () => { if (neuerTag()) zeichne(); });
+// Bleibt die App über Mitternacht sichtbar, wechselt sie von selbst. Wer außerhalb eines Dialogs gerade tippt, behält den Text.
+setInterval(() => {
+  if (!neuerTag()) return;
+  const getippt = [...document.querySelectorAll('#app input, #app textarea')].some((x) => x.value !== x.defaultValue);
+  if (ui.modal || (['home', 'diary', 'me'].includes(ui.ansicht) && !getippt)) zeichne();
+}, 10000);
 
 // Wo die App verlassen wird und wo etwas schiefgeht (nur Art und Stelle, keine Meldung)
 document.addEventListener('visibilitychange', () => notiere(document.hidden ? 'app:verlassen' : 'app:zurueck'));
@@ -148,6 +155,10 @@ async function start() {
   // Startwert für die Zufallsreihenfolge und Startdatum einmalig setzen
   if (!store.get().settings.seed || !store.get().settings.startdatum) store.ersetze(mitStartwerten(store.get(), heute()));
   store.subscribe(zeichne);
+  addEventListener('storage', (e) => {
+    if (e.key !== adapter.key) return;
+    try { if (store.nachladen() && !ui.modal) zeichne(); } catch { location.reload(); } // dort läuft eine neuere Version
+  });
   zeichne();
   notiere(`app:bereit ${Math.round(performance.now())}ms`); // Ladezeit fürs App-Feedback (Issue #30)
   ladeNachschlag(inhalte);

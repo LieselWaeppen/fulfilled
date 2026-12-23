@@ -2,6 +2,8 @@
 // Der Eintrag behält Namen, Ampel-Grundlage (kcal100, art) und Id.
 
 export const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
+// Vielfache einer Portion, die sich antippen lassen
+export const FAKTOREN = [0.5, 1, 1.5, 2, 3];
 export const MIN_MENGE = 1;
 export const MAX_MENGE = 5000;
 
@@ -17,7 +19,7 @@ export function mengenText(food, gramm, art = 'lebensmittel') {
   const einheit = art === 'getraenk' ? 'ml' : 'g';
   const zahl = String(Math.round(gramm * 10) / 10).replace('.', ',');
   for (const p of food?.portionen || []) {
-    for (const mul of [0.5, 1, 1.5, 2, 3]) {
+    for (const mul of FAKTOREN) {
       if (Math.abs(p.menge * mul - gramm) < 0.01) return (mul !== 1 ? String(mul).replace('.', ',') + '× ' : '') + p.label;
     }
   }

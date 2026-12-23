@@ -26,10 +26,6 @@ export function mehrBlock(state, inhalte) {
 }
 
 /** Wochenblick im Beet: ein Spross-Icon (aus dem Icon-Satz der App) je Pflanze, grün auf Weiß, ab dem 31. dunkelgrün; darunter Fermentiertes und Ballaststoff-Futter. */
-export function beetKarte(state, inhalte) {
-  return `<div class="card"><h2 class="s-titelzeile">${icon('spross', { groesse: 20 })} ${t('woche.titel')}</h2>${beetInhalt(state, inhalte)}</div>`;
-}
-
 export function beetInhalt(state, inhalte) {
   const w = wochenblick(state.eintraege, heute(), inhalte.lebensmittel || []);
   const sprosse = Array.from({ length: Math.max(RICHTWERT, w.anzahl) }, (_, i) => icon('spross', { klasse: `nackt bp${i < w.anzahl ? (i >= RICHTWERT ? ' mehr' : ' da') : ''}` })).join('');

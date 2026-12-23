@@ -295,6 +295,8 @@ const DE = {
   'me.loeschen_2': 'Letzte Bestätigung: Alles unwiderruflich löschen?', 'me.geloescht': 'Alle Daten gelöscht',
   'me.import_frage': 'Den aktuellen Stand durch die Sicherung ersetzen?', 'me.importiert': 'Sicherung importiert',
   'budget.warnung': 'Dein Budget liegt unter {schwelle} kcal. Das ist weniger, als viele Menschen im Alltag brauchen. Prüfe, ob das für dich passt. Trotzdem speichern?',
+  'speicher.titel': 'Gerade lässt sich nichts speichern',
+  'speicher.text': 'Der Speicher auf diesem Gerät ist voll oder gesperrt. Was du jetzt einträgst, ist nach dem Schließen der App weg. Unter „Ich“ kannst du deinen Stand mit „Exportieren“ sichern.',
   'sperre.titel': 'Deine Daten sind noch da',
   'sperre.grund.zu_neu': 'Sie stammen von einer neueren Version der App. Diese ältere Version kann sie nicht lesen. Lade die Seite mit Internetverbindung neu.',
   'sperre.grund.unlesbar': 'Der gespeicherte Stand auf diesem Gerät lässt sich nicht lesen.',

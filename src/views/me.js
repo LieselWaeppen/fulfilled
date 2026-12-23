@@ -10,6 +10,7 @@ import { ohneUntergrenze } from '../rules/gewichtsindex.js';
 import { mitStartwerten } from '../store/store.js';
 import { loescheAlleMedien } from '../util/medien.js';
 import { heute, kurzesDatum, addTage } from '../util/date.js';
+import { ausIdee, neueStrategie } from '../teile/einladung.js';
 import { icon } from '../util/icons.js';
 import { frage } from '../util/frage.js';
 import { leereProtokoll } from '../util/protokoll.js';
@@ -49,6 +50,8 @@ function strategieKarte(state, inhalte) {
     ${ideen.length ? `<h3 class="mt14">${t('me.ideen')}</h3><div>${ideen.map((i) => pille('me:ideeNehmen', { id: i.id }, '+ ' + esc(i.titel), false)).join('')}</div>` : ''}</div>`;
 }
 
+const schwelle = (state) => (ohneUntergrenze(state) ? `<div class="mt6 mute">${t('me.ohne_schwelle')}</div>` : '');
+
 export function render({ state, inhalte, ui }) {
   const tag = gewaehlt(ui);
   const hi = CONFIG.hilfe;
@@ -56,7 +59,7 @@ export function render({ state, inhalte, ui }) {
   <div class="card"><h2>${t('me.budget')}</h2>
     <label for="budget">${t('me.budget_label')}</label><div class="row"><input id="budget" type="number" inputmode="numeric" value="${state.settings.budget}"><button data-act="me:budgetSpeichern">${t('me.speichern')}</button></div>
     <label for="groesse">${t('me.groesse')}</label><input id="groesse" type="number" inputmode="numeric" min="100" max="240" value="${state.settings.koerpergroesse ?? ''}" data-input="me:groesse" data-on="change">
-    ${ohneUntergrenze(state) ? `<div class="mt6 mute">${t('me.ohne_schwelle')}</div>` : ''}
+    <div id="ohneSchwelle">${schwelle(state)}</div>
     <label for="ziel">${t('me.zielgewicht')}</label><input id="ziel" type="number" step="0.1" inputmode="decimal" value="${state.settings.zielgewicht ?? ''}" data-input="me:ziel" data-on="change"></div>
   ${strategieKarte(state, inhalte)}
   ${abschnitt('hilfe')}
@@ -136,11 +139,11 @@ export const actions = {
   // Zum Testen: Weihnachtsfassung (Baum im Kopf) bis zum Neuladen ein- oder ausschalten, ohne etwas zu speichern
   testWeihnacht: ({ ui, setUi }) => setUi({ weihnachtTest: !ui.weihnachtTest }),
   modus: ({ store }, el) => store.update((s) => { s.settings.modus = el.dataset.m; }),
-  strategieNeu: ({ setUi }) => setUi({ modal: { von: 'me', neu: true, s: { id: 's-' + Date.now().toString(36), titel: '', typ: 'glueck', situationen: [], dauer_min: null, notiz: '', herkunft: 'eigen', favorit: false, nutzungen: [] } } }),
+  strategieNeu: ({ setUi }) => setUi({ modal: { von: 'me', neu: true, s: neueStrategie() } }),
   strategieBearbeiten: ({ state, setUi }, el) => setUi({ modal: { von: 'me', neu: false, s: structuredClone(state.strategien.find((x) => x.id === el.dataset.id)) } }),
   ideeNehmen: ({ store, inhalte, toast }, el) => {
     const i = inhalte.ideen.find((x) => x.id === el.dataset.id);
-    store.update((s) => { s.strategien.push({ id: 's-' + Date.now().toString(36), titel: i.titel, typ: i.typ, situationen: i.situationen, dauer_min: i.dauer_min, notiz: '', herkunft: 'vorschlag', favorit: false, nutzungen: [] }); });
+    store.update((s) => { s.strategien.push(ausIdee(i)); });
     toast(t('me.uebernommen'));
   },
   sTyp: ({ ui, setUi }, el) => { lesen(ui); ui.modal.s.typ = el.dataset.t; setUi({ modal: ui.modal }); },
@@ -168,9 +171,10 @@ export const actions = {
   },
   schliessen: ({ setUi }) => setUi({ modal: null }),
   ...sicherungsAktionen,
-  loeschen: async ({ store, toast }) => {
+  loeschen: async ({ store, ui, toast }) => {
     if (!(await frage(t('me.loeschen_1'), { ja: t('frage.weiter') }))) return;
     if (!(await frage(t('me.loeschen_2'), { ja: t('frage.loeschen'), gefahr: true }))) return;
+    ui.startGezeigt = false; // wie beim ersten Start: die Einführung kommt wieder von selbst
     store.zuruecksetzen();
     leereProtokoll();
     loescheAlleMedien().catch(() => {});
@@ -183,7 +187,9 @@ export const inputs = {
   groesse: ({ store, toast }, el) => {
     const v = el.value === '' ? null : Math.round(Number(el.value.replace(',', '.')));
     if (v !== null && !(v >= 100 && v <= 240)) { toast(t('me.groesse_ungueltig')); return; }
-    store.update((s) => { s.settings.koerpergroesse = v; });
+    // Ohne Neuzeichnen: das Feld wird oft durch einen Klick auf „Speichern“ verlassen, der sonst samt getipptem Budget verloren ginge
+    store.update((s) => { s.settings.koerpergroesse = v; }, { silent: true });
+    document.getElementById('ohneSchwelle').innerHTML = schwelle(store.get());
   },
   ziel: ({ store }, el) => store.update((s) => { s.settings.zielgewicht = el.value ? +el.value.replace(',', '.') : null; }, { silent: true }),
   ...sicherungsEingaben,

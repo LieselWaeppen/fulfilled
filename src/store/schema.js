@@ -58,6 +58,20 @@ export function defaultState() {
   };
 }
 
+/**
+ * Füllt fehlende oder leere (null) Felder mit dem Ausgangswert auf. Hat ein Feld eine andere Form als erwartet
+ * (Text statt Liste), wird der Stand abgelehnt: sonst hielte er die App bei jedem Start an.
+ */
+function fuelle(basis, daten) {
+  const voll = { ...basis, ...(daten || {}) };
+  for (const [k, vorgabe] of Object.entries(basis)) {
+    if (vorgabe === null) continue;
+    voll[k] ??= vorgabe;
+    if (typeof vorgabe === 'object' && (typeof voll[k] !== 'object' || Array.isArray(voll[k]) !== Array.isArray(vorgabe))) throw new ImportFehler('kein_objekt');
+  }
+  return voll;
+}
+
 /** Hebt einen Datenstand auf die aktuelle Version. Unbekannte neuere Versionen werden abgelehnt. */
 export function migrate(daten) {
   if (!daten || typeof daten !== 'object') throw new ImportFehler('kein_objekt');
@@ -71,9 +85,9 @@ export function migrate(daten) {
     erledigt[/^\d+$/.test(k) ? `p1-${String(k).padStart(3, '0')}` : k] = d;
   }
   return {
-    ...basis,
-    ...daten,
-    settings: { ...basis.settings, ...(daten.settings || {}) },
+    ...fuelle(basis, { ...daten, standort: null, kochen: null, wg: null, stattfinden: null }), // diese vier stehen unten
+    settings: fuelle(basis.settings, daten.settings),
+    planer: fuelle(basis.planer, daten.planer),
     fortschritt: {
       lektionen: { ...(daten.fortschritt?.lektionen || {}) },
       programm: { erledigt, verfallen: { ...(daten.fortschritt?.programm?.verfallen || {}) }, gezeigt: daten.fortschritt?.programm?.gezeigt ?? null },
@@ -87,7 +101,7 @@ export function migrate(daten) {
     ereignisse: { ...(daten.ereignisse || {}) },
     standort: Array.isArray(daten.standort) ? daten.standort : [],
     // v2 -> v3: Lernpfad ergänzt
-    lernpfad: { ...leererLernpfad(), ...(daten.lernpfad || {}) },
+    lernpfad: fuelle(basis.lernpfad, daten.lernpfad),
     kochen: {
       klassiker: Array.isArray(daten.kochen?.klassiker) ? daten.kochen.klassiker : [],
       heute: daten.kochen?.heute ?? null,

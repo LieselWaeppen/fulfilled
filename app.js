@@ -1,38 +1,4 @@
 const M = {};
-// src/util/date.js
-M["src/util/date.js"] = (() => {
-// Datumsfunktionen auf Basis lokaler Kalendertage (Format JJJJ-MM-TT).
-
-const iso = (d) => {
-  const z = d.getTimezoneOffset() * 60000;
-  return new Date(d - z).toISOString().slice(0, 10);
-};
-
-const heute = () => iso(new Date());
-
-/** Weihnachtsfassung: 24. bis 26. Dezember, jedes Jahr. */
-const istWeihnachten = (tag = heute()) => /^\d{4}-12-2[456]$/.test(tag);
-
-/** Weihnachtsfassung aktiv: an den drei Tagen oder durch den Testschalter in „Ich“ (bis zum Neuladen). */
-const weihnachtsfassung = (ui = {}) => istWeihnachten() || !!ui.weihnachtTest;
-const parse = (s) => new Date(s + 'T12:00:00');
-
-function addTage(s, n) {
-  const d = parse(s);
-  d.setDate(d.getDate() + n);
-  return iso(d);
-}
-
-const diffTage = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
-
-const langesDatum = (s) =>
-  parse(s).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-
-const kurzesDatum = (s) =>
-  parse(s).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
-
-return { iso, heute, istWeihnachten, weihnachtsfassung, parse, addTage, diffTage, langesDatum, kurzesDatum };
-})();
 // src/config.js
 M["src/config.js"] = (() => {
 // Zentrale Einstellungen. Alle Zahlen hier sind Setzungen aus der Knowledge Base
@@ -167,6 +133,20 @@ function defaultState() {
   };
 }
 
+/**
+ * Füllt fehlende oder leere (null) Felder mit dem Ausgangswert auf. Hat ein Feld eine andere Form als erwartet
+ * (Text statt Liste), wird der Stand abgelehnt: sonst hielte er die App bei jedem Start an.
+ */
+function fuelle(basis, daten) {
+  const voll = { ...basis, ...(daten || {}) };
+  for (const [k, vorgabe] of Object.entries(basis)) {
+    if (vorgabe === null) continue;
+    voll[k] ??= vorgabe;
+    if (typeof vorgabe === 'object' && (typeof voll[k] !== 'object' || Array.isArray(voll[k]) !== Array.isArray(vorgabe))) throw new ImportFehler('kein_objekt');
+  }
+  return voll;
+}
+
 /** Hebt einen Datenstand auf die aktuelle Version. Unbekannte neuere Versionen werden abgelehnt. */
 function migrate(daten) {
   if (!daten || typeof daten !== 'object') throw new ImportFehler('kein_objekt');
@@ -180,9 +160,9 @@ function migrate(daten) {
     erledigt[/^\d+$/.test(k) ? `p1-${String(k).padStart(3, '0')}` : k] = d;
   }
   return {
-    ...basis,
-    ...daten,
-    settings: { ...basis.settings, ...(daten.settings || {}) },
+    ...fuelle(basis, { ...daten, standort: null, kochen: null, wg: null, stattfinden: null }), // diese vier stehen unten
+    settings: fuelle(basis.settings, daten.settings),
+    planer: fuelle(basis.planer, daten.planer),
     fortschritt: {
       lektionen: { ...(daten.fortschritt?.lektionen || {}) },
       programm: { erledigt, verfallen: { ...(daten.fortschritt?.programm?.verfallen || {}) }, gezeigt: daten.fortschritt?.programm?.gezeigt ?? null },
@@ -196,7 +176,7 @@ function migrate(daten) {
     ereignisse: { ...(daten.ereignisse || {}) },
     standort: Array.isArray(daten.standort) ? daten.standort : [],
     // v2 -> v3: Lernpfad ergänzt
-    lernpfad: { ...leererLernpfad(), ...(daten.lernpfad || {}) },
+    lernpfad: fuelle(basis.lernpfad, daten.lernpfad),
     kochen: {
       klassiker: Array.isArray(daten.kochen?.klassiker) ? daten.kochen.klassiker : [],
       heute: daten.kochen?.heute ?? null,
@@ -226,7 +206,6 @@ M["src/store/store.js"] = (() => {
 // Datenformat: siehe defaultState(). schemaVersion steigt bei jeder Änderung des Formats;
 // migrate() hebt ältere Stände (auch aus Importen) auf die aktuelle Version.
 
-const { heute } = M["src/util/date.js"];
 const { defaultState, migrate, ImportFehler } = M["src/store/schema.js"];
 
 // Das Datenformat steht in schema.js; von hier aus weitergereicht, damit es eine Anlaufstelle bleibt
@@ -273,6 +252,7 @@ class LadeFehler extends Error {
 
 function localStorageAdapter(key = 'fulfilled.v1', storage = globalThis.localStorage) {
   return {
+    key,
     /** null, wenn nichts gespeichert ist. Wirft LadeFehler, wenn etwas da ist, das sich nicht lesen lässt. */
     load() {
       let raw;
@@ -306,8 +286,10 @@ function localStorageAdapter(key = 'fulfilled.v1', storage = globalThis.localSto
         return false;
       }
     },
+    /** Löscht den Stand und alles, was beiseitelegen() aufgehoben hat. */
     clear() {
-      storage.removeItem(key);
+      const namen = Array.from({ length: storage.length }, (_, i) => storage.key(i));
+      for (const n of namen) if (n === key || n.startsWith(`${key}.unlesbar-`)) storage.removeItem(n);
     },
   };
 }
@@ -345,6 +327,13 @@ function createStore(adapter) {
       state = neu;
       speicherFehler = !adapter.save(state);
       hoerer.forEach((h) => h(state));
+    },
+    /** Ein anderes Fenster hat gespeichert: dessen Stand übernehmen, sonst überschriebe ihn das nächste Speichern hier. */
+    nachladen() {
+      const neu = adapter.load();
+      if (!neu) return false;
+      state = neu;
+      return true;
     },
     zuruecksetzen() {
       adapter.clear();
@@ -771,6 +760,8 @@ const DE = {
   'me.loeschen_2': 'Letzte Bestätigung: Alles unwiderruflich löschen?', 'me.geloescht': 'Alle Daten gelöscht',
   'me.import_frage': 'Den aktuellen Stand durch die Sicherung ersetzen?', 'me.importiert': 'Sicherung importiert',
   'budget.warnung': 'Dein Budget liegt unter {schwelle} kcal. Das ist weniger, als viele Menschen im Alltag brauchen. Prüfe, ob das für dich passt. Trotzdem speichern?',
+  'speicher.titel': 'Gerade lässt sich nichts speichern',
+  'speicher.text': 'Der Speicher auf diesem Gerät ist voll oder gesperrt. Was du jetzt einträgst, ist nach dem Schließen der App weg. Unter „Ich“ kannst du deinen Stand mit „Exportieren“ sichern.',
   'sperre.titel': 'Deine Daten sind noch da',
   'sperre.grund.zu_neu': 'Sie stammen von einer neueren Version der App. Diese ältere Version kann sie nicht lesen. Lade die Seite mit Internetverbindung neu.',
   'sperre.grund.unlesbar': 'Der gespeicherte Stand auf diesem Gerät lässt sich nicht lesen.',
@@ -1034,6 +1025,50 @@ function frage(text, { ja = t('frage.ja'), nein = t('frage.nein'), gefahr = fals
 
 return { frage };
 })();
+// src/util/ui.js
+M["src/util/ui.js"] = (() => {
+// Bausteine der Oberfläche, nach docs/design-guide.html. Titel und Inhalt sind fertiges HTML:
+// Nutzereingaben vorher mit esc() behandeln.
+
+const { t } = M["src/i18n/de.js"];
+const { icon } = M["src/util/icons.js"];
+const { esc } = M["src/util/html.js"];
+
+/** Karte nach Kapitel 3: Marke, Überschrift, dann Inhalt. `art` ergänzt eine Variante (z. B. „einschub“). */
+const karte = ({ art = '', marke = '', titel = '', inhalt = '' }) =>
+  `<div class="card${art ? ' ' + art : ''}">${marke ? `<span class="tag">${marke}</span>` : ''}${titel ? `<h3>${titel}</h3>` : ''}${inhalt}</div>`;
+
+/** Oben auf jeder Seite, solange das Gerät nichts speichert (Speicher voll oder gesperrt). */
+const speicherHinweis = (fehler) => (fehler ? `<div class="hinweis" role="alert"><b>${t('speicher.titel')}</b><p class="mv6">${t('speicher.text')}</p></div>` : '');
+
+/** Der eine erklärende Satz einer Karte. */
+const satz = (text) => `<p class="mv8">${text}</p>`;
+
+/** Knopf nach Kapitel 4: art '' = dunkelgrün, 'ghost' = hellgrün, 'link' = Textlink; mehrere durch Leerzeichen,
+ *  auch Abstandsklassen aus app.css (mt8 …). */
+const knopf = (act, text, { art = '', daten = {}, zusatz = '' } = {}) =>
+  `<button${art ? ` class="${art}"` : ''} data-act="${act}"${Object.entries(daten).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}${zusatz ? ' ' + zusatz : ''}>${text}</button>`;
+
+/** Kopf einer Unterseite: Überschrift links, „Zurück“ zu „Heute“ rechts. */
+const seitenkopf = (titel, { symbol = '', art = '', inhalt = '' } = {}) =>
+  karte({ art, inhalt: `<div class="row sp"><h2 class="m0">${symbol ? icon(symbol, { groesse: 22 }) + ' ' : ''}${titel}</h2>${knopf('main:nav', t('plan.zurueck'), { art: 'link', daten: { v: 'home' } })}</div>${inhalt}` });
+
+/** Wirkung (D-184): leiser Knopf, nach dem Tippen ein Hinweis, kein Rückweg. `hinweis: false`, wenn die Ansicht es selbst sagt. */
+const wirkung = (bewegt, act, { daten = {}, hinweis = true } = {}) => (bewegt
+  ? (hinweis ? `<div class="mute">${t('wirkung.stand')}</div>` : '')
+  : knopf(act, t('wirkung.knopf'), { art: 'link', daten }));
+
+/** Text als JSON-Datei auf dem Gerät speichern. */
+function herunterladen(text, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+return { karte, speicherHinweis, satz, knopf, seitenkopf, wirkung, herunterladen };
+})();
 // src/views/sperre.js
 M["src/views/sperre.js"] = (() => {
 // Sperrseite: Der gespeicherte Stand ist nicht lesbar. Bis zu einer bewussten Wahl wird nichts geschrieben.
@@ -1041,6 +1076,7 @@ M["src/views/sperre.js"] = (() => {
 const { t } = M["src/i18n/de.js"];
 const { APP_ID } = M["src/store/store.js"];
 const { frage } = M["src/util/frage.js"];
+const { herunterladen } = M["src/util/ui.js"];
 
 /** Inhalt der Sicherungsdatei: lesbare Stände im Export-Format (später importierbar), sonst unverändert. */
 function sicherung(roh) {
@@ -1060,13 +1096,7 @@ function render(code) {
 function zeige(fehler, adapter) {
   document.getElementById('app').innerHTML = render(fehler.code);
   document.getElementById('sperre-laden').onclick = () => location.reload();
-  document.getElementById('sperre-sichern').onclick = () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([sicherung(fehler.roh)], { type: 'application/json' }));
-    a.download = 'fulfilled-gerettet.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
+  document.getElementById('sperre-sichern').onclick = () => herunterladen(sicherung(fehler.roh), 'fulfilled-gerettet.json');
   const neu = document.getElementById('sperre-neu');
   if (neu) neu.onclick = async () => {
     if (!(await frage(t('sperre.neu_frage'), { ja: t('frage.neu'), gefahr: true }))) return;
@@ -1076,6 +1106,40 @@ function zeige(fehler, adapter) {
 }
 
 return { sicherung, render, zeige };
+})();
+// src/util/date.js
+M["src/util/date.js"] = (() => {
+// Datumsfunktionen auf Basis lokaler Kalendertage (Format JJJJ-MM-TT).
+
+const iso = (d) => {
+  const z = d.getTimezoneOffset() * 60000;
+  return new Date(d - z).toISOString().slice(0, 10);
+};
+
+const heute = () => iso(new Date());
+
+/** Weihnachtsfassung: 24. bis 26. Dezember, jedes Jahr. */
+const istWeihnachten = (tag = heute()) => /^\d{4}-12-2[456]$/.test(tag);
+
+/** Weihnachtsfassung aktiv: an den drei Tagen oder durch den Testschalter in „Ich“ (bis zum Neuladen). */
+const weihnachtsfassung = (ui = {}) => istWeihnachten() || !!ui.weihnachtTest;
+const parse = (s) => new Date(s + 'T12:00:00');
+
+function addTage(s, n) {
+  const d = parse(s);
+  d.setDate(d.getDate() + n);
+  return iso(d);
+}
+
+const diffTage = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+
+const langesDatum = (s) =>
+  parse(s).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+
+const kurzesDatum = (s) =>
+  parse(s).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+
+return { iso, heute, istWeihnachten, weihnachtsfassung, parse, addTage, diffTage, langesDatum, kurzesDatum };
 })();
 // src/util/tageswechsel.js
 M["src/util/tageswechsel.js"] = (() => {
@@ -1088,12 +1152,16 @@ const { addTage, heute, langesDatum } = M["src/util/date.js"];
 
 const gewaehlt = (ui) => ui?.tag || heute();
 
+/** Der Essens-Dialog (Eintragen, Ändern) gehört zum Tag: ist er um Mitternacht noch offen, verfällt er mit ihm (D-263). */
+const dialogVerfaellt = (ui, jetzt = heute()) => ui.modal?.von === 'diary' && ui.heute !== jetzt;
+
 /**
  * Die App bleibt oft über Nacht offen: Wer bei „heute“ stand, steht danach beim neuen Tag;
  * ein bewusst gewählter früherer Tag bleibt. ui.heute merkt, welcher Tag zuletzt als heute galt.
  */
 function tagNachziehen(ui, jetzt = heute()) {
   if (ui.heute === jetzt) return false;
+  if (dialogVerfaellt(ui, jetzt)) ui.modal = null;
   if (!ui.tag || ui.tag === ui.heute) ui.tag = jetzt;
   ui.heute = jetzt;
   return true;
@@ -1116,7 +1184,7 @@ const blaettern = ({ ui, setUi }, el) => {
   setUi({ tag: neu > heute() ? heute() : neu });
 };
 
-return { gewaehlt, tagNachziehen, blaetterleiste, tageswechsel, blaettern };
+return { gewaehlt, dialogVerfaellt, tagNachziehen, blaetterleiste, tageswechsel, blaettern };
 })();
 // src/util/schnee.js
 M["src/util/schnee.js"] = (() => {
@@ -1610,11 +1678,7 @@ const { quelleKurz, alsBarcode } = M["src/rules/offsuche.js"];
 const { blsLebensmittel } = M["src/rules/bls.js"];
 const { normal } = M["src/util/text.js"];
 
-const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
-
 const WARUM = ['hunger', 'appetit', 'stress', 'langeweile', 'gesellschaft', 'belohnung', 'gewohnheit'];
-
-const FAKTOREN = [0.5, 1, 1.5, 2, 3];
 
 /** Portionsname mit seiner Menge, denn „Portion“ kann alles heißen. Steht die Menge schon im Namen, bleibt er. */
 const portionText = (p, einheit) => (new RegExp(`(^|[^\\d,.])${p.menge} ?${einheit}\\b`).test(p.label) ? p.label : `${p.label} (${String(p.menge).replace('.', ',')} ${einheit})`);
@@ -1666,7 +1730,7 @@ function foodZeile(f) {
   return `<button class="food" data-act="diary:waehle" data-id="${esc(f.id)}">${ampelZeichen(ampel(f.kcal100, f.art))}<span class="grow"><b>${esc(f.name)}</b><div class="mute">${esc(p.label)} · <span class="m0 tag">${esc(quelleKurz(f))}</span></div></span><span>${Math.round((f.kcal100 * p.menge) / 100)} kcal</span></button>`;
 }
 
-return { MAHLZEITEN, WARUM, FAKTOREN, portionText, NAEHRSTOFFE, passt, naehrstoffZeile, blsSpeicher, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile };
+return { WARUM, portionText, NAEHRSTOFFE, passt, naehrstoffZeile, blsSpeicher, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile };
 })();
 // src/rules/eintrag.js
 M["src/rules/eintrag.js"] = (() => {
@@ -1674,6 +1738,8 @@ M["src/rules/eintrag.js"] = (() => {
 // Der Eintrag behält Namen, Ampel-Grundlage (kcal100, art) und Id.
 
 const MAHLZEITEN = ['fr', 'mi', 'ab', 'sn'];
+// Vielfache einer Portion, die sich antippen lassen
+const FAKTOREN = [0.5, 1, 1.5, 2, 3];
 const MIN_MENGE = 1;
 const MAX_MENGE = 5000;
 
@@ -1689,7 +1755,7 @@ function mengenText(food, gramm, art = 'lebensmittel') {
   const einheit = art === 'getraenk' ? 'ml' : 'g';
   const zahl = String(Math.round(gramm * 10) / 10).replace('.', ',');
   for (const p of food?.portionen || []) {
-    for (const mul of [0.5, 1, 1.5, 2, 3]) {
+    for (const mul of FAKTOREN) {
       if (Math.abs(p.menge * mul - gramm) < 0.01) return (mul !== 1 ? String(mul).replace('.', ',') + '× ' : '') + p.label;
     }
   }
@@ -1714,7 +1780,7 @@ function aendere(eintrag, { gramm, mahlzeit, warum = null, food = null }) {
   };
 }
 
-return { MAHLZEITEN, MIN_MENGE, MAX_MENGE, EintragFehler, mengenText, aendere };
+return { MAHLZEITEN, FAKTOREN, MIN_MENGE, MAX_MENGE, EintragFehler, mengenText, aendere };
 })();
 // src/teile/essen-aendern.js
 M["src/teile/essen-aendern.js"] = (() => {
@@ -1725,8 +1791,8 @@ const { esc, ampelZeichen, sheet, pille } = M["src/util/html.js"];
 const { ampel } = M["src/rules/ampel.js"];
 const { icon } = M["src/util/icons.js"];
 const { frage } = M["src/util/frage.js"];
-const { aendere, EintragFehler, MAX_MENGE } = M["src/rules/eintrag.js"];
-const { findeLebensmittel, portionText, WARUM, FAKTOREN, MAHLZEITEN } = M["src/teile/essen-suche.js"];
+const { aendere, EintragFehler, MAX_MENGE, MAHLZEITEN, FAKTOREN } = M["src/rules/eintrag.js"];
+const { findeLebensmittel, portionText, WARUM } = M["src/teile/essen-suche.js"];
 
 function editModal({ state, inhalte, ui }) {
   const m = ui.modal;
@@ -1753,7 +1819,7 @@ const aendernAktionen = {
     const f = e.foodId ? findeLebensmittel(state, inhalte, e.foodId) : null;
     // passende Portion und Vielfaches vorauswählen, falls die Menge einer Portion entspricht
     let portionIdx = null, mul = null;
-    (f?.portionen || []).forEach((p, i) => [0.5, 1, 1.5, 2, 3].forEach((x) => { if (Math.abs(p.menge * x - e.gramm) < 0.01 && portionIdx === null) { portionIdx = i; mul = x; } }));
+    (f?.portionen || []).forEach((p, i) => FAKTOREN.forEach((x) => { if (Math.abs(p.menge * x - e.gramm) < 0.01 && portionIdx === null) { portionIdx = i; mul = x; } }));
     setUi({ modal: { von: 'diary', typ: 'edit', id: e.id, tag: ui.tag, food: f, kcal100: e.kcal100, gramm: e.gramm, portionIdx, mul, mahlzeit: e.mahlzeit, warum: e.warum || null } });
   },
   editPortion: ({ ui, setUi }, el) => {
@@ -1811,8 +1877,8 @@ const { offUrl, trefferAusAntwort, alsBarcode, pruefzifferStimmt, barcodeUrl, pr
 const { haeufigkeit, istOft, sortiere, planIds } = M["src/rules/haeufig.js"];
 const { sucheBls } = M["src/rules/bls.js"];
 const { normal } = M["src/util/text.js"];
-const { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, FAKTOREN, MAHLZEITEN, naehrstoffZeile, portionText } = M["src/teile/essen-suche.js"];
-const { MIN_MENGE, MAX_MENGE, mengenText } = M["src/rules/eintrag.js"];
+const { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, naehrstoffZeile, portionText } = M["src/teile/essen-suche.js"];
+const { MIN_MENGE, MAX_MENGE, mengenText, MAHLZEITEN, FAKTOREN } = M["src/rules/eintrag.js"];
 const { editModal } = M["src/teile/essen-aendern.js"];
 
 // Die Menge in g oder ml: getippt, sonst Portion mal Anzahl
@@ -1880,12 +1946,18 @@ function eintragenDialog({ state, inhalte, ui }) {
 /** Zustand „Essen eintragen“, frisch geöffnet. Nur hier stehen die inneren Felder des Dialogs. */
 const neuerEintrag = (mahlzeit, mehr = {}) => ({ von: 'diary', typ: 'add', mahlzeit, q: '', pick: null, ...mehr });
 
+// Was im Formular „Eigenes Lebensmittel“ steht, damit Neuzeichnen nichts verwirft
+const getippt = () => {
+  const wert = (id) => globalThis.document?.getElementById(id)?.value ?? '';
+  return { name: wert('en'), gramm: wert('eg'), kcal: wert('ek'), art: wert('ea') };
+};
+
 /** Vorschlag nach der Uhrzeit: nachmittags Snacks, spätabends auch. */
 const mahlzeitZur = (stunde = new Date().getHours()) => (stunde < 11 ? 'fr' : stunde < 15 ? 'mi' : stunde < 18 ? 'sn' : stunde < 20 ? 'ab' : 'sn');
 
 const eintragenAktionen = {
   neu: ({ setUi }, el) => setUi({ modal: neuerEintrag(el.dataset.m) }),
-  mahlzeit: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mahlzeit: el.dataset.m } }),
+  mahlzeit: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mahlzeit: el.dataset.m, entwurf: ui.modal.eigenes ? getippt() : null } }),
   waehle: ({ state, inhalte, ui, setUi }, el) => {
     const f = findeLebensmittel(state, inhalte, el.dataset.id, ui.modal.online?.treffer);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, gramm: null, warum: null } });
@@ -1902,7 +1974,7 @@ const eintragenAktionen = {
     await eintragenAktionen.online(ctx);
   },
   online: async ({ ui, setUi }) => {
-    const q = (ui.modal.q || '').trim();
+    const q = (ui.modal?.q || '').trim();
     if (!q) return;
     const melde = (status) => setUi({ modal: { ...ui.modal, online: { status, q, treffer: [] } } });
     const code = alsBarcode(q);
@@ -1929,7 +2001,7 @@ const eintragenAktionen = {
   mul: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mul: +el.dataset.m, gramm: null } }),
   warum: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, warum: ui.modal.warum === el.dataset.w ? null : el.dataset.w } }),
   zurueckZurListe: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, pick: null, eigenes: false } }),
-  eigenes: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, eigenes: true } }),
+  eigenes: ({ ui, setUi }) => setUi({ modal: { ...ui.modal, eigenes: true, entwurf: null } }),
   eigenesWeiter: ({ ui, setUi, store, toast }) => {
     const name = document.getElementById('en').value.trim();
     const gramm = +document.getElementById('eg').value;
@@ -2075,10 +2147,12 @@ function aufgabeHeute(programm, folge, heute) {
   return { aufgabe: offen || null, erledigt: false, fertig: !offen };
 }
 
-/** Aufgabe eines früheren Tages, zum Nachtragen: nur was an dem Tag dastand. */
+/** Aufgabe eines früheren Tages, zum Nachtragen: nur was an dem Tag dastand.
+ *  Kurz nach Mitternacht steht die von gestern noch unter „gezeigt“, weil der neue Tag noch nicht begonnen hat. */
 function aufgabeAm(programm, folge, tag) {
   const an = (spur) => Object.entries(spur || {}).find(([, d]) => d === tag)?.[0];
-  const getan = an(programm?.erledigt), id = getan ?? an(programm?.verfallen);
+  const getan = an(programm?.erledigt), g = programm?.gezeigt;
+  const id = getan ?? an(programm?.verfallen) ?? (g?.datum === tag ? g.id : undefined);
   return { aufgabe: folge.find((x) => x.id === id) || null, erledigt: !!getan, fertig: false };
 }
 
@@ -2093,8 +2167,6 @@ function beginneTag(programm, folge, heute, wartet = false) {
   return { ...neu, gezeigt: aufgabe && { id: aufgabe.id, datum: heute } };
 }
 
-const erledigteAnzahl = (programm) => Object.keys(programm?.erledigt || {}).length;
-
 function erledige(programm, id, heute) {
   const verfallen = { ...(programm?.verfallen || {}) };
   delete verfallen[id];
@@ -2107,7 +2179,7 @@ function macheRueckgaengig(programm, id) {
   return { ...programm, erledigt };
 }
 
-return { reihenfolge, aufgabeHeute, aufgabeAm, beginneTag, erledigteAnzahl, erledige, macheRueckgaengig };
+return { reihenfolge, aufgabeHeute, aufgabeAm, beginneTag, erledige, macheRueckgaengig };
 })();
 // src/rules/lektion.js
 M["src/rules/lektion.js"] = (() => {
@@ -2410,38 +2482,6 @@ function ohneUntergrenze(state, grenze = CONFIG.gewichtsindexGrenze) {
 }
 
 return { gewichtsindex, neuestesGewicht, ohneUntergrenze };
-})();
-// src/util/ui.js
-M["src/util/ui.js"] = (() => {
-// Bausteine der Oberfläche, nach docs/design-guide.html. Titel und Inhalt sind fertiges HTML:
-// Nutzereingaben vorher mit esc() behandeln.
-
-const { t } = M["src/i18n/de.js"];
-const { icon } = M["src/util/icons.js"];
-const { esc } = M["src/util/html.js"];
-
-/** Karte nach Kapitel 3: Marke, Überschrift, dann Inhalt. `art` ergänzt eine Variante (z. B. „einschub“). */
-const karte = ({ art = '', marke = '', titel = '', inhalt = '' }) =>
-  `<div class="card${art ? ' ' + art : ''}">${marke ? `<span class="tag">${marke}</span>` : ''}${titel ? `<h3>${titel}</h3>` : ''}${inhalt}</div>`;
-
-/** Der eine erklärende Satz einer Karte. */
-const satz = (text) => `<p class="mv8">${text}</p>`;
-
-/** Knopf nach Kapitel 4: art '' = dunkelgrün, 'ghost' = hellgrün, 'link' = Textlink; mehrere durch Leerzeichen,
- *  auch Abstandsklassen aus app.css (mt8 …). */
-const knopf = (act, text, { art = '', daten = {}, zusatz = '' } = {}) =>
-  `<button${art ? ` class="${art}"` : ''} data-act="${act}"${Object.entries(daten).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}${zusatz ? ' ' + zusatz : ''}>${text}</button>`;
-
-/** Kopf einer Unterseite: Überschrift links, „Zurück“ zu „Heute“ rechts. */
-const seitenkopf = (titel, { symbol = '', art = '', inhalt = '' } = {}) =>
-  karte({ art, inhalt: `<div class="row sp"><h2 class="m0">${symbol ? icon(symbol, { groesse: 22 }) + ' ' : ''}${titel}</h2>${knopf('main:nav', t('plan.zurueck'), { art: 'link', daten: { v: 'home' } })}</div>${inhalt}` });
-
-/** Wirkung (D-184): leiser Knopf, nach dem Tippen ein Hinweis, kein Rückweg. `hinweis: false`, wenn die Ansicht es selbst sagt. */
-const wirkung = (bewegt, act, { daten = {}, hinweis = true } = {}) => (bewegt
-  ? (hinweis ? `<div class="mute">${t('wirkung.stand')}</div>` : '')
-  : knopf(act, t('wirkung.knopf'), { art: 'link', daten }));
-
-return { karte, satz, knopf, seitenkopf, wirkung };
 })();
 // src/rules/allergene.js
 M["src/rules/allergene.js"] = (() => {
@@ -3446,10 +3486,6 @@ function mehrBlock(state, inhalte) {
 }
 
 /** Wochenblick im Beet: ein Spross-Icon (aus dem Icon-Satz der App) je Pflanze, grün auf Weiß, ab dem 31. dunkelgrün; darunter Fermentiertes und Ballaststoff-Futter. */
-function beetKarte(state, inhalte) {
-  return `<div class="card"><h2 class="s-titelzeile">${icon('spross', { groesse: 20 })} ${t('woche.titel')}</h2>${beetInhalt(state, inhalte)}</div>`;
-}
-
 function beetInhalt(state, inhalte) {
   const w = wochenblick(state.eintraege, heute(), inhalte.lebensmittel || []);
   const sprosse = Array.from({ length: Math.max(RICHTWERT, w.anzahl) }, (_, i) => icon('spross', { klasse: `nackt bp${i < w.anzahl ? (i >= RICHTWERT ? ' mehr' : ' da') : ''}` })).join('');
@@ -3459,7 +3495,7 @@ function beetInhalt(state, inhalte) {
     ${mehrBlock(state, inhalte)}`;
 }
 
-return { beetFalte, mehrBlock, beetKarte, beetInhalt };
+return { beetFalte, mehrBlock, beetInhalt };
 })();
 // src/teile/tag.js
 M["src/teile/tag.js"] = (() => {
@@ -3898,7 +3934,7 @@ const { ampel, verteilung } = M["src/rules/ampel.js"];
 const { heute } = M["src/util/date.js"];
 const { budgetAm } = M["src/rules/budget.js"];
 const { icon } = M["src/util/icons.js"];
-const { MAHLZEITEN } = M["src/teile/essen-suche.js"];
+const { MAHLZEITEN } = M["src/rules/eintrag.js"];
 const { eintragenAktionen, eintragenEingaben } = M["src/teile/essen-eintragen.js"];
 const { aendernAktionen, aendernEingaben } = M["src/teile/essen-aendern.js"];
 
@@ -4347,11 +4383,17 @@ const { stufe } = M["src/rules/wochenblick.js"];
 const { hashText } = M["src/rules/zufall.js"];
 const { angeleitet } = M["src/teile/meditation.js"];
 
+/** Leere eigene Strategie, so wie sie gespeichert wird. */
+const neueStrategie = () => ({ id: 's-' + Date.now().toString(36), titel: '', typ: 'glueck', situationen: [], dauer_min: null, notiz: '', herkunft: 'eigen', favorit: false, nutzungen: [] });
+
+/** Strategie aus einer Startidee (content/ideen). */
+const ausIdee = (i) => ({ ...neueStrategie(), titel: i.titel, typ: i.typ, situationen: i.situationen, dauer_min: i.dauer_min, herkunft: 'vorschlag' });
+
 function passende(state, sit) {
   const alle = state.strategien;
   const trifft = (s) => !sit || s.situationen?.includes(sit) || ((sit === 'heisshunger' || sit === 'hunger') && s.situationen?.includes('stress'));
   const liste = alle.filter(trifft);
-  return (liste.length ? liste : alle).sort((a, b) => (b.favorit ? 1 : 0) - (a.favorit ? 1 : 0)).slice(0, 3);
+  return [...(liste.length ? liste : alle)].sort((a, b) => (b.favorit ? 1 : 0) - (a.favorit ? 1 : 0)).slice(0, 3);
 }
 
 function kommentarStufe(state) {
@@ -4390,7 +4432,7 @@ function angebot(art, nr, seed) {
     <button class="link block" data-act="now:ablehnen">${t('einladung.zurueck')}</button>${angeleitet(art)}</div>`;
 }
 
-return { passende, kommentarStufe, hungerBand, ZEICHEN, einladung, EINSCHUB_ZEICHEN, einschubAngebot, angebot };
+return { neueStrategie, ausIdee, passende, kommentarStufe, hungerBand, ZEICHEN, einladung, EINSCHUB_ZEICHEN, einschubAngebot, angebot };
 })();
 // src/views/now.js
 M["src/views/now.js"] = (() => {
@@ -4408,11 +4450,10 @@ const { esc, pille } = M["src/util/html.js"];
 const { heute, weihnachtsfassung } = M["src/util/date.js"];
 const { icon } = M["src/util/icons.js"];
 const { wecken } = M["src/util/klang.js"];
-const { stufe } = M["src/rules/wochenblick.js"];
 const { stufe1, stufe2, stufe3 } = M["src/rules/hunger.js"];
 const { tagesSumme, luecken, foodsNachId } = M["src/rules/naehrstoffe.js"];
 const { beidesStimmt, beidesAktionen } = M["src/teile/weihnachten.js"];
-const { einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBand } = M["src/teile/einladung.js"];
+const { ausIdee, einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBand } = M["src/teile/einladung.js"];
 
 const neu = () => ({ schritt: 'start', situation: null, hunger: 5, gefuehl: null, energie: null, wichtig: null, wichtigText: '', wahl: null, strategieId: null, timerEnde: null, wirkung: null, ausrutscherText: '', phase: null });
 
@@ -4519,7 +4560,7 @@ const actions = {
     const n = { ...ui.now, wahl: w, strategieId: el.dataset.id || null };
     if (w === 'idee') { // Startidee in die eigene Liste übernehmen
       const i = inhalte.ideen.find((x) => x.id === el.dataset.id);
-      store.update((s) => { s.strategien.push({ id: 's-' + Date.now().toString(36), titel: i.titel, typ: i.typ, situationen: i.situationen, dauer_min: i.dauer_min, notiz: '', herkunft: 'vorschlag', favorit: false, nutzungen: [] }); }, { silent: true });
+      store.update((s) => { s.strategien.push(ausIdee(i)); }, { silent: true });
       n.strategieId = store.get().strategien.at(-1).id;
     }
     if (w === 'pause') { wecken(); n.timerEnde = Date.now() + CONFIG.pauseSekunden * 1000; n.schritt = 'timer'; }
@@ -4968,19 +5009,12 @@ M["src/teile/sicherung.js"] = (() => {
 const { t } = M["src/i18n/de.js"];
 const { heute } = M["src/util/date.js"];
 const { frage } = M["src/util/frage.js"];
+const { herunterladen } = M["src/util/ui.js"];
 const { ladeMedium, speichereMedium } = M["src/util/medien.js"];
 const { exportiere, importiere, ImportFehler, mitStartwerten } = M["src/store/store.js"];
 const { appFeedback } = M["src/rules/app-feedback.js"];
 const { liesProtokoll } = M["src/util/protokoll.js"];
 const { packe, entpacke } = M["src/store/medien-sicherung.js"];
-
-function herunterladen(text, name) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
 
 const sicherungsAktionen = {
   // Vor jedem Export warnen: die Datei ist unverschlüsselt. Gibt es Fotos oder Aufnahmen, lassen sie sich weglassen.
@@ -5007,23 +5041,23 @@ const sicherungsAktionen = {
 };
 
 const sicherungsEingaben = {
-  import: ({ store, toast }, el) => {
+  import: async ({ store, toast }, el) => {
     const datei = el.files?.[0];
     if (!datei) return;
-    datei.text().then(async (text) => {
-      try {
-        const neu = importiere(text);
-        const { liste, fehlt } = entpacke(text, neu);
-        if (!(await frage(t('me.import_frage'), { ja: t('frage.ersetzen') }))) return;
-        // Erst die Medien, dann der Stand: so sind sie da, wenn die Seite neu gezeichnet wird
-        let ohne = fehlt;
-        for (const [id, blob] of liste) await speichereMedium(id, blob).catch(() => { ohne++; });
-        store.ersetze(mitStartwerten(neu, heute()));
-        toast(ohne ? t('me.importiert_luecke', { n: ohne }) : t('me.importiert'));
-      } catch (e) {
-        toast(e instanceof ImportFehler ? t('import.fehler.' + e.code) : t('import.fehler.unbekannt'));
-      }
-    });
+    el.value = ''; // sonst meldet der Browser dieselbe Datei nach einem Abbruch kein zweites Mal
+    try {
+      const text = await datei.text();
+      const neu = importiere(text);
+      const { liste, fehlt } = entpacke(text, neu);
+      if (!(await frage(t('me.import_frage'), { ja: t('frage.ersetzen') }))) return;
+      // Erst die Medien, dann der Stand: so sind sie da, wenn die Seite neu gezeichnet wird
+      let ohne = fehlt;
+      for (const [id, blob] of liste) await speichereMedium(id, blob).catch(() => { ohne++; });
+      store.ersetze(mitStartwerten(neu, heute()));
+      toast(ohne ? t('me.importiert_luecke', { n: ohne }) : t('me.importiert'));
+    } catch (e) {
+      toast(e instanceof ImportFehler ? t('import.fehler.' + e.code) : t('import.fehler.unbekannt'));
+    }
   },
 };
 
@@ -5043,6 +5077,7 @@ const { ohneUntergrenze } = M["src/rules/gewichtsindex.js"];
 const { mitStartwerten } = M["src/store/store.js"];
 const { loescheAlleMedien } = M["src/util/medien.js"];
 const { heute, kurzesDatum, addTage } = M["src/util/date.js"];
+const { ausIdee, neueStrategie } = M["src/teile/einladung.js"];
 const { icon } = M["src/util/icons.js"];
 const { frage } = M["src/util/frage.js"];
 const { leereProtokoll } = M["src/util/protokoll.js"];
@@ -5082,6 +5117,8 @@ function strategieKarte(state, inhalte) {
     ${ideen.length ? `<h3 class="mt14">${t('me.ideen')}</h3><div>${ideen.map((i) => pille('me:ideeNehmen', { id: i.id }, '+ ' + esc(i.titel), false)).join('')}</div>` : ''}</div>`;
 }
 
+const schwelle = (state) => (ohneUntergrenze(state) ? `<div class="mt6 mute">${t('me.ohne_schwelle')}</div>` : '');
+
 function render({ state, inhalte, ui }) {
   const tag = gewaehlt(ui);
   const hi = CONFIG.hilfe;
@@ -5089,7 +5126,7 @@ function render({ state, inhalte, ui }) {
   <div class="card"><h2>${t('me.budget')}</h2>
     <label for="budget">${t('me.budget_label')}</label><div class="row"><input id="budget" type="number" inputmode="numeric" value="${state.settings.budget}"><button data-act="me:budgetSpeichern">${t('me.speichern')}</button></div>
     <label for="groesse">${t('me.groesse')}</label><input id="groesse" type="number" inputmode="numeric" min="100" max="240" value="${state.settings.koerpergroesse ?? ''}" data-input="me:groesse" data-on="change">
-    ${ohneUntergrenze(state) ? `<div class="mt6 mute">${t('me.ohne_schwelle')}</div>` : ''}
+    <div id="ohneSchwelle">${schwelle(state)}</div>
     <label for="ziel">${t('me.zielgewicht')}</label><input id="ziel" type="number" step="0.1" inputmode="decimal" value="${state.settings.zielgewicht ?? ''}" data-input="me:ziel" data-on="change"></div>
   ${strategieKarte(state, inhalte)}
   ${abschnitt('hilfe')}
@@ -5169,11 +5206,11 @@ const actions = {
   // Zum Testen: Weihnachtsfassung (Baum im Kopf) bis zum Neuladen ein- oder ausschalten, ohne etwas zu speichern
   testWeihnacht: ({ ui, setUi }) => setUi({ weihnachtTest: !ui.weihnachtTest }),
   modus: ({ store }, el) => store.update((s) => { s.settings.modus = el.dataset.m; }),
-  strategieNeu: ({ setUi }) => setUi({ modal: { von: 'me', neu: true, s: { id: 's-' + Date.now().toString(36), titel: '', typ: 'glueck', situationen: [], dauer_min: null, notiz: '', herkunft: 'eigen', favorit: false, nutzungen: [] } } }),
+  strategieNeu: ({ setUi }) => setUi({ modal: { von: 'me', neu: true, s: neueStrategie() } }),
   strategieBearbeiten: ({ state, setUi }, el) => setUi({ modal: { von: 'me', neu: false, s: structuredClone(state.strategien.find((x) => x.id === el.dataset.id)) } }),
   ideeNehmen: ({ store, inhalte, toast }, el) => {
     const i = inhalte.ideen.find((x) => x.id === el.dataset.id);
-    store.update((s) => { s.strategien.push({ id: 's-' + Date.now().toString(36), titel: i.titel, typ: i.typ, situationen: i.situationen, dauer_min: i.dauer_min, notiz: '', herkunft: 'vorschlag', favorit: false, nutzungen: [] }); });
+    store.update((s) => { s.strategien.push(ausIdee(i)); });
     toast(t('me.uebernommen'));
   },
   sTyp: ({ ui, setUi }, el) => { lesen(ui); ui.modal.s.typ = el.dataset.t; setUi({ modal: ui.modal }); },
@@ -5201,9 +5238,10 @@ const actions = {
   },
   schliessen: ({ setUi }) => setUi({ modal: null }),
   ...sicherungsAktionen,
-  loeschen: async ({ store, toast }) => {
+  loeschen: async ({ store, ui, toast }) => {
     if (!(await frage(t('me.loeschen_1'), { ja: t('frage.weiter') }))) return;
     if (!(await frage(t('me.loeschen_2'), { ja: t('frage.loeschen'), gefahr: true }))) return;
+    ui.startGezeigt = false; // wie beim ersten Start: die Einführung kommt wieder von selbst
     store.zuruecksetzen();
     leereProtokoll();
     loescheAlleMedien().catch(() => {});
@@ -5216,7 +5254,9 @@ const inputs = {
   groesse: ({ store, toast }, el) => {
     const v = el.value === '' ? null : Math.round(Number(el.value.replace(',', '.')));
     if (v !== null && !(v >= 100 && v <= 240)) { toast(t('me.groesse_ungueltig')); return; }
-    store.update((s) => { s.settings.koerpergroesse = v; });
+    // Ohne Neuzeichnen: das Feld wird oft durch einen Klick auf „Speichern“ verlassen, der sonst samt getipptem Budget verloren ginge
+    store.update((s) => { s.settings.koerpergroesse = v; }, { silent: true });
+    document.getElementById('ohneSchwelle').innerHTML = schwelle(store.get());
   },
   ziel: ({ store }, el) => store.update((s) => { s.settings.zielgewicht = el.value ? +el.value.replace(',', '.') : null; }, { silent: true }),
   ...sicherungsEingaben,
@@ -5258,7 +5298,7 @@ M["src/views/plan.js"] = (() => {
 
 const { t } = M["src/i18n/de.js"];
 const { esc, pille } = M["src/util/html.js"];
-const { seitenkopf } = M["src/util/ui.js"];
+const { seitenkopf, knopf } = M["src/util/ui.js"];
 const { icon } = M["src/util/icons.js"];
 const { plane, FORMEN } = M["src/rules/planer.js"];
 const { handelsmenge, grammText } = M["src/rules/einkauf.js"];
@@ -5268,7 +5308,6 @@ const { normal } = M["src/util/text.js"];
 const { rundeVon, gastDer, zutatenDer } = M["src/rules/wg.js"];
 const { pflanzenId } = M["src/rules/wochenblick.js"];
 const { rezepteZurListe, zutatSchluessel } = M["src/rules/einkauf-rezepte.js"];
-const { knopf } = M["src/util/ui.js"];
 
 const REIHENFOLGE = ['gemuese', 'obst', 'getreide', 'huelsen', 'fleisch', 'fisch', 'ei', 'milch', 'nuesse', 'getraenke', 'fette', 'suesses', 'fertig'];
 
@@ -5539,7 +5578,7 @@ const { esc, ampelZeichen, sheet, pille } = M["src/util/html.js"];
 const { heute } = M["src/util/date.js"];
 const { icon } = M["src/util/icons.js"];
 const { seitenkopf, karte, knopf } = M["src/util/ui.js"];
-const { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME } = M["src/rules/kochen.js"];
+const { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME, MAX_KLASSIKER } = M["src/rules/kochen.js"];
 const { wahlHeute, wahlInhalt, frisches, rezeptLink, quelleVon, allergenZeile } = M["src/teile/kochwahl.js"];
 const { monatVon } = M["src/rules/saison.js"];
 const { ampelPortion } = M["src/rules/ampel.js"];
@@ -5692,8 +5731,9 @@ const actions = {
   anders: ({ setUi }) => setUi({ kochNeu: true }),
   beilage: ({ ui, setUi }, el) => setUi({ kochDreh: { ...ui.kochDreh, [el.dataset.id]: (ui.kochDreh?.[el.dataset.id] || 0) + 1 } }),
   abwandeln: ({ ui, setUi }, el) => setUi({ kochAnders: ui.kochAnders === el.dataset.id ? null : el.dataset.id }),
-  dazu: ({ store, ui, zeichne }) => {
+  dazu: ({ store, ui, zeichne, toast }) => {
     const name = ui.kochEntwurf;
+    if (name?.trim() && store.get().kochen.klassiker.length >= MAX_KLASSIKER) { toast(t('wg.klassiker_voll')); return; }
     ui.kochEntwurf = '';
     store.update((s) => { s.kochen.klassiker = mitKlassiker(s.kochen.klassiker, name, 'k-' + Date.now().toString(36)); }, { silent: true });
     zeichne();
@@ -5843,7 +5883,6 @@ const MOTIVE = [
   '<path class="linie" d="M140 118V36M122 54l18-18 18 18"/><path class="linie" d="M220 32v82M202 96l18 18 18-18"/><circle class="voll" cx="180" cy="75" r="9"/>',
 ];
 
-// Ab Woche 5 ein Motiv je Bereich.
 // Wochen mit beiden Bereichen (D-89): Motive für Selbstakzeptanz und Selbstwirksamkeit
 // Woche 1, Selbstwirksamkeit: ein umgelegter Schalter
 const SCHALTER = '<rect class="linie" x="116" y="47" width="128" height="56" rx="28"/><circle class="voll" cx="216" cy="75" r="20"/><path class="linie" d="M276 56l16-10M282 75h20M276 94l16 10" opacity=".6"/>';
@@ -5856,9 +5895,10 @@ const TUER = '<path class="linie" d="M112 132V28H198V132M80 132H280"/><path clas
 const FAHNE = '<path class="linie" d="M140 134V24M96 134H264"/><path class="voll" d="M148 28H236L216 52L236 76H148Z"/>';
 const ZWEI_BEREICHE = { 1: [MOTIVE[0], SCHALTER], 2: [MOTIVE[1], PAUSE], 3: [MOTIVE[2], TUER], 4: [MOTIVE[3], FAHNE] };
 
+// Ab Woche 5 ein Motiv je Bereich
 const BEREICH_MOTIVE = {
-  spueren: '<circle class="voll" cx="180" cy="75" r="12"/><circle class="linie" cx="180" cy="75" r="28"/><circle class="linie" cx="180" cy="75" r="46" opacity=".6"/><circle class="linie" cx="180" cy="75" r="64" opacity=".3"/>',
-  gefuehle: '<path class="linie" d="M56 48q31-22 62 0t62 0t62 0t62 0"/><path class="linie" d="M56 78q31-22 62 0t62 0t62 0t62 0" opacity=".65"/><path class="linie" d="M56 108q31-22 62 0t62 0t62 0t62 0" opacity=".35"/>',
+  spueren: MOTIVE[0],
+  gefuehle: MOTIVE[1],
   team: '<ellipse class="linie" cx="180" cy="80" rx="62" ry="30" opacity=".35"/><circle class="voll" cx="180" cy="36" r="17"/><circle class="linie" cx="104" cy="70" r="14"/><circle class="linie" cx="256" cy="70" r="14"/><circle class="linie" cx="136" cy="118" r="11"/><circle class="linie" cx="224" cy="118" r="11"/>',
   alltag: '<path class="linie" d="M70 100H168C196 100 202 50 236 50H288M272 36l16 14-16 14"/><path class="linie" d="M168 100H288M272 86l16 14-16 14" opacity=".4"/>',
   kueche: '<path class="linie" d="M104 78H256C252 112 222 132 180 132S108 112 104 78Z"/><path class="voll" d="M180 74C152 74 140 56 142 38C168 36 182 52 180 74Z"/><circle class="voll" cx="212" cy="58" r="15"/>',
@@ -6258,17 +6298,17 @@ function leeren(ui) {
 
 async function merke({ store, toast }, idee, ui) {
   const id = 's-' + Date.now().toString(36);
-  const m = ui.stattMedium;
+  const m = ui.stattMedium, text = ui.stattText;
   let medium = null;
+  // Vor dem Speichern leeren: ein zweites Tippen fände sonst dasselbe Foto noch einmal
+  leeren(ui);
+  ui.stattKarte = null;
   if (m) {
     try {
       await speichereMedium(id, m.blob);
       medium = m.typ;
     } catch { toast(t('statt.nicht_gespeichert')); }
   }
-  const text = ui.stattText;
-  leeren(ui);
-  ui.stattKarte = null;
   store.update((s) => { s.stattfinden.funde = mitFund(s.stattfinden.funde, { id, datum: heute(), rubrik: idee.a, titel: idee.t, text, medium }); });
 }
 
@@ -6277,7 +6317,9 @@ function setzeMedium(ui, blob, typ) {
   ui.stattMedium = { blob, typ, url: URL.createObjectURL(blob) };
 }
 
-const beimOeffnen = (ui) => { Object.assign(ui, { stattOffen: null, stattKarte: null }); };
+const beimOeffnen = (ui) => { ui.stattKarte = null; };
+/** Beim Verlassen: Aufnahme beenden, Foto und Text nicht zur nächsten Idee mitnehmen. */
+const beimNavigieren = leeren;
 
 const actions = {
   rubrik: ({ setUi }, el) => setUi({ stattRubrik: el.dataset.r, stattSeite: 0 }),
@@ -6298,6 +6340,7 @@ const actions = {
     const offen = ui.stattOffen;
     try {
       const strom = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (aufnahme || ui.stattOffen !== offen) { strom.getTracks().forEach((x) => x.stop()); return; } // inzwischen woanders
       const teile = [];
       const r = new MediaRecorder(strom);
       r.ondataavailable = (e) => teile.push(e.data);
@@ -6312,7 +6355,7 @@ const actions = {
       r.start();
       aufnahme = r;
       setUi({ stattLaeuft: true, stattHinweis: false });
-    } catch { setUi({ stattHinweis: true }); }
+    } catch { if (ui.stattOffen === offen) setUi({ stattHinweis: true }); }
   },
   entfernen: async ({ store }, el) => {
     if (!(await frage(t('statt.entfernen_frage'), { ja: t('frage.loeschen'), gefahr: true }))) return;
@@ -6328,13 +6371,15 @@ const inputs = {
   datei: async ({ ui, zeichne }, el) => {
     const f = el.files?.[0];
     if (!f) return;
-    const bild = f.type.startsWith('image');
-    setzeMedium(ui, bild ? await verkleinere(f) : f, bild ? 'bild' : 'ton');
+    const bild = f.type.startsWith('image'), offen = ui.stattOffen;
+    const blob = bild ? await verkleinere(f) : f;
+    if (ui.stattOffen !== offen) return; // inzwischen woanders
+    setzeMedium(ui, blob, bild ? 'bild' : 'ton');
     zeichne();
   },
 };
 
-return { render, renderModal, nachRender, beimOeffnen, actions, inputs };
+return { render, renderModal, nachRender, beimOeffnen, beimNavigieren, actions, inputs };
 })();
 // src/util/logo.js
 M["src/util/logo.js"] = (() => {
@@ -6406,8 +6451,6 @@ function hatEintraege(state) {
 
 const anleitungsschluessel = (p) => `install.anleitung_${p}`;
 
-function installierbar() { return !!angebot; }
-
 const installAktionen = {
   installieren: async ({ state, toast }) => {
     if (hatEintraege(state)) {
@@ -6426,7 +6469,7 @@ const installAktionen = {
   },
 };
 
-return { merkeAngebot, plattform, istInstalliert, hatEintraege, anleitungsschluessel, installierbar, installAktionen };
+return { merkeAngebot, plattform, istInstalliert, hatEintraege, anleitungsschluessel, installAktionen };
 })();
 // src/main.js
 M["src/main.js"] = (() => {
@@ -6441,7 +6484,7 @@ const { ladeInhalte, ladeNachschlag } = M["src/content.js"];
 const sperre = M["src/views/sperre.js"];
 const { t } = M["src/i18n/de.js"];
 const { heute, weihnachtsfassung } = M["src/util/date.js"];
-const { tagNachziehen } = M["src/util/tageswechsel.js"];
+const { tagNachziehen, dialogVerfaellt } = M["src/util/tageswechsel.js"];
 const { schneeSteuern } = M["src/util/schnee.js"];
 const home = M["src/views/home.js"];
 const diary = M["src/views/diary.js"];
@@ -6456,6 +6499,7 @@ const rituale = M["src/views/rituale.js"];
 const entdecken = M["src/views/entdecken.js"];
 const stattfinden = M["src/views/stattfinden.js"];
 const { icon } = M["src/util/icons.js"];
+const { speicherHinweis } = M["src/util/ui.js"];
 const { kopfzeile } = M["src/util/logo.js"];
 const { notiere } = M["src/util/protokoll.js"];
 const { frage } = M["src/util/frage.js"];
@@ -6495,7 +6539,7 @@ function toast(text) {
 }
 
 function zeichne() {
-  if (!ui.modal) tagNachziehen(ui); // ein offener Dialog gehört noch zum alten Tag
+  tagNachziehen(ui);
   if (!ui.modal) ansichten[ui.ansicht].vorRender?.(ctx());
   const c = ctx();
   const dialogOben = document.querySelector('.sheet .box')?.scrollTop ?? 0; // Position im Dialog behalten
@@ -6503,7 +6547,7 @@ function zeichne() {
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
   document.getElementById('app').innerHTML =
-    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), weihnachtsfassung(ui), istInstalliert() ? '' : t('install.knopf'))}${v.render(c)}${modal}`;
+    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), weihnachtsfassung(ui), istInstalliert() ? '' : t('install.knopf'))}${speicherHinweis(store.speicherFehler)}${v.render(c)}${modal}`;
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');
@@ -6513,6 +6557,7 @@ function zeichne() {
 }
 
 function ausfuehren(attr, el, ereignis) {
+  if (dialogVerfaellt(ui)) { zeichne(); return; } // sonst landet der Eintrag noch auf gestern
   const [ansicht, aktion] = el.dataset[attr].split(':');
   // Nur Klicks, nur der Name der Aktion: so zeigt das App-Feedback, wo ein Weg endet
   if (attr === 'act') notiere(aktion === 'nav' ? `nav:${el.dataset.v}` : `${ansicht}:${aktion}`);
@@ -6550,9 +6595,14 @@ for (const art of ['input', 'change']) {
 }
 
 // Zurück in der App nach Mitternacht: neu zeichnen, sonst steht noch der Stand von gestern da (Issue #37)
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && inhalte && !ui.modal && ui.heute !== heute()) zeichne();
-});
+const neuerTag = () => inhalte && !document.hidden && ui.heute !== heute() && (!ui.modal || dialogVerfaellt(ui));
+document.addEventListener('visibilitychange', () => { if (neuerTag()) zeichne(); });
+// Bleibt die App über Mitternacht sichtbar, wechselt sie von selbst. Wer außerhalb eines Dialogs gerade tippt, behält den Text.
+setInterval(() => {
+  if (!neuerTag()) return;
+  const getippt = [...document.querySelectorAll('#app input, #app textarea')].some((x) => x.value !== x.defaultValue);
+  if (ui.modal || (['home', 'diary', 'me'].includes(ui.ansicht) && !getippt)) zeichne();
+}, 10000);
 
 // Wo die App verlassen wird und wo etwas schiefgeht (nur Art und Stelle, keine Meldung)
 document.addEventListener('visibilitychange', () => notiere(document.hidden ? 'app:verlassen' : 'app:zurueck'));
@@ -6580,6 +6630,10 @@ async function start() {
   // Startwert für die Zufallsreihenfolge und Startdatum einmalig setzen
   if (!store.get().settings.seed || !store.get().settings.startdatum) store.ersetze(mitStartwerten(store.get(), heute()));
   store.subscribe(zeichne);
+  addEventListener('storage', (e) => {
+    if (e.key !== adapter.key) return;
+    try { if (store.nachladen() && !ui.modal) zeichne(); } catch { location.reload(); } // dort läuft eine neuere Version
+  });
   zeichne();
   notiere(`app:bereit ${Math.round(performance.now())}ms`); // Ladezeit fürs App-Feedback (Issue #30)
   ladeNachschlag(inhalte);

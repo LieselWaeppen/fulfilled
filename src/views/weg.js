@@ -19,7 +19,6 @@ const MOTIVE = [
   '<path class="linie" d="M140 118V36M122 54l18-18 18 18"/><path class="linie" d="M220 32v82M202 96l18 18 18-18"/><circle class="voll" cx="180" cy="75" r="9"/>',
 ];
 
-// Ab Woche 5 ein Motiv je Bereich.
 // Wochen mit beiden Bereichen (D-89): Motive für Selbstakzeptanz und Selbstwirksamkeit
 // Woche 1, Selbstwirksamkeit: ein umgelegter Schalter
 const SCHALTER = '<rect class="linie" x="116" y="47" width="128" height="56" rx="28"/><circle class="voll" cx="216" cy="75" r="20"/><path class="linie" d="M276 56l16-10M282 75h20M276 94l16 10" opacity=".6"/>';
@@ -32,9 +31,10 @@ const TUER = '<path class="linie" d="M112 132V28H198V132M80 132H280"/><path clas
 const FAHNE = '<path class="linie" d="M140 134V24M96 134H264"/><path class="voll" d="M148 28H236L216 52L236 76H148Z"/>';
 const ZWEI_BEREICHE = { 1: [MOTIVE[0], SCHALTER], 2: [MOTIVE[1], PAUSE], 3: [MOTIVE[2], TUER], 4: [MOTIVE[3], FAHNE] };
 
+// Ab Woche 5 ein Motiv je Bereich
 const BEREICH_MOTIVE = {
-  spueren: '<circle class="voll" cx="180" cy="75" r="12"/><circle class="linie" cx="180" cy="75" r="28"/><circle class="linie" cx="180" cy="75" r="46" opacity=".6"/><circle class="linie" cx="180" cy="75" r="64" opacity=".3"/>',
-  gefuehle: '<path class="linie" d="M56 48q31-22 62 0t62 0t62 0t62 0"/><path class="linie" d="M56 78q31-22 62 0t62 0t62 0t62 0" opacity=".65"/><path class="linie" d="M56 108q31-22 62 0t62 0t62 0t62 0" opacity=".35"/>',
+  spueren: MOTIVE[0],
+  gefuehle: MOTIVE[1],
   team: '<ellipse class="linie" cx="180" cy="80" rx="62" ry="30" opacity=".35"/><circle class="voll" cx="180" cy="36" r="17"/><circle class="linie" cx="104" cy="70" r="14"/><circle class="linie" cx="256" cy="70" r="14"/><circle class="linie" cx="136" cy="118" r="11"/><circle class="linie" cx="224" cy="118" r="11"/>',
   alltag: '<path class="linie" d="M70 100H168C196 100 202 50 236 50H288M272 36l16 14-16 14"/><path class="linie" d="M168 100H288M272 86l16 14-16 14" opacity=".4"/>',
   kueche: '<path class="linie" d="M104 78H256C252 112 222 132 180 132S108 112 104 78Z"/><path class="voll" d="M180 74C152 74 140 56 142 38C168 36 182 52 180 74Z"/><circle class="voll" cx="212" cy="58" r="15"/>',

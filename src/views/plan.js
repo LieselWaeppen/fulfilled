@@ -4,7 +4,7 @@
 
 import { t } from '../i18n/de.js';
 import { esc, pille } from '../util/html.js';
-import { seitenkopf } from '../util/ui.js';
+import { seitenkopf, knopf } from '../util/ui.js';
 import { icon } from '../util/icons.js';
 import { plane, FORMEN } from '../rules/planer.js';
 import { handelsmenge, grammText } from '../rules/einkauf.js';
@@ -14,7 +14,6 @@ import { normal } from '../util/text.js';
 import { rundeVon, gastDer, zutatenDer } from '../rules/wg.js';
 import { pflanzenId } from '../rules/wochenblick.js';
 import { rezepteZurListe, zutatSchluessel } from '../rules/einkauf-rezepte.js';
-import { knopf } from '../util/ui.js';
 
 const REIHENFOLGE = ['gemuese', 'obst', 'getreide', 'huelsen', 'fleisch', 'fisch', 'ei', 'milch', 'nuesse', 'getraenke', 'fette', 'suesses', 'fertig'];
 

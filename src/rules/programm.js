@@ -44,10 +44,12 @@ export function aufgabeHeute(programm, folge, heute) {
   return { aufgabe: offen || null, erledigt: false, fertig: !offen };
 }
 
-/** Aufgabe eines früheren Tages, zum Nachtragen: nur was an dem Tag dastand. */
+/** Aufgabe eines früheren Tages, zum Nachtragen: nur was an dem Tag dastand.
+ *  Kurz nach Mitternacht steht die von gestern noch unter „gezeigt“, weil der neue Tag noch nicht begonnen hat. */
 export function aufgabeAm(programm, folge, tag) {
   const an = (spur) => Object.entries(spur || {}).find(([, d]) => d === tag)?.[0];
-  const getan = an(programm?.erledigt), id = getan ?? an(programm?.verfallen);
+  const getan = an(programm?.erledigt), g = programm?.gezeigt;
+  const id = getan ?? an(programm?.verfallen) ?? (g?.datum === tag ? g.id : undefined);
   return { aufgabe: folge.find((x) => x.id === id) || null, erledigt: !!getan, fertig: false };
 }
 
@@ -61,8 +63,6 @@ export function beginneTag(programm, folge, heute, wartet = false) {
   const { aufgabe } = aufgabeHeute(neu, folge, heute);
   return { ...neu, gezeigt: aufgabe && { id: aufgabe.id, datum: heute } };
 }
-
-export const erledigteAnzahl = (programm) => Object.keys(programm?.erledigt || {}).length;
 
 export function erledige(programm, id, heute) {
   const verfallen = { ...(programm?.verfallen || {}) };

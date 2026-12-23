@@ -7,7 +7,7 @@ import { ampel, verteilung } from '../rules/ampel.js';
 import { heute } from '../util/date.js';
 import { budgetAm } from '../rules/budget.js';
 import { icon } from '../util/icons.js';
-import { MAHLZEITEN } from '../teile/essen-suche.js';
+import { MAHLZEITEN } from '../rules/eintrag.js';
 import { eintragenAktionen, eintragenEingaben } from '../teile/essen-eintragen.js';
 import { aendernAktionen, aendernEingaben } from '../teile/essen-aendern.js';
 
