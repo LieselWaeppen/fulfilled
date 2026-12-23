@@ -5,7 +5,19 @@ import { mitRezepten } from './rules/rezepte.js';
 
 const TASK_DATEIEN = ['content/tasks/phase-1.json'];
 
+// Beim Ausliefern liegen alle Startinhalte in einer Datei (tools/buendeln.mjs setzt sie hier ein, Issue #30).
+const PAKET = null;
+let paket;
+
 async function json(pfad) {
+  if (PAKET) {
+    const inhalt = (await (paket ??= hole(PAKET)))[pfad];
+    if (inhalt) return inhalt;
+  }
+  return hole(pfad);
+}
+
+async function hole(pfad) {
   const r = await fetch(pfad);
   if (!r.ok) throw new Error(`${pfad}: ${r.status}`);
   return r.json();
