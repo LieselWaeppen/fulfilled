@@ -19,7 +19,7 @@ import { karte, satz, knopf } from '../util/ui.js';
 import { wahlHeute, wahlInhalt } from '../teile/kochwahl.js';
 import { entdeckenKarte } from '../teile/entdecken-karte.js';
 import { einschubVon, einschubKarte, einschubDialog, einschubAktionen } from '../teile/einschub.js';
-import { folgeVon, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben } from '../teile/tagesaufgabe.js';
+import { folgeVon, gemacht, aufgabeKarte, tagBeginnen, aufgabenAktionen, aufgabenEingaben } from '../teile/tagesaufgabe.js';
 import { beetFalte } from '../teile/beet.js';
 import { tagKarte, tagAktionen, tagEingaben } from '../teile/tag.js';
 import { weihnachtsAufgabe, gelegenheiten, weihnachtsAktionen } from '../teile/weihnachten.js';
@@ -73,6 +73,8 @@ function wegKarten(state, t0) {
   if (f.rueckblick) teile.push(wegZeile(t('rueckblick.titel'), t('karte.rueckblick_text'), knopf('ritual', t('home.start'), `data-typ="rueckblick" data-nr="${f.rueckblick}"`)));
   return teile.join('');
 }
+
+export const vorRender = ({ store, inhalte }) => tagBeginnen(store, inhalte);
 
 export function render({ state, inhalte, ui = {} }) {
   const t0 = heute(), tag = gewaehlt(ui);

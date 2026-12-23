@@ -1,5 +1,6 @@
 // Programmtag (IN-3): Die Aufgabe folgt der Reihenfolge, nicht dem Kalender.
 // Wer Tage auslässt, bekommt trotzdem die nächste Aufgabe in Reihenfolge.
+// Was an einem Tag dastand und nicht gemacht wurde, verfällt still mit dem Tag; Tage ohne die App verbrauchen nichts (D-260).
 // Pro Kalendertag wird höchstens eine Aufgabe als erledigt gezählt.
 // Zufall: Innerhalb jeder Woche werden die Aufgaben gemischt; Rückblicke (fest) bleiben am Ende der Woche.
 // Fortschritt wird nach Aufgaben-Id gespeichert (nicht nach Position), damit Mischen ihn nicht verschiebt.
@@ -28,7 +29,8 @@ export function reihenfolge(aufgaben, { seed = 1, modus = 'zufall' } = {}) {
 }
 
 /**
- * @param {{erledigt: Record<string,string>}} programm  erledigt: { "<id>": "<Datum>" }
+ * @param {{erledigt: Record<string,string>, verfallen?: Record<string,string>, gezeigt?: {id:string, datum:string}|null}} programm
+ *   erledigt und verfallen: { "<id>": "<Datum>" }, gezeigt: was zuletzt auf „Heute“ stand
  * @param {Array<{id:string}>} folge  Ergebnis von reihenfolge()
  * @param {string} heute  JJJJ-MM-TT
  */
@@ -36,14 +38,36 @@ export function aufgabeHeute(programm, folge, heute) {
   const erledigt = programm?.erledigt || {};
   const heuteId = Object.entries(erledigt).find(([, d]) => d === heute)?.[0];
   if (heuteId) return { aufgabe: folge.find((x) => x.id === heuteId) || null, erledigt: true, fertig: false };
-  const offen = folge.find((x) => !(x.id in erledigt));
+  const verfallen = programm?.verfallen || {}, g = programm?.gezeigt;
+  const frei = (x) => !(x.id in erledigt) && !(x.id in verfallen);
+  const offen = (g?.datum === heute && folge.find((x) => x.id === g.id && frei(x))) || folge.find(frei);
   return { aufgabe: offen || null, erledigt: false, fertig: !offen };
+}
+
+/** Aufgabe eines früheren Tages, zum Nachtragen: nur was an dem Tag dastand. */
+export function aufgabeAm(programm, folge, tag) {
+  const an = (spur) => Object.entries(spur || {}).find(([, d]) => d === tag)?.[0];
+  const getan = an(programm?.erledigt), id = getan ?? an(programm?.verfallen);
+  return { aufgabe: folge.find((x) => x.id === id) || null, erledigt: !!getan, fertig: false };
+}
+
+/** Beginnt den Tag auf „Heute“: Nicht Gemachtes von früher verfällt. Mit einem Einschub wartet die Aufgabe. */
+export function beginneTag(programm, folge, heute, wartet = false) {
+  const g = programm.gezeigt;
+  if (g?.datum >= heute) return programm;
+  const offen = g && !(g.id in programm.erledigt);
+  if (offen && wartet) return { ...programm, gezeigt: { id: g.id, datum: heute } };
+  const neu = { ...programm, gezeigt: null, verfallen: { ...programm.verfallen, ...(offen ? { [g.id]: g.datum } : {}) } };
+  const { aufgabe } = aufgabeHeute(neu, folge, heute);
+  return { ...neu, gezeigt: aufgabe && { id: aufgabe.id, datum: heute } };
 }
 
 export const erledigteAnzahl = (programm) => Object.keys(programm?.erledigt || {}).length;
 
 export function erledige(programm, id, heute) {
-  return { ...programm, erledigt: { ...(programm?.erledigt || {}), [id]: heute } };
+  const verfallen = { ...(programm?.verfallen || {}) };
+  delete verfallen[id];
+  return { ...programm, verfallen, erledigt: { ...(programm?.erledigt || {}), [id]: heute } };
 }
 
 export function macheRueckgaengig(programm, id) {

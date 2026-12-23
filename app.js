@@ -147,7 +147,7 @@ function defaultState() {
     notizen: {},                 // { 'JJJJ-MM-TT': text }
     fortschritt: {
       lektionen: {},             // { lektionId: Datum }
-      programm: { erledigt: {} }, // { erledigt: { '<aufgabeId>': Datum } }
+      programm: { erledigt: {}, verfallen: {}, gezeigt: null }, // { erledigt, verfallen: { '<aufgabeId>': Datum }, gezeigt: { id, datum } }
       challenges: { aktiv: null, abgeschlossen: [] }, // aktiv: { id, start, done: { '<index>': Datum } }
     },
     aufgabenSpur: { vorgenommen: {}, bewegt: {}, serien: [] }, // { '<aufgabeId>': Datum }: „Das probier ich“, „Da hat sich was bewegt“; serien: [ { id, datum, schritte: [Datum], bewegt } ]
@@ -185,7 +185,7 @@ function migrate(daten) {
     settings: { ...basis.settings, ...(daten.settings || {}) },
     fortschritt: {
       lektionen: { ...(daten.fortschritt?.lektionen || {}) },
-      programm: { erledigt },
+      programm: { erledigt, verfallen: { ...(daten.fortschritt?.programm?.verfallen || {}) }, gezeigt: daten.fortschritt?.programm?.gezeigt ?? null },
       challenges: {
         aktiv: daten.fortschritt?.challenges?.aktiv ?? null,
         abgeschlossen: [...(daten.fortschritt?.challenges?.abgeschlossen || [])],
@@ -493,8 +493,8 @@ const DE = {
   'statt.kein_mikro': 'Kein Zugriff auf das Mikrofon. Du kannst eine Datei wählen oder es einfach so machen.', 'statt.dein_wort': 'Wenn du magst: was du gesagt hast', 'statt.dein_foto': 'Dein Foto',
   'statt.geheim': 'Geheim', 'statt.auftrag': 'Dein geheimer Auftrag', 'statt.auftrag_text': 'Nur du liest ihn.', 'statt.ziehen': 'Karte ziehen', 'statt.erfuellt': 'Auftrag erfüllt', 'statt.andere_karte': 'Andere Karte',
   'statt.hier_warst_du': 'Hier warst du', 'statt.entfernen': '{name} entfernen', 'statt.entfernen_frage': 'Diesen Eintrag mit Foto oder Aufnahme löschen?', 'statt.nicht_gespeichert': 'Foto oder Aufnahme ließ sich nicht speichern.',
-  'einschub.wahl': 'Außer der Reihe?', 'einschub.wartet_wahl': 'Deine Aufgabe wartet so lange. Nichts verfällt.', 'einschub.angeheftet': 'Läuft gerade und steht auf „Heute“.', 'einschub.nimm': 'Nimm, was gerade passt.',
-  'einschub.anheften': 'Bis auf Weiteres anheften', 'einschub.titel': 'Einschub: {name}', 'einschub.wartet': 'Deine Aufgabe wartet. Nichts verfällt.',
+  'einschub.wahl': 'Außer der Reihe?', 'einschub.wartet_wahl': 'Deine Aufgabe wartet so lange.', 'einschub.angeheftet': 'Läuft gerade und steht auf „Heute“.', 'einschub.nimm': 'Nimm, was gerade passt.',
+  'einschub.anheften': 'Bis auf Weiteres anheften', 'einschub.titel': 'Einschub: {name}', 'einschub.wartet': 'Deine Aufgabe wartet.',
   'einschub.oeffnen': 'Öffnen', 'einschub.beenden': 'Einschub beenden',
   'home.morgen': 'Guten Morgen', 'home.tag': 'Hallo', 'home.abend': 'Guten Abend',
   'home.uebrig': 'kcal übrig', 'home.drueber': 'kcal drüber',
@@ -758,7 +758,7 @@ const DE = {
   'me.kein_rat': 'Fulfilled ist ein Lern- und Begleitwerkzeug, kein medizinischer Rat.',
   'me.reihenfolge': 'Reihenfolge der Aufgaben', 'me.reihenfolge_text': 'Zufall: Innerhalb jeder Woche kommen die Aufgaben gemischt. Fest: immer in der vorgesehenen Reihenfolge.',
   'me.reihenfolge.zufall': 'Zufall', 'me.reihenfolge.fest': 'Fest', 'me.neu_mischen': 'Neu mischen', 'me.gemischt': 'Neu gemischt',
-  'me.test': 'Zum Testen', 'me.test_text': 'Setzt die heutigen Erledigungen auf gestern, damit sofort die nächste Aufgabe und Lektion kommt.',
+  'me.test': 'Zum Testen', 'me.test_text': 'Setzt den heutigen Stand auf gestern, damit sofort die nächste Aufgabe und Lektion kommt.',
   'me.test_naechste': 'Nächste Aufgabe', 'me.test_weiter': 'Weiter zur nächsten',
   'me.test_weihnacht': 'Weihnachtsfassung ansehen', 'me.test_weihnacht_aus': 'Weihnachtsfassung beenden', 'me.test_weihnacht_text': 'Zeigt die ganze Weihnachtsfassung (Baum, Schnee, Wetter, Karten), auch außerhalb des 24. bis 26. Dezember, bis zum Neuladen. Es wird nichts gespeichert.',
   'me.groesse': 'Körpergröße in cm (nur für die Regel zur Warnschwelle, wird nicht angezeigt)', 'me.groesse_ungueltig': 'Bitte eine Größe zwischen 100 und 240 cm angeben.',
@@ -2031,6 +2031,7 @@ return { mulberry32, hashText, mische, waehle };
 M["src/rules/programm.js"] = (() => {
 // Programmtag (IN-3): Die Aufgabe folgt der Reihenfolge, nicht dem Kalender.
 // Wer Tage auslässt, bekommt trotzdem die nächste Aufgabe in Reihenfolge.
+// Was an einem Tag dastand und nicht gemacht wurde, verfällt still mit dem Tag; Tage ohne die App verbrauchen nichts (D-260).
 // Pro Kalendertag wird höchstens eine Aufgabe als erledigt gezählt.
 // Zufall: Innerhalb jeder Woche werden die Aufgaben gemischt; Rückblicke (fest) bleiben am Ende der Woche.
 // Fortschritt wird nach Aufgaben-Id gespeichert (nicht nach Position), damit Mischen ihn nicht verschiebt.
@@ -2059,7 +2060,8 @@ function reihenfolge(aufgaben, { seed = 1, modus = 'zufall' } = {}) {
 }
 
 /**
- * @param {{erledigt: Record<string,string>}} programm  erledigt: { "<id>": "<Datum>" }
+ * @param {{erledigt: Record<string,string>, verfallen?: Record<string,string>, gezeigt?: {id:string, datum:string}|null}} programm
+ *   erledigt und verfallen: { "<id>": "<Datum>" }, gezeigt: was zuletzt auf „Heute“ stand
  * @param {Array<{id:string}>} folge  Ergebnis von reihenfolge()
  * @param {string} heute  JJJJ-MM-TT
  */
@@ -2067,14 +2069,36 @@ function aufgabeHeute(programm, folge, heute) {
   const erledigt = programm?.erledigt || {};
   const heuteId = Object.entries(erledigt).find(([, d]) => d === heute)?.[0];
   if (heuteId) return { aufgabe: folge.find((x) => x.id === heuteId) || null, erledigt: true, fertig: false };
-  const offen = folge.find((x) => !(x.id in erledigt));
+  const verfallen = programm?.verfallen || {}, g = programm?.gezeigt;
+  const frei = (x) => !(x.id in erledigt) && !(x.id in verfallen);
+  const offen = (g?.datum === heute && folge.find((x) => x.id === g.id && frei(x))) || folge.find(frei);
   return { aufgabe: offen || null, erledigt: false, fertig: !offen };
+}
+
+/** Aufgabe eines früheren Tages, zum Nachtragen: nur was an dem Tag dastand. */
+function aufgabeAm(programm, folge, tag) {
+  const an = (spur) => Object.entries(spur || {}).find(([, d]) => d === tag)?.[0];
+  const getan = an(programm?.erledigt), id = getan ?? an(programm?.verfallen);
+  return { aufgabe: folge.find((x) => x.id === id) || null, erledigt: !!getan, fertig: false };
+}
+
+/** Beginnt den Tag auf „Heute“: Nicht Gemachtes von früher verfällt. Mit einem Einschub wartet die Aufgabe. */
+function beginneTag(programm, folge, heute, wartet = false) {
+  const g = programm.gezeigt;
+  if (g?.datum >= heute) return programm;
+  const offen = g && !(g.id in programm.erledigt);
+  if (offen && wartet) return { ...programm, gezeigt: { id: g.id, datum: heute } };
+  const neu = { ...programm, gezeigt: null, verfallen: { ...programm.verfallen, ...(offen ? { [g.id]: g.datum } : {}) } };
+  const { aufgabe } = aufgabeHeute(neu, folge, heute);
+  return { ...neu, gezeigt: aufgabe && { id: aufgabe.id, datum: heute } };
 }
 
 const erledigteAnzahl = (programm) => Object.keys(programm?.erledigt || {}).length;
 
 function erledige(programm, id, heute) {
-  return { ...programm, erledigt: { ...(programm?.erledigt || {}), [id]: heute } };
+  const verfallen = { ...(programm?.verfallen || {}) };
+  delete verfallen[id];
+  return { ...programm, verfallen, erledigt: { ...(programm?.erledigt || {}), [id]: heute } };
 }
 
 function macheRueckgaengig(programm, id) {
@@ -2083,7 +2107,7 @@ function macheRueckgaengig(programm, id) {
   return { ...programm, erledigt };
 }
 
-return { reihenfolge, aufgabeHeute, erledigteAnzahl, erledige, macheRueckgaengig };
+return { reihenfolge, aufgabeHeute, aufgabeAm, beginneTag, erledigteAnzahl, erledige, macheRueckgaengig };
 })();
 // src/rules/lektion.js
 M["src/rules/lektion.js"] = (() => {
@@ -2114,7 +2138,7 @@ return { lektionHeute };
 // src/rules/lernpfad.js
 M["src/rules/lernpfad.js"] = (() => {
 // Lernpfad über 1000 Programmtage (docs/13). Reine Regeln ohne Oberfläche.
-// Programmtag = erledigte Aufgaben vor heute + 1. Pausen verschieben, nichts verfällt.
+// Programmtag = Aufgaben vor heute (erledigt oder verfallen) + 1. Tage ohne die App verschieben nur.
 // Tage 1 bis 28 sind das Ankommen, danach Wochen-Bausteine je Bereich und Stufe.
 
 const { mische } = M["src/rules/zufall.js"];
@@ -2128,7 +2152,7 @@ const QUIZ_ERSTMALS = 29; // Programmtag der ersten Wiederholung, danach alle 12
 const QUIZ_ABSTAND = 84;
 
 const programmtag = (programm, heute) =>
-  Math.min(MAX_TAGE, Object.values(programm?.erledigt || {}).filter((d) => d !== heute).length + 1);
+  Math.min(MAX_TAGE, Object.values({ ...programm?.verfallen, ...programm?.erledigt }).filter((d) => d !== heute).length + 1);
 
 const aufgabenId = (tag) => `w-${String(tag).padStart(4, '0')}`;
 
@@ -2136,8 +2160,9 @@ const aufgabenId = (tag) => `w-${String(tag).padStart(4, '0')}`;
 const bausteinVon = (tag) => (tag <= ANKOMMEN ? -1 : Math.floor((tag - ANKOMMEN - 1) / BAUSTEIN_TAGE));
 
 const tageVon = (i) => Array.from({ length: BAUSTEIN_TAGE }, (_, k) => ANKOMMEN + 1 + i * BAUSTEIN_TAGE + k).filter((d) => d <= MAX_TAGE);
-const bausteinBegonnen = (programm, i) => tageVon(i).some((d) => programm.erledigt[aufgabenId(d)]);
-const bausteinFertig = (programm, i) => i >= 0 && tageVon(i).every((d) => programm.erledigt[aufgabenId(d)]);
+const vorbei = (programm, d) => !!(programm.erledigt[aufgabenId(d)] || programm.verfallen?.[aufgabenId(d)]);
+const bausteinBegonnen = (programm, i) => tageVon(i).some((d) => vorbei(programm, d));
+const bausteinFertig = (programm, i) => i >= 0 && tageVon(i).every((d) => vorbei(programm, d));
 
 function fertigeBausteine(programm) {
   let n = 0;
@@ -2673,11 +2698,12 @@ return { einschubVon, einschubKarte, einschubDialog, einschubAktionen };
 M["src/teile/tagesaufgabe.js"] = (() => {
 // Tagesaufgabe auf „Heute“.
 
-const { reihenfolge, aufgabeHeute, erledige, macheRueckgaengig } = M["src/rules/programm.js"];
+const { reihenfolge, aufgabeHeute, aufgabeAm, beginneTag, erledige, macheRueckgaengig } = M["src/rules/programm.js"];
 const { lernAufgaben, bausteinVon, bereichName } = M["src/rules/lernpfad.js"];
 const { t } = M["src/i18n/de.js"];
 const { esc } = M["src/util/html.js"];
 const { gewaehlt } = M["src/util/tageswechsel.js"];
+const { heute } = M["src/util/date.js"];
 const { icon } = M["src/util/icons.js"];
 const { karte, satz, wirkung } = M["src/util/ui.js"];
 
@@ -2686,6 +2712,24 @@ const folgeVon = (state, inhalte) => [
   ...reihenfolge(inhalte.aufgaben, { seed: state.settings.seed, modus: state.settings.reihenfolge }),
   ...lernAufgaben(state.lernpfad, inhalte),
 ];
+
+// Ein begonnener Baustein bleibt, wie er ist, auch wenn sich Quiz oder Rückmeldung ändern
+const haltBausteinFest = (s, aufgabe) => {
+  const b = aufgabe?.baustein;
+  if (b) s.lernpfad.bloecke[bausteinVon(aufgabe.tag)] ??= { bereich: b.bereich, stufe: b.stufe };
+};
+
+/** Vor dem Zeichnen von „Heute“: einmal je Tag die Aufgabe des Tages festhalten. */
+function tagBeginnen(store, inhalte, t0 = heute()) {
+  const state = store.get(), alt = state.fortschritt.programm;
+  if (alt.gezeigt?.datum >= t0) return;
+  const folge = folgeVon(state, inhalte);
+  const programm = beginneTag(alt, folge, t0, !!state.einschub);
+  store.update((s) => {
+    s.fortschritt.programm = programm;
+    if (alt.gezeigt?.id in programm.verfallen) haltBausteinFest(s, folge.find((x) => x.id === alt.gezeigt.id));
+  }, { silent: true });
+}
 
 const gemacht = (text) => `<b class="gemacht">${icon('haken', { groesse: 18, klasse: 'nackt' })} ${text}</b>`;
 
@@ -2720,14 +2764,12 @@ const aufgabenAktionen = {
   aufgabe: ({ store, state, inhalte, ui }) => {
     if (ui) Object.assign(ui, { aufgabeOffen: null, notizOffen: false });
     const t0 = gewaehlt(ui);
-    const a = aufgabeHeute(state.fortschritt.programm, folgeVon(state, inhalte), t0);
+    const a = (t0 < heute() ? aufgabeAm : aufgabeHeute)(state.fortschritt.programm, folgeVon(state, inhalte), t0);
     if (!a.aufgabe) return;
     store.update((s) => {
       if (a.erledigt) delete s.aufgabenSpur.bewegt[a.aufgabe.id];
       s.fortschritt.programm = a.erledigt ? macheRueckgaengig(s.fortschritt.programm, a.aufgabe.id) : erledige(s.fortschritt.programm, a.aufgabe.id, t0);
-      // Ein begonnener Baustein bleibt, wie er ist, auch wenn sich Quiz oder Rückmeldung ändern
-      const b = a.aufgabe.baustein;
-      if (b && !a.erledigt) s.lernpfad.bloecke[bausteinVon(a.aufgabe.tag)] ??= { bereich: b.bereich, stufe: b.stufe };
+      if (!a.erledigt) haltBausteinFest(s, a.aufgabe);
     });
   },
 };
@@ -2736,7 +2778,7 @@ const aufgabenEingaben = {
   notiz: ({ store, ui }, el) => store.update((s) => { s.notizen[gewaehlt(ui)] = el.value; }, { silent: true }),
 };
 
-return { folgeVon, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben };
+return { folgeVon, tagBeginnen, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben };
 })();
 // src/rules/darm.js
 M["src/rules/darm.js"] = (() => {
@@ -3593,7 +3635,7 @@ const { t } = M["src/i18n/de.js"];
 const { esc } = M["src/util/html.js"];
 const { icon } = M["src/util/icons.js"];
 const { karte, knopf, wirkung } = M["src/util/ui.js"];
-const { aufgabeHeute } = M["src/rules/programm.js"];
+const { aufgabeAm } = M["src/rules/programm.js"];
 const { folgeVon, aufgabeKarte } = M["src/teile/tagesaufgabe.js"];
 const { tagKarte } = M["src/teile/tag.js"];
 const { mitFund } = M["src/rules/stattfinden.js"];
@@ -3603,12 +3645,12 @@ const MAX_TITEL = 80;
 
 function frueherTag(state, inhalte, ui, tag) {
   const kcal = (state.eintraege[tag] || []).reduce((s, e) => s + e.kcal, 0);
-  const a = aufgabeHeute(state.fortschritt.programm, folgeVon(state, inhalte), tag);
+  const a = aufgabeAm(state.fortschritt.programm, folgeVon(state, inhalte), tag);
   const funde = state.stattfinden.funde.filter((f) => f.datum === tag);
   return `<p class="mute">${t('nachtragen.hinweis')}</p>
   ${karte({ titel: t('nachtragen.essen', { n: kcal }), inhalt: knopf('home:eintragen', t('home.eintragen'), { art: 'ghost mt8' }) })}
   ${tagKarte(state, ui, tag)}
-  ${aufgabeKarte(state, inhalte, ui, a, tag, false)}
+  ${a.aufgabe ? aufgabeKarte(state, inhalte, ui, a, tag, false) : ''}
   ${karte({ titel: t('statt.hier_warst_du'), inhalt: `${funde.map((f) => `<div class="s-block"><b>${icon('stern', { groesse: 18 })} ${esc(f.titel)}</b>${f.nachgetragen ? ` <span class="mute">${t('nachtragen.markiert')}</span>` : ''}<div>${wirkung(f.bewegt, 'home:fundBewegt', { daten: { id: f.id } })}</div></div>`).join('')}
     <label for="nf">${t('nachtragen.stattfinden')}</label><input id="nf" maxlength="${MAX_TITEL}">${knopf('home:fundNachtragen', t('nachtragen.stattfinden_knopf'), { art: 'ghost mt8' })}` })}`;
 }
@@ -3648,7 +3690,7 @@ const { karte, satz, knopf } = M["src/util/ui.js"];
 const { wahlHeute, wahlInhalt } = M["src/teile/kochwahl.js"];
 const { entdeckenKarte } = M["src/teile/entdecken-karte.js"];
 const { einschubVon, einschubKarte, einschubDialog, einschubAktionen } = M["src/teile/einschub.js"];
-const { folgeVon, gemacht, aufgabeKarte, aufgabenAktionen, aufgabenEingaben } = M["src/teile/tagesaufgabe.js"];
+const { folgeVon, gemacht, aufgabeKarte, tagBeginnen, aufgabenAktionen, aufgabenEingaben } = M["src/teile/tagesaufgabe.js"];
 const { beetFalte } = M["src/teile/beet.js"];
 const { tagKarte, tagAktionen, tagEingaben } = M["src/teile/tag.js"];
 const { weihnachtsAufgabe, gelegenheiten, weihnachtsAktionen } = M["src/teile/weihnachten.js"];
@@ -3702,6 +3744,8 @@ function wegKarten(state, t0) {
   if (f.rueckblick) teile.push(wegZeile(t('rueckblick.titel'), t('karte.rueckblick_text'), knopf('ritual', t('home.start'), `data-typ="rueckblick" data-nr="${f.rueckblick}"`)));
   return teile.join('');
 }
+
+const vorRender = ({ store, inhalte }) => tagBeginnen(store, inhalte);
 
 function render({ state, inhalte, ui = {} }) {
   const t0 = heute(), tag = gewaehlt(ui);
@@ -3804,7 +3848,7 @@ function nachRender({ state, ui, setUi }) {
   }
 }
 
-return { render, renderModal, actions, inputs, nachRender };
+return { vorRender, render, renderModal, actions, inputs, nachRender };
 })();
 // src/rules/budget.js
 M["src/rules/budget.js"] = (() => {
@@ -5111,11 +5155,12 @@ const actions = {
   },
   reihenfolge: ({ store }, el) => store.update((s) => { s.settings.reihenfolge = el.dataset.m; }),
   neuMischen: ({ store, toast }) => { store.update((s) => { s.settings.seed = Math.floor(Math.random() * 2 ** 31) + 1; }); toast(t('me.gemischt')); },
-  // Zum Testen: heutige Erledigungen auf gestern setzen, damit sofort die nächste Aufgabe und Lektion kommt
+  // Zum Testen: den heutigen Stand auf gestern setzen, damit sofort die nächste Aufgabe und Lektion kommt
   testNaechste: ({ store, toast }) => {
     const t0 = heute(), gestern = addTage(t0, -1);
     store.update((s) => {
       for (const [k, d] of Object.entries(s.fortschritt.programm.erledigt)) if (d === t0) s.fortschritt.programm.erledigt[k] = gestern;
+      if (s.fortschritt.programm.gezeigt) s.fortschritt.programm.gezeigt.datum = gestern;
       for (const [k, d] of Object.entries(s.fortschritt.lektionen)) if (d === t0) s.fortschritt.lektionen[k] = gestern;
       s.lernpfad.spaeter = null;
     });
@@ -6451,6 +6496,7 @@ function toast(text) {
 
 function zeichne() {
   if (!ui.modal) tagNachziehen(ui); // ein offener Dialog gehört noch zum alten Tag
+  if (!ui.modal) ansichten[ui.ansicht].vorRender?.(ctx());
   const c = ctx();
   const dialogOben = document.querySelector('.sheet .box')?.scrollTop ?? 0; // Position im Dialog behalten
   document.documentElement.dataset.mode = modus(c.state);

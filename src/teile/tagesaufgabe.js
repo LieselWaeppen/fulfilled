@@ -1,10 +1,11 @@
 // Tagesaufgabe auf „Heute“.
 
-import { reihenfolge, aufgabeHeute, erledige, macheRueckgaengig } from '../rules/programm.js';
+import { reihenfolge, aufgabeHeute, aufgabeAm, beginneTag, erledige, macheRueckgaengig } from '../rules/programm.js';
 import { lernAufgaben, bausteinVon, bereichName } from '../rules/lernpfad.js';
 import { t } from '../i18n/de.js';
 import { esc } from '../util/html.js';
 import { gewaehlt } from '../util/tageswechsel.js';
+import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { karte, satz, wirkung } from '../util/ui.js';
 
@@ -13,6 +14,24 @@ export const folgeVon = (state, inhalte) => [
   ...reihenfolge(inhalte.aufgaben, { seed: state.settings.seed, modus: state.settings.reihenfolge }),
   ...lernAufgaben(state.lernpfad, inhalte),
 ];
+
+// Ein begonnener Baustein bleibt, wie er ist, auch wenn sich Quiz oder Rückmeldung ändern
+const haltBausteinFest = (s, aufgabe) => {
+  const b = aufgabe?.baustein;
+  if (b) s.lernpfad.bloecke[bausteinVon(aufgabe.tag)] ??= { bereich: b.bereich, stufe: b.stufe };
+};
+
+/** Vor dem Zeichnen von „Heute“: einmal je Tag die Aufgabe des Tages festhalten. */
+export function tagBeginnen(store, inhalte, t0 = heute()) {
+  const state = store.get(), alt = state.fortschritt.programm;
+  if (alt.gezeigt?.datum >= t0) return;
+  const folge = folgeVon(state, inhalte);
+  const programm = beginneTag(alt, folge, t0, !!state.einschub);
+  store.update((s) => {
+    s.fortschritt.programm = programm;
+    if (alt.gezeigt?.id in programm.verfallen) haltBausteinFest(s, folge.find((x) => x.id === alt.gezeigt.id));
+  }, { silent: true });
+}
 
 export const gemacht = (text) => `<b class="gemacht">${icon('haken', { groesse: 18, klasse: 'nackt' })} ${text}</b>`;
 
@@ -47,14 +66,12 @@ export const aufgabenAktionen = {
   aufgabe: ({ store, state, inhalte, ui }) => {
     if (ui) Object.assign(ui, { aufgabeOffen: null, notizOffen: false });
     const t0 = gewaehlt(ui);
-    const a = aufgabeHeute(state.fortschritt.programm, folgeVon(state, inhalte), t0);
+    const a = (t0 < heute() ? aufgabeAm : aufgabeHeute)(state.fortschritt.programm, folgeVon(state, inhalte), t0);
     if (!a.aufgabe) return;
     store.update((s) => {
       if (a.erledigt) delete s.aufgabenSpur.bewegt[a.aufgabe.id];
       s.fortschritt.programm = a.erledigt ? macheRueckgaengig(s.fortschritt.programm, a.aufgabe.id) : erledige(s.fortschritt.programm, a.aufgabe.id, t0);
-      // Ein begonnener Baustein bleibt, wie er ist, auch wenn sich Quiz oder Rückmeldung ändern
-      const b = a.aufgabe.baustein;
-      if (b && !a.erledigt) s.lernpfad.bloecke[bausteinVon(a.aufgabe.tag)] ??= { bereich: b.bereich, stufe: b.stufe };
+      if (!a.erledigt) haltBausteinFest(s, a.aufgabe);
     });
   },
 };

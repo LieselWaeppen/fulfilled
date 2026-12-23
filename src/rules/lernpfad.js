@@ -1,5 +1,5 @@
 // Lernpfad über 1000 Programmtage (docs/13). Reine Regeln ohne Oberfläche.
-// Programmtag = erledigte Aufgaben vor heute + 1. Pausen verschieben, nichts verfällt.
+// Programmtag = Aufgaben vor heute (erledigt oder verfallen) + 1. Tage ohne die App verschieben nur.
 // Tage 1 bis 28 sind das Ankommen, danach Wochen-Bausteine je Bereich und Stufe.
 
 import { mische } from './zufall.js';
@@ -13,7 +13,7 @@ const QUIZ_ERSTMALS = 29; // Programmtag der ersten Wiederholung, danach alle 12
 const QUIZ_ABSTAND = 84;
 
 export const programmtag = (programm, heute) =>
-  Math.min(MAX_TAGE, Object.values(programm?.erledigt || {}).filter((d) => d !== heute).length + 1);
+  Math.min(MAX_TAGE, Object.values({ ...programm?.verfallen, ...programm?.erledigt }).filter((d) => d !== heute).length + 1);
 
 export const aufgabenId = (tag) => `w-${String(tag).padStart(4, '0')}`;
 
@@ -21,8 +21,9 @@ export const aufgabenId = (tag) => `w-${String(tag).padStart(4, '0')}`;
 export const bausteinVon = (tag) => (tag <= ANKOMMEN ? -1 : Math.floor((tag - ANKOMMEN - 1) / BAUSTEIN_TAGE));
 
 const tageVon = (i) => Array.from({ length: BAUSTEIN_TAGE }, (_, k) => ANKOMMEN + 1 + i * BAUSTEIN_TAGE + k).filter((d) => d <= MAX_TAGE);
-export const bausteinBegonnen = (programm, i) => tageVon(i).some((d) => programm.erledigt[aufgabenId(d)]);
-export const bausteinFertig = (programm, i) => i >= 0 && tageVon(i).every((d) => programm.erledigt[aufgabenId(d)]);
+const vorbei = (programm, d) => !!(programm.erledigt[aufgabenId(d)] || programm.verfallen?.[aufgabenId(d)]);
+export const bausteinBegonnen = (programm, i) => tageVon(i).some((d) => vorbei(programm, d));
+export const bausteinFertig = (programm, i) => i >= 0 && tageVon(i).every((d) => vorbei(programm, d));
 
 export function fertigeBausteine(programm) {
   let n = 0;

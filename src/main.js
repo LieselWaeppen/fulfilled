@@ -64,6 +64,7 @@ function toast(text) {
 
 export function zeichne() {
   if (!ui.modal) tagNachziehen(ui); // ein offener Dialog gehört noch zum alten Tag
+  if (!ui.modal) ansichten[ui.ansicht].vorRender?.(ctx());
   const c = ctx();
   const dialogOben = document.querySelector('.sheet .box')?.scrollTop ?? 0; // Position im Dialog behalten
   document.documentElement.dataset.mode = modus(c.state);

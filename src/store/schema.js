@@ -38,7 +38,7 @@ export function defaultState() {
     notizen: {},                 // { 'JJJJ-MM-TT': text }
     fortschritt: {
       lektionen: {},             // { lektionId: Datum }
-      programm: { erledigt: {} }, // { erledigt: { '<aufgabeId>': Datum } }
+      programm: { erledigt: {}, verfallen: {}, gezeigt: null }, // { erledigt, verfallen: { '<aufgabeId>': Datum }, gezeigt: { id, datum } }
       challenges: { aktiv: null, abgeschlossen: [] }, // aktiv: { id, start, done: { '<index>': Datum } }
     },
     aufgabenSpur: { vorgenommen: {}, bewegt: {}, serien: [] }, // { '<aufgabeId>': Datum }: „Das probier ich“, „Da hat sich was bewegt“; serien: [ { id, datum, schritte: [Datum], bewegt } ]
@@ -76,7 +76,7 @@ export function migrate(daten) {
     settings: { ...basis.settings, ...(daten.settings || {}) },
     fortschritt: {
       lektionen: { ...(daten.fortschritt?.lektionen || {}) },
-      programm: { erledigt },
+      programm: { erledigt, verfallen: { ...(daten.fortschritt?.programm?.verfallen || {}) }, gezeigt: daten.fortschritt?.programm?.gezeigt ?? null },
       challenges: {
         aktiv: daten.fortschritt?.challenges?.aktiv ?? null,
         abgeschlossen: [...(daten.fortschritt?.challenges?.abgeschlossen || [])],
