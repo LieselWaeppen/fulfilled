@@ -9,7 +9,7 @@ import { offUrl, trefferAusAntwort, alsBarcode, pruefzifferStimmt, barcodeUrl, p
 import { haeufigkeit, istOft, sortiere, planIds } from '../rules/haeufig.js';
 import { sucheBls } from '../rules/bls.js';
 import { normal } from '../util/text.js';
-import { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, FAKTOREN, naehrstoffZeile, portionText } from './essen-suche.js';
+import { passt, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile, WARUM, FAKTOREN, MAHLZEITEN, naehrstoffZeile, portionText } from './essen-suche.js';
 import { MIN_MENGE, MAX_MENGE, mengenText } from '../rules/eintrag.js';
 import { editModal } from './essen-aendern.js';
 
@@ -20,7 +20,8 @@ const kcalFuer = (f, gramm) => (Number.isFinite(gramm) ? Math.round((f.kcal100 *
 export function eintragenDialog({ state, inhalte, ui }) {
   const m = ui.modal;
   if (m.typ === 'edit') return editModal({ state, inhalte, ui });
-  const titel = `${t('mahlzeit.' + m.mahlzeit)}`;
+  // Die Mahlzeit ist nur ein Vorschlag nach der Uhrzeit und in jedem Schritt umschaltbar
+  const mahlzeit = `<div class="mv8" role="group" aria-label="${t('diary.mahlzeit')}">${MAHLZEITEN.map((x) => pille('diary:mahlzeit', { m: x }, t('mahlzeit.' + x), m.mahlzeit === x)).join('')}</div>`;
   let body;
   if (m.pick) {
     const f = m.pick, p = f.portionen[m.portionIdx || 0], mul = m.mul || 1;
@@ -71,17 +72,18 @@ export function eintragenDialog({ state, inhalte, ui }) {
       ${mehr.treffer.length ? `<h3 class="mt12">${t('bls.titel', { n: mehr.treffer.length + mehr.weitere })}</h3>${mehr.treffer.map(foodZeile).join('')}${mehr.weitere ? `<div class="mute">${t('bls.weitere', { n: mehr.weitere })}</div>` : ''}<div class="mt6 mute">${t('quelle.bls')}</div>` : ''}
       ${online.length ? `<h3 class="mt12">${t('off.titel', { n: online.length })}</h3>${online.map(foodZeile).join('')}<div class="mt6 mute">${t('off.quelle')} ${lizenzLink()}</div>` : ''}${legende()}`;
   }
-  return sheet(titel, body, 'diary:schliessen');
+  return sheet(t('diary.eintragen'), mahlzeit + body, 'diary:schliessen');
 }
 
 /** Zustand „Essen eintragen“, frisch geöffnet. Nur hier stehen die inneren Felder des Dialogs. */
 export const neuerEintrag = (mahlzeit, mehr = {}) => ({ von: 'diary', typ: 'add', mahlzeit, q: '', pick: null, ...mehr });
 
-/** Die Mahlzeit, die zur Uhrzeit passt. */
-export const mahlzeitZur = (stunde = new Date().getHours()) => (stunde < 10 ? 'fr' : stunde < 15 ? 'mi' : stunde < 20 ? 'ab' : 'sn');
+/** Vorschlag nach der Uhrzeit: nachmittags Snacks, spätabends auch. */
+export const mahlzeitZur = (stunde = new Date().getHours()) => (stunde < 11 ? 'fr' : stunde < 15 ? 'mi' : stunde < 18 ? 'sn' : stunde < 20 ? 'ab' : 'sn');
 
 export const eintragenAktionen = {
   neu: ({ setUi }, el) => setUi({ modal: neuerEintrag(el.dataset.m) }),
+  mahlzeit: ({ ui, setUi }, el) => setUi({ modal: { ...ui.modal, mahlzeit: el.dataset.m } }),
   waehle: ({ state, inhalte, ui, setUi }, el) => {
     const f = findeLebensmittel(state, inhalte, el.dataset.id, ui.modal.online?.treffer);
     if (f) setUi({ modal: { ...ui.modal, pick: f, portionIdx: 0, mul: 1, gramm: null, warum: null } });
