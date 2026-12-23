@@ -11,6 +11,7 @@ export const SCHWELLE = 6; // Bausteine eines Bereichs bis zur nächsten Stufe
 export const ANZAHL_BAUSTEINE = Math.ceil((MAX_TAGE - ANKOMMEN) / BAUSTEIN_TAGE);
 const QUIZ_ERSTMALS = 29; // Programmtag der ersten Wiederholung, danach alle 12 Wochen
 const QUIZ_ABSTAND = 84;
+const RUECKMELDUNG_TAGE = 3; // so viele Tage der nächsten Woche bleibt die Frage zur letzten offen
 
 export const programmtag = (programm, heute) =>
   Math.min(MAX_TAGE, Object.values({ ...programm?.verfallen, ...programm?.erledigt }).filter((d) => d !== heute).length + 1);
@@ -119,10 +120,10 @@ export function quizFaellig(lernpfad, tag) {
   return tag >= naechstes;
 }
 
-/** Rückmeldung zur zuletzt abgeschlossenen Woche, solange die nächste noch nicht begonnen hat. */
+/** Rückmeldung zur zuletzt abgeschlossenen Woche, bis drei Tage der nächsten vorbei sind; danach still weg (D-264). */
 export function rueckmeldungOffen(lernpfad, programm) {
   const n = fertigeBausteine(programm);
-  if (!n || lernpfad.rueckmeldung[n - 1] || bausteinBegonnen(programm, n)) return null;
+  if (!n || lernpfad.rueckmeldung[n - 1] || tageVon(n).filter((d) => vorbei(programm, d)).length >= RUECKMELDUNG_TAGE) return null;
   return n - 1;
 }
 

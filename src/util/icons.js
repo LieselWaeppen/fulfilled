@@ -32,6 +32,7 @@ export const PFADE = {
   waage: '<rect class="f" x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M8 9.500a5 5 0 0 1 8 0"/><path d="M12 12l2-2.500"/>',
   stern: '<path class="f" d="M12 3l2.400 5.600L20 11l-5.600 2.400L12 19l-2.400-5.600L4 11l5.600-2.400z"/>',
   haken: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+  minus: '<path d="M5 12h14"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   pfeil_hoch: '<path d="M6 15l6-6 6 6"/>',
   pfeil_runter: '<path d="M6 9l6 6 6-6"/>',

@@ -501,7 +501,7 @@ const DE = {
   'standort.nicht_heute': 'Heute nicht', 'standort.schliessen': 'Schließen',
   'karte.start_titel': 'Hier anfangen', 'karte.start_text': 'Kurze Einführung und acht Szenen. Daraus entsteht dein Weg.',
   'karte.quiz_titel': 'Standort neu ansehen', 'karte.quiz_text': 'Acht Szenen. Was sich verschoben hat, fließt in die nächsten Wochen ein.',
-  'karte.woche_titel': 'Wie war die Woche?', 'karte.woche_text': 'Danach richtet sich, wie es in diesem Bereich weitergeht.',
+  'karte.woche_titel': 'Wie war die Woche?', 'karte.woche_bereich': 'Es geht um „{name}“.', 'karte.woche_text': 'Danach richtet sich, wie es in diesem Bereich weitergeht.',
   'karte.woche.leicht': 'Zu leicht', 'karte.woche.passt': 'Passt', 'karte.woche.viel': 'Zu viel',
   'karte.saetze_text': 'Sechs Sätze zu Ende schreiben. So wird sichtbar, wie sich dein Denken bewegt.',
   'karte.buehne_text': 'Die Sitzung ist einberufen.', 'karte.buehne_knopf': 'Vorhang auf',
@@ -717,6 +717,7 @@ const DE = {
   'me.gewicht_ausblenden': 'Ausblenden', 'me.verlauf': 'Gewichtsverlauf', 'me.kg_heute': 'kg heute', 'me.speichern': 'Speichern',
   'me.start': 'Start', 'me.aktuell': 'Aktuell', 'me.ziel': 'Ziel', 'me.differenz': 'Differenz',
   'me.gewicht_leer': 'Trage dein Gewicht ein. Du siehst Start, Verlauf, Ziel und Differenz.',
+  'me.gewicht_letztes': 'Zuletzt {kg} kg übernehmen', 'me.gewicht_weniger': '0,1 kg weniger', 'me.gewicht_mehr': '0,1 kg mehr',
   'me.gewicht_ungueltig': 'Bitte ein gültiges Gewicht eingeben.',
   'me.strategien': 'Meine Strategien',
   'me.strategien_text': 'Was macht dich glücklich, worauf kannst du dich fokussieren, was beruhigt dich? Sammle es hier. Es erscheint in „Gerade jetzt“.',
@@ -877,6 +878,7 @@ const PFADE = {
   waage: '<rect class="f" x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M8 9.500a5 5 0 0 1 8 0"/><path d="M12 12l2-2.500"/>',
   stern: '<path class="f" d="M12 3l2.400 5.600L20 11l-5.600 2.400L12 19l-2.400-5.600L4 11l5.600-2.400z"/>',
   haken: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+  minus: '<path d="M5 12h14"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   pfeil_hoch: '<path d="M6 15l6-6 6 6"/>',
   pfeil_runter: '<path d="M6 9l6 6 6-6"/>',
@@ -1067,7 +1069,20 @@ function herunterladen(text, name) {
   URL.revokeObjectURL(a.href);
 }
 
-return { karte, speicherHinweis, satz, knopf, seitenkopf, wirkung, herunterladen };
+/** Vor dem Neuzeichnen aufrufen, danach das Ergebnis: Felder mit data-behalten="<Schlüssel>" behalten, was getippt und
+ *  noch nicht gespeichert ist. Hat sich der gespeicherte Wert inzwischen geändert, gilt der (D-264). */
+function behalten(wurzel) {
+  const felder = () => [...wurzel.querySelectorAll('[data-behalten]')];
+  const getippt = felder().filter((x) => x.value !== x.defaultValue).map((x) => [x.dataset.behalten, x.defaultValue, x.value]);
+  return () => {
+    for (const x of felder()) {
+      const alt = getippt.find(([k, gespeichert]) => k === x.dataset.behalten && gespeichert === x.defaultValue);
+      if (alt) x.value = alt[2];
+    }
+  };
+}
+
+return { karte, speicherHinweis, satz, knopf, seitenkopf, wirkung, herunterladen, behalten };
 })();
 // src/views/sperre.js
 M["src/views/sperre.js"] = (() => {
@@ -2222,6 +2237,7 @@ const SCHWELLE = 6; // Bausteine eines Bereichs bis zur nächsten Stufe
 const ANZAHL_BAUSTEINE = Math.ceil((MAX_TAGE - ANKOMMEN) / BAUSTEIN_TAGE);
 const QUIZ_ERSTMALS = 29; // Programmtag der ersten Wiederholung, danach alle 12 Wochen
 const QUIZ_ABSTAND = 84;
+const RUECKMELDUNG_TAGE = 3; // so viele Tage der nächsten Woche bleibt die Frage zur letzten offen
 
 const programmtag = (programm, heute) =>
   Math.min(MAX_TAGE, Object.values({ ...programm?.verfallen, ...programm?.erledigt }).filter((d) => d !== heute).length + 1);
@@ -2330,10 +2346,10 @@ function quizFaellig(lernpfad, tag) {
   return tag >= naechstes;
 }
 
-/** Rückmeldung zur zuletzt abgeschlossenen Woche, solange die nächste noch nicht begonnen hat. */
+/** Rückmeldung zur zuletzt abgeschlossenen Woche, bis drei Tage der nächsten vorbei sind; danach still weg (D-264). */
 function rueckmeldungOffen(lernpfad, programm) {
   const n = fertigeBausteine(programm);
-  if (!n || lernpfad.rueckmeldung[n - 1] || bausteinBegonnen(programm, n)) return null;
+  if (!n || lernpfad.rueckmeldung[n - 1] || tageVon(n).filter((d) => vorbei(programm, d)).length >= RUECKMELDUNG_TAGE) return null;
   return n - 1;
 }
 
@@ -3688,14 +3704,15 @@ function frueherTag(state, inhalte, ui, tag) {
   ${tagKarte(state, ui, tag)}
   ${a.aufgabe ? aufgabeKarte(state, inhalte, ui, a, tag, false) : ''}
   ${karte({ titel: t('statt.hier_warst_du'), inhalt: `${funde.map((f) => `<div class="s-block"><b>${icon('stern', { groesse: 18 })} ${esc(f.titel)}</b>${f.nachgetragen ? ` <span class="mute">${t('nachtragen.markiert')}</span>` : ''}<div>${wirkung(f.bewegt, 'home:fundBewegt', { daten: { id: f.id } })}</div></div>`).join('')}
-    <label for="nf">${t('nachtragen.stattfinden')}</label><input id="nf" maxlength="${MAX_TITEL}">${knopf('home:fundNachtragen', t('nachtragen.stattfinden_knopf'), { art: 'ghost mt8' })}` })}`;
+    <label for="nf">${t('nachtragen.stattfinden')}</label><input id="nf" data-behalten="nf-${tag}" maxlength="${MAX_TITEL}">${knopf('home:fundNachtragen', t('nachtragen.stattfinden_knopf'), { art: 'ghost mt8' })}` })}`;
 }
 
 const nachtragenAktionen = {
   fundNachtragen: ({ store, ui, toast }) => {
-    const titel = document.getElementById('nf').value.trim().slice(0, MAX_TITEL);
+    const feld = document.getElementById('nf'), titel = feld.value.trim().slice(0, MAX_TITEL);
     if (!titel) { toast(t('nachtragen.leer')); return; }
     const fund = { id: 's-' + Date.now().toString(36), datum: gewaehlt(ui), rubrik: 'alles', titel, text: '', medium: null, nachgetragen: true };
+    feld.value = ''; // gespeichert, sonst stünde es nach dem Zeichnen wieder da
     store.update((s) => { s.stattfinden.funde = mitFund(s.stattfinden.funde, fund); });
   },
   fundBewegt: ({ store }, el) => store.update((s) => { const f = s.stattfinden.funde.find((x) => x.id === el.dataset.id); if (f) f.bewegt = true; }),
@@ -3717,7 +3734,7 @@ const { weihnachtsfassung, heute } = M["src/util/date.js"];
 const { icon } = M["src/util/icons.js"];
 const { aufgabeHeute } = M["src/rules/programm.js"];
 const { lektionHeute: waehleLektion } = M["src/rules/lektion.js"];
-const { programmtag, faellig, quizFaellig, rueckmeldungOffen } = M["src/rules/lernpfad.js"];
+const { programmtag, faellig, quizFaellig, rueckmeldungOffen, bereichName } = M["src/rules/lernpfad.js"];
 const { oeffne } = M["src/teile/ritual.js"];
 const { neuerStart } = M["src/rules/neuer-start.js"];
 const { musterHinweis } = M["src/rules/hinweise.js"];
@@ -3760,7 +3777,7 @@ const wegZeile = (titel, text, knoepfe) => `<div class="task"><div class="grow">
   <div class="mute">${text}</div><div class="mt8 row wrap">${knoepfe}</div></div></div>`;
 
 // Quiz, Rückmeldung zur Woche, Sätze, Bühne und Rückblick: nur, was gerade offen ist
-function wegKarten(state, t0) {
+function wegKarten(state, inhalte, t0) {
   const tag = programmtag(state.fortschritt.programm, t0), L = state.lernpfad;
   const f = faellig(L, tag);
   const knopf = (act, text, extra = '') => `<button class="ghost" data-act="home:${act}" ${extra}>${text}</button>`;
@@ -3772,7 +3789,8 @@ function wegKarten(state, t0) {
   }
   const block = rueckmeldungOffen(L, state.fortschritt.programm);
   if (block !== null) {
-    teile.push(wegZeile(t('karte.woche_titel'), t('karte.woche_text'),
+    const bereich = L.bloecke[block]?.bereich;
+    teile.push(wegZeile(t('karte.woche_titel'), (bereich ? t('karte.woche_bereich', { name: esc(bereichName(inhalte, bereich)) }) + ' ' : '') + t('karte.woche_text'),
       ['leicht', 'passt', 'viel'].map((r) => knopf('rueckmeldung', t('karte.woche.' + r), `data-b="${block}" data-r="${r}"`)).join('')));
   }
   if (f.saetze) teile.push(wegZeile(t('saetze.titel'), t('karte.saetze_text'), knopf('ritual', t('home.start'), `data-typ="saetze" data-nr="${f.saetze}"`)));
@@ -3794,7 +3812,7 @@ function render({ state, inhalte, ui = {} }) {
   // Eine Lektion pro Tag, zufällig, passend zur Woche; heute gelesene bleibt als erledigt stehen
   const woche = a.aufgabe?.woche ?? 1;
   const { lektion: L, gelesenHeute: lektionHeute } = waehleLektion(inhalte.lektionen, state.fortschritt.lektionen, t0, { seed: state.settings.seed, woche, bereich: a.aufgabe?.baustein?.bereich });
-  const weg = wegKarten(state, t0);
+  const weg = wegKarten(state, inhalte, t0);
   const stunde = new Date().getHours();
   const gruss = stunde < 11 ? t('home.morgen') : stunde < 18 ? t('home.tag') : t('home.abend');
 
@@ -4820,6 +4838,97 @@ const verlaufAktionen = {
 
 return { verlaufKarte, verlaufAktionen };
 })();
+// src/teile/gewicht.js
+M["src/teile/gewicht.js"] = (() => {
+// Gewicht unter „Ich“: Feld mit − und +, die vom letzten Wert ausgehen (D-265), darunter Start, Aktuell, Ziel, Differenz.
+
+const { t } = M["src/i18n/de.js"];
+const { heute, kurzesDatum } = M["src/util/date.js"];
+const { icon } = M["src/util/icons.js"];
+const { knopf } = M["src/util/ui.js"];
+const { gewaehlt } = M["src/util/tageswechsel.js"];
+
+const MIN = 20, MAX = 400; // beide ausgeschlossen
+const HALTEN_AB = 400, HALTEN_TAKT = 90; // ms
+
+const fmt = (x) => String(x).replace('.', ',');
+const gueltig = (v) => v > MIN && v < MAX;
+
+/** Letzter Wert vor dem Tag; beim Nachtragen also nicht der neueste. */
+const letztesVor = (gewichte, tag) => Object.entries(gewichte).filter(([d]) => d < tag).sort().at(-1)?.[1] ?? null;
+
+/** Ein Schritt in kg vom getippten Wert aus, sonst vom letzten; ohne beides oder außerhalb der Grenzen null. */
+function schritt(getippt, letztes, d) {
+  const von = parseFloat(String(getippt).replace(',', '.')) || letztes;
+  const neu = von ? Math.round((von + d) * 10) / 10 : null;
+  return gueltig(neu) ? neu : null;
+}
+
+function gewichtKarte(state, tag, ui = {}) {
+  const ws = Object.entries(state.gewichte).sort();
+  if (!state.settings.zeigeGewicht) {
+    return `<div class="card"><h2>${icon('waage', { groesse: 22 })} ${t('me.gewicht')}</h2><div class="mute">${t('me.gewicht_aus')}</div><button class="mt8 ghost" data-act="me:gewichtAn">${t('me.gewicht_einblenden')}</button></div>`;
+  }
+  const letztes = ws.length ? ws.at(-1)[1] : null, start = ws.length ? ws[0][1] : null;
+  const diff = letztes === null ? null : letztes - start;
+  const eigenes = state.gewichte[tag], davor = letztesVor(state.gewichte, tag);
+  const name = t(tag === heute() ? 'me.kg_heute' : 'me.kg_tag');
+  const stufe = (d, zeichen, label) => (eigenes || davor
+    ? knopf('me:gewichtSchritt', icon(zeichen, { groesse: 20 }), { art: 'ghost schritt', daten: { d }, zusatz: `aria-label="${t(label)}"` }) : '');
+  return `<div class="card"><div class="row sp"><h2 class="m0">${icon('waage', { groesse: 22 })} ${t('me.gewicht')}</h2><button class="link" data-act="me:gewichtAus">${t('me.gewicht_ausblenden')}</button></div>
+    ${davor && !eigenes ? knopf('me:gewichtLetztes', t('me.gewicht_letztes', { kg: fmt(davor) }), { art: 'link' }) : ''}
+    <div class="mt8 row">${stufe(-0.1, 'minus', 'me.gewicht_weniger')}<input id="w" class="grow" data-behalten="w-${tag}" type="number" step="0.1" inputmode="decimal" value="${eigenes ?? ''}" placeholder="${name}" aria-label="${name}">${stufe(0.1, 'plus', 'me.gewicht_mehr')}</div>
+    <button class="mt8 block" data-act="me:gewichtSpeichern">${t('me.speichern')}</button>
+    ${letztes !== null ? `<div class="mt12 s-mitte row sp"><div><b>${fmt(start)} kg</b><div class="mute">${t('me.start')}</div></div><div><b>${fmt(letztes)} kg</b><div class="mute">${t('me.aktuell')}</div></div><div><b>${state.settings.zielgewicht ? fmt(state.settings.zielgewicht) + ' kg' : '–'}</b><div class="mute">${t('me.ziel')}</div></div><div><b>${(diff > 0 ? '+' : '') + fmt(Math.round(diff * 10) / 10)} kg</b><div class="mute">${t('me.differenz')}</div></div></div>` : `<div class="mt8 mute">${t('me.gewicht_leer')}</div>`}
+    ${ws.length ? `<button class="link" data-act="me:gewichtListe" aria-expanded="${!!ui.gewichtListe}">${t(ui.gewichtListe ? 'me.liste_zu' : 'me.liste_auf', { n: Math.min(5, ws.length) })}</button>` : ''}
+    ${ui.gewichtListe ? ws.slice(-5).reverse().map(([d, v]) => `<div class="entry"><span class="grow mute">${kurzesDatum(d)}</span><b>${fmt(v)} kg</b></div>`).join('') : ''}</div>`;
+}
+
+// Nur das Feld ändern, nicht neu zeichnen: gespeichert wird erst mit „Speichern“
+function setze({ state, ui }, d) {
+  const feld = document.getElementById('w');
+  const neu = feld && schritt(d === 0 ? '' : feld.value, letztesVor(state.gewichte, gewaehlt(ui)), d);
+  if (neu) feld.value = neu;
+}
+
+let gehalten = false; // nach dem Halten kommt noch ein Klick, der nicht mehr zählt
+
+/** Gedrückt halten zählt weiter. Der einzelne Schritt läuft über den Klick, damit auch Tastatur und Vorlesen gehen. */
+function haltenVerbinden(ctx) {
+  document.querySelectorAll('[data-act="me:gewichtSchritt"]').forEach((knopf) => {
+    knopf.oncontextmenu = (e) => e.preventDefault();
+    knopf.onpointerdown = () => {
+      gehalten = false;
+      let uhr = setTimeout(function weiter() {
+        if (!knopf.isConnected) return;
+        gehalten = true;
+        setze(ctx, +knopf.dataset.d);
+        uhr = setTimeout(weiter, HALTEN_TAKT);
+      }, HALTEN_AB);
+      const stopp = () => clearTimeout(uhr);
+      for (const art of ['pointerup', 'pointercancel', 'pointerleave']) knopf.addEventListener(art, stopp, { once: true });
+    };
+  });
+}
+
+const gewichtAktionen = {
+  gewichtListe: ({ ui, setUi }) => setUi({ gewichtListe: !ui.gewichtListe }),
+  gewichtSchritt: (ctx, el, ereignis) => {
+    if (!gehalten || ereignis?.detail === 0) /* Tastatur */ setze(ctx, +el.dataset.d);
+    gehalten = false;
+  },
+  gewichtLetztes: (ctx) => setze(ctx, 0),
+  gewichtSpeichern: ({ store, toast, ui }) => {
+    const v = parseFloat(document.getElementById('w').value.replace(',', '.'));
+    if (!gueltig(v)) { toast(t('me.gewicht_ungueltig')); return; }
+    store.update((s) => { s.gewichte[gewaehlt(ui)] = v; });
+  },
+  gewichtAus: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = false; }),
+  gewichtAn: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = true; }),
+};
+
+return { letztesVor, schritt, gewichtKarte, haltenVerbinden, gewichtAktionen };
+})();
 // src/util/medien.js
 M["src/util/medien.js"] = (() => {
 // Fotos und Aufnahmen bleiben auf dem Gerät, in IndexedDB (der normale Speicher ist dafür zu klein).
@@ -5069,6 +5178,7 @@ M["src/views/me.js"] = (() => {
 
 const { verlaufKarte, verlaufAktionen } = M["src/teile/verlauf.js"];
 const { tageswechsel, blaettern, gewaehlt } = M["src/util/tageswechsel.js"];
+const { gewichtKarte, gewichtAktionen, haltenVerbinden } = M["src/teile/gewicht.js"];
 const { t } = M["src/i18n/de.js"];
 const { CONFIG } = M["src/config.js"];
 const { esc, sheet, pille } = M["src/util/html.js"];
@@ -5076,7 +5186,7 @@ const { pruefeBudget, budgetSetzen } = M["src/rules/budget.js"];
 const { ohneUntergrenze } = M["src/rules/gewichtsindex.js"];
 const { mitStartwerten } = M["src/store/store.js"];
 const { loescheAlleMedien } = M["src/util/medien.js"];
-const { heute, kurzesDatum, addTage } = M["src/util/date.js"];
+const { heute, addTage } = M["src/util/date.js"];
 const { ausIdee, neueStrategie } = M["src/teile/einladung.js"];
 const { icon } = M["src/util/icons.js"];
 const { frage } = M["src/util/frage.js"];
@@ -5088,21 +5198,6 @@ const SITUATIONEN = ['abends', 'muede', 'stress', 'langeweile', 'heisshunger', '
 
 // Wie auf „Heute“: oben ohne Überschrift die eigenen Werte, dann die Hilfe, zuletzt die Verwaltung der App
 const abschnitt = (name) => `<h2 class="abschnitt">${t('me.abschnitt.' + name)}</h2>`;
-
-function gewichtKarte(state, tag, ui = {}) {
-  const ws = Object.entries(state.gewichte).sort();
-  if (!state.settings.zeigeGewicht) {
-    return `<div class="card"><h2>${icon('waage', { groesse: 22 })} ${t('me.gewicht')}</h2><div class="mute">${t('me.gewicht_aus')}</div><button class="mt8 ghost" data-act="me:gewichtAn">${t('me.gewicht_einblenden')}</button></div>`;
-  }
-  const letztes = ws.length ? ws.at(-1)[1] : null, start = ws.length ? ws[0][1] : null;
-  const diff = letztes === null ? null : letztes - start;
-  const fmt = (x) => String(x).replace('.', ',');
-  return `<div class="card"><div class="row sp"><h2 class="m0">${icon('waage', { groesse: 22 })} ${t('me.gewicht')}</h2><button class="link" data-act="me:gewichtAus">${t('me.gewicht_ausblenden')}</button></div>
-    <div class="mt8 row"><input id="w" type="number" step="0.1" inputmode="decimal" value="${state.gewichte[tag] ?? ''}" placeholder="${t(tag === heute() ? 'me.kg_heute' : 'me.kg_tag')}" aria-label="${t(tag === heute() ? 'me.kg_heute' : 'me.kg_tag')}"><button data-act="me:gewichtSpeichern">${t('me.speichern')}</button></div>
-    ${letztes !== null ? `<div class="mt12 s-mitte row sp"><div><b>${fmt(start)} kg</b><div class="mute">${t('me.start')}</div></div><div><b>${fmt(letztes)} kg</b><div class="mute">${t('me.aktuell')}</div></div><div><b>${state.settings.zielgewicht ? fmt(state.settings.zielgewicht) + ' kg' : '–'}</b><div class="mute">${t('me.ziel')}</div></div><div><b>${(diff > 0 ? '+' : '') + fmt(Math.round(diff * 10) / 10)} kg</b><div class="mute">${t('me.differenz')}</div></div></div>` : `<div class="mt8 mute">${t('me.gewicht_leer')}</div>`}
-    ${ws.length ? `<button class="link" data-act="me:gewichtListe" aria-expanded="${!!ui.gewichtListe}">${t(ui.gewichtListe ? 'me.liste_zu' : 'me.liste_auf', { n: Math.min(5, ws.length) })}</button>` : ''}
-    ${ui.gewichtListe ? ws.slice(-5).reverse().map(([d, v]) => `<div class="entry"><span class="grow mute">${kurzesDatum(d)}</span><b>${fmt(v)} kg</b></div>`).join('') : ''}</div>`;
-}
 
 function strategieKarte(state, inhalte) {
   const eigeneTitel = new Set(state.strategien.map((s) => s.titel));
@@ -5124,7 +5219,7 @@ function render({ state, inhalte, ui }) {
   const hi = CONFIG.hilfe;
   return `${tageswechsel(tag, 'me:blaettern')}${gewichtKarte(state, tag, ui)}${verlaufKarte(state, ui)}
   <div class="card"><h2>${t('me.budget')}</h2>
-    <label for="budget">${t('me.budget_label')}</label><div class="row"><input id="budget" type="number" inputmode="numeric" value="${state.settings.budget}"><button data-act="me:budgetSpeichern">${t('me.speichern')}</button></div>
+    <label for="budget">${t('me.budget_label')}</label><div class="row"><input id="budget" data-behalten="budget" type="number" inputmode="numeric" value="${state.settings.budget}"><button data-act="me:budgetSpeichern">${t('me.speichern')}</button></div>
     <label for="groesse">${t('me.groesse')}</label><input id="groesse" type="number" inputmode="numeric" min="100" max="240" value="${state.settings.koerpergroesse ?? ''}" data-input="me:groesse" data-on="change">
     <div id="ohneSchwelle">${schwelle(state)}</div>
     <label for="ziel">${t('me.zielgewicht')}</label><input id="ziel" type="number" step="0.1" inputmode="decimal" value="${state.settings.zielgewicht ?? ''}" data-input="me:ziel" data-on="change"></div>
@@ -5149,6 +5244,8 @@ function render({ state, inhalte, ui }) {
   <p class="s-innen mute">${t('me.kein_rat')}</p>`;
 }
 
+const nachRender = haltenVerbinden;
+
 function renderModal({ state, ui }) {
   const m = ui.modal;
   const s = m.s;
@@ -5172,15 +5269,8 @@ function lesen(ui) { // aktuelle Formularwerte in den Entwurf übernehmen
 
 const actions = {
   blaettern,
-  gewichtListe: ({ ui, setUi }) => setUi({ gewichtListe: !ui.gewichtListe }),
+  ...gewichtAktionen,
   ...verlaufAktionen,
-  gewichtSpeichern: ({ store, toast, ui }) => {
-    const v = parseFloat(document.getElementById('w').value.replace(',', '.'));
-    if (!(v > 20 && v < 400)) { toast(t('me.gewicht_ungueltig')); return; }
-    store.update((s) => { s.gewichte[gewaehlt(ui)] = v; });
-  },
-  gewichtAus: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = false; }),
-  gewichtAn: ({ store }) => store.update((s) => { s.settings.zeigeGewicht = true; }),
   budgetSpeichern: async ({ store, state, toast }) => {
     const v = +document.getElementById('budget').value;
     const frei = ohneUntergrenze(state);
@@ -5262,7 +5352,7 @@ const inputs = {
   ...sicherungsEingaben,
 };
 
-return { render, renderModal, actions, inputs };
+return { render, nachRender, renderModal, actions, inputs };
 })();
 // src/rules/einkauf-rezepte.js
 M["src/rules/einkauf-rezepte.js"] = (() => {
@@ -6499,7 +6589,7 @@ const rituale = M["src/views/rituale.js"];
 const entdecken = M["src/views/entdecken.js"];
 const stattfinden = M["src/views/stattfinden.js"];
 const { icon } = M["src/util/icons.js"];
-const { speicherHinweis } = M["src/util/ui.js"];
+const { speicherHinweis, behalten } = M["src/util/ui.js"];
 const { kopfzeile } = M["src/util/logo.js"];
 const { notiere } = M["src/util/protokoll.js"];
 const { frage } = M["src/util/frage.js"];
@@ -6546,8 +6636,10 @@ function zeichne() {
   document.documentElement.dataset.mode = modus(c.state);
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
+  const zurueck = behalten(document.getElementById('app'));
   document.getElementById('app').innerHTML =
     `${kopfzeile(t('app.name'), t('vielfalt.flagge'), weihnachtsfassung(ui), istInstalliert() ? '' : t('install.knopf'))}${speicherHinweis(store.speicherFehler)}${v.render(c)}${modal}`;
+  zurueck();
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');

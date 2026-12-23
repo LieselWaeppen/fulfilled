@@ -37,3 +37,16 @@ export function herunterladen(text, name) {
   a.click();
   URL.revokeObjectURL(a.href);
 }
+
+/** Vor dem Neuzeichnen aufrufen, danach das Ergebnis: Felder mit data-behalten="<Schlüssel>" behalten, was getippt und
+ *  noch nicht gespeichert ist. Hat sich der gespeicherte Wert inzwischen geändert, gilt der (D-264). */
+export function behalten(wurzel) {
+  const felder = () => [...wurzel.querySelectorAll('[data-behalten]')];
+  const getippt = felder().filter((x) => x.value !== x.defaultValue).map((x) => [x.dataset.behalten, x.defaultValue, x.value]);
+  return () => {
+    for (const x of felder()) {
+      const alt = getippt.find(([k, gespeichert]) => k === x.dataset.behalten && gespeichert === x.defaultValue);
+      if (alt) x.value = alt[2];
+    }
+  };
+}

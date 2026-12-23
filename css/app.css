@@ -46,6 +46,8 @@ button.ghost{background:var(--tint);color:var(--brand-d)}
 button.link{background:none;color:var(--brand-d);padding:4px 6px}
 button.danger{background:transparent;color:var(--r);border:1px solid var(--r)}
 button.block{width:100%}
+button.schritt{flex:none;width:48px;min-height:48px;padding:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.row>#w{text-align:center}
 button:disabled{opacity:.45}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 input,select,textarea{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}

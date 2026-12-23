@@ -24,7 +24,7 @@ import * as rituale from './views/rituale.js';
 import * as entdecken from './views/entdecken.js';
 import * as stattfinden from './views/stattfinden.js';
 import { icon } from './util/icons.js';
-import { speicherHinweis } from './util/ui.js';
+import { speicherHinweis, behalten } from './util/ui.js';
 import { kopfzeile } from './util/logo.js';
 import { notiere } from './util/protokoll.js';
 import { frage } from './util/frage.js';
@@ -71,8 +71,10 @@ export function zeichne() {
   document.documentElement.dataset.mode = modus(c.state);
   const v = ansichten[ui.ansicht];
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
+  const zurueck = behalten(document.getElementById('app'));
   document.getElementById('app').innerHTML =
     `${kopfzeile(t('app.name'), t('vielfalt.flagge'), weihnachtsfassung(ui), istInstalliert() ? '' : t('install.knopf'))}${speicherHinweis(store.speicherFehler)}${v.render(c)}${modal}`;
+  zurueck();
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');

@@ -10,7 +10,7 @@ import { weihnachtsfassung, heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { aufgabeHeute } from '../rules/programm.js';
 import { lektionHeute as waehleLektion } from '../rules/lektion.js';
-import { programmtag, faellig, quizFaellig, rueckmeldungOffen } from '../rules/lernpfad.js';
+import { programmtag, faellig, quizFaellig, rueckmeldungOffen, bereichName } from '../rules/lernpfad.js';
 import { oeffne } from '../teile/ritual.js';
 import { neuerStart } from '../rules/neuer-start.js';
 import { musterHinweis } from '../rules/hinweise.js';
@@ -53,7 +53,7 @@ const wegZeile = (titel, text, knoepfe) => `<div class="task"><div class="grow">
   <div class="mute">${text}</div><div class="mt8 row wrap">${knoepfe}</div></div></div>`;
 
 // Quiz, Rückmeldung zur Woche, Sätze, Bühne und Rückblick: nur, was gerade offen ist
-function wegKarten(state, t0) {
+function wegKarten(state, inhalte, t0) {
   const tag = programmtag(state.fortschritt.programm, t0), L = state.lernpfad;
   const f = faellig(L, tag);
   const knopf = (act, text, extra = '') => `<button class="ghost" data-act="home:${act}" ${extra}>${text}</button>`;
@@ -65,7 +65,8 @@ function wegKarten(state, t0) {
   }
   const block = rueckmeldungOffen(L, state.fortschritt.programm);
   if (block !== null) {
-    teile.push(wegZeile(t('karte.woche_titel'), t('karte.woche_text'),
+    const bereich = L.bloecke[block]?.bereich;
+    teile.push(wegZeile(t('karte.woche_titel'), (bereich ? t('karte.woche_bereich', { name: esc(bereichName(inhalte, bereich)) }) + ' ' : '') + t('karte.woche_text'),
       ['leicht', 'passt', 'viel'].map((r) => knopf('rueckmeldung', t('karte.woche.' + r), `data-b="${block}" data-r="${r}"`)).join('')));
   }
   if (f.saetze) teile.push(wegZeile(t('saetze.titel'), t('karte.saetze_text'), knopf('ritual', t('home.start'), `data-typ="saetze" data-nr="${f.saetze}"`)));
@@ -87,7 +88,7 @@ export function render({ state, inhalte, ui = {} }) {
   // Eine Lektion pro Tag, zufällig, passend zur Woche; heute gelesene bleibt als erledigt stehen
   const woche = a.aufgabe?.woche ?? 1;
   const { lektion: L, gelesenHeute: lektionHeute } = waehleLektion(inhalte.lektionen, state.fortschritt.lektionen, t0, { seed: state.settings.seed, woche, bereich: a.aufgabe?.baustein?.bereich });
-  const weg = wegKarten(state, t0);
+  const weg = wegKarten(state, inhalte, t0);
   const stunde = new Date().getHours();
   const gruss = stunde < 11 ? t('home.morgen') : stunde < 18 ? t('home.tag') : t('home.abend');
 
