@@ -4,10 +4,18 @@ import { t } from '../i18n/de.js';
 import { esc } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { knopf } from '../util/ui.js';
+import { allergene } from '../rules/allergene.js';
 
 export const frisches = (text) => `<div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(text)}</div>`;
 
 export const rezeptLink = (id) => knopf('kochen:rezept', t('rezepte.ansehen'), { art: 'link', daten: { id } });
+
+/** Allergene aus der Zutatenliste, leer ohne Treffer. */
+export function allergenZeile(mengen) {
+  const { sicher, oft } = allergene(mengen);
+  const teile = [sicher.length && t('rezepte.allergene', { liste: sicher.join(', ') }), oft.length && t('rezepte.allergene_oft', { liste: oft.join(', ') })].filter(Boolean);
+  return teile.length ? `<p class="mute">${teile.join(' ')}</p>` : '';
+}
 
 /** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
 export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);

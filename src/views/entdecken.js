@@ -8,7 +8,8 @@ import { icon } from '../util/icons.js';
 import { seitenkopf } from '../util/ui.js';
 import { rundeVon, rundeBis, istOffen, bewerbungen, gastDer, zutatenDer, STIMMEN } from '../rules/wg.js';
 import { mitKlassiker } from '../rules/kochen.js';
-import { rezeptLink, wahlHeute } from '../teile/kochwahl.js';
+import { rezeptVon } from '../rules/rezepte.js';
+import { rezeptLink, wahlHeute, allergenZeile } from '../teile/kochwahl.js';
 
 const jetzt = (ui) => ui.wgTag || heute();
 
@@ -31,12 +32,12 @@ function zettelKarte(g, lebensmittel) {
     ${posten.map((p) => `<div class="s-listenzeile">${esc(p.name.split(',')[0])}</div>`).join('')}</div>`;
 }
 
-function gastKarten(g, state, lebensmittel) {
+function gastKarten(g, state, lebensmittel, rezepte) {
   const wahl = wahlHeute(state);
   const gerichte = g.gerichte.map((x) => {
     const gewaehlt = wahl?.name === x.name;
     const klassiker = state.kochen.klassiker.some((k) => k.name.toLowerCase() === x.name.toLowerCase());
-    return `<div class="task"><div class="grow"><h3>${esc(x.name)}</h3><div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(x.beilage)}</div>
+    return `<div class="task"><div class="grow"><h3>${esc(x.name)}</h3><div class="frisch"><b>${t('kochen.frisch')}</b> ${esc(x.beilage)}</div>${allergenZeile([...(rezeptVon(rezepte, x.rezeptId)?.mengen || []), x.beilage])}
       <div class="row wrap">${gewaehlt ? `<span class="mute">${t('wg.steht_heute')}</span>` : `<button class="ghost" data-act="entdecken:nehmen" data-name="${esc(x.name)}" data-beilage="${esc(x.beilage)}"${x.rezeptId ? ` data-rezept="${x.rezeptId}"` : ''}>${t('kochen.nehmen')}</button>`}
       ${x.rezeptId ? rezeptLink(x.rezeptId) : ''}
       ${klassiker ? `<span class="mute">${icon('haken', { groesse: 14 })} ${t('wg.ist_klassiker')}</span>` : `<button class="link" data-act="entdecken:klassiker" data-name="${esc(x.name)}">${t('wg.dazu')}</button>`}</div></div></div>`;
@@ -61,7 +62,7 @@ export function render({ state, inhalte, ui }) {
   return `${seitenkopf(t(offen ? 'wg.titel_offen' : 'wg.titel'), { symbol: 'sofa', inhalt: `
       <p class="mute">${t(offen ? 'wg.text_offen' : 'wg.text')}</p><div class="mute">${t('wg.bis', { datum: kurzesDatum(rundeBis(wg, r)) })}</div>` })}
     ${offen ? bewerbungsKarte(wg, r, state, ui) : ''}
-    ${g ? gastKarten(g, state, inhalte.lebensmittel || []) : ''}
+    ${g ? gastKarten(g, state, inhalte.lebensmittel || [], inhalte.rezepte) : ''}
     <div class="card"><h2>${t('wg.wer_wohnt')}</h2>${bewohner || `<div class="mute">${t('wg.noch_niemand')}</div>`}</div>
     <p class="mute">${t('wg.b12')}</p>`;
 }

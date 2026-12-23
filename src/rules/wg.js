@@ -76,7 +76,7 @@ export function gastDer(wg, r, einzug = {}) {
     steckbrief: '',
     bereich: b.bereich,
     hinweis: b.hinweis,
-    gerichte: b.gerichte.map((g, n) => ({ name: g.name, beilage: beilage(wg, r, b.name, g.suess, n) })),
+    gerichte: b.gerichte.map((g, n) => ({ name: g.name, rezeptId: g.rezeptId, beilage: beilage(wg, r, b.name, g.suess, n) })),
     tausch: '',
     frage: wg.fragen[r % wg.fragen.length],
   };

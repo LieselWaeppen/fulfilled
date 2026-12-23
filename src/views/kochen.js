@@ -6,7 +6,7 @@ import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { seitenkopf, karte, knopf } from '../util/ui.js';
 import { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME } from '../rules/kochen.js';
-import { wahlHeute, wahlInhalt, frisches, rezeptLink, quelleVon } from '../teile/kochwahl.js';
+import { wahlHeute, wahlInhalt, frisches, rezeptLink, quelleVon, allergenZeile } from '../teile/kochwahl.js';
 import { monatVon } from '../rules/saison.js';
 import { ampelPortion } from '../rules/ampel.js';
 import { rezeptVon } from '../rules/rezepte.js';
@@ -44,7 +44,7 @@ const angaben = (r) => [r.p && t('rezepte.portionen', { n: esc(r.p) }), r.d && e
 
 function rezeptDialog(r, zutat, auch = []) {
   return sheet(esc(r.t), `<p class="mute">${angaben(r)}</p>${energie(r.kcal)}
-    <h3>${t('rezepte.zutaten')}</h3><ul>${r.z.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>${t('rezepte.zutaten')}</h3><ul>${r.z.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${allergenZeile(r.z)}
     <h3>${t('rezepte.schritte')}</h3><ol>${r.s.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
     <button class="mt12 block" data-act="kochen:rezeptNehmen" data-id="${esc(r.id)}">${t('kochen.nehmen')}</button>
     ${auch.length ? `<h3>${t('rezepte.auch_mit', { zutat: esc(zutat) })}</h3>${auch.map((x) => `<div>${knopf('kochen:rezept', esc(x.t), { art: 'link', daten: { id: x.id, zutat, auch: [r.id, ...auch.map((a) => a.id).filter((id) => id !== x.id)].join(' ') } })}</div>`).join('')}` : ''}

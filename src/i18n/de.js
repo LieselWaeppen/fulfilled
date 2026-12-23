@@ -145,6 +145,7 @@ const DE = {
   'rezepte.ansehen': 'Rezept ansehen',
   'rezepte.portionen': 'Menge: {n}', 'rezepte.auch_mit': 'Auch mit {zutat}', 'rezepte.zutaten': 'Zutaten', 'rezepte.schritte': 'So geht’s',
   'rezepte.je_portion': '{n} kcal je Portion', 
+  'rezepte.allergene': 'Allergene in den Zutaten: {liste}.', 'rezepte.allergene_oft': 'Je nach Produkt auch: {liste}.',
   'rezepte.eigen': 'Eigenes Kurzrezept, noch nicht nachgekocht.',
   'kochen.reiter.weihnachten': 'Weihnachten', 'kochen.text.weihnachten': 'Für die Tage rund ums Fest: warm, vegan, für zwei. Nachgekocht haben wir noch nichts.',
   'kochen.text.klassiker': 'Eure eigenen Gerichte, dazu eine Beilage aus der Saison.',
