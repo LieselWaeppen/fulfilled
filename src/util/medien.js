@@ -1,6 +1,8 @@
 // Fotos und Aufnahmen bleiben auf dem Gerät, in IndexedDB (der normale Speicher ist dafür zu klein).
 // In die Sicherungsdatei kommen sie über store/medien-sicherung.js.
 
+import { verwaist } from '../rules/stattfinden.js';
+
 const DB = 'fulfilled-medien', LAGER = 'medien';
 
 function oeffne() {
@@ -30,6 +32,15 @@ export const speichereMedium = (id, blob) => tue('readwrite', (l) => l.put(blob,
 export const ladeMedium = (id) => tue('readonly', (l) => l.get(id));
 export const loescheMedium = (id) => tue('readwrite', (l) => l.delete(id));
 export const loescheAlleMedien = () => tue('readwrite', (l) => l.clear());
+
+/**
+ * Löscht, was nur noch zu Einträgen aus `vorher` gehörte. Erst nach dem Ändern aufrufen: Ließ sich der neue Stand
+ * nicht speichern, liegt der alte noch auf dem Gerät und braucht seine Fotos. Anderes im Lager bleibt unberührt.
+ */
+export async function raeumeMedien(store, vorher) {
+  if (store.speicherFehler) return;
+  for (const id of verwaist(vorher, store.get().stattfinden.funde)) await loescheMedium(id).catch(() => {});
+}
 
 /** Fotos verkleinern (längste Seite höchstens 1280 Punkte), damit der Speicher nicht vollläuft. */
 export async function verkleinere(datei, max = 1280) {

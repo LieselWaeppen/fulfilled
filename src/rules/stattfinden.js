@@ -25,6 +25,12 @@ export function mitFund(funde, fund) {
   return [{ ...fund, text: String(fund.text || '').trim().slice(0, MAX_TEXT) }, ...funde].slice(0, MAX_FUNDE);
 }
 
+/** Einträge mit Foto oder Aufnahme, die es in `nachher` nicht mehr gibt. */
+export function verwaist(vorher, nachher) {
+  const da = new Set(nachher.filter((f) => f.medium).map((f) => String(f.id)));
+  return vorher.filter((f) => f.medium && !da.has(String(f.id))).map((f) => f.id);
+}
+
 // Mit der Zeit offener (D-148): Nichts baut aufeinander auf, die Vorschläge überlassen nur nach und nach mehr dir.
 // Stufe 1: die konkreten Ideen. 2: Inhalt wählst du. 3: auch die Form. 4: du erfindest den Auftrag.
 export const STUFE_AB = [0, 5, 12, 24]; // Einträge unter „Hier warst du“; wird nirgends angezeigt

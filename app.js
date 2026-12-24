@@ -760,6 +760,7 @@ const DE = {
   'me.export_warnung': 'Die Sicherungsdatei ist nicht verschlüsselt. Wer sie bekommt, kann deine Einträge, Werte und Notizen lesen.', 'me.export_warnung_medien': 'Die Sicherungsdatei ist nicht verschlüsselt. Wer sie bekommt, kann deine Einträge, Werte und Notizen lesen, und mit Fotos und Aufnahmen auch deine Bilder ansehen und deine Stimme hören.', 'me.export_mit': 'Mit Fotos und Aufnahmen', 'me.export_ohne': 'Ohne', 'me.exportiert_ohne': 'Sicherung ohne Fotos und Aufnahmen heruntergeladen', 'me.exportiert_medien': 'Sicherung mit Fotos und Aufnahmen ({n}) wurde heruntergeladen', 'me.exportiert_luecke': 'Sicherung heruntergeladen, aber {n} Fotos oder Aufnahmen fehlen darin', 'me.importiert_luecke': 'Sicherung importiert, {n} Fotos oder Aufnahmen ließen sich nicht übernehmen', 'me.exportiert': 'Sicherung wurde heruntergeladen', 'me.loeschen_1': 'Wirklich alle Daten auf diesem Gerät löschen? Exportiere vorher eine Sicherung.',
   'me.loeschen_2': 'Letzte Bestätigung: Alles unwiderruflich löschen?', 'me.geloescht': 'Alle Daten gelöscht',
   'me.import_frage': 'Den aktuellen Stand durch die Sicherung ersetzen?', 'me.importiert': 'Sicherung importiert',
+  'me.import_medium_weg': '1 Foto oder Aufnahme gehört nicht zur Sicherung und wird dabei vom Gerät gelöscht.', 'me.import_medien_weg': '{n} Fotos oder Aufnahmen gehören nicht zur Sicherung und werden dabei vom Gerät gelöscht.',
   'budget.warnung': 'Dein Budget liegt unter {schwelle} kcal. Das ist weniger, als viele Menschen im Alltag brauchen. Prüfe, ob das für dich passt. Trotzdem speichern?',
   'speicher.titel': 'Gerade lässt sich nichts speichern',
   'speicher.text': 'Der Speicher auf diesem Gerät ist voll oder gesperrt. Was du jetzt einträgst, ist nach dem Schließen der App weg. Unter „Ich“ kannst du deinen Stand mit „Exportieren“ sichern.',
@@ -3655,6 +3656,12 @@ function mitFund(funde, fund) {
   return [{ ...fund, text: String(fund.text || '').trim().slice(0, MAX_TEXT) }, ...funde].slice(0, MAX_FUNDE);
 }
 
+/** Einträge mit Foto oder Aufnahme, die es in `nachher` nicht mehr gibt. */
+function verwaist(vorher, nachher) {
+  const da = new Set(nachher.filter((f) => f.medium).map((f) => String(f.id)));
+  return vorher.filter((f) => f.medium && !da.has(String(f.id))).map((f) => f.id);
+}
+
 // Mit der Zeit offener (D-148): Nichts baut aufeinander auf, die Vorschläge überlassen nur nach und nach mehr dir.
 // Stufe 1: die konkreten Ideen. 2: Inhalt wählst du. 3: auch die Form. 4: du erfindest den Auftrag.
 const STUFE_AB = [0, 5, 12, 24]; // Einträge unter „Hier warst du“; wird nirgends angezeigt
@@ -3677,7 +3684,70 @@ function bunteSeite(ideen, offene, anzahl, { seed, tag, seite = 0 }) {
   return { machen, mensch, frei: rest[seite % rest.length] };
 }
 
-return { RUBRIKEN, MAX_FUNDE, MAX_TEXT, dreiVorschlaege, zieheKarte, mitFund, STUFE_AB, stufeFuer, bunteSeite };
+return { RUBRIKEN, MAX_FUNDE, MAX_TEXT, dreiVorschlaege, zieheKarte, mitFund, verwaist, STUFE_AB, stufeFuer, bunteSeite };
+})();
+// src/util/medien.js
+M["src/util/medien.js"] = (() => {
+// Fotos und Aufnahmen bleiben auf dem Gerät, in IndexedDB (der normale Speicher ist dafür zu klein).
+// In die Sicherungsdatei kommen sie über store/medien-sicherung.js.
+
+const { verwaist } = M["src/rules/stattfinden.js"];
+
+const DB = 'fulfilled-medien', LAGER = 'medien';
+
+function oeffne() {
+  return new Promise((ok, fehler) => {
+    const a = indexedDB.open(DB, 1);
+    a.onupgradeneeded = () => a.result.createObjectStore(LAGER);
+    a.onsuccess = () => ok(a.result);
+    a.onerror = () => fehler(a.error);
+  });
+}
+
+async function tue(art, fn) {
+  const db = await oeffne();
+  try {
+    return await new Promise((ok, fehler) => {
+      const t = db.transaction(LAGER, art);
+      const a = fn(t.objectStore(LAGER));
+      t.oncomplete = () => ok(a?.result);
+      t.onerror = t.onabort = () => fehler(t.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+
+const speichereMedium = (id, blob) => tue('readwrite', (l) => l.put(blob, id));
+const ladeMedium = (id) => tue('readonly', (l) => l.get(id));
+const loescheMedium = (id) => tue('readwrite', (l) => l.delete(id));
+const loescheAlleMedien = () => tue('readwrite', (l) => l.clear());
+
+/**
+ * Löscht, was nur noch zu Einträgen aus `vorher` gehörte. Erst nach dem Ändern aufrufen: Ließ sich der neue Stand
+ * nicht speichern, liegt der alte noch auf dem Gerät und braucht seine Fotos. Anderes im Lager bleibt unberührt.
+ */
+async function raeumeMedien(store, vorher) {
+  if (store.speicherFehler) return;
+  for (const id of verwaist(vorher, store.get().stattfinden.funde)) await loescheMedium(id).catch(() => {});
+}
+
+/** Fotos verkleinern (längste Seite höchstens 1280 Punkte), damit der Speicher nicht vollläuft. */
+async function verkleinere(datei, max = 1280) {
+  try {
+    const bild = await createImageBitmap(datei, { imageOrientation: 'from-image' });
+    const f = Math.min(1, max / Math.max(bild.width, bild.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bild.width * f);
+    c.height = Math.round(bild.height * f);
+    c.getContext('2d').drawImage(bild, 0, 0, c.width, c.height);
+    return await new Promise((ok) => c.toBlob((b) => ok(b || datei), 'image/jpeg', 0.82));
+  } catch {
+    return datei; // lieber groß speichern als gar nicht
+  }
+}
+
+return { speichereMedium, ladeMedium, loescheMedium, loescheAlleMedien, raeumeMedien, verkleinere };
 })();
 // src/teile/nachtragen.js
 M["src/teile/nachtragen.js"] = (() => {
@@ -3691,6 +3761,7 @@ const { aufgabeAm } = M["src/rules/programm.js"];
 const { folgeVon, aufgabeKarte } = M["src/teile/tagesaufgabe.js"];
 const { tagKarte } = M["src/teile/tag.js"];
 const { mitFund } = M["src/rules/stattfinden.js"];
+const { raeumeMedien } = M["src/util/medien.js"];
 const { gewaehlt } = M["src/util/tageswechsel.js"];
 
 const MAX_TITEL = 80;
@@ -3713,7 +3784,9 @@ const nachtragenAktionen = {
     if (!titel) { toast(t('nachtragen.leer')); return; }
     const fund = { id: 's-' + Date.now().toString(36), datum: gewaehlt(ui), rubrik: 'alles', titel, text: '', medium: null, nachgetragen: true };
     feld.value = ''; // gespeichert, sonst stünde es nach dem Zeichnen wieder da
+    const vorher = store.get().stattfinden.funde;
     store.update((s) => { s.stattfinden.funde = mitFund(s.stattfinden.funde, fund); });
+    raeumeMedien(store, vorher);
   },
   fundBewegt: ({ store }, el) => store.update((s) => { const f = s.stattfinden.funde.find((x) => x.id === el.dataset.id); if (f) f.bewegt = true; }),
 };
@@ -4929,58 +5002,6 @@ const gewichtAktionen = {
 
 return { letztesVor, schritt, gewichtKarte, haltenVerbinden, gewichtAktionen };
 })();
-// src/util/medien.js
-M["src/util/medien.js"] = (() => {
-// Fotos und Aufnahmen bleiben auf dem Gerät, in IndexedDB (der normale Speicher ist dafür zu klein).
-// In die Sicherungsdatei kommen sie über store/medien-sicherung.js.
-
-const DB = 'fulfilled-medien', LAGER = 'medien';
-
-function oeffne() {
-  return new Promise((ok, fehler) => {
-    const a = indexedDB.open(DB, 1);
-    a.onupgradeneeded = () => a.result.createObjectStore(LAGER);
-    a.onsuccess = () => ok(a.result);
-    a.onerror = () => fehler(a.error);
-  });
-}
-
-async function tue(art, fn) {
-  const db = await oeffne();
-  try {
-    return await new Promise((ok, fehler) => {
-      const t = db.transaction(LAGER, art);
-      const a = fn(t.objectStore(LAGER));
-      t.oncomplete = () => ok(a?.result);
-      t.onerror = t.onabort = () => fehler(t.error);
-    });
-  } finally {
-    db.close();
-  }
-}
-
-const speichereMedium = (id, blob) => tue('readwrite', (l) => l.put(blob, id));
-const ladeMedium = (id) => tue('readonly', (l) => l.get(id));
-const loescheMedium = (id) => tue('readwrite', (l) => l.delete(id));
-const loescheAlleMedien = () => tue('readwrite', (l) => l.clear());
-
-/** Fotos verkleinern (längste Seite höchstens 1280 Punkte), damit der Speicher nicht vollläuft. */
-async function verkleinere(datei, max = 1280) {
-  try {
-    const bild = await createImageBitmap(datei, { imageOrientation: 'from-image' });
-    const f = Math.min(1, max / Math.max(bild.width, bild.height));
-    const c = document.createElement('canvas');
-    c.width = Math.round(bild.width * f);
-    c.height = Math.round(bild.height * f);
-    c.getContext('2d').drawImage(bild, 0, 0, c.width, c.height);
-    return await new Promise((ok) => c.toBlob((b) => ok(b || datei), 'image/jpeg', 0.82));
-  } catch {
-    return datei; // lieber groß speichern als gar nicht
-  }
-}
-
-return { speichereMedium, ladeMedium, loescheMedium, loescheAlleMedien, verkleinere };
-})();
 // src/util/protokoll.js
 M["src/util/protokoll.js"] = (() => {
 // Klickwege für das App-Feedback: wann welcher Knopf, nie ein Inhalt, nie eine Eingabe. Bleibt auf dem Gerät.
@@ -5119,11 +5140,12 @@ const { t } = M["src/i18n/de.js"];
 const { heute } = M["src/util/date.js"];
 const { frage } = M["src/util/frage.js"];
 const { herunterladen } = M["src/util/ui.js"];
-const { ladeMedium, speichereMedium } = M["src/util/medien.js"];
+const { ladeMedium, speichereMedium, raeumeMedien } = M["src/util/medien.js"];
 const { exportiere, importiere, ImportFehler, mitStartwerten } = M["src/store/store.js"];
 const { appFeedback } = M["src/rules/app-feedback.js"];
 const { liesProtokoll } = M["src/util/protokoll.js"];
 const { packe, entpacke } = M["src/store/medien-sicherung.js"];
+const { verwaist } = M["src/rules/stattfinden.js"];
 
 const sicherungsAktionen = {
   // Vor jedem Export warnen: die Datei ist unverschlüsselt. Gibt es Fotos oder Aufnahmen, lassen sie sich weglassen.
@@ -5158,11 +5180,14 @@ const sicherungsEingaben = {
       const text = await datei.text();
       const neu = importiere(text);
       const { liste, fehlt } = entpacke(text, neu);
-      if (!(await frage(t('me.import_frage'), { ja: t('frage.ersetzen') }))) return;
+      const vorher = store.get().stattfinden.funde, weg = verwaist(vorher, neu.stattfinden.funde).length;
+      const zusatz = weg ? ' ' + t(weg === 1 ? 'me.import_medium_weg' : 'me.import_medien_weg', { n: weg }) : '';
+      if (!(await frage(t('me.import_frage') + zusatz, { ja: t('frage.ersetzen') }))) return;
       // Erst die Medien, dann der Stand: so sind sie da, wenn die Seite neu gezeichnet wird
       let ohne = fehlt;
       for (const [id, blob] of liste) await speichereMedium(id, blob).catch(() => { ohne++; });
       store.ersetze(mitStartwerten(neu, heute()));
+      await raeumeMedien(store, vorher);
       toast(ohne ? t('me.importiert_luecke', { n: ohne }) : t('me.importiert'));
     } catch (e) {
       toast(e instanceof ImportFehler ? t('import.fehler.' + e.code) : t('import.fehler.unbekannt'));
@@ -6286,7 +6311,7 @@ const { icon } = M["src/util/icons.js"];
 const { heute, kurzesDatum } = M["src/util/date.js"];
 const { frage } = M["src/util/frage.js"];
 const { RUBRIKEN, MAX_TEXT, dreiVorschlaege, zieheKarte, mitFund, bunteSeite } = M["src/rules/stattfinden.js"];
-const { speichereMedium, ladeMedium, loescheMedium, verkleinere } = M["src/util/medien.js"];
+const { speichereMedium, ladeMedium, loescheMedium, raeumeMedien, verkleinere } = M["src/util/medien.js"];
 
 const ZEICHEN = { alles: 'stern', rueckzug: 'sofa', foto: 'foto', ton: 'mikrofon', lachen: 'lachen', albern: 'albern', wort: 'sprechblase', spur: 'spur', chaos: 'karten' };
 const mitAufnahme = (a) => a === 'ton' || a === 'lachen';
@@ -6399,7 +6424,9 @@ async function merke({ store, toast }, idee, ui) {
       medium = m.typ;
     } catch { toast(t('statt.nicht_gespeichert')); }
   }
+  const vorher = store.get().stattfinden.funde;
   store.update((s) => { s.stattfinden.funde = mitFund(s.stattfinden.funde, { id, datum: heute(), rubrik: idee.a, titel: idee.t, text, medium }); });
+  raeumeMedien(store, vorher);
 }
 
 function setzeMedium(ui, blob, typ) {

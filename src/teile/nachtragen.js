@@ -8,6 +8,7 @@ import { aufgabeAm } from '../rules/programm.js';
 import { folgeVon, aufgabeKarte } from './tagesaufgabe.js';
 import { tagKarte } from './tag.js';
 import { mitFund } from '../rules/stattfinden.js';
+import { raeumeMedien } from '../util/medien.js';
 import { gewaehlt } from '../util/tageswechsel.js';
 
 const MAX_TITEL = 80;
@@ -30,7 +31,9 @@ export const nachtragenAktionen = {
     if (!titel) { toast(t('nachtragen.leer')); return; }
     const fund = { id: 's-' + Date.now().toString(36), datum: gewaehlt(ui), rubrik: 'alles', titel, text: '', medium: null, nachgetragen: true };
     feld.value = ''; // gespeichert, sonst stünde es nach dem Zeichnen wieder da
+    const vorher = store.get().stattfinden.funde;
     store.update((s) => { s.stattfinden.funde = mitFund(s.stattfinden.funde, fund); });
+    raeumeMedien(store, vorher);
   },
   fundBewegt: ({ store }, el) => store.update((s) => { const f = s.stattfinden.funde.find((x) => x.id === el.dataset.id); if (f) f.bewegt = true; }),
 };

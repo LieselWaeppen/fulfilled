@@ -8,7 +8,7 @@ import { icon } from '../util/icons.js';
 import { heute, kurzesDatum } from '../util/date.js';
 import { frage } from '../util/frage.js';
 import { RUBRIKEN, MAX_TEXT, dreiVorschlaege, zieheKarte, mitFund, bunteSeite } from '../rules/stattfinden.js';
-import { speichereMedium, ladeMedium, loescheMedium, verkleinere } from '../util/medien.js';
+import { speichereMedium, ladeMedium, loescheMedium, raeumeMedien, verkleinere } from '../util/medien.js';
 
 const ZEICHEN = { alles: 'stern', rueckzug: 'sofa', foto: 'foto', ton: 'mikrofon', lachen: 'lachen', albern: 'albern', wort: 'sprechblase', spur: 'spur', chaos: 'karten' };
 const mitAufnahme = (a) => a === 'ton' || a === 'lachen';
@@ -121,7 +121,9 @@ async function merke({ store, toast }, idee, ui) {
       medium = m.typ;
     } catch { toast(t('statt.nicht_gespeichert')); }
   }
+  const vorher = store.get().stattfinden.funde;
   store.update((s) => { s.stattfinden.funde = mitFund(s.stattfinden.funde, { id, datum: heute(), rubrik: idee.a, titel: idee.t, text, medium }); });
+  raeumeMedien(store, vorher);
 }
 
 function setzeMedium(ui, blob, typ) {
