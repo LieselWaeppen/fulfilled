@@ -5,6 +5,7 @@
 // migrate() hebt ältere Stände (auch aus Importen) auf die aktuelle Version.
 
 import { defaultState, migrate, ImportFehler } from './schema.js';
+import { passt } from './pruefung.js';
 
 // Das Datenformat steht in schema.js; von hier aus weitergereicht, damit es eine Anlaufstelle bleibt
 export { SCHEMA_VERSION, leererLernpfad, defaultState, migrate, ImportFehler } from './schema.js';
@@ -34,6 +35,7 @@ export function importiere(text) {
     throw new ImportFehler('kein_json');
   }
   if (!obj || obj.app !== APP_ID || !obj.daten) throw new ImportFehler('falsche_datei');
+  if (!passt(obj.daten)) throw new ImportFehler('kein_objekt'); // vor dem Hochziehen, das sich auf die Form verlässt
   return migrate(obj.daten);
 }
 

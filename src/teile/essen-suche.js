@@ -47,7 +47,7 @@ export const lizenzLink = () => `<a href="https://opendatacommons.org/licenses/o
 /** Quellenzeile unter dem Lebensmittel: woher die Werte stammen. */
 export function quellenZeile(f) {
   const q = f.quelle;
-  if (q?.typ === 'off') return `${t('quelle.off')} <a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${t('quelle.produkt')}</a> · ${lizenzLink()}`;
+  if (q?.typ === 'off' && /^https:\/\//.test(q.url)) return `${t('quelle.off')} <a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${t('quelle.produkt')}</a> · ${lizenzLink()}`;
   if (q?.typ === 'usda') return t('quelle.usda');
   if (q?.typ === 'bls') return `${t('quelle.bls')} <a href="https://doi.org/10.25826/Data20251217-134202-0" target="_blank" rel="noopener noreferrer">${t('quelle.bls_daten')}</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>`;
   if (f.eigen) return t('quelle.eigen');

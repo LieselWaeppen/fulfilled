@@ -29,7 +29,7 @@ function strategieKarte(state, inhalte) {
   const gruppen = TYPEN.map((ty) => {
     const l = state.strategien.filter((s) => s.typ === ty);
     if (!l.length) return '';
-    return `<h3 class="mt12">${t('typ.s.' + ty)}</h3>` + l.map((s) => `<div class="entry"><div class="grow"><b>${s.favorit ? icon('stern', { groesse: 14, klasse: 'nackt' }) + ' ' : ''}${esc(s.titel)}</b><div class="mute">${s.dauer_min ? s.dauer_min + ' min' : ''}${s.situationen?.length ? ' · ' + s.situationen.map((x) => t('sit.' + x)).join(', ') : ''}</div></div><button class="link" data-act="me:strategieBearbeiten" data-id="${esc(s.id)}">${t('me.bearbeiten')}</button></div>`).join('');
+    return `<h3 class="mt12">${t('typ.s.' + ty)}</h3>` + l.map((s) => `<div class="entry"><div class="grow"><b>${s.favorit ? icon('stern', { groesse: 14, klasse: 'nackt' }) + ' ' : ''}${esc(s.titel)}</b><div class="mute">${s.dauer_min ? s.dauer_min + ' min' : ''}${s.situationen?.length ? ' · ' + esc(s.situationen.map((x) => t('sit.' + x)).join(', ')) : ''}</div></div><button class="link" data-act="me:strategieBearbeiten" data-id="${esc(s.id)}">${t('me.bearbeiten')}</button></div>`).join('');
   }).join('');
   return `<div class="card"><h2>${icon('blatt', { groesse: 22 })} ${t('me.strategien')}</h2><div class="mute">${t('me.strategien_text')}</div>${gruppen || `<div class="mt8 mute">${t('me.strategien_leer')}</div>`}
     <button class="mt10 ghost block" data-act="me:strategieNeu">${t('me.strategie_neu')}</button>
@@ -76,7 +76,7 @@ export function renderModal({ state, ui }) {
   const body = `<label for="st">${t('me.s_titel')}</label><input id="st" value="${esc(s.titel)}">
     <label>${t('me.s_typ')}</label><div>${TYPEN.map((ty) => pille('me:sTyp', { t: ty }, t('typ.s.' + ty), s.typ === ty)).join('')}</div>
     <label for="sd">${t('me.s_dauer')}</label><input id="sd" type="number" inputmode="numeric" value="${s.dauer_min ?? ''}">
-    <label>${t('me.s_situationen')}</label><div>${SITUATIONEN.map((x) => pille('me:sSit', { s: x }, t('sit.' + x), s.situationen.includes(x))).join('')}</div>
+    <label>${t('me.s_situationen')}</label><div>${SITUATIONEN.map((x) => pille('me:sSit', { s: x }, t('sit.' + x), (s.situationen ?? []).includes(x))).join('')}</div>
     <label for="sn">${t('me.s_notiz')}</label><textarea id="sn">${esc(s.notiz || '')}</textarea>
     <label class="s-tinte row"><input type="checkbox" id="sf" class="s-auto" ${s.favorit ? 'checked' : ''}> ${t('me.s_favorit')}</label>
     <div class="mt12 row wrap"><button class="grow" data-act="me:sSpeichern">${t('me.speichern')}</button>${m.neu ? '' : `<button class="danger" data-act="me:sLoeschen">${t('me.loeschen')}</button>`}</div>`;
@@ -130,7 +130,7 @@ export const actions = {
   sTyp: ({ ui, setUi }, el) => { lesen(ui); ui.modal.s.typ = el.dataset.t; setUi({ modal: ui.modal }); },
   sSit: ({ ui, setUi }, el) => {
     lesen(ui);
-    const l = ui.modal.s.situationen, x = el.dataset.s;
+    const l = ui.modal.s.situationen ?? [], x = el.dataset.s;
     ui.modal.s.situationen = l.includes(x) ? l.filter((y) => y !== x) : [...l, x];
     setUi({ modal: ui.modal });
   },

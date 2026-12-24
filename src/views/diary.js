@@ -19,7 +19,7 @@ export function render({ state, ui }) {
     const es = liste.filter((e) => e.mahlzeit === m);
     const summe = es.reduce((s, e) => s + e.kcal, 0);
     return `<div class="card"><div class="row sp"><h2 class="m0">${t('mahlzeit.' + m)}</h2><span class="mute">${summe} kcal</span></div>
-      ${es.map((e) => `<div class="entry">${ampelZeichen(ampel(e.kcal100, e.art))}<button class="s-links s-tinte link grow" data-act="diary:bearbeiten" data-id="${esc(e.id)}" aria-label="${t('diary.bearbeiten')}: ${esc(e.name)}"><b>${esc(e.name)}</b><div class="s-normal mute">${esc(e.portion)}${e.warum ? ' · ' + t('warum.' + e.warum) : ''}</div></button><span>${e.kcal}</span><button class="link" data-act="diary:loeschen" data-id="${esc(e.id)}" aria-label="${t('diary.loeschen')}">${icon('kreuz', { groesse: 18 })}</button></div>`).join('')}
+      ${es.map((e) => `<div class="entry">${ampelZeichen(ampel(e.kcal100, e.art))}<button class="s-links s-tinte link grow" data-act="diary:bearbeiten" data-id="${esc(e.id)}" aria-label="${t('diary.bearbeiten')}: ${esc(e.name)}"><b>${esc(e.name)}</b><div class="s-normal mute">${esc(e.portion)}${e.warum ? ' · ' + esc(t('warum.' + e.warum)) : ''}</div></button><span>${e.kcal}</span><button class="link" data-act="diary:loeschen" data-id="${esc(e.id)}" aria-label="${t('diary.loeschen')}">${icon('kreuz', { groesse: 18 })}</button></div>`).join('')}
       <button class="mt8 ghost block" data-act="diary:neu" data-m="${m}">${t('diary.hinzufuegen')}</button></div>`;
   }).join('');
   return `${tageswechsel(ui.tag, 'diary:blaettern')}

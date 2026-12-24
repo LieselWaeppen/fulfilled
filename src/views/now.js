@@ -39,7 +39,7 @@ export function render({ state, inhalte, ui }) {
     const ideen = !eigene.length ? inhalte.ideen.filter((i) => i.situationen.includes('kommentar')).slice(0, 3) : [];
     inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="quote"><b>${esc(st.titel)}</b><br>${esc(st.text)}</div>
       <h3 class="mt14">${t('now.kommentar_danach')}</h3><div class="mute">${esc(K.auffangen)}</div>
-      ${eigene.map((s) => `<div class="entry"><div class="grow"><b>${esc(s.titel)}</b><div class="mute">${t('typ.s.' + s.typ)}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></div></div>`).join('')}
+      ${eigene.map((s) => `<div class="entry"><div class="grow"><b>${esc(s.titel)}</b><div class="mute">${esc(t('typ.s.' + s.typ))}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></div></div>`).join('')}
       ${ideen.map((i) => `<div class="entry"><div class="grow"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></div></div>`).join('')}
       <button class="mt12 block" data-act="now:ende">${t('now.fertig')}</button>`;
   } else if (n.schritt.startsWith('rp_')) {
@@ -65,7 +65,7 @@ export function render({ state, inhalte, ui }) {
     inhalt = `${kopf(3, t('now.waehlen'))}
       ${n.wichtig || n.wichtigText ? `<div class="mute">${t('now.dir_wichtig', { w: esc(n.wichtigText || n.wichtig) })}</div>` : ''}
       <button class="opt" data-act="now:wahl" data-w="essen"><b>${esc(S.optionen.essen.titel)}</b><div class="mute">${esc(S.optionen.essen.text)}</div></button>
-      ${eigene.map((s) => `<button class="opt" data-act="now:wahl" data-w="strategie" data-id="${esc(s.id)}"><b>${esc(s.titel)}</b><div class="mute">${t('typ.s.' + s.typ)}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></button>`).join('')}
+      ${eigene.map((s) => `<button class="opt" data-act="now:wahl" data-w="strategie" data-id="${esc(s.id)}"><b>${esc(s.titel)}</b><div class="mute">${esc(t('typ.s.' + s.typ))}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></button>`).join('')}
       ${ideen.map((i) => `<button class="opt" data-act="now:wahl" data-w="idee" data-id="${esc(i.id)}"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></button>`).join('')}
       <button class="opt" data-act="now:wahl" data-w="pause"><b>${esc(S.optionen.pause.titel)}</b><div class="mute">${esc(S.optionen.pause.text)}</div></button>
       <button class="opt" data-act="now:wahl" data-w="anderes"><b>${esc(S.optionen.anderes.titel)}</b><div class="mute">${esc(S.optionen.anderes.text)}</div></button>`;

@@ -198,6 +198,61 @@ class ImportFehler extends Error {
 
 return { SCHEMA_VERSION, leererLernpfad, defaultState, migrate, ImportFehler };
 })();
+// src/store/pruefung.js
+M["src/store/pruefung.js"] = (() => {
+// Prüft beim Import, ob die Werte einer Sicherung die Form haben, mit der die Ansichten rechnen (D-268).
+// Nur für den Import: Was schon auf dem Gerät liegt, wird nie deswegen abgelehnt.
+// Fehlende und leere Werte sind erlaubt, außer bei muss(). Texte maskieren die Ansichten selbst mit esc().
+
+const zahl = (v) => Number.isFinite(v) || (typeof v === 'string' && /^-?\d+(\.\d+)?$/.test(v));
+const text = (v) => typeof v === 'string';
+const positiv = (v) => Number.isFinite(v) && v >= 0;
+const von = (min, max) => (v) => Number.isInteger(v) && v >= min && v <= max;
+
+const muss = (form) => ({ muss: form });
+const liste = (form) => ({ liste: form });
+const je = (form) => ({ je: form }); // Objekt mit freien Schlüsseln, meist Tagen
+const felder = (form) => ({ felder: form });
+
+const FORM = felder({
+  settings: felder({ budget: zahl, zielgewicht: zahl, koerpergroesse: zahl, seed: zahl }),
+  budgetVerlauf: liste(felder({ ab: text, wert: zahl })),
+  eintraege: je(liste(felder({ name: text, kcal: zahl, kcal100: muss(positiv), gramm: zahl }))),
+  gewichte: je(zahl),
+  stimmung: je(felder({ wert: von(1, 5) })),
+  fortschritt: felder({ challenges: felder({ abgeschlossen: liste() }) }),
+  aufgabenSpur: felder({ serien: liste(felder({ schritte: liste(text) })) }),
+  lernpfad: felder({ quiz: liste(felder({ stufen: muss(je(von(0, 4))), fokus: muss(liste(text)) })),
+    entwurf: felder({ i: muss(von(0, 7)), stufen: muss(je(von(0, 4))), fokus: muss(liste(text)) }), bloecke: je(felder({ stufe: von(1, 4) })),
+    buehne: liste(felder({})), rueckblicke: liste(felder({})), saetze: liste(felder({ antworten: muss(liste()) })),
+  }),
+  begleitung: liste(felder({})),
+  stattfinden: felder({ funde: liste(felder({ datum: muss(text) })) }),
+  strategien: liste(felder({ titel: text, dauer_min: zahl, situationen: liste(text), nutzungen: liste(felder({})) })),
+  eigeneLebensmittel: liste(felder({
+    id: muss(text), name: muss(text), kcal100: muss(positiv), naehrstoffe: je(zahl),
+    portionen: muss(liste(felder({ label: text, menge: muss(zahl) }))),
+  })),
+  planer: felder({ ausgeschlossen: liste(text), aktuell: felder({ einkauf: liste(felder({ id: muss(text), portionen: zahl })), schnitt: felder({ kcal: zahl, basisKcal: zahl, abdeckung: je(zahl) }) }) }),
+  kochen: felder({ klassiker: liste(felder({ name: muss(text) })) }),
+});
+
+const istObjekt = (v) => typeof v === 'object' && !Array.isArray(v);
+
+/** true, wenn `v` zur Form passt. */
+function passt(v, form = FORM) {
+  if (!form) return true;
+  if (form.muss) return v !== null && v !== undefined && passt(v, form.muss);
+  if (v === null || v === undefined) return true;
+  if (typeof form === 'function') return form(v);
+  if ('liste' in form) return Array.isArray(v) && v.every((x) => !form.liste || passt(x, muss(form.liste)));
+  if (!istObjekt(v)) return false;
+  if (form.je) return Object.values(v).every((x) => passt(x, form.je));
+  return Object.entries(form.felder).every(([k, f]) => passt(v[k], f));
+}
+
+return { passt };
+})();
 // src/store/store.js
 M["src/store/store.js"] = (() => {
 // Speicher-Schnittstelle (Port, QS-10). Die Oberfläche und die Regeln kennen nur diese Schnittstelle.
@@ -207,6 +262,7 @@ M["src/store/store.js"] = (() => {
 // migrate() hebt ältere Stände (auch aus Importen) auf die aktuelle Version.
 
 const { defaultState, migrate, ImportFehler } = M["src/store/schema.js"];
+const { passt } = M["src/store/pruefung.js"];
 
 // Das Datenformat steht in schema.js; von hier aus weitergereicht, damit es eine Anlaufstelle bleibt
 
@@ -236,6 +292,7 @@ function importiere(text) {
     throw new ImportFehler('kein_json');
   }
   if (!obj || obj.app !== APP_ID || !obj.daten) throw new ImportFehler('falsche_datei');
+  if (!passt(obj.daten)) throw new ImportFehler('kein_objekt'); // vor dem Hochziehen, das sich auf die Form verlässt
   return migrate(obj.daten);
 }
 
@@ -1734,7 +1791,7 @@ const lizenzLink = () => `<a href="https://opendatacommons.org/licenses/odbl/1-0
 /** Quellenzeile unter dem Lebensmittel: woher die Werte stammen. */
 function quellenZeile(f) {
   const q = f.quelle;
-  if (q?.typ === 'off') return `${t('quelle.off')} <a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${t('quelle.produkt')}</a> · ${lizenzLink()}`;
+  if (q?.typ === 'off' && /^https:\/\//.test(q.url)) return `${t('quelle.off')} <a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${t('quelle.produkt')}</a> · ${lizenzLink()}`;
   if (q?.typ === 'usda') return t('quelle.usda');
   if (q?.typ === 'bls') return `${t('quelle.bls')} <a href="https://doi.org/10.25826/Data20251217-134202-0" target="_blank" rel="noopener noreferrer">${t('quelle.bls_daten')}</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>`;
   if (f.eigen) return t('quelle.eigen');
@@ -4037,7 +4094,7 @@ function render({ state, ui }) {
     const es = liste.filter((e) => e.mahlzeit === m);
     const summe = es.reduce((s, e) => s + e.kcal, 0);
     return `<div class="card"><div class="row sp"><h2 class="m0">${t('mahlzeit.' + m)}</h2><span class="mute">${summe} kcal</span></div>
-      ${es.map((e) => `<div class="entry">${ampelZeichen(ampel(e.kcal100, e.art))}<button class="s-links s-tinte link grow" data-act="diary:bearbeiten" data-id="${esc(e.id)}" aria-label="${t('diary.bearbeiten')}: ${esc(e.name)}"><b>${esc(e.name)}</b><div class="s-normal mute">${esc(e.portion)}${e.warum ? ' · ' + t('warum.' + e.warum) : ''}</div></button><span>${e.kcal}</span><button class="link" data-act="diary:loeschen" data-id="${esc(e.id)}" aria-label="${t('diary.loeschen')}">${icon('kreuz', { groesse: 18 })}</button></div>`).join('')}
+      ${es.map((e) => `<div class="entry">${ampelZeichen(ampel(e.kcal100, e.art))}<button class="s-links s-tinte link grow" data-act="diary:bearbeiten" data-id="${esc(e.id)}" aria-label="${t('diary.bearbeiten')}: ${esc(e.name)}"><b>${esc(e.name)}</b><div class="s-normal mute">${esc(e.portion)}${e.warum ? ' · ' + esc(t('warum.' + e.warum)) : ''}</div></button><span>${e.kcal}</span><button class="link" data-act="diary:loeschen" data-id="${esc(e.id)}" aria-label="${t('diary.loeschen')}">${icon('kreuz', { groesse: 18 })}</button></div>`).join('')}
       <button class="mt8 ghost block" data-act="diary:neu" data-m="${m}">${t('diary.hinzufuegen')}</button></div>`;
   }).join('');
   return `${tageswechsel(ui.tag, 'diary:blaettern')}
@@ -4568,7 +4625,7 @@ function render({ state, inhalte, ui }) {
     const ideen = !eigene.length ? inhalte.ideen.filter((i) => i.situationen.includes('kommentar')).slice(0, 3) : [];
     inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="quote"><b>${esc(st.titel)}</b><br>${esc(st.text)}</div>
       <h3 class="mt14">${t('now.kommentar_danach')}</h3><div class="mute">${esc(K.auffangen)}</div>
-      ${eigene.map((s) => `<div class="entry"><div class="grow"><b>${esc(s.titel)}</b><div class="mute">${t('typ.s.' + s.typ)}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></div></div>`).join('')}
+      ${eigene.map((s) => `<div class="entry"><div class="grow"><b>${esc(s.titel)}</b><div class="mute">${esc(t('typ.s.' + s.typ))}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></div></div>`).join('')}
       ${ideen.map((i) => `<div class="entry"><div class="grow"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></div></div>`).join('')}
       <button class="mt12 block" data-act="now:ende">${t('now.fertig')}</button>`;
   } else if (n.schritt.startsWith('rp_')) {
@@ -4594,7 +4651,7 @@ function render({ state, inhalte, ui }) {
     inhalt = `${kopf(3, t('now.waehlen'))}
       ${n.wichtig || n.wichtigText ? `<div class="mute">${t('now.dir_wichtig', { w: esc(n.wichtigText || n.wichtig) })}</div>` : ''}
       <button class="opt" data-act="now:wahl" data-w="essen"><b>${esc(S.optionen.essen.titel)}</b><div class="mute">${esc(S.optionen.essen.text)}</div></button>
-      ${eigene.map((s) => `<button class="opt" data-act="now:wahl" data-w="strategie" data-id="${esc(s.id)}"><b>${esc(s.titel)}</b><div class="mute">${t('typ.s.' + s.typ)}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></button>`).join('')}
+      ${eigene.map((s) => `<button class="opt" data-act="now:wahl" data-w="strategie" data-id="${esc(s.id)}"><b>${esc(s.titel)}</b><div class="mute">${esc(t('typ.s.' + s.typ))}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></button>`).join('')}
       ${ideen.map((i) => `<button class="opt" data-act="now:wahl" data-w="idee" data-id="${esc(i.id)}"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></button>`).join('')}
       <button class="opt" data-act="now:wahl" data-w="pause"><b>${esc(S.optionen.pause.titel)}</b><div class="mute">${esc(S.optionen.pause.text)}</div></button>
       <button class="opt" data-act="now:wahl" data-w="anderes"><b>${esc(S.optionen.anderes.titel)}</b><div class="mute">${esc(S.optionen.anderes.text)}</div></button>`;
@@ -5230,7 +5287,7 @@ function strategieKarte(state, inhalte) {
   const gruppen = TYPEN.map((ty) => {
     const l = state.strategien.filter((s) => s.typ === ty);
     if (!l.length) return '';
-    return `<h3 class="mt12">${t('typ.s.' + ty)}</h3>` + l.map((s) => `<div class="entry"><div class="grow"><b>${s.favorit ? icon('stern', { groesse: 14, klasse: 'nackt' }) + ' ' : ''}${esc(s.titel)}</b><div class="mute">${s.dauer_min ? s.dauer_min + ' min' : ''}${s.situationen?.length ? ' · ' + s.situationen.map((x) => t('sit.' + x)).join(', ') : ''}</div></div><button class="link" data-act="me:strategieBearbeiten" data-id="${esc(s.id)}">${t('me.bearbeiten')}</button></div>`).join('');
+    return `<h3 class="mt12">${t('typ.s.' + ty)}</h3>` + l.map((s) => `<div class="entry"><div class="grow"><b>${s.favorit ? icon('stern', { groesse: 14, klasse: 'nackt' }) + ' ' : ''}${esc(s.titel)}</b><div class="mute">${s.dauer_min ? s.dauer_min + ' min' : ''}${s.situationen?.length ? ' · ' + esc(s.situationen.map((x) => t('sit.' + x)).join(', ')) : ''}</div></div><button class="link" data-act="me:strategieBearbeiten" data-id="${esc(s.id)}">${t('me.bearbeiten')}</button></div>`).join('');
   }).join('');
   return `<div class="card"><h2>${icon('blatt', { groesse: 22 })} ${t('me.strategien')}</h2><div class="mute">${t('me.strategien_text')}</div>${gruppen || `<div class="mt8 mute">${t('me.strategien_leer')}</div>`}
     <button class="mt10 ghost block" data-act="me:strategieNeu">${t('me.strategie_neu')}</button>
@@ -5277,7 +5334,7 @@ function renderModal({ state, ui }) {
   const body = `<label for="st">${t('me.s_titel')}</label><input id="st" value="${esc(s.titel)}">
     <label>${t('me.s_typ')}</label><div>${TYPEN.map((ty) => pille('me:sTyp', { t: ty }, t('typ.s.' + ty), s.typ === ty)).join('')}</div>
     <label for="sd">${t('me.s_dauer')}</label><input id="sd" type="number" inputmode="numeric" value="${s.dauer_min ?? ''}">
-    <label>${t('me.s_situationen')}</label><div>${SITUATIONEN.map((x) => pille('me:sSit', { s: x }, t('sit.' + x), s.situationen.includes(x))).join('')}</div>
+    <label>${t('me.s_situationen')}</label><div>${SITUATIONEN.map((x) => pille('me:sSit', { s: x }, t('sit.' + x), (s.situationen ?? []).includes(x))).join('')}</div>
     <label for="sn">${t('me.s_notiz')}</label><textarea id="sn">${esc(s.notiz || '')}</textarea>
     <label class="s-tinte row"><input type="checkbox" id="sf" class="s-auto" ${s.favorit ? 'checked' : ''}> ${t('me.s_favorit')}</label>
     <div class="mt12 row wrap"><button class="grow" data-act="me:sSpeichern">${t('me.speichern')}</button>${m.neu ? '' : `<button class="danger" data-act="me:sLoeschen">${t('me.loeschen')}</button>`}</div>`;
@@ -5331,7 +5388,7 @@ const actions = {
   sTyp: ({ ui, setUi }, el) => { lesen(ui); ui.modal.s.typ = el.dataset.t; setUi({ modal: ui.modal }); },
   sSit: ({ ui, setUi }, el) => {
     lesen(ui);
-    const l = ui.modal.s.situationen, x = el.dataset.s;
+    const l = ui.modal.s.situationen ?? [], x = el.dataset.s;
     ui.modal.s.situationen = l.includes(x) ? l.filter((y) => y !== x) : [...l, x];
     setUi({ modal: ui.modal });
   },
