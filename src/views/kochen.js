@@ -5,7 +5,7 @@ import { esc, ampelZeichen, sheet, pille } from '../util/html.js';
 import { heute } from '../util/date.js';
 import { icon } from '../util/icons.js';
 import { seitenkopf, karte, knopf } from '../util/ui.js';
-import { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME, MAX_KLASSIKER } from '../rules/kochen.js';
+import { mitKlassiker, beilagenImMonat, beilageFuer, passend, sommerZuletzt, MAX_NAME, MAX_KLASSIKER } from '../rules/kochen.js';
 import { wahlHeute, wahlInhalt, frisches, rezeptLink, quelleVon, allergenZeile } from '../teile/kochwahl.js';
 import { monatVon } from '../rules/saison.js';
 import { ampelPortion } from '../rules/ampel.js';
@@ -15,7 +15,7 @@ import { naehrBeet, gerichteFuer, AB_TAGEN } from '../rules/naehrbeet.js';
 const REITER = ['ideen', 'vorrat', 'klassiker'];
 
 // Saisonale Reiter: Name in gerichte.json und die Monate, in denen er erscheint
-const SAISON = { weihnachten: [12] };
+const SAISON = { weihnachten: [12], winter: [1, 2] };
 
 export const reiterFuer = (monat) => [...REITER, ...Object.keys(SAISON).filter((r) => SAISON[r].includes(monat))];
 
@@ -68,7 +68,7 @@ function beetAnsicht(state, inhalte, ui, beilageZu) {
     ? `<b>${offen.name}: ${t('naehrbeet.' + offen.groesse)}.</b> ${t('naehrbeet.satz.' + offen.groesse)}`
     : `<b>${offen.name}:</b> ${t('naehrbeet.satz.offen')}`;
   const ueberschrift = `<div class="quote" role="status">${stand}</div><h2>${t('naehrbeet.gerichte', { name: offen.name })}</h2>`;
-  const alle = gerichteFuer(offen.id, K.gerichte, K.zutaten_ids, inhalte.lebensmittel, AUSWAHL);
+  const alle = sommerZuletzt(gerichteFuer(offen.id, K.gerichte, K.zutaten_ids, inhalte.lebensmittel, AUSWAHL), K.zutaten_ids, monatVon(heute()));
   return karte + ueberschrift + drei(alle, ui.kochSeite)
     .map((x) => gericht(x.g, beilageZu(x.g), t('naehrbeet.durch', { zutat: esc(x.aus) }))).join('') + weitere(alle);
 }
@@ -92,7 +92,7 @@ export function render({ state, inhalte, ui }) {
 
   if (tab === 'vorrat') {
     const da = ui.kochDa || [];
-    const treffer = passend(K.gerichte, da, AUSWAHL);
+    const treffer = sommerZuletzt(passend(K.gerichte, da, AUSWAHL), K.zutaten_ids, monatVon(heute()), da);
     return kopf + karte({ inhalt: K.vorrat.map((z) => pille('kochen:zutat', { z }, esc(z), da.includes(z))).join('') }) +
       (treffer.length
         ? drei(treffer, ui.kochSeite).map((x) => gericht(x.g, beilageFuer(beilagen, versatz + K.gerichte.indexOf(x.g)),

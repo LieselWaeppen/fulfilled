@@ -106,7 +106,17 @@
   "Frische Kräuter oder Zitronenschale",
   "Eine Zutat aus dem Ofen statt aus dem Topf"
  ],
-  "weihnachten": [
+  "winter": [
+  {"id": "n01", "name": "Grünkohl-Kartoffel-Eintopf mit Räuchertofu"},
+  {"id": "n02", "name": "Steckrübeneintopf mit braunen Linsen"},
+  {"id": "n03", "name": "Wirsingpfanne mit weißen Bohnen und Senfsoße"},
+  {"id": "n04", "name": "Rosenkohl-Linsen-Curry mit Kokosmilch"},
+  {"id": "n05", "name": "Chinakohl-Tofu-Pfanne mit Reis"},
+  {"id": "n06", "name": "Pastinaken-Lauch-Suppe mit weißen Bohnen"},
+  {"id": "n07", "name": "Rotkohl-Bohnen-Wraps"},
+  {"id": "n08", "name": "Chicorée-Linsen-Pfanne mit Orange"}
+ ],
+ "weihnachten": [
     {"id": "w01", "name": "Rosenkohl-Maronen-Pfanne mit Räuchertofu"},
     {"id": "w02", "name": "Linsen-Pilz-Ragout mit Kartoffelstampf"},
     {"id": "w03", "name": "Ofenwurzeln mit weißen Bohnen und Orange"},

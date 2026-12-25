@@ -20,10 +20,10 @@ export function allergenZeile(mengen) {
 /** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
 export const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);
 
-/** Woher ein Gericht kommt: Klassiker und WG werden mitgespeichert, sonst zeigt die Rezept-Kennung den Weg (w Weihnachten, h WG). */
-export const quelleVon = (id = '') => (id[0] === 'w' ? 'weihnachten' : id[0] === 'h' || id[0] === 'k' ? 'wg' : 'ideen');
-const QUELLEN = ['wg', 'weihnachten', 'klassiker', 'ideen'];
+/** Woher ein Gericht kommt: Klassiker und WG werden mitgespeichert, sonst zeigt die Rezept-Kennung den Weg (w Weihnachten, n Winter, h WG). */
+export const quelleVon = (id = '') => (id[0] === 'w' ? 'weihnachten' : id[0] === 'n' ? 'winter' : id[0] === 'h' || id[0] === 'k' ? 'wg' : 'ideen');
+const QUELLEN = ['wg', 'weihnachten', 'winter', 'klassiker', 'ideen'];
 const marke = (w) => t(QUELLEN.includes(w.quelle) ? 'kochen.quelle.' + w.quelle : 'kochen.heute');
 
-export const wahlInhalt = (w) => `<span class="tag">${marke(w)}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${/^[eghkw]\d+$/.test(w.rezeptId || '')
+export const wahlInhalt = (w) => `<span class="tag">${marke(w)}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${/^[eghknw]\d+$/.test(w.rezeptId || '')
   ? `<div>${rezeptLink(w.rezeptId)}</div>` : ''}`;

@@ -426,11 +426,11 @@ M["src/rules/rezepte.js"] = (() => {
 
 const rezeptVon = (rezepte, id) => (rezepte || []).find((r) => r.id === id);
 
-/** Hängt Zeit, Mengen, Schritte und kcal aus dem Katalog an die Gerichte (gerichte, weihnachten). */
+/** Hängt Zeit, Mengen, Schritte und kcal aus dem Katalog an die Gerichte (gerichte, weihnachten, winter). */
 function mitRezepten(kochen, rezepte) {
   const nach = new Map((rezepte || []).map((r) => [r.id, r]));
   const an = (liste) => (liste || []).map((g) => (nach.has(g.id) ? { ...nach.get(g.id), ...g } : g));
-  return { ...kochen, gerichte: an(kochen.gerichte), weihnachten: an(kochen.weihnachten) };
+  return { ...kochen, gerichte: an(kochen.gerichte), weihnachten: an(kochen.weihnachten), winter: an(kochen.winter) };
 }
 
 return { rezeptVon, mitRezepten };
@@ -673,8 +673,9 @@ const DE = {
   'rezepte.allergene': 'Allergene in den Zutaten: {liste}.', 'rezepte.allergene_oft': 'Je nach Produkt auch: {liste}.',
   'rezepte.eigen': 'Eigenes Kurzrezept, noch nicht nachgekocht.',
   'kochen.reiter.weihnachten': 'Weihnachten', 'kochen.text.weihnachten': 'Für die Tage rund ums Fest: warm, vegan, für zwei. Nachgekocht haben wir noch nichts.',
+  'kochen.reiter.winter': 'Winter', 'kochen.text.winter': 'Für Januar und Februar: warmes Wintergemüse, vegan, für zwei. Nachgekocht haben wir noch nichts.',
   'kochen.text.klassiker': 'Eure eigenen Gerichte, dazu eine Beilage aus der Saison.',
-  'kochen.frisch': 'Frisches dazu:', 'kochen.nehmen': 'Das machen wir', 'kochen.marke': '{n} Min', 'kochen.dauer': 'etwa {n} Minuten', 'kochen.heute': 'Heute', 'kochen.quelle.wg': 'WG', 'kochen.quelle.weihnachten': 'Weihnachten', 'kochen.quelle.klassiker': 'Klassiker', 'kochen.quelle.ideen': 'Rezept',
+  'kochen.frisch': 'Frisches dazu:', 'kochen.nehmen': 'Das machen wir', 'kochen.marke': '{n} Min', 'kochen.dauer': 'etwa {n} Minuten', 'kochen.heute': 'Heute', 'kochen.quelle.wg': 'WG', 'kochen.quelle.weihnachten': 'Weihnachten', 'kochen.quelle.winter': 'Winter', 'kochen.quelle.klassiker': 'Klassiker', 'kochen.quelle.ideen': 'Rezept',
   'kochen.anders': 'Doch was anderes', 'kochen.fehlt': 'es fehlt: {liste}', 'kochen.alles_da': 'alles da',
   'kochen.antippen': 'Tippt ein, zwei Sachen an.', 'kochen.andere_beilage': 'Andere Beilage', 'kochen.abwandeln': 'Mal anders?',
   'kochen.wie_immer': 'Wie immer', 'kochen.mal_anders': 'Mal anders:', 'kochen.entfernen': '{name} entfernen',
@@ -2776,12 +2777,12 @@ function allergenZeile(mengen) {
 /** Heutige Wahl, sonst null (gestern Gewähltes verfällt). */
 const wahlHeute = (state) => (state.kochen.heute?.datum === heute() ? state.kochen.heute : null);
 
-/** Woher ein Gericht kommt: Klassiker und WG werden mitgespeichert, sonst zeigt die Rezept-Kennung den Weg (w Weihnachten, h WG). */
-const quelleVon = (id = '') => (id[0] === 'w' ? 'weihnachten' : id[0] === 'h' || id[0] === 'k' ? 'wg' : 'ideen');
-const QUELLEN = ['wg', 'weihnachten', 'klassiker', 'ideen'];
+/** Woher ein Gericht kommt: Klassiker und WG werden mitgespeichert, sonst zeigt die Rezept-Kennung den Weg (w Weihnachten, n Winter, h WG). */
+const quelleVon = (id = '') => (id[0] === 'w' ? 'weihnachten' : id[0] === 'n' ? 'winter' : id[0] === 'h' || id[0] === 'k' ? 'wg' : 'ideen');
+const QUELLEN = ['wg', 'weihnachten', 'winter', 'klassiker', 'ideen'];
 const marke = (w) => t(QUELLEN.includes(w.quelle) ? 'kochen.quelle.' + w.quelle : 'kochen.heute');
 
-const wahlInhalt = (w) => `<span class="tag">${marke(w)}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${/^[eghkw]\d+$/.test(w.rezeptId || '')
+const wahlInhalt = (w) => `<span class="tag">${marke(w)}</span><h3>${esc(w.name)}</h3>${frisches(w.beilage)}${/^[eghknw]\d+$/.test(w.rezeptId || '')
   ? `<div>${rezeptLink(w.rezeptId)}</div>` : ''}`;
 
 return { frisches, rezeptLink, allergenZeile, wahlHeute, quelleVon, wahlInhalt };
@@ -5818,6 +5819,15 @@ function passend(gerichte, da, anzahl = 3) {
     .slice(0, anzahl);
 }
 
+// Frisch gekauft außerhalb der Saison teuer und fad; Dose, TK und Lagerware bleiben, wo sie sind
+const SOMMERGEMUESE = ['zucchini', 'paprika_rot', 'gurke'];
+
+/** Gerichte mit Sommergemüse außerhalb der Saison nach hinten, sonst bleibt die Reihenfolge. Was schon da ist, zählt nicht. */
+function sommerZuletzt(treffer, zutatenIds, monat, da = []) {
+  const stoert = (x) => Number(x.g.zutaten.some((z) => !da.includes(z) && SOMMERGEMUESE.includes(zutatenIds[z]) && !inSaison(zutatenIds[z], monat)));
+  return [...treffer].sort((a, b) => stoert(a) - stoert(b));
+}
+
 /** Neue Liste mit dem Gericht; leere, doppelte und überzählige Namen ändern nichts. */
 function mitKlassiker(liste, name, id) {
   const n = String(name ?? '').trim().slice(0, MAX_NAME);
@@ -5825,7 +5835,7 @@ function mitKlassiker(liste, name, id) {
   return [...liste, { id, name: n }];
 }
 
-return { MAX_NAME, MAX_KLASSIKER, beilagenImMonat, beilageFuer, passend, mitKlassiker };
+return { MAX_NAME, MAX_KLASSIKER, beilagenImMonat, beilageFuer, passend, sommerZuletzt, mitKlassiker };
 })();
 // src/rules/schaetzung.js
 M["src/rules/schaetzung.js"] = (() => {
@@ -5924,7 +5934,7 @@ const { esc, ampelZeichen, sheet, pille } = M["src/util/html.js"];
 const { heute } = M["src/util/date.js"];
 const { icon } = M["src/util/icons.js"];
 const { seitenkopf, karte, knopf } = M["src/util/ui.js"];
-const { mitKlassiker, beilagenImMonat, beilageFuer, passend, MAX_NAME, MAX_KLASSIKER } = M["src/rules/kochen.js"];
+const { mitKlassiker, beilagenImMonat, beilageFuer, passend, sommerZuletzt, MAX_NAME, MAX_KLASSIKER } = M["src/rules/kochen.js"];
 const { wahlHeute, wahlInhalt, frisches, rezeptLink, quelleVon, allergenZeile } = M["src/teile/kochwahl.js"];
 const { monatVon } = M["src/rules/saison.js"];
 const { ampelPortion } = M["src/rules/ampel.js"];
@@ -5934,7 +5944,7 @@ const { naehrBeet, gerichteFuer, AB_TAGEN } = M["src/rules/naehrbeet.js"];
 const REITER = ['ideen', 'vorrat', 'klassiker'];
 
 // Saisonale Reiter: Name in gerichte.json und die Monate, in denen er erscheint
-const SAISON = { weihnachten: [12] };
+const SAISON = { weihnachten: [12], winter: [1, 2] };
 
 const reiterFuer = (monat) => [...REITER, ...Object.keys(SAISON).filter((r) => SAISON[r].includes(monat))];
 
@@ -5987,7 +5997,7 @@ function beetAnsicht(state, inhalte, ui, beilageZu) {
     ? `<b>${offen.name}: ${t('naehrbeet.' + offen.groesse)}.</b> ${t('naehrbeet.satz.' + offen.groesse)}`
     : `<b>${offen.name}:</b> ${t('naehrbeet.satz.offen')}`;
   const ueberschrift = `<div class="quote" role="status">${stand}</div><h2>${t('naehrbeet.gerichte', { name: offen.name })}</h2>`;
-  const alle = gerichteFuer(offen.id, K.gerichte, K.zutaten_ids, inhalte.lebensmittel, AUSWAHL);
+  const alle = sommerZuletzt(gerichteFuer(offen.id, K.gerichte, K.zutaten_ids, inhalte.lebensmittel, AUSWAHL), K.zutaten_ids, monatVon(heute()));
   return karte + ueberschrift + drei(alle, ui.kochSeite)
     .map((x) => gericht(x.g, beilageZu(x.g), t('naehrbeet.durch', { zutat: esc(x.aus) }))).join('') + weitere(alle);
 }
@@ -6011,7 +6021,7 @@ function render({ state, inhalte, ui }) {
 
   if (tab === 'vorrat') {
     const da = ui.kochDa || [];
-    const treffer = passend(K.gerichte, da, AUSWAHL);
+    const treffer = sommerZuletzt(passend(K.gerichte, da, AUSWAHL), K.zutaten_ids, monatVon(heute()), da);
     return kopf + karte({ inhalt: K.vorrat.map((z) => pille('kochen:zutat', { z }, esc(z), da.includes(z))).join('') }) +
       (treffer.length
         ? drei(treffer, ui.kochSeite).map((x) => gericht(x.g, beilageFuer(beilagen, versatz + K.gerichte.indexOf(x.g)),

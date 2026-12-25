@@ -20,6 +20,15 @@ export function passend(gerichte, da, anzahl = 3) {
     .slice(0, anzahl);
 }
 
+// Frisch gekauft außerhalb der Saison teuer und fad; Dose, TK und Lagerware bleiben, wo sie sind
+const SOMMERGEMUESE = ['zucchini', 'paprika_rot', 'gurke'];
+
+/** Gerichte mit Sommergemüse außerhalb der Saison nach hinten, sonst bleibt die Reihenfolge. Was schon da ist, zählt nicht. */
+export function sommerZuletzt(treffer, zutatenIds, monat, da = []) {
+  const stoert = (x) => Number(x.g.zutaten.some((z) => !da.includes(z) && SOMMERGEMUESE.includes(zutatenIds[z]) && !inSaison(zutatenIds[z], monat)));
+  return [...treffer].sort((a, b) => stoert(a) - stoert(b));
+}
+
 /** Neue Liste mit dem Gericht; leere, doppelte und überzählige Namen ändern nichts. */
 export function mitKlassiker(liste, name, id) {
   const n = String(name ?? '').trim().slice(0, MAX_NAME);
