@@ -295,8 +295,8 @@ button.wetter[class*=w],.befinden .himmel[class*=" w"]{color:var(--wf)}
 @keyframes puls{50%{stroke-dasharray:1 2}}
 
 /* Verlauf unter „Ich“ */
-.v-stimmung{--v:#2a78d6}.v-kcal{--v:#eb6834}.v-wirkung{--v:#1baf7a}.v-gewicht{--v:var(--ink)}
-[data-mode=dark] .v-stimmung{--v:#3987e5}[data-mode=dark] .v-kcal{--v:#d95926}[data-mode=dark] .v-wirkung{--v:#199e70}
+.v-stimmung{--v:#2a78d6}.v-kcal{--v:#eb6834}.v-wirkung{--v:#1baf7a}.v-gewicht{--v:var(--ink)}.v-taille{--v:#8a56c9}
+[data-mode=dark] .v-stimmung{--v:#3987e5}[data-mode=dark] .v-kcal{--v:#d95926}[data-mode=dark] .v-wirkung{--v:#199e70}[data-mode=dark] .v-taille{--v:#a57fdc}
 svg.verlauf{display:block;width:100%;height:auto;margin-top:8px;touch-action:pan-y}
 svg.verlauf text{fill:var(--mute);font-size:11px}
 .v-kurve{fill:none;stroke:var(--v);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}

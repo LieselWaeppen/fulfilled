@@ -25,6 +25,7 @@ export function defaultState() {
       zielgewicht: null,
       koerpergroesse: null,      // cm, nur für die Regel zur Warnschwelle, wird nicht angezeigt
       zeigeGewicht: true,        // SI-7: Gewicht ausblendbar
+      zeigeTaille: true,         // Taillenumfang ausblendbar, unabhängig vom Gewicht
       modus: 'auto',             // 'auto' | 'hell' | 'dunkel'
       hinweisGelesen: false,     // SI-1: Hinweis beim ersten Start
       reihenfolge: 'zufall',     // 'zufall' (Aufgaben pro Woche gemischt) oder 'fest'
@@ -35,6 +36,7 @@ export function defaultState() {
     budgetVerlauf: [],           // [ { ab: 'JJJJ-MM-TT' oder '', wert } ]: seit wann welches Tagesbudget galt
     eintraege: {},               // { 'JJJJ-MM-TT': [ { id, mahlzeit, name, portion, kcal, gramm, kcal100, art, warum } ] }
     gewichte: {},                // { 'JJJJ-MM-TT': kg }
+    taille: {},                  // { 'JJJJ-MM-TT': cm }: Taillenumfang
     notizen: {},                 // { 'JJJJ-MM-TT': text }
     fortschritt: {
       lektionen: {},             // { lektionId: Datum }

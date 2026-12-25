@@ -9,7 +9,7 @@ import { zeitraum, reihen, ereignisse, ersterTag, ZEITRAEUME, WENIGE } from '../
 import { blaetterleiste } from '../util/tageswechsel.js';
 import { budgetAm } from '../rules/budget.js';
 
-const STELLEN = { stimmung: 1, kcal: 0, wirkung: 0, gewicht: 1 };
+const STELLEN = { stimmung: 1, kcal: 0, wirkung: 0, gewicht: 1, taille: 1 };
 const AUS_ANFANGS = []; // alle Kurven sind an; was ausgeblendet wird, steht in ui.vAus
 
 const zeichen = (art, x, y) => (art === 'app' ? `<circle class="v-punkt" cx="${x}" cy="${y}" r="4"/>` : `<path class="v-punkt" d="M${x} ${y - 5}l5 5l-5 5l-5 -5Z"/>`);
@@ -33,8 +33,8 @@ function diagramm(liste, tage, wahl, was, { hoehe, titel, punkteImmer, feld, bud
     const y = (w) => (spanne ? hoehe - 8 - (w - min) / spanne * (hoehe - 16) : hoehe / 2).toFixed(1);
     let d = '', offen = false;
     r.werte.forEach((w, i) => {
-      // Gewogen wird nicht täglich: die Gewichtslinie überbrückt Lücken, die anderen zeigen sie
-      if (w === null) { offen = offen && r.id === 'gewicht'; return; }
+      // Gewogen und gemessen wird nicht täglich: diese Linien überbrücken Lücken, die anderen zeigen sie
+      if (w === null) { offen = offen && (r.id === 'gewicht' || r.id === 'taille'); return; }
       d += `${offen ? 'L' : 'M'}${x(i).toFixed(1)} ${y(w)}`; offen = true;
     });
     // Datenpunkte sind die echten Tageswerte: in Woche und Monat, und wenn es nur wenige sind

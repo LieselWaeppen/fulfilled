@@ -1,5 +1,5 @@
 // Offline-Zwischenspeicher (QS-1). Neue Version = CACHE hochzählen.
-const CACHE = 'fulfilled-v154';
+const CACHE = 'fulfilled-v155';
 const DATEIEN = ["./","index.html","favicon.ico","manifest.webmanifest","css/app.css","content/rezepte-wg.json","data/bls.json","icons/icon.svg","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","app.js","content/start.json"];
 // Die Klänge sind groß und selten gebraucht: erst beim ersten Abspielen laden, über neue Versionen hinweg behalten.
 const KLANG = 'fulfilled-klang';

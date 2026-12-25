@@ -2,7 +2,7 @@
 
 import { verlaufKarte, verlaufAktionen } from '../teile/verlauf.js';
 import { tageswechsel, blaettern, gewaehlt } from '../util/tageswechsel.js';
-import { gewichtKarte, gewichtAktionen, haltenVerbinden } from '../teile/gewicht.js';
+import { massKarte, massAktionen, haltenVerbinden } from '../teile/gewicht.js';
 import { t } from '../i18n/de.js';
 import { CONFIG } from '../config.js';
 import { esc, sheet, pille } from '../util/html.js';
@@ -41,7 +41,7 @@ const schwelle = (state) => (ohneUntergrenze(state) ? `<div class="mt6 mute">${t
 export function render({ state, inhalte, ui }) {
   const tag = gewaehlt(ui);
   const hi = CONFIG.hilfe;
-  return `${tageswechsel(tag, 'me:blaettern')}${gewichtKarte(state, tag, ui)}${verlaufKarte(state, ui)}
+  return `${tageswechsel(tag, 'me:blaettern')}${massKarte('gewicht', state, tag, ui)}${massKarte('taille', state, tag, ui)}${verlaufKarte(state, ui)}
   <div class="card"><h2>${t('me.budget')}</h2>
     <label for="budget">${t('me.budget_label')}</label><div class="row"><input id="budget" data-behalten="budget" type="number" inputmode="numeric" value="${state.settings.budget}"><button data-act="me:budgetSpeichern">${t('me.speichern')}</button></div>
     <label for="groesse">${t('me.groesse')}</label><input id="groesse" type="number" inputmode="numeric" min="100" max="240" value="${state.settings.koerpergroesse ?? ''}" data-input="me:groesse" data-on="change">
@@ -93,7 +93,7 @@ function lesen(ui) { // aktuelle Formularwerte in den Entwurf übernehmen
 
 export const actions = {
   blaettern,
-  ...gewichtAktionen,
+  ...massAktionen,
   ...verlaufAktionen,
   budgetSpeichern: async ({ store, state, toast }) => {
     const v = +document.getElementById('budget').value;

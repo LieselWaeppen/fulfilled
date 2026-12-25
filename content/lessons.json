@@ -429,6 +429,66 @@
    "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/16130028/"
   },
   {
+   "id": "l20",
+   "titel": "Das Fett, das man nicht sieht",
+   "symbol": "massband",
+   "wochen": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "karten": [
+    "Ein Teil des Fetts liegt unter der Haut. Ein anderer liegt tief im Bauch rund um die Organe: das Viszeralfett. Für die Gesundheit sagt es mehr als das Gewicht allein.",
+    "Genau messen lässt es sich nur mit Bildgebung. Der Taillenumfang ist der einfache Stellvertreter: Er sagt über Krankheitsrisiken etwas, das Größe und Gewicht nicht verraten. Er erfasst aber auch Fett unter der Haut.",
+    "Es kann sich ändern, während die Waage stillsteht: Ausgewertet über 117 Studien ging das Viszeralfett durch Training auch ohne Gewichtsverlust im Mittel um etwa 6 % zurück. Ein Gruppenwert, kein Versprechen. Anders essen wirkt auch."
+   ],
+   "frage": "Die Waage zeigt wochenlang dasselbe, du bewegst dich regelmäßig. Was kann sich trotzdem verändert haben?",
+   "optionen": [
+    "Ohne Gewichtsverlust gar nichts",
+    "Das Fett rund um die Organe",
+    "Nur das Fett, das man greifen kann"
+   ],
+   "richtig": 1,
+   "erklaerung": "Viszeralfett kann zurückgehen, auch wenn das Gewicht gleich bleibt.",
+   "quellen": [
+    "E46",
+    "E47"
+   ],
+   "beleg": "Verheggen u. a. 2016, Übersicht über 117 Studien",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/27213481/"
+  },
+  {
+   "id": "l21",
+   "titel": "Die Leber erholt sich mit",
+   "symbol": "blatt",
+   "wochen": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "karten": [
+    "Auch die Leber kann Fett einlagern. Davon merkt man meist lange nichts, und das Maßband zeigt es nicht direkt.",
+    "Gewichtsverlust wirkt auf sie: In 22 Studien mit Menschen mit Fettleber gingen Leberfett und Entzündung zurück. Bei Narben im Gewebe zeigte sich in dieser Zeit keine sichere Änderung.",
+    "In einer Studie mit entzündeter Fettleber half mehr Gewichtsverlust mehr: deutlich ab 5 %, am stärksten ab 10 %. Schon 5 % erreichte nicht einmal jede dritte Person. Ein Befund, kein Soll."
+   ],
+   "frage": "Was zeigte sich in den Studien, wenn Menschen mit Fettleber Gewicht verloren?",
+   "optionen": [
+    "Nur die Narben verschwanden",
+    "Leberfett und Entzündung gingen zurück",
+    "An der Leber änderte sich nichts"
+   ],
+   "richtig": 1,
+   "erklaerung": "Fett und Entzündung gingen zurück. Für Narben war das in der Zeit nicht sicher.",
+   "quellen": [
+    "E48",
+    "E49"
+   ],
+   "beleg": "Koutoukidis u. a. 2019, Übersicht über 22 Studien",
+   "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/31260026/"
+  },
+  {
    "id": "b-spueren",
    "bereich": "spueren",
    "titel": "Auf den Körper hören",

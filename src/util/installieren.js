@@ -29,7 +29,7 @@ export function istInstalliert(win = globalThis) {
 /** Gibt es schon Eintragungen, die beim Wechsel in die installierte App fehlen könnten? */
 export function hatEintraege(state) {
   const voll = (o) => Object.keys(o || {}).length > 0;
-  return voll(state.eintraege) || voll(state.gewichte) || voll(state.notizen) || voll(state.stimmung) || voll(state.ereignisse)
+  return voll(state.eintraege) || voll(state.gewichte) || voll(state.taille) || voll(state.notizen) || voll(state.stimmung) || voll(state.ereignisse)
     || (state.stattfinden?.funde?.length ?? 0) > 0 || (state.strategien?.length ?? 0) > 0 || (state.begleitung?.length ?? 0) > 0;
 }
 

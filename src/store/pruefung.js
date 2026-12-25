@@ -17,6 +17,7 @@ const FORM = felder({
   budgetVerlauf: liste(felder({ ab: text, wert: zahl })),
   eintraege: je(liste(felder({ name: text, kcal: zahl, kcal100: muss(positiv), gramm: zahl }))),
   gewichte: je(zahl),
+  taille: je(zahl),
   stimmung: je(felder({ wert: von(1, 5) })),
   fortschritt: felder({ challenges: felder({ abgeschlossen: liste() }) }),
   aufgabenSpur: felder({ serien: liste(felder({ schritte: liste(text) })) }),

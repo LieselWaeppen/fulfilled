@@ -29,6 +29,7 @@ export const PFADE = {
   batterie: '<rect class="f" x="3" y="8" width="16" height="8" rx="2"/><path d="M21.500 11v2M6.500 12h3"/>',
   wind: '<path d="M3 9h10.500a3 3 0 1 0-3-3"/><path d="M3 14h14a3 3 0 1 1-3 3"/>',
   leute: '<circle class="f" cx="9" cy="8" r="3"/><circle class="f" cx="17" cy="9" r="2.500"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15.500 14.500A5 5 0 0 1 21 20"/>',
+  massband: '<circle class="f" cx="10" cy="11" r="7"/><circle cx="10" cy="11" r="2"/><path d="M10 18h11v-4M14 18v-2M18 18v-2"/>',
   waage: '<rect class="f" x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M8 9.500a5 5 0 0 1 8 0"/><path d="M12 12l2-2.500"/>',
   stern: '<path class="f" d="M12 3l2.400 5.600L20 11l-5.600 2.400L12 19l-2.400-5.600L4 11l5.600-2.400z"/>',
   haken: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',

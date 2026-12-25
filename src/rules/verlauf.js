@@ -1,4 +1,4 @@
-// Verlauf unter „Ich“: je Tag Stimmung, Kalorien, Wirkung, Gewicht und was los war. Reine Funktionen.
+// Verlauf unter „Ich“: je Tag Stimmung, Kalorien, Wirkung, Gewicht, Taillenumfang und was los war. Reine Funktionen.
 // Ein Tag ohne Angabe ist null, nie 0.
 
 import { addTage, diffTage } from '../util/date.js';
@@ -26,7 +26,7 @@ export function wirkungsTage(state) {
 
 /** Der erste Tag, zu dem es etwas gibt. */
 export const ersterTag = (state, heute) =>
-  [state.settings.startdatum, ...Object.keys(state.stimmung || {}), ...Object.keys(state.gewichte || {}), ...Object.keys(state.eintraege || {})]
+  [state.settings.startdatum, ...Object.keys(state.stimmung || {}), ...Object.keys(state.gewichte || {}), ...Object.keys(state.taille || {}), ...Object.keys(state.eintraege || {})]
     .filter(Boolean).sort()[0] || heute;
 
 /** Die Tage bis zum Ende „bis“: feste Länge, bei „alles“ ab dem ersten Eintrag (mindestens eine Woche). */
@@ -51,6 +51,8 @@ export function reihen(state, tage, { schnitt = 1 } = {}) {
   return [
     reihe('kcal', kcal),
     ...(state.settings.zeigeGewicht ? [reihe('gewicht', (d) => state.gewichte[d] ?? null)] : []),
+    // Die Taille erst, wenn es einen Wert gibt: sonst stünde für alle eine leere Kurve da
+    ...(state.settings.zeigeTaille && Object.keys(state.taille || {}).length ? [reihe('taille', (d) => state.taille[d] ?? null)] : []),
     reihe('stimmung', (d) => state.stimmung[d]?.wert ?? null),
     reihe('wirkung', summe),
   ];
