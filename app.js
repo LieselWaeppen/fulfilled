@@ -473,7 +473,7 @@ async function ladeNachschlag(inhalte) {
 }
 
 async function ladeInhalte() {
-  const [lektionen, situationen, ideen, lebensmittel, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, rezepte, einschuebe, stattfinden, stattfindenOffen, einladung, verantwortung, weihnachten, ...taskDateien] = await Promise.all([
+  const [lektionen, situationen, ideen, lebensmittel, einstieg, buehne, rueckblick, lernpfad, bausteine, kochen, wg, rezepte, einschuebe, stattfinden, stattfindenOffen, einladung, verantwortung, ...taskDateien] = await Promise.all([
     json('content/lessons.json'),
     json('content/situations.json'),
     json('content/strategies-start.json'),
@@ -491,7 +491,6 @@ async function ladeInhalte() {
     json('content/stattfinden-offen.json'),
     json('content/einladung.json'),
     json('content/verantwortung.json'),
-    json('content/weihnachten.json'),
     ...TASK_DATEIEN.map(json),
   ]);
   const aufgaben = taskDateien.flatMap((d) => d.aufgaben).sort((a, b) => a.tag - b.tag);
@@ -515,7 +514,6 @@ async function ladeInhalte() {
     stattfindenOffen: stattfindenOffen.ideen,
     einladung: einladung.arten,
     verantwortung,
-    weihnachten,
   };
 }
 
@@ -816,7 +814,6 @@ const DE = {
   'me.reihenfolge.zufall': 'Zufall', 'me.reihenfolge.fest': 'Fest', 'me.neu_mischen': 'Neu mischen', 'me.gemischt': 'Neu gemischt',
   'me.test': 'Zum Testen', 'me.test_text': 'Setzt den heutigen Stand auf gestern, damit sofort die nächste Aufgabe und Lektion kommt.',
   'me.test_naechste': 'Nächste Aufgabe', 'me.test_weiter': 'Weiter zur nächsten',
-  'me.test_weihnacht': 'Weihnachtsfassung ansehen', 'me.test_weihnacht_aus': 'Weihnachtsfassung beenden', 'me.test_weihnacht_text': 'Zeigt die ganze Weihnachtsfassung (Baum, Schnee, Wetter, Karten), auch außerhalb des 24. bis 26. Dezember, bis zum Neuladen. Es wird nichts gespeichert.',
   'me.groesse': 'Körpergröße in cm (nur für die Regel zur Warnschwelle, wird nicht angezeigt)', 'me.groesse_ungueltig': 'Bitte eine Größe zwischen 100 und 240 cm angeben.',
   'me.ohne_schwelle': 'Für dich gilt beim Budget derzeit keine Warnschwelle, so wie du es festgelegt hast.',
   'me.s_titel': 'Titel', 'me.s_typ': 'Art', 'me.s_dauer': 'Dauer in Minuten (optional)', 'me.s_situationen': 'Wann passt das?',
@@ -996,8 +993,6 @@ const PFADE = {
   teekanne: '<path class="f" d="M6 10h10v5a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z"/><path d="M16 11c3-1 4 0 4 1.5S19 16 15.5 16M6 14L3 9M9 10c0-2 4-2 4 0M11 6v2"/>',
   teetasse: '<path class="f" d="M4 10h16a8 8 0 0 1-16 0z"/><path d="M6 21h12M9 3c-1 1.5 1 2.5 0 4M14 3c-1 1.5 1 2.5 0 4"/>',
   krone: '<path class="f" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/><path d="M5.5 16h13"/>',
-  // Weihnachtsfassung: leeres Wetter statt Windsack
-  schneemann: '<circle class="f" cx="12" cy="17" r="5"/><circle class="f" cx="12" cy="9.2" r="3.3"/><path d="M8.6 6.6h6.8M10 6.6V3.6h4v3"/><path d="M7.3 15.2L3.8 13.2M16.7 15.2l3.5-2"/><path d="M11 9v.1M13 9v.1M12 15.2v.1M12 18v.1"/>',
   wuerfel: '<rect class="f" x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5v.1M15.5 8.5v.1M12 12v.1M8.5 15.5v.1M15.5 15.5v.1"/>',
 };
 
@@ -1201,11 +1196,6 @@ const iso = (d) => {
 
 const heute = () => iso(new Date());
 
-/** Weihnachtsfassung: 24. bis 26. Dezember, jedes Jahr. */
-const istWeihnachten = (tag = heute()) => /^\d{4}-12-2[456]$/.test(tag);
-
-/** Weihnachtsfassung aktiv: an den drei Tagen oder durch den Testschalter in „Ich“ (bis zum Neuladen). */
-const weihnachtsfassung = (ui = {}) => istWeihnachten() || !!ui.weihnachtTest;
 const parse = (s) => new Date(s + 'T12:00:00');
 
 function addTage(s, n) {
@@ -1222,7 +1212,7 @@ const langesDatum = (s) =>
 const kurzesDatum = (s) =>
   parse(s).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
 
-return { iso, heute, istWeihnachten, weihnachtsfassung, parse, addTage, diffTage, langesDatum, kurzesDatum };
+return { iso, heute, parse, addTage, diffTage, langesDatum, kurzesDatum };
 })();
 // src/util/tageswechsel.js
 M["src/util/tageswechsel.js"] = (() => {
@@ -1268,178 +1258,6 @@ const blaettern = ({ ui, setUi }, el) => {
 };
 
 return { gewaehlt, dialogVerfaellt, tagNachziehen, blaetterleiste, tageswechsel, blaettern };
-})();
-// src/util/schnee.js
-M["src/util/schnee.js"] = (() => {
-// Schnee der Weihnachtsfassung (24. bis 26. Dezember, D-239). Sparsam gebaut:
-// 30 Bilder pro Sekunde, vorgezeichnete Kristalle, höchstens 90 Flocken, 60 Sekunden Schneefall bei jedem Wechsel der Ansicht. Die Schneehöhe wandert mit: eine neue Ansicht beginnt mit etwa so viel Schnee, wie in der letzten lag.
-// Danach liegt die Schneedecke still auf den Karten und nichts rechnet mehr. Bei „Bewegung reduzieren“ gibt es nur die Decke.
-// Nichts wird gespeichert. Der Schnee liegt über der Seite, fängt aber keine Klicks ab.
-
-const SPALTE = 4, MAXH = 7, FPS = 30, LAUFZEIT = 60, MAXFLOCKEN = 90, GROESSEN = [3.4, 4.4, 5.4, 6.4], RAND = 18;
-
-/** Neue Höhen-Spalten für eine Karte dieser Breite. */
-const neueHoehen = (breite) => new Float32Array(Math.max(1, Math.floor((breite - 2 * RAND) / SPALTE)));
-
-/** Schnee in Spalte i ablegen, die Nachbarn bekommen die Hälfte; höchstens MAXH. */
-function lege(h, i, mehr) {
-  if (i < 0 || i >= h.length) return;
-  for (const j of [-1, 0, 1]) if (h[i + j] !== undefined) h[i + j] = Math.min(MAXH, h[i + j] + (j === 0 ? mehr : mehr * 0.5));
-}
-
-/** Durchschnittliche Schneehöhe über alle Karten und Spalten einer Ansicht. */
-function mitteHoehe(karten) {
-  let summe = 0, n = 0;
-  for (const h of karten || []) if (h) for (const v of h) { summe += v; n++; }
-  return n ? summe / n : 0;
-}
-
-/** Schneeschichten für neue Karten, ungefähr so hoch wie der Durchschnitt der letzten Ansicht, leicht wellig. */
-function deckeAus(breiten, mittel, zufall = Math.random) {
-  return breiten.map((b) => {
-    const h = neueHoehen(b); let v = 0.7 + zufall() * 0.6;
-    for (let i = 0; i < h.length; i++) { v = Math.min(1.3, Math.max(0.3, v + (zufall() - 0.5) * 0.25)); h[i] = Math.min(MAXH, mittel * v); }
-    return h;
-  });
-}
-
-let cv = null, aktiv = false, ansicht = '', flocken = [], glint = [], haufen = {}, decke = 0;
-let schmutz = new Set(), windT = 0, lauf = 0, geweht = true, laeuft = false, t0 = 0, acc = 0, sp = null, dpr = 1, neuZ = 0, gebunden = false;
-const ruhig = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const dunkel = () => document.documentElement.dataset.mode === 'dark';
-
-function gross() { dpr = devicePixelRatio || 1; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; sp = null; }
-
-// Kristalle einmal mit Schein zeichnen, danach nur noch verschieben und drehen
-function sprites() {
-  const d = dunkel(); if (sp && sp.dunkel === d) return sp.liste;
-  const liste = GROESSEN.map((L) => {
-    const w = Math.ceil((L + 7) * 2 * dpr), c0 = document.createElement('canvas'); c0.width = c0.height = w; const c = c0.getContext('2d');
-    c.translate(w / 2, w / 2); c.scale(dpr, dpr); c.beginPath();
-    for (let i = 0; i < 6; i++) { c.rotate(Math.PI / 3); c.moveTo(0, 0); c.lineTo(L, 0); c.moveTo(L * 0.58, 0); c.lineTo(L * 0.8, L * 0.26); c.moveTo(L * 0.58, 0); c.lineTo(L * 0.8, -L * 0.26); }
-    c.lineCap = 'round'; c.shadowColor = d ? 'rgba(255,255,255,.9)' : 'rgba(70,70,70,.6)'; c.shadowBlur = d ? 5 : 4;
-    c.strokeStyle = '#fff'; c.lineWidth = 1; c.stroke(); c.beginPath(); c.arc(0, 0, L * 0.2, 0, 6.28); c.fillStyle = '#fff'; c.fill();
-    return { cv: c0, w: w / dpr };
-  });
-  sp = { dunkel: d, liste }; return liste;
-}
-
-const karten = () => [...document.querySelectorAll('#app .card')].filter((el) => !el.closest('.sheet')).map((el, i) => ({ i, r: el.getBoundingClientRect() }))
-  .filter((k) => k.r.width > 0 && k.r.bottom > 0 && k.r.top < innerHeight);
-function spalten(k) {
-  const h = (haufen[ansicht] ??= []);
-  const n = neueHoehen(k.r.width).length;
-  if (!h[k.i] || h[k.i].length !== n) { const neu = new Float32Array(n); if (h[k.i]) neu.set(h[k.i].subarray(0, Math.min(h[k.i].length, n))); h[k.i] = neu; if (ruhig()) neu.fill(3); }
-  return h[k.i];
-}
-const spalteBei = (k, x) => Math.floor((x - k.r.left - RAND) / SPALTE);
-const flocke = (x, y, o = {}) => ({ x, y, sz: Math.floor(Math.random() * GROESSEN.length), vy: 30 + Math.random() * 32, ph: Math.random() * 6.28, vx: 0, rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 2.4, al: 0.55 + Math.random() * 0.45, glanz: Math.random() < 0.22, ...o });
-
-function windstoss() { windT = 0.0001; weiter(); }
-function schritt(dt, ks) {
-  if (lauf > 0) {
-    lauf -= dt;
-    if (flocken.length < MAXFLOCKEN && Math.random() < dt * 16) flocken.push(flocke(Math.random() * innerWidth, -6));
-    for (const k of ks) if (flocken.length < MAXFLOCKEN + 40 && Math.random() < dt * k.r.width / 40) flocken.push(flocke(k.r.left + RAND + Math.random() * (k.r.width - 2 * RAND), k.r.top - 10, { eig: k.i }));
-    if (lauf < 6 && !geweht) { geweht = true; windstoss(); }
-    if (Math.random() < dt * 3.5 && ks.length) { const k = ks[Math.floor(Math.random() * ks.length)], h = spalten(k), i = Math.floor(Math.random() * h.length); if (h[i] > 0.8) glint.push({ i: k.i, dx: i * SPALTE, hoch: h[i], s: 3 + Math.random() * 3.5, age: 0, life: 0.7 + Math.random() * 0.6 }); }
-  }
-  for (const g of glint) g.age += dt; glint = glint.filter((g) => g.age < g.life);
-  let w = 0; const DAUER = 4;
-  if (windT) { windT += dt; if (windT > DAUER) windT = 0; else w = Math.sin((windT / DAUER) * Math.PI); }
-  for (const f of flocken) {
-    f.rot += f.spin * dt; f.ph += dt * 1.6; f.vx += (w * 230 - f.vx) * Math.min(1, dt * 1.5);
-    f.t = (f.t || 0) + dt; if (f.t > 22) { f.tot = true; continue; } // Sicherung: keine Flocke lebt ewig
-    if (f.weht) f.vy += 70 * dt; // verwehter Schnee sinkt wieder
-    if (lauf <= 0) { f.al -= dt * 0.35; if (f.al <= 0.02) { f.tot = true; continue; } } // nach dem Schneefall blenden die Flocken in etwa drei Sekunden aus
-    const y0 = f.y; f.x += (Math.sin(f.ph) * 9 + f.vx) * dt; f.y += (f.vy + w * 14) * dt;
-    if (f.weht) { if (f.x > innerWidth + 10 || f.x < -10) { f.tot = true; continue; } } else if (f.x > innerWidth + 10) f.x = -10; else if (f.x < -10) f.x = innerWidth + 10;
-    for (const k of (f.eig !== undefined ? ks.filter((q) => q.i === f.eig) : ks)) {
-      const r = k.r; if (f.x < r.left + RAND || f.x > r.right - RAND) continue;
-      const hh = spalten(k), i = Math.min(hh.length - 1, Math.max(0, spalteBei(k, f.x)));
-      if (y0 < r.top - hh[i] && f.y >= r.top - hh[i]) { if (!f.weht) { lege(hh, i, 0.7); schmutz.add(k.i); } f.tot = true; break; }
-      if (f.eig === undefined && f.y > r.top && f.y < r.bottom) { f.tot = true; break; }
-    }
-    if (f.y > innerHeight + 8) f.tot = true;
-  }
-  flocken = flocken.filter((f) => !f.tot);
-  if (w > 0.05) for (const k of ks) { const h = spalten(k); for (let i = 0; i < h.length; i++) { if (h[i] > 0.2 && Math.random() < dt * w * 9 * (i % 7 === 3 ? 0.15 : 1)) { const ab = Math.min(h[i], 0.9 + Math.random()); h[i] -= ab; schmutz.add(k.i); if (flocken.length < MAXFLOCKEN + 80) flocken.push(flocke(k.r.left + RAND + i * SPALTE, k.r.top - h[i] - 1, { vy: -10 + Math.random() * 18, vx: 120 + Math.random() * 160, weht: true, glanz: false })); } } }
-}
-
-// Funkeln: vierzackiger Stern, weiß mit feinem goldenem Rand
-function glanz(c, x, y, s, a) {
-  c.save(); c.globalAlpha = Math.max(0, Math.min(1, a)); c.translate(x, y); c.beginPath();
-  c.moveTo(0, -s); c.quadraticCurveTo(s * 0.16, -s * 0.16, s, 0); c.quadraticCurveTo(s * 0.16, s * 0.16, 0, s); c.quadraticCurveTo(-s * 0.16, s * 0.16, -s, 0); c.quadraticCurveTo(-s * 0.16, -s * 0.16, 0, -s); c.closePath();
-  c.fillStyle = '#fff'; c.strokeStyle = 'rgba(214,150,20,.85)'; c.lineWidth = 0.9; c.fill(); c.stroke(); c.restore();
-}
-function zeichne(ks) {
-  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, innerWidth, innerHeight);
-  const s = sprites();
-  for (const f of flocken) {
-    const q = s[f.sz]; c.save(); c.translate(f.x, f.y); c.rotate(f.rot); c.globalAlpha = f.al; c.drawImage(q.cv, -q.w / 2, -q.w / 2, q.w, q.w); c.restore();
-    if (f.glanz) glanz(c, f.x + GROESSEN[f.sz] * 0.6, f.y - GROESSEN[f.sz] * 0.6, 2.2 + 2.2 * Math.abs(Math.sin(f.ph * 2.2)), Math.abs(Math.sin(f.ph * 2.2)));
-  }
-  for (const g of glint) { const k = ks.find((q) => q.i === g.i); if (k) glanz(c, k.r.left + RAND + g.dx, k.r.top - g.hoch, g.s, Math.sin((g.age / g.life) * Math.PI)); }
-}
-
-// Die liegengebliebene Schneeschicht gehört zur Karte: ein kleines Feld direkt an ihrer Oberkante scrollt mit der Seite
-// (kein Hinterherhinken) und wird nur neu gezeichnet, wenn sich die Schicht ändert.
-const alleKarten = () => [...document.querySelectorAll('#app .card')].filter((el) => !el.closest('.sheet'));
-function malDecke(el, h) {
-  let c = el.querySelector(':scope > .decke');
-  if (!c) { c = document.createElement('canvas'); c.className = 'decke'; c.setAttribute('aria-hidden', 'true'); el.appendChild(c); }
-  const w = h.length * SPALTE, H = MAXH + 2;
-  if (c._w !== w || c._d !== dpr) { c.width = w * dpr; c.height = H * dpr; c.style.width = w + 'px'; c.style.height = H + 'px'; c._w = w; c._d = dpr; }
-  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, H);
-  g.lineWidth = 1; g.strokeStyle = 'rgba(70,70,70,.32)'; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, H - 0.5);
-  for (let i = 0; i < h.length; i++) g.lineTo(i * SPALTE + SPALTE / 2, H - 0.5 - h[i]);
-  g.lineTo(w, H - 0.5); g.closePath(); g.fill(); g.stroke();
-}
-function pflegeDecken(alle = false) {
-  if (!aktiv) return;
-  alleKarten().forEach((el, i) => {
-    const h = haufen[ansicht]?.[i]; const hatCanvas = !!el.querySelector(':scope > .decke');
-    if (!h || !h.some((v) => v > 0.2)) { if (hatCanvas) el.querySelector(':scope > .decke').remove(); return; }
-    if (alle || !hatCanvas || schmutz.has(i)) malDecke(el, h);
-  });
-  schmutz.clear();
-}
-
-// Die Schleife läuft nur, solange etwas in Bewegung ist; danach zeichnen Scrollen und neues Zeichnen die stille Decke neu
-const bewegt = () => lauf > 0 || flocken.length || windT || glint.length;
-function schleife(t) {
-  if (!aktiv) { laeuft = false; return; }
-  if (!t0) t0 = t; acc += t - t0; t0 = t;
-  if (acc >= 1000 / FPS - 1) { const dt = Math.min(0.1, acc / 1000); acc = 0; const ks = karten(); schritt(dt, ks); zeichne(ks); if (schmutz.size) pflegeDecken(); }
-  if (bewegt()) requestAnimationFrame(schleife); else { laeuft = false; t0 = 0; }
-}
-function weiter() { if (aktiv && !laeuft && !ruhig()) { laeuft = true; t0 = 0; requestAnimationFrame(schleife); } }
-function neuZeichnen() {
-  if (!aktiv || laeuft || neuZ) return;
-  neuZ = requestAnimationFrame(() => { neuZ = 0; if (!aktiv || laeuft) return; const ks = karten(); ks.forEach(spalten); alleKarten().forEach((el, i) => { if (!(haufen[ansicht] ??= [])[i] && ruhig()) spalten({ i, r: { width: el.offsetWidth } }); }); pflegeDecken(true); zeichne(ks); });
-}
-function schneien() { lauf = LAUFZEIT; geweht = false; weiter(); }
-
-/** Nach jedem Zeichnen der App aufrufen: an = Weihnachtsfassung aktiv, name = aktuelle Ansicht. */
-function schneeSteuern(an, name) {
-  if (typeof document === 'undefined') return;
-  cv ??= document.getElementById('schnee'); if (!cv) return;
-  if (!an) { if (aktiv) { aktiv = false; cv.classList.remove('on'); flocken = []; glint = []; haufen = {}; decke = 0; laeuft = false; } return; }
-  if (!gebunden) { gebunden = true; addEventListener('resize', () => { if (aktiv) { gross(); neuZeichnen(); } }); }
-  const frisch = !aktiv;
-  if (frisch) { aktiv = true; ansicht = ''; cv.classList.add('on'); gross(); }
-  const neu = frisch || name !== ansicht;
-  if (name !== ansicht) {
-    if (ansicht && haufen[ansicht]) decke = mitteHoehe(haufen[ansicht]); // die Schneehöhe wandert mit
-    ansicht = name; flocken = []; glint = [];
-    if (!haufen[name]) haufen[name] = deckeAus(alleKarten().map((el) => el.offsetWidth), ruhig() ? 3 : decke);
-  }
-  pflegeDecken(true); // die Karten sind nach jedem Zeichnen neu: Schicht wieder anlegen
-  if (neu) { if (ruhig()) neuZeichnen(); else schneien(); } // bei jedem Wechsel der Ansicht schneit es wieder
-  else neuZeichnen();
-}
-
-return { neueHoehen, lege, mitteHoehe, deckeAus, schneeSteuern };
 })();
 // src/rules/offsuche.js
 M["src/rules/offsuche.js"] = (() => {
@@ -2934,7 +2752,7 @@ const { heute } = M["src/util/date.js"];
 const { karte, knopf } = M["src/util/ui.js"];
 
 // Einschübe (docs/13): Einstieg unter „Jetzt“ (now.js); angeheftet stehen sie oben auf „Heute“.
-const einschubVon = (inhalte, id) => inhalte.einschuebe?.find((e) => e.id === id) ?? inhalte.weihnachten?.einschuebe?.find((e) => e.id === id);
+const einschubVon = (inhalte, id) => inhalte.einschuebe?.find((e) => e.id === id);
 
 function einschubKarte(state, inhalte) {
   const e = einschubVon(inhalte, state.einschub?.id);
@@ -3758,15 +3576,14 @@ function himmelBild(name, lebt) {
 }
 const uhrzeit = () => new Date().toTimeString().slice(0, 5);
 
-function tagKarte(state, ui, tag = heute(), weih = null) {
+function tagKarte(state, ui, tag = heute()) {
   const wert = state.stimmung[tag]?.wert, text = state.ereignisse[tag];
-  const stufeName = (n) => (weih ? esc(weih.namen[n - 1]) : t('tag.stufe.' + n)); // Weihnachtsfassung: andere Namen, dieselben fünf Stufen
-  const knoepfe = WETTER.map((name, i) => `<button class="wetter w${i + 1}" data-act="home:stimmung" data-tag="${tag}" data-n="${i + 1}" aria-pressed="${wert === i + 1}">${icon(name, { groesse: 30 })}<span>${stufeName(i + 1)}</span></button>`).join('');
+  const knoepfe = WETTER.map((name, i) => `<button class="wetter w${i + 1}" data-act="home:stimmung" data-tag="${tag}" data-n="${i + 1}" aria-pressed="${wert === i + 1}">${icon(name, { groesse: 30 })}<span>${t('tag.stufe.' + (i + 1))}</span></button>`).join('');
   // Bewegt sich nur kurz nach dem Antippen, nicht bei jedem Neuzeichnen
   const lebt = Date.now() - (ui.wetterNeu || 0) < 4200 ? ' lebt' : '';
   return karte({ art: 'befinden', inhalt: `
-    <div class="row"><div class="himmel ${wert ? `w${wert} ${WETTER[wert - 1]}${lebt}` : 'leer'}">${wert ? himmelBild(WETTER[wert - 1], lebt) : icon(weih ? 'schneemann' : 'windsack', { groesse: 60, klasse: 'nackt' })}</div>
-    <div class="grow"><h2>${t(tag === heute() ? 'tag.frage' : 'tag.frage_frueher')}</h2><div class="mute">${wert ? (weih ? esc(`${weih.namen[wert - 1]} · ${weih.saetze[wert - 1]}`) : t('tag.stufe.' + wert)) : t('tag.offen')}</div></div></div>
+    <div class="row"><div class="himmel ${wert ? `w${wert} ${WETTER[wert - 1]}${lebt}` : 'leer'}">${wert ? himmelBild(WETTER[wert - 1], lebt) : icon('windsack', { groesse: 60, klasse: 'nackt' })}</div>
+    <div class="grow"><h2>${t(tag === heute() ? 'tag.frage' : 'tag.frage_frueher')}</h2><div class="mute">${wert ? t('tag.stufe.' + wert) : t('tag.offen')}</div></div></div>
     <div class="wetterreihe">${knoepfe}</div>
     <div class="mt8">${tag === heute()
       ? `${text ? `<div class="mute">${esc(text)}</div>` : ''}${knopf('main:nav', t('tag.los'), { art: 'link', daten: { v: 'now' } })}`
@@ -3793,55 +3610,6 @@ const tagEingaben = {
 };
 
 return { WETTER, himmelBild, tagKarte, losFeld, tagAktionen, tagEingaben };
-})();
-// src/teile/weihnachten.js
-M["src/teile/weihnachten.js"] = (() => {
-// Weihnachtsfassung (24. bis 26. Dezember, D-237, D-239): Karten auf „Heute“ und „Jetzt“, Texte aus content/weihnachten.json.
-// Nichts wird gespeichert: „Das probier ich“ und „Da war ich“ merken sich nur bis zum Neuladen, ohne Zähler.
-
-const { esc } = M["src/util/html.js"];
-const { icon } = M["src/util/icons.js"];
-const { karte, knopf } = M["src/util/ui.js"];
-const { gemacht } = M["src/teile/tagesaufgabe.js"];
-
-/** Auszeit-Karte: eine kleine Aufgabe ohne Haken und Punkte. */
-function weihnachtsAufgabe(inhalte, ui) {
-  const a = inhalte.weihnachten?.aufgabe;
-  if (!a) return '';
-  return karte({ art: 'aufgabe', marke: esc(a.marke), titel: esc(a.titel), inhalt: `<p class="mv8">${esc(a.text)}</p>
-    ${ui.weihAuszeit ? gemacht(esc(a.gemerkt)) : knopf('home:weihAuszeit', esc(a.knopf), { art: 'ghost' })}` });
-}
-
-/** Vier schöne Gelegenheiten; „Da war ich“ wird nicht gespeichert und nicht gezählt. */
-function gelegenheiten(inhalte, ui) {
-  const g = inhalte.weihnachten?.gelegenheiten;
-  if (!g) return '';
-  const da = ui.weihDa || {};
-  return karte({ marke: esc(g.titel), inhalt: g.eintraege.map((e) => `<div class="entry"><div class="grow"><b>${esc(e.titel)}</b><div class="mute">${esc(e.text)}</div></div>
-    ${da[e.id] ? gemacht(esc(g.gemerkt)) : knopf('home:weihDa', esc(g.knopf), { art: 'link', daten: { id: e.id } })}</div>`).join('') });
-}
-
-/** „Beides stimmt“ unter „Jetzt“: Spannungspaare, antippen zeigt, wie beides Platz hat. */
-function beidesStimmt(inhalte, ui) {
-  const b = inhalte.weihnachten?.beides;
-  if (!b) return '';
-  const offen = ui.weihBeides || {};
-  return karte({ marke: icon('leute', { groesse: 18 }) + ' ' + esc(b.titel), inhalt: `<div class="mute">${esc(b.text)}</div>
-    ${b.paare.map((p, i) => `<div class="paar"><div>${esc(p.a)}</div><b aria-hidden="true">↔</b><div>${esc(p.b)}</div></div>
-      ${knopf('now:beides', esc(b.knopf), { art: 'link', daten: { i }, zusatz: `aria-expanded="${!!offen[i]}"` })}
-      ${offen[i] ? `<div class="beides">${esc(p.text)}</div>` : ''}`).join('')}` });
-}
-
-const weihnachtsAktionen = {
-  weihAuszeit: ({ ui, setUi }) => setUi({ weihAuszeit: true }),
-  weihDa: ({ ui, setUi }, el) => setUi({ weihDa: { ...(ui.weihDa || {}), [el.dataset.id]: true } }),
-};
-
-const beidesAktionen = {
-  beides: ({ ui, setUi }, el) => setUi({ weihBeides: { ...(ui.weihBeides || {}), [el.dataset.i]: !(ui.weihBeides || {})[el.dataset.i] } }),
-};
-
-return { weihnachtsAufgabe, gelegenheiten, beidesStimmt, weihnachtsAktionen, beidesAktionen };
 })();
 // src/rules/stattfinden.js
 M["src/rules/stattfinden.js"] = (() => {
@@ -4019,7 +3787,7 @@ const { CONFIG } = M["src/config.js"];
 const { t } = M["src/i18n/de.js"];
 const { esc, ampelBalken, legende, ring } = M["src/util/html.js"];
 const { verteilung } = M["src/rules/ampel.js"];
-const { weihnachtsfassung, heute } = M["src/util/date.js"];
+const { heute } = M["src/util/date.js"];
 const { icon } = M["src/util/icons.js"];
 const { aufgabeHeute } = M["src/rules/programm.js"];
 const { lektionHeute: waehleLektion } = M["src/rules/lektion.js"];
@@ -4035,7 +3803,6 @@ const { einschubVon, einschubKarte, einschubDialog, einschubAktionen } = M["src/
 const { folgeVon, gemacht, aufgabeKarte, tagBeginnen, aufgabenAktionen, aufgabenEingaben } = M["src/teile/tagesaufgabe.js"];
 const { beetFalte } = M["src/teile/beet.js"];
 const { tagKarte, tagAktionen, tagEingaben } = M["src/teile/tag.js"];
-const { weihnachtsAufgabe, gelegenheiten, weihnachtsAktionen } = M["src/teile/weihnachten.js"];
 const { frueherTag, nachtragenAktionen } = M["src/teile/nachtragen.js"];
 const { tageswechsel, blaettern, gewaehlt } = M["src/util/tageswechsel.js"];
 
@@ -4106,7 +3873,6 @@ function render({ state, inhalte, ui = {} }) {
   const gruss = stunde < 11 ? t('home.morgen') : stunde < 18 ? t('home.tag') : t('home.abend');
 
   const angeheftet = einschubVon(inhalte, state.einschub?.id);
-  const weih = weihnachtsfassung(ui);
 
   return `${wechsel}${hinweisKarte(state)}
   ${einschubKarte(state, inhalte)}
@@ -4114,14 +3880,12 @@ function render({ state, inhalte, ui = {} }) {
     <div class="grow"><h2>${gruss}</h2><div class="mute">${t('home.neuanfang')}${liste.length ? '' : ' ' + t('home.noch_nichts')}</div>
     <div class="mt10">${ampelBalken(verteilung(liste))}${legende()}</div></div></div>
     <button class="block btn-icon" data-act="home:eintragen">${icon('plus', { groesse: 18 })} ${t('home.eintragen')}</button>` })}
-  ${tagKarte(state, ui, undefined, weih ? inhalte.weihnachten?.wetter : null)}
+  ${tagKarte(state, ui)}
 
   ${abschnitt('tun')}
   ${aufgabeKarte(state, inhalte, ui, a, t0, !!angeheftet)}
-  ${weih ? weihnachtsAufgabe(inhalte, ui) : ''}
   ${karte({ marke: t('home.statt_marke'), titel: t('statt.titel'), inhalt: `${satz(t('home.statt_text'))}
     ${knopf('main:nav', `${icon('stern', { groesse: 20 })} ${t('home.statt_knopf')}`, { art: 'block btn-icon mt4', daten: { v: 'stattfinden' } })}` })}
-  ${weih ? gelegenheiten(inhalte, ui) : ''}
 
   ${abschnitt('essen')}
   ${kochBlock(state)}
@@ -4151,7 +3915,6 @@ function renderModal({ state, inhalte, ui }) {
 
 const actions = {
   ...einschubAktionen,
-  ...weihnachtsAktionen,
   ...aufgabenAktionen,
   ...tagAktionen,
   ...nachtragenAktionen,
@@ -4723,7 +4486,7 @@ function einladung(arten) {
 }
 
 // Einschübe (docs/13): Rückschlag, Reise, Feier. Der Dialog selbst gehört zu „Heute“ (home.js).
-const EINSCHUB_ZEICHEN = { rueckschlag: 'regen', reise: 'landkarte', feier: 'konfetti', teller: 'sprechblase', dose: 'keks', viele: 'leute' };
+const EINSCHUB_ZEICHEN = { rueckschlag: 'regen', reise: 'landkarte', feier: 'konfetti' };
 
 function einschubAngebot(einschuebe, aktiv) {
   return `<div class="card"><h2>${t('einschub.wahl')}</h2><div class="mute">${t('einschub.wartet_wahl')}</div>
@@ -4754,12 +4517,11 @@ const { karte, begleitung, begleitAktionen } = M["src/teile/verantwortung.js"];
 const { CONFIG } = M["src/config.js"];
 const { t } = M["src/i18n/de.js"];
 const { esc, pille } = M["src/util/html.js"];
-const { heute, weihnachtsfassung } = M["src/util/date.js"];
+const { heute } = M["src/util/date.js"];
 const { icon } = M["src/util/icons.js"];
 const { wecken } = M["src/util/klang.js"];
 const { stufe1, stufe2, stufe3 } = M["src/rules/hunger.js"];
 const { tagesSumme, luecken, foodsNachId } = M["src/rules/naehrstoffe.js"];
-const { beidesStimmt, beidesAktionen } = M["src/teile/weihnachten.js"];
 const { ausIdee, einladung, einschubAngebot, angebot, passende, kommentarStufe, hungerBand } = M["src/teile/einladung.js"];
 
 const neu = () => ({ schritt: 'start', situation: null, hunger: 5, gefuehl: null, energie: null, wichtig: null, wichtigText: '', wahl: null, strategieId: null, timerEnde: null, wirkung: null, ausrutscherText: '', phase: null });
@@ -4833,11 +4595,10 @@ function render({ state, inhalte, ui }) {
     inhalt = `<h2>${esc(text)}</h2>${n.wirkung === 'gleich' || n.wirkung === 'staerker' ? `<div class="quote">${t('now.nochmal_text')}</div><button class="ghost block" data-act="now:nochmal">${t('now.nochmal')}</button>` : ''}
       <div class="mt12 row wrap"><button class="grow" data-act="now:merken">${t('now.merken')}</button><button class="ghost grow" data-act="now:fertig">${t('now.schliessen')}</button></div>`;
   }
-  const start = n.schritt === 'start', weih = weihnachtsfassung(ui);
+  const start = n.schritt === 'start';
   // „Gerade jetzt“ steht oben, die Einladung folgt darunter
   return (start ? karte(inhalte.verantwortung) : '') + `<div class="card">${inhalt}</div>` + (start && arten.length ? einladung(arten) : '')
-    + (start && inhalte.einschuebe?.length ? einschubAngebot([...inhalte.einschuebe, ...(weih ? inhalte.weihnachten?.einschuebe || [] : [])], state.einschub?.id) : '')
-    + (start && weih ? beidesStimmt(inhalte, ui) : '');
+    + (start && inhalte.einschuebe?.length ? einschubAngebot(inhalte.einschuebe, state.einschub?.id) : '')
 }
 
 /** Über die Navigation geöffnet beginnt „Jetzt“ von vorn. */
@@ -4845,7 +4606,6 @@ const beimOeffnen = (ui) => { ui.now = null; };
 const beimNavigieren = () => beenden();
 
 const actions = {
-  ...beidesAktionen,
   einladen: ({ ui, setUi }, el) => { setUi({ now: { ...(ui.now || neu()), einladung: el.dataset.id, angebot: 0 } }); window.scrollTo(0, 0); },
   anderes_angebot: ({ ui, setUi }) => setUi({ now: { ...ui.now, angebot: (ui.now.angebot || 0) + 1 } }),
   ablehnen: ({ ui, setUi }) => setUi({ now: { ...ui.now, einladung: null } }),
@@ -5495,9 +5255,7 @@ function render({ state, inhalte, ui }) {
     <div class="mt8"><button class="ghost" data-act="me:appFeedback">${t('me.feedback')}</button></div>
     <div class="mt12"><button class="danger" data-act="me:loeschen">${t('me.alles_loeschen')}</button></div></div>
   <div class="card"><h2>${t('me.test')}</h2><div class="mute">${t('me.test_text')}</div>
-    <div class="mt8 row wrap"><button class="ghost" data-act="me:testNaechste">${t('me.test_naechste')}</button></div>
-    <div class="mt12 mute">${t('me.test_weihnacht_text')}</div>
-    <div class="mt8 row wrap"><button class="ghost" data-act="me:testWeihnacht" aria-pressed="${!!ui.weihnachtTest}">${t(ui.weihnachtTest ? 'me.test_weihnacht_aus' : 'me.test_weihnacht')}</button></div></div>
+    <div class="mt8 row wrap"><button class="ghost" data-act="me:testNaechste">${t('me.test_naechste')}</button></div></div>
   <p class="s-innen mute">${t('me.kein_rat')}</p>`;
 }
 
@@ -5550,8 +5308,6 @@ const actions = {
     });
     toast(t('me.test_weiter'));
   },
-  // Zum Testen: Weihnachtsfassung (Baum im Kopf) bis zum Neuladen ein- oder ausschalten, ohne etwas zu speichern
-  testWeihnacht: ({ ui, setUi }) => setUi({ weihnachtTest: !ui.weihnachtTest }),
   modus: ({ store }, el) => store.update((s) => { s.settings.modus = el.dataset.m; }),
   strategieNeu: ({ setUi }) => setUi({ modal: { von: 'me', neu: true, s: neueStrategie() } }),
   strategieBearbeiten: ({ state, setUi }, el) => setUi({ modal: { von: 'me', neu: false, s: structuredClone(state.strategien.find((x) => x.id === el.dataset.id)) } }),
@@ -6759,14 +6515,8 @@ const flagge = '<svg class="flagge" viewBox="0 0 30 18" width="30" height="18" a
   + [['#000', 15], ['#784f17', 12.5], ['#5bcefa', 10], ['#f5a9b8', 7.5], ['#fff', 5]].map(([f, x]) => `<path fill="${f}" d="M0 0H${x - 5}L${x + 4} 9L${x - 5} 18H0Z"/>`).join('')
   + '</svg>';
 
-// Weihnachtsfassung (24. bis 26. Dezember, D-237): statt des Sprosses ein weißer Baum mit drei Kugeln und leisem Funkeln.
-const baum = '<svg class="spross logo-baum" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">'
-  + '<path d="M15 28V32H19V28" fill="currentColor"/><path d="M17 15L7 28H27Z" fill="currentColor"/><path d="M17 8L9 20H25Z" fill="currentColor"/><path d="M17 3L11.5 12H22.5Z" fill="currentColor"/>'
-  + '<circle cx="14" cy="22" r="1.6" fill="var(--y)"/><circle cx="20.5" cy="25" r="1.6" fill="var(--r)"/><circle cx="17" cy="15" r="1.4" fill="var(--y)"/>'
-  + '<path class="funke-k" d="M28 5l.8 2.4 2.4.8-2.4.8L28 11.4l-.8-2.4-2.4-.8 2.4-.8z" fill="#fff"/><path class="funke-k z" d="M5 9l.6 1.8 1.8.6-1.8.6L5 13.8l-.6-1.8L2.6 11.4l1.8-.6z" fill="#fff"/></svg>';
-
 // installName: Beschriftung des Installationsknopfs rechts (Issue #34); leer = kein Knopf (App schon installiert)
-const kopfzeile = (name, flaggeName, weihnacht = false, installName = '') => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${weihnacht ? baum : spross}${schriftzug}</button><button type="button" class="flagge-knopf" data-act="main:vielfalt" aria-label="${flaggeName}">${flagge}</button></h1>${installName ? `<button type="button" class="install-knopf" data-act="main:installieren">${icon('herunter', { groesse: 18 })}<span>${installName}</span></button>` : ''}</header>`;
+const kopfzeile = (name, flaggeName, installName = '') => `<header><h1><button type="button" class="logo-link" data-act="main:nav" data-v="home" aria-label="${name}">${spross}${schriftzug}</button><button type="button" class="flagge-knopf" data-act="main:vielfalt" aria-label="${flaggeName}">${flagge}</button></h1>${installName ? `<button type="button" class="install-knopf" data-act="main:installieren">${icon('herunter', { groesse: 18 })}<span>${installName}</span></button>` : ''}</header>`;
 
 return { kopfzeile };
 })();
@@ -6841,9 +6591,8 @@ const { createStore, localStorageAdapter, persistenzAnfragen, mitStartwerten, La
 const { ladeInhalte, ladeNachschlag } = M["src/content.js"];
 const sperre = M["src/views/sperre.js"];
 const { t } = M["src/i18n/de.js"];
-const { heute, weihnachtsfassung } = M["src/util/date.js"];
+const { heute } = M["src/util/date.js"];
 const { tagNachziehen, dialogVerfaellt } = M["src/util/tageswechsel.js"];
-const { schneeSteuern } = M["src/util/schnee.js"];
 const home = M["src/views/home.js"];
 const diary = M["src/views/diary.js"];
 const now = M["src/views/now.js"];
@@ -6906,13 +6655,12 @@ function zeichne() {
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
   const zurueck = behalten(document.getElementById('app'));
   document.getElementById('app').innerHTML =
-    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), weihnachtsfassung(ui), istInstalliert() ? '' : t('install.knopf'))}${speicherHinweis(store.speicherFehler)}${v.render(c)}${modal}`;
+    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), istInstalliert() ? '' : t('install.knopf'))}${speicherHinweis(store.speicherFehler)}${v.render(c)}${modal}`;
   zurueck();
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');
   if (box && dialogOben) box.scrollTop = dialogOben;
-  schneeSteuern(weihnachtsfassung(ui), ui.ansicht);
   v.nachRender?.(c);
 }
 

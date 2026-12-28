@@ -8,9 +8,8 @@ import { createStore, localStorageAdapter, persistenzAnfragen, mitStartwerten, L
 import { ladeInhalte, ladeNachschlag } from './content.js';
 import * as sperre from './views/sperre.js';
 import { t } from './i18n/de.js';
-import { heute, weihnachtsfassung } from './util/date.js';
+import { heute } from './util/date.js';
 import { tagNachziehen, dialogVerfaellt } from './util/tageswechsel.js';
-import { schneeSteuern } from './util/schnee.js';
 import * as home from './views/home.js';
 import * as diary from './views/diary.js';
 import * as now from './views/now.js';
@@ -73,13 +72,12 @@ export function zeichne() {
   const modal = ui.modal ? ansichten[ui.modal.von].renderModal(c) : '';
   const zurueck = behalten(document.getElementById('app'));
   document.getElementById('app').innerHTML =
-    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), weihnachtsfassung(ui), istInstalliert() ? '' : t('install.knopf'))}${speicherHinweis(store.speicherFehler)}${v.render(c)}${modal}`;
+    `${kopfzeile(t('app.name'), t('vielfalt.flagge'), istInstalliert() ? '' : t('install.knopf'))}${speicherHinweis(store.speicherFehler)}${v.render(c)}${modal}`;
   zurueck();
   document.getElementById('nav').innerHTML = NAV.map(([k, ic, lb]) =>
     `<button data-act="main:nav" data-v="${k}" class="${ui.ansicht === k ? 'on' : ''}" aria-label="${t(lb)}">${icon(ic, { groesse: 24 })}<span>${t(lb)}</span></button>`).join('');
   const box = document.querySelector('.sheet .box');
   if (box && dialogOben) box.scrollTop = dialogOben;
-  schneeSteuern(weihnachtsfassung(ui), ui.ansicht);
   v.nachRender?.(c);
 }
 

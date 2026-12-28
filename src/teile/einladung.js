@@ -42,7 +42,7 @@ export function einladung(arten) {
 }
 
 // Einschübe (docs/13): Rückschlag, Reise, Feier. Der Dialog selbst gehört zu „Heute“ (home.js).
-export const EINSCHUB_ZEICHEN = { rueckschlag: 'regen', reise: 'landkarte', feier: 'konfetti', teller: 'sprechblase', dose: 'keks', viele: 'leute' };
+export const EINSCHUB_ZEICHEN = { rueckschlag: 'regen', reise: 'landkarte', feier: 'konfetti' };
 
 export function einschubAngebot(einschuebe, aktiv) {
   return `<div class="card"><h2>${t('einschub.wahl')}</h2><div class="mute">${t('einschub.wartet_wahl')}</div>
