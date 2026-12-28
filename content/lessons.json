@@ -679,6 +679,7 @@
    ],
    "beleg": "Teixeira u. a. 2012, Übersicht über 66 Studien",
    "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/22726453/"
-  }
+  },
+  {"id": "l22", "titel": "Auf welcher Seite du sitzt", "symbol": "leute", "wochen": [3, 4], "karten": ["Am Tisch wird über das Essen oder den Körper anderer gelästert. Wer mitredet, zeigt: So bin ich nicht.", "Vielleicht zählst du dich selbst zu denen, über die geredet wird, auch wenn es niemand sieht. Dann fühlt sich Mitmachen wie Verrat an. Ob Menschen deshalb dick bleiben oder werden, ist nach unserem Stand nicht erforscht.", "Treue braucht deinen Körper nicht als Beweis. Du kannst nicht nicken, umlenken, widersprechen oder eine Grenze ziehen. Unter „Jetzt“ findest du alle vier."], "frage": "Womit kannst du zu jemandem halten?", "optionen": ["Nur mit dem eigenen Körper", "Schon damit, nicht zu nicken", "Gar nicht"], "richtig": 1, "erklaerung": "Nicht mitmachen zählt. Mehr geht, muss aber nicht.", "quellen": ["E50"], "beleg": "Latner u. a. 2012, Versuch mit 273 Personen: Wer früher dick war, wird teils weiter abgewertet", "beleg_url": "https://pubmed.ncbi.nlm.nih.gov/22395810/"}
  ]
 }

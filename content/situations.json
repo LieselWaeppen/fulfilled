@@ -37,12 +37,28 @@
    "einstieg": "Mit anderen gelten oft andere Regeln. Was ist dir heute wichtig?"
   },
   {
+   "id": "laestern",
+   "titel": "Am Tisch wird gelästert",
+   "symbol": "sprechblase",
+   "einstieg": "Es geht um Teller oder Körper von anderen, und du sitzt dabei."
+  },
+  {
    "id": "kommentar",
    "titel": "Jemand hat etwas zu meinem Körper gesagt",
    "symbol": "schild",
    "einstieg": "Du musst niemandem etwas erklären. Wir schauen kurz, was jetzt hilft."
   }
  ],
+ "laestern": {
+  "wahl": "Jede Stufe gilt. Such dir eine aus.",
+  "stufen": [
+   {"titel": "Nicht mitmachen", "text": "Nicht nicken, nicht lachen. Iss weiter. Das zählt schon."},
+   {"titel": "Umlenken", "text": "Frag etwas ganz anderes. Urlaub, Drucker, egal."},
+   {"titel": "Widersprechen", "text": "„Ich seh das anders.“ Ohne Begründung."},
+   {"titel": "Grenze setzen", "text": "„Über Körper und Teller von anderen rede ich nicht mit.“"}
+  ],
+  "danach": "Zu wem wolltest du gerade gehören? Es gibt keine richtige Antwort."
+ },
  "hunger": {
   "skala": [
    "sehr hungrig",

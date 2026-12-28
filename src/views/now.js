@@ -41,6 +41,12 @@ export function render({ state, inhalte, ui }) {
       ${eigene.map((s) => `<div class="entry"><div class="grow"><b>${esc(s.titel)}</b><div class="mute">${esc(t('typ.s.' + s.typ))}${s.dauer_min ? ' · ' + s.dauer_min + ' min' : ''}</div></div></div>`).join('')}
       ${ideen.map((i) => `<div class="entry"><div class="grow"><b>${esc(i.titel)}</b><div class="mute">${t('now.idee')}</div></div></div>`).join('')}
       <button class="mt12 block" data-act="now:ende">${t('now.fertig')}</button>`;
+  } else if (n.schritt === 'laestern') {
+    const L = S.laestern, st = L.stufen[n.stufeGewaehlt];
+    inhalt = `${kopf(0, esc(sit?.titel || ''))}<div class="mute">${esc(sit?.einstieg || '')} ${esc(L.wahl)}</div>
+      ${L.stufen.map((x, i) => `<button class="opt" data-act="now:tischStufe" data-i="${i}" aria-pressed="${n.stufeGewaehlt === i}"><b>${esc(x.titel)}</b></button>`).join('')}
+      ${st ? `<div class="quote">${esc(st.text)}</div><div class="mute">${esc(L.danach)}</div>` : ''}
+      <button class="mt12 block" data-act="now:fertig">${t('now.schliessen')}</button>`;
   } else if (n.schritt.startsWith('rp_')) {
     inhalt = begleitung(inhalte.verantwortung, n);
   } else if (n.schritt === 'erleben') {
@@ -104,8 +110,9 @@ export const actions = {
   annehmen: ({ setUi, toast }) => { toast(t('einladung.viel_freude')); setUi({ ansicht: 'home', now: null }); window.scrollTo(0, 0); },
   situation: ({ ui, setUi }, el) => {
     const id = el.dataset.id;
-    setUi({ now: { ...(ui.now || neu()), situation: id, schritt: id === 'kommentar' ? 'kommentar' : 'erleben' } });
+    setUi({ now: { ...(ui.now || neu()), situation: id, schritt: id === 'kommentar' || id === 'laestern' ? id : 'erleben', stufeGewaehlt: null } });
   },
+  tischStufe: ({ ui, setUi }, el) => setUi({ now: { ...ui.now, stufeGewaehlt: +el.dataset.i } }),
   ...begleitAktionen,
   ohneSituation: ({ ui, setUi }) => setUi({ now: { ...(ui.now || neu()), schritt: 'erleben' } }),
   hungerNichts: ({ ui, setUi }) => setUi({ now: { ...ui.now, hunger: null } }),
