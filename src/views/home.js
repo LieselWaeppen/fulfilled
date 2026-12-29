@@ -21,6 +21,7 @@ import { entdeckenKarte } from '../teile/entdecken-karte.js';
 import { einschubVon, einschubKarte, einschubDialog, einschubAktionen } from '../teile/einschub.js';
 import { folgeVon, gemacht, aufgabeKarte, tagBeginnen, aufgabenAktionen, aufgabenEingaben } from '../teile/tagesaufgabe.js';
 import { beetFalte } from '../teile/beet.js';
+import { meilensteinKarte, meilensteinDialog } from '../teile/meilenstein.js';
 import { tagKarte, tagAktionen, tagEingaben } from '../teile/tag.js';
 import { frueherTag, nachtragenAktionen } from '../teile/nachtragen.js';
 import { tageswechsel, blaettern, gewaehlt } from '../util/tageswechsel.js';
@@ -112,6 +113,7 @@ export function render({ state, inhalte, ui = {} }) {
   ${beetFalte(state, inhalte)}
 
   ${abschnitt('lernen')}
+  ${meilensteinKarte(state, t0)}
   ${karte({ art: 'lektion', marke: t('home.lektion'), titel: `${icon(L.symbol, { groesse: 24 })} ${esc(L.titel)}`, inhalt: `
     <div class="mt8 row sp wrap">${lektionHeute ? gemacht(t('home.lektion_erledigt')) : ''}${knopf('home:lektion', state.fortschritt.lektionen[L.id] ? t('home.nochmal') : t('home.start'), { art: lektionHeute ? 'link' : 'ghost', daten: { id: L.id } })}</div>` })}
   ${weg ? karte({ inhalt: weg }) : ''}
@@ -124,6 +126,7 @@ export function renderModal({ state, inhalte, ui }) {
     const e = einschubVon(inhalte, m.id);
     return e ? einschubDialog(state, e) : '';
   }
+  if (m.typ === 'meilenstein') return meilensteinDialog(m.stufe);
   if (m.typ === 'willkommen') {
     return `<div class="sheet"><div class="box" role="dialog" aria-modal="true"><h2>${t('willkommen.titel')}</h2>
       <p>${t('willkommen.text1')}</p><p>${t('willkommen.text2')}</p><p class="mute">${t('willkommen.text3')}</p>
@@ -143,6 +146,8 @@ export const actions = {
   },
   hinweisOk: ({ store }) => store.update((s) => { s.hinweise.letzterHinweis = heute(); }),
   lektion: ({ setUi }, el) => setUi({ modal: { von: 'learn', typ: 'lektion', id: el.dataset.id, i: 0, antwort: null } }),
+  meilenstein: ({ setUi }, el) => setUi({ modal: { von: 'home', typ: 'meilenstein', stufe: el.dataset.stufe } }),
+  meilensteinZu: ({ setUi }) => setUi({ modal: null }),
   willkommenOk: ({ store, setUi }) => {
     store.update((s) => { s.settings.hinweisGelesen = true; }, { silent: true });
     setUi({ modal: null });
