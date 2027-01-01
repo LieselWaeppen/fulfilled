@@ -6159,6 +6159,42 @@
    }
   },
   {
+   "id": "essen_gehen",
+   "name": "Essen gehen",
+   "art": "lebensmittel",
+   "portionen": [
+    {
+     "label": "angenehm satt, ohne kalorische Getränke",
+     "menge": 850
+    },
+    {
+     "label": "voll, mit 1 bis 2 Gläsern",
+     "menge": 1100
+    },
+    {
+     "label": "pappsatt, nicht mehr gezählt",
+     "menge": 1500
+    }
+   ],
+   "kategorie": "fertig",
+   "synonyme": [
+    "raclette",
+    "fondue",
+    "menue",
+    "restaurant",
+    "buffet",
+    "festessen"
+   ],
+   "haeufig": true,
+   "pauschal": true,
+   "hinweis": "Pauschale für Abende, die sich nicht aufdröseln lassen, etwa Raclette oder ein langes Menü.",
+   "kcal100": 200,
+   "naehrstoffe": null,
+   "quelle": {
+    "typ": "schaetzung"
+   }
+  },
+  {
    "id": "doener",
    "name": "Döner",
    "art": "lebensmittel",

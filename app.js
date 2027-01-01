@@ -1581,8 +1581,9 @@ const { normal } = M["src/util/text.js"];
 
 const WARUM = ['hunger', 'appetit', 'stress', 'langeweile', 'gesellschaft', 'belohnung', 'gewohnheit'];
 
-/** Portionsname mit seiner Menge, denn „Portion“ kann alles heißen. Steht die Menge schon im Namen, bleibt er. */
-const portionText = (p, einheit) => (new RegExp(`(^|[^\\d,.])${p.menge} ?${einheit}\\b`).test(p.label) ? p.label : `${p.label} (${String(p.menge).replace('.', ',')} ${einheit})`);
+/** Portionsname mit seiner Menge, denn „Portion“ kann alles heißen. Steht die Menge schon im Namen, bleibt er.
+ * Pauschalen (D-279) zeigen kein Gewicht, ihre Gramm sind nur Rechengröße. */
+const portionText = (p, einheit, pauschal = false) => (pauschal || new RegExp(`(^|[^\\d,.])${p.menge} ?${einheit}\\b`).test(p.label) ? p.label : `${p.label} (${String(p.menge).replace('.', ',')} ${einheit})`);
 
 const NAEHRSTOFFE = [['ballaststoffe', 'g'], ['eiweiss', 'g'], ['kalzium', 'mg'], ['eisen', 'mg'], ['magnesium', 'mg'], ['kalium', 'mg']];
 
@@ -1627,8 +1628,9 @@ function quellenZeile(f) {
 }
 
 function foodZeile(f) {
-  const p = f.portionen[0];
-  return `<button class="food" data-act="diary:waehle" data-id="${esc(f.id)}">${ampelZeichen(ampel(f.kcal100, f.art))}<span class="grow"><b>${esc(f.name)}</b><div class="mute">${esc(p.label)} · <span class="m0 tag">${esc(quelleKurz(f))}</span></div></span><span>${Math.round((f.kcal100 * p.menge) / 100)} kcal</span></button>`;
+  const p = f.portionen[0], kcal = (q) => Math.round((f.kcal100 * q.menge) / 100);
+  const spanne = f.pauschal ? `${kcal(p)}–${kcal(f.portionen.at(-1))}` : kcal(p);
+  return `<button class="food" data-act="diary:waehle" data-id="${esc(f.id)}">${ampelZeichen(ampel(f.kcal100, f.art))}<span class="grow"><b>${esc(f.name)}</b><div class="mute">${f.pauschal ? '' : `${esc(p.label)} · `}<span class="m0 tag">${esc(quelleKurz(f))}</span></div></span><span>${spanne} kcal</span></button>`;
 }
 
 return { WARUM, portionText, NAEHRSTOFFE, passt, naehrstoffZeile, blsSpeicher, bls, alleLebensmittel, findeLebensmittel, lizenzLink, quellenZeile, foodZeile };
@@ -1775,11 +1777,11 @@ function editModal({ state, inhalte, ui }) {
   if (!e) return '';
   const f = m.food, einheit = e.art === 'getraenk' ? 'ml' : 'g';
   const kcal = Number.isFinite(m.gramm) ? Math.round((e.kcal100 * m.gramm) / 100) : 0;
-  const portionen = f ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((p, i) => pille('diary:editPortion', { i }, esc(portionText(p, einheit)), m.portionIdx === i)).join('')}</div>
-      <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:editMul', { m: x }, String(x).replace('.', ',') + '×', m.mul === x)).join('')}</div>` : '';
+  const portionen = f ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((p, i) => pille('diary:editPortion', { i }, esc(portionText(p, einheit, f.pauschal)), m.portionIdx === i)).join('')}</div>
+      ${f.pauschal ? '' : `<label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:editMul', { m: x }, String(x).replace('.', ',') + '×', m.mul === x)).join('')}</div>`}` : '';
   const body = `<div class="s-flach card"><div class="row">${ampelZeichen(ampel(e.kcal100, e.art))}<div class="grow"><b>${esc(e.name)}</b></div></div></div>
     ${portionen}
-    <label for="eg">${t('diary.menge', { einheit })}</label><input id="eg" type="number" inputmode="decimal" min="1" max="${MAX_MENGE}" value="${Number.isFinite(m.gramm) ? m.gramm : ''}" data-input="diary:editGramm">
+    ${f?.pauschal ? '' : `<label for="eg">${t('diary.menge', { einheit })}</label><input id="eg" type="number" inputmode="decimal" min="1" max="${MAX_MENGE}" value="${Number.isFinite(m.gramm) ? m.gramm : ''}" data-input="diary:editGramm">`}
     <label>${t('diary.mahlzeit')}</label><div>${MAHLZEITEN.map((x) => pille('diary:editMahlzeit', { m: x }, t('mahlzeit.' + x), m.mahlzeit === x)).join('')}</div>
     <label>${t('diary.warum')}</label><div>${WARUM.map((w) => pille('diary:editWarum', { w }, t('warum.' + w), m.warum === w)).join('')}</div>
     <button class="mt14 block" id="editSpeichern" data-act="diary:editSpeichern">${t('diary.aendern')} · <span id="editKcal">${kcal}</span> kcal</button>
@@ -1942,9 +1944,9 @@ function eintragenDialog({ state, inhalte, ui }) {
     body = `<div class="s-flach card"><div class="row">${ampelZeichen(farbe)}<div class="grow"><b>${esc(f.name)}</b></div></div>
       <div class="mt6 mute">${t('ampel.hinweis.' + farbe)}</div>${f.hinweis ? `<div class="mt6 mute">${esc(f.hinweis)}</div>` : ''}<div class="mt6 mute">${quellenZeile(f)}</div>
       <div class="mt6" id="neuNaehr">${naehrstoffZeile(f, gramm || 0)}</div></div>
-      ${f.portionen.length > 1 ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((q, i) => pille('diary:portion', { i }, esc(portionText(q, einheit)), (m.portionIdx || 0) === i)).join('')}</div>` : `<div class="mute">${t('diary.portion')}: ${esc(portionText(p, einheit))}</div>`}
-      <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, String(x).replace('.', ',') + '×', m.gramm == null && mul === x)).join('')}</div>
-      <label for="neuGramm">${t('diary.menge', { einheit })}</label><input id="neuGramm" type="number" inputmode="decimal" min="${MIN_MENGE}" max="${MAX_MENGE}" value="${Number.isFinite(gramm) ? gramm : ''}" data-input="diary:neuGramm">
+      ${f.portionen.length > 1 ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((q, i) => pille('diary:portion', { i }, esc(portionText(q, einheit, f.pauschal)), (m.portionIdx || 0) === i)).join('')}</div>` : `<div class="mute">${t('diary.portion')}: ${esc(portionText(p, einheit))}</div>`}
+      ${f.pauschal ? '' : `<label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, String(x).replace('.', ',') + '×', m.gramm == null && mul === x)).join('')}</div>
+      <label for="neuGramm">${t('diary.menge', { einheit })}</label><input id="neuGramm" type="number" inputmode="decimal" min="${MIN_MENGE}" max="${MAX_MENGE}" value="${Number.isFinite(gramm) ? gramm : ''}" data-input="diary:neuGramm">`}
       <label>${t('diary.warum')}</label><div>${WARUM.map((w) => pille('diary:warum', { w }, t('warum.' + w), m.warum === w)).join('')}</div>
       <button class="mt14 block" data-act="diary:speichern">${t('diary.eintragen')} · <span id="neuKcal">${kcal}</span> kcal</button>
       <button class="mt8 ghost block" data-act="diary:speichernWeiter">${t('diary.eintragen_weiter')}</button>

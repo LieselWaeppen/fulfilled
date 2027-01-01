@@ -32,9 +32,9 @@ export function eintragenDialog({ state, inhalte, ui }) {
     body = `<div class="s-flach card"><div class="row">${ampelZeichen(farbe)}<div class="grow"><b>${esc(f.name)}</b></div></div>
       <div class="mt6 mute">${t('ampel.hinweis.' + farbe)}</div>${f.hinweis ? `<div class="mt6 mute">${esc(f.hinweis)}</div>` : ''}<div class="mt6 mute">${quellenZeile(f)}</div>
       <div class="mt6" id="neuNaehr">${naehrstoffZeile(f, gramm || 0)}</div></div>
-      ${f.portionen.length > 1 ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((q, i) => pille('diary:portion', { i }, esc(portionText(q, einheit)), (m.portionIdx || 0) === i)).join('')}</div>` : `<div class="mute">${t('diary.portion')}: ${esc(portionText(p, einheit))}</div>`}
-      <label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, String(x).replace('.', ',') + '×', m.gramm == null && mul === x)).join('')}</div>
-      <label for="neuGramm">${t('diary.menge', { einheit })}</label><input id="neuGramm" type="number" inputmode="decimal" min="${MIN_MENGE}" max="${MAX_MENGE}" value="${Number.isFinite(gramm) ? gramm : ''}" data-input="diary:neuGramm">
+      ${f.portionen.length > 1 ? `<label>${t('diary.portion')}</label><div>${f.portionen.map((q, i) => pille('diary:portion', { i }, esc(portionText(q, einheit, f.pauschal)), (m.portionIdx || 0) === i)).join('')}</div>` : `<div class="mute">${t('diary.portion')}: ${esc(portionText(p, einheit))}</div>`}
+      ${f.pauschal ? '' : `<label>${t('diary.anzahl')}</label><div>${FAKTOREN.map((x) => pille('diary:mul', { m: x }, String(x).replace('.', ',') + '×', m.gramm == null && mul === x)).join('')}</div>
+      <label for="neuGramm">${t('diary.menge', { einheit })}</label><input id="neuGramm" type="number" inputmode="decimal" min="${MIN_MENGE}" max="${MAX_MENGE}" value="${Number.isFinite(gramm) ? gramm : ''}" data-input="diary:neuGramm">`}
       <label>${t('diary.warum')}</label><div>${WARUM.map((w) => pille('diary:warum', { w }, t('warum.' + w), m.warum === w)).join('')}</div>
       <button class="mt14 block" data-act="diary:speichern">${t('diary.eintragen')} · <span id="neuKcal">${kcal}</span> kcal</button>
       <button class="mt8 ghost block" data-act="diary:speichernWeiter">${t('diary.eintragen_weiter')}</button>

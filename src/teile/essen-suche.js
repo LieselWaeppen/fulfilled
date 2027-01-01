@@ -9,8 +9,9 @@ import { normal } from '../util/text.js';
 
 export const WARUM = ['hunger', 'appetit', 'stress', 'langeweile', 'gesellschaft', 'belohnung', 'gewohnheit'];
 
-/** Portionsname mit seiner Menge, denn „Portion“ kann alles heißen. Steht die Menge schon im Namen, bleibt er. */
-export const portionText = (p, einheit) => (new RegExp(`(^|[^\\d,.])${p.menge} ?${einheit}\\b`).test(p.label) ? p.label : `${p.label} (${String(p.menge).replace('.', ',')} ${einheit})`);
+/** Portionsname mit seiner Menge, denn „Portion“ kann alles heißen. Steht die Menge schon im Namen, bleibt er.
+ * Pauschalen (D-279) zeigen kein Gewicht, ihre Gramm sind nur Rechengröße. */
+export const portionText = (p, einheit, pauschal = false) => (pauschal || new RegExp(`(^|[^\\d,.])${p.menge} ?${einheit}\\b`).test(p.label) ? p.label : `${p.label} (${String(p.menge).replace('.', ',')} ${einheit})`);
 
 export const NAEHRSTOFFE = [['ballaststoffe', 'g'], ['eiweiss', 'g'], ['kalzium', 'mg'], ['eisen', 'mg'], ['magnesium', 'mg'], ['kalium', 'mg']];
 
@@ -55,6 +56,7 @@ export function quellenZeile(f) {
 }
 
 export function foodZeile(f) {
-  const p = f.portionen[0];
-  return `<button class="food" data-act="diary:waehle" data-id="${esc(f.id)}">${ampelZeichen(ampel(f.kcal100, f.art))}<span class="grow"><b>${esc(f.name)}</b><div class="mute">${esc(p.label)} · <span class="m0 tag">${esc(quelleKurz(f))}</span></div></span><span>${Math.round((f.kcal100 * p.menge) / 100)} kcal</span></button>`;
+  const p = f.portionen[0], kcal = (q) => Math.round((f.kcal100 * q.menge) / 100);
+  const spanne = f.pauschal ? `${kcal(p)}–${kcal(f.portionen.at(-1))}` : kcal(p);
+  return `<button class="food" data-act="diary:waehle" data-id="${esc(f.id)}">${ampelZeichen(ampel(f.kcal100, f.art))}<span class="grow"><b>${esc(f.name)}</b><div class="mute">${f.pauschal ? '' : `${esc(p.label)} · `}<span class="m0 tag">${esc(quelleKurz(f))}</span></div></span><span>${spanne} kcal</span></button>`;
 }
